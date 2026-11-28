@@ -927,6 +927,16 @@
   "song_tt": "",
   "order": 42,
   "note": "סגנון תלת ממד, ממתין לאישור איציק",
-  "approvedAt": "2026-11-28T19:14:05.180Z"
+  "approvedAt": "2026-11-28T19:14:05.180Z",
+  "posted": true,
+  "postedAt": "2026-11-28T19:19:12.315Z",
+  "auto": {
+   "reel": "18181478848452251",
+   "story": "18207850354390088",
+   "storyError": null,
+   "page": "1193075116615536",
+   "pageError": null,
+   "channel": "itsolution.global"
+  }
  }
 ]
