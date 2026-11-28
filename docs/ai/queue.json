@@ -1050,5 +1050,21 @@
   "order": 49,
   "hold": true,
   "note": "סגנון תלת ממד, ממתין לאישור איציק"
+ },
+ {
+  "id": "cookies-en",
+  "lang": "en",
+  "name": "What you accept with accept all cookies",
+  "ig": "Clicked accept on a site's cookies? Do you know what you accepted?\nA cookie is a small note the site leaves in your browser. Some are good: they remember you logged in and what's in your cart. But some belong to ad companies that show up on this site, the next one and the one after. That's how they know you searched for shoes, and then shoes chase you everywhere.\nNext time, before accept all, click only necessary. Which one do you usually click?\n#אבאאיציק #tech #privacy #internet #explained\nSource: Mozilla Support, third party cookies",
+  "tt": "Accept all cookies lets ad companies follow you from site to site. Next time: only necessary.\n#אבאאיציק #tech #privacy #internet",
+  "yt": "What you accept with accept all cookies #אבאאיציק #tech #privacy",
+  "ytd": "Cookies are notes sites leave in your browser. Some help, some belong to ad companies that track you across sites. Source: Mozilla Support.",
+  "file": "media/cookies-en.mp4",
+  "poster": "media/cookies-en.jpg",
+  "song": "",
+  "song_tt": "",
+  "order": 50,
+  "hold": true,
+  "note": "סגנון תלת ממד, ממתין לאישור איציק"
  }
 ]
