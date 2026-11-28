@@ -1012,8 +1012,7 @@
   "song": "",
   "song_tt": "",
   "order": 47,
-  "hold": true,
-  "note": "סגנון תלת ממד, ממתין לאישור איציק"
+  "approvedAt": "2026-11-28T20:56:22.615Z"
  },
  {
   "id": "passkey-en",
