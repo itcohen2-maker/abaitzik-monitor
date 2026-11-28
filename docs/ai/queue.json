@@ -781,7 +781,17 @@
   "song": "",
   "song_tt": "",
   "order": 33,
-  "approvedAt": "2026-11-28T11:55:28.719Z"
+  "approvedAt": "2026-11-28T11:55:28.719Z",
+  "posted": true,
+  "postedAt": "2026-11-28T19:16:55.111Z",
+  "auto": {
+   "reel": "18085266251394377",
+   "story": "18420173647090419",
+   "storyError": null,
+   "page": "1434341345449067",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
  },
  {
   "id": "photo-he",
@@ -917,6 +927,6 @@
   "song_tt": "",
   "order": 42,
   "note": "סגנון תלת ממד, ממתין לאישור איציק",
-  "approvedAt": "2026-11-28T19:14:05.182Z"
+  "approvedAt": "2026-11-28T19:14:05.180Z"
  }
 ]
