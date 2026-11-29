@@ -15937,6 +15937,19 @@ var REEL_ITEMS=[
 // 9.11, Itzik: sardine sandwich, three things he stopped buying; caption copied from his reference post.
 // 18.11, Itzik: the drive with dual capture; only the text stays here ("אני רק צריך את המלל"), music like the reference (U2).
 // 26.11, Itzik: forward bend stretch edited like his Instagram reference (sticker of the goal pose on top, opening and closing tags, no music burned in).
+// 29.11, Itzik marked four old reels on his profile: again as Instagram trial reels (zoom 1.05, new hook, new caption). Tool: C:/Users/User/clip/trial.
+{n:'טריאל 1',t:'ריל ניסיון: הקפיצה בחוף, הגדלה והוק חדש: אחרי שני ניתוחי סרטן, מה התירוץ שלך?',r:'trial-beach.mp4',nw:'20261129'},
+{n:'טריאל 1 כריכה',t:'הכריכה עם ההוק',r:'trial-beach-cover.jpg'},
+{n:'טריאל 1 פרסום',t:'הקפיצה בחוף: כיתוב חדש לאינסטגרם, ואיך מעלים כריל ניסיון',r:'trial-beach-post.txt'},
+{n:'טריאל 2',t:'ריל ניסיון: הכפיפה קדימה, הגדלה והוק חדש: הידיים שלך מגיעות לרצפה?',r:'trial-bend.mp4',nw:'20261129'},
+{n:'טריאל 2 כריכה',t:'הכריכה עם ההוק',r:'trial-bend-cover.jpg'},
+{n:'טריאל 2 פרסום',t:'הכפיפה קדימה: כיתוב חדש לאינסטגרם, ואיך מעלים כריל ניסיון',r:'trial-bend-post.txt'},
+{n:'טריאל 3',t:'ריל ניסיון: הקפה על החולצה, הגדלה והוק חדש: למה שפכתי קפה על החולצה?',r:'trial-coffee.mp4',nw:'20261129'},
+{n:'טריאל 3 כריכה',t:'הכריכה עם ההוק',r:'trial-coffee-cover.jpg'},
+{n:'טריאל 3 פרסום',t:'הקפה על החולצה: כיתוב חדש לאינסטגרם, ואיך מעלים כריל ניסיון',r:'trial-coffee-post.txt'},
+{n:'טריאל 4',t:'ריל ניסיון: החולצה הלבנה, הגדלה והוק חדש: מחפשים פרזנטור שעבר סרטן?',r:'trial-shirt.mp4',nw:'20261129'},
+{n:'טריאל 4 כריכה',t:'הכריכה עם ההוק',r:'trial-shirt-cover.jpg'},
+{n:'טריאל 4 פרסום',t:'החולצה הלבנה: כיתוב חדש לאינסטגרם, ואיך מעלים כריל ניסיון',r:'trial-shirt-post.txt'},
 {n:'40',t:'ריל: מתיחה, מיושר לפלס, הכיתוב מתחת לרגליים · 4K הכי איכותי, לשמירה בגלריה',r:'reel-40e-stretch.mp4'},
 {n:'40 כריכה',t:'הכריכה · 4K',r:'reel-40-cover.jpg'},
 {n:'40 פרסום',t:'מתיחה: כיתוב עם השלבים, מוזיקה והאשטגים לכל רשת',r:'reel-40-post.txt'},
