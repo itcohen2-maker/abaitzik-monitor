@@ -3375,7 +3375,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-11-29T17:25:33.362Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-11-29T17:35:21.013Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -5908,7 +5908,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='62bd4fd91c';
+var CODE_ID='301b3c95c2';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -12397,16 +12397,16 @@ function captionSheet(it){
 var REEL_ITEMS=[
 {n:'טריאל 1',t:'ריל ניסיון: הקפיצה בחוף, הגדלה ומשפטים מתחלפים מהכיתוב, פותח ב: אחרי שני ניתוחי סרטן, מה התירוץ שלך?',r:'trial-beach.mp4',nw:'20261129b'},
 {n:'טריאל 1 כריכה',t:'הכריכה עם ההוק',r:'trial-beach-cover.jpg'},
-{n:'טריאל 1 פרסום',t:'הקפיצה בחוף: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-beach-post.txt'},
+{n:'טריאל 1 פרסום',p:'t1',t:'הקפיצה בחוף: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-beach-post.txt'},
 {n:'טריאל 2',t:'ריל ניסיון: הכפיפה קדימה, הגדלה והוק חדש: הידיים שלך מגיעות לרצפה?',r:'trial-bend.mp4',nw:'20261129'},
 {n:'טריאל 2 כריכה',t:'הכריכה עם ההוק',r:'trial-bend-cover.jpg'},
-{n:'טריאל 2 פרסום',t:'הכפיפה קדימה: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-bend-post.txt'},
+{n:'טריאל 2 פרסום',p:'t2',t:'הכפיפה קדימה: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-bend-post.txt'},
 {n:'טריאל 3',t:'ריל ניסיון: הקפה על החולצה, הגדלה ומשפטים מתחלפים: נשפך הקפה על החולצה, ואני עדיין מחייך, אחרי סרטן...',r:'trial-coffee.mp4',nw:'20261129b'},
 {n:'טריאל 3 כריכה',t:'הכריכה עם ההוק',r:'trial-coffee-cover.jpg'},
-{n:'טריאל 3 פרסום',t:'הקפה על החולצה: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-coffee-post.txt'},
+{n:'טריאל 3 פרסום',p:'t3',t:'הקפה על החולצה: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-coffee-post.txt'},
 {n:'טריאל 4',t:'ריל ניסיון: החולצה הלבנה, הגדלה והוק חדש: מחפשים פרזנטור שעבר סרטן ועושה שינוי בחיים שלו?',r:'trial-shirt.mp4',nw:'20261129b'},
 {n:'טריאל 4 כריכה',t:'הכריכה עם ההוק',r:'trial-shirt-cover.jpg'},
-{n:'טריאל 4 פרסום',t:'החולצה הלבנה: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-shirt-post.txt'},
+{n:'טריאל 4 פרסום',p:'t4',t:'החולצה הלבנה: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-shirt-post.txt'},
 {n:'40',t:'ריל: מתיחה, מיושר לפלס, הכיתוב מתחת לרגליים · 4K הכי איכותי, לשמירה בגלריה',r:'reel-40e-stretch.mp4'},
 {n:'40 כריכה',t:'הכריכה · 4K',r:'reel-40-cover.jpg'},
 {n:'40 פרסום',t:'מתיחה: כיתוב עם השלבים, מוזיקה והאשטגים לכל רשת',r:'reel-40-post.txt'},
@@ -12478,15 +12478,18 @@ function postSheet(it){
   var h='<b>'+esc(it.n)+'</b>';
   if(d.screen)h+='<h4>🖥️ כותרת על המסך</h4>'+box(d.screen)+btn('📋 העתקת הכותרת',d.screen);
   h+='<h4>אינסטגרם</h4>'+box(d.ig||'')+btn('📋 העתקה לאינסטגרם',d.ig||'')+song(d.song||'','שיר');
+  if(d.note)h+='<div class="pnote">'+esc(d.note)+'</div>';
+  if(d.only!=='ig'){
   h+='<h4>טיקטוק</h4>'+box(d.tt||'')+btn('📋 העתקה לטיקטוק',d.tt||'');
   if(d.pin)h+='<div class="psong">📌 תגובה לנעוץ</div>'+box(d.pin)+btn('📋 העתקת התגובה',d.pin);
   h+=song(d.song_tt||d.song||'','שיר');
   h+='<h4>יוטיוב שורטס</h4>'+box(d.yt||'')+btn('📋 העתקת כותרת',d.yt||'')
    +box(d.ytd||'')+btn('📋 העתקת תיאור',d.ytd||'')+song(d.song||'','שיר')
    +'<div class="pnote">את השיר מוסיפים רק דרך כפתור הצליל באפליקציה</div>';
+  }
   if(d.dm)d.dm.forEach(function(m){h+='<h4>💬 '+esc(m.t)+'</h4>'+box(m.x)+btn('📋 העתקת ההודעה',m.x);});
   if(d.spare)h+='<div class="psong">אם השיר לא נמצא: '+esc(d.spare)+'</div>'+btn('העתקת שם השיר',d.spare).replace('class="pcp"','class="pcp psm"');
-  h+='<div class="pnote">שיר 15 עד 20 אחוז, צליל מקורי 100</div>';
+  if(d.only!=='ig')h+='<div class="pnote">שיר 15 עד 20 אחוז, צליל מקורי 100</div>';
   h+='<button type="button" class="plink" data-full="1">הטקסט המלא</button>'
    +'<button type="button" class="yb yx" data-x="1">סגירה</button>';
   var old=document.getElementById('postSheet');if(old)old.remove();
