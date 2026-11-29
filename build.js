@@ -26188,6 +26188,10 @@ function pruneOldFiles(src) {
       try { named += fs.readFileSync(path.join(dir, f), 'utf8'); } catch (e) {}
     }
   }
+  // 29.11.2026: a file a chat message or an appointment names is kept too. The referral photo of 25.11 (chat and
+  // appointment 16.12) was deleted on 29.11 by this three day cut, since no screen names it. Chat of the last 30 days, all appointments.
+  const talkOf = (dir, since) => { let t = ""; for (const x of fs.existsSync(dir) ? fs.readdirSync(dir) : []) { try { const p = path.join(dir, x); if (fs.statSync(p).mtimeMs >= since) t += fs.readFileSync(p, "utf8"); } catch (e) {} } return t; };
+  const talk = talkOf(path.join(inst.dataPath, "chat", "chat"), Date.now() - 30 * 864e5) + talkOf(path.join(inst.dataPath, "appts", "appts"), 0);
   // 12.10, Itzik: "delete it from the server too, free space automatically."
   // A file the page named on the last build and no longer names was taken off
   // a screen on purpose, so it goes now instead of waiting FILE_DAYS. Capped,
@@ -26199,7 +26203,7 @@ function pruneOldFiles(src) {
   for (const rel of walkFiles(src)) {
     // 8.10: the recipe books were named in a button as data-r="...", in double
     // quotes, so this missed them and they were deleted after three days.
-    const isNamed = named.includes("'" + rel + "'") || named.includes('"' + rel + '"');
+    const isNamed = named.includes("'" + rel + "'") || named.includes('"' + rel + '"') || talk.includes(rel);
     if (isNamed) nowNamed.push(rel);
     if (KEEP_FILE.test(rel) || isNamed) continue;
     const full = path.join(src, rel);
