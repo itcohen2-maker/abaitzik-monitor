@@ -1802,6 +1802,23 @@ async function recordNerWeek(m) {
   execFile(process.execPath, ['push.js', 'ner: next week requested'], { cwd: __dirname, timeout: 120000 }, function () {});
 }
 
+// 29.11.2026, the 🧪 טריאל tile: Itzik pastes a link of one of his reels, the PC makes it again as a trial reel
+// by C:/Users/User/clip/trial/RECIPE.md and puts it back in the tile. Itzik's monitor only.
+async function recordTrialReq(m) {
+  if (inst.name !== 'abaitzik') return;
+  let got;
+  try { const res = await fetch(m.attachment.url); got = JSON.parse(res.ok ? await res.text() : ''); }
+  catch (e) { got = null; }
+  if (!got || !ownerCodeOk('קוד ' + String(got.code || ''))) { say('!! בקשת טריאל בלי קוד, לא נשמרה'); return; }
+  const url = String(got.url || '').trim().slice(0, 300);
+  if (!/^https:\/\/(www\.)?instagram\.com\/(reel|reels|p)\/[A-Za-z0-9_-]+/.test(url)) { say('!! בקשת טריאל בלי קישור תקין'); return; }
+  const note = String(got.note || '').replace(/\s+/g, ' ').trim().slice(0, 400);
+  const job = 'abaitzik, ריל ניסיון (טריאל) מריל קיים: url: ' + url + (note ? ' | note של איציק: ' + note : '')
+    + '. לעבוד לפי C:/Users/User/clip/trial/RECIPE.md, המספר הבא אחרי הטריאל האחרון ב REEL_ITEMS. איציק סימן באריח 🧪 טריאל.';
+  const r = require('child_process').spawnSync(process.execPath, ['pc-task.js', 'add', '--quiet', '--re', 'trial', job], { cwd: __dirname, encoding: 'utf8', timeout: 60000 });
+  say('טריאל: בקשה נשלחה למחשב ' + String(r.stdout || r.stderr || '').trim());
+}
+
 // The "מה בצלחת" tile (docs/plate/plate.html), 23.10. Itzik: the stories in order,
 // a way to delete, and every approved story goes up to the site's /plate/ page.
 // approve marks it and hands the PC clip/plate_tile/publish_plate.py; delete removes
@@ -2016,6 +2033,11 @@ async function handleOne(m) {
       const r = await require('./lib/shachar.js').route(m, shachar.deps());
       say('שחר: ' + m.title + ' ' + (r.ok ? 'בוצע' : (r.reason || (r.status || 'ממתין'))));
     } catch (e) { say('!! שחר: ' + e.message); }
+    remember(m);
+    return;
+  }
+  if (m.attachment && m.title === 'trial-req') {
+    await recordTrialReq(m);
     remember(m);
     return;
   }

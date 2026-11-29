@@ -5317,6 +5317,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   -->
   <button type="button" class="gt gWin" data-grp="net" id="gWin" data-upd="20261106-win03" hidden><b>🏆 משפטים מנצחים</b><small>מרימים את הראש ולא את הידיים</small></button>
   <!-- 5.11, Itzik: "את כל הסרטונים נעביר לאריח אחד, ובתוכו טאבים". One tile with a tab per kind; the old tiles (reels, future reels, campaign, plate, status, candle.times) were removed; their sheets stay in the code. -->
+  <!-- 29.11, Itzik: "תפתח במוניטור אריח של trial שאני יסמן לך איזה סרטון לעשות". Old reels again as Instagram trial reels. -->
+  <button type="button" class="gt gReel" data-grp="net" id="gTrial" data-new="1" data-upd="20261129-trial1"><b>🧪 טריאל</b><small>רילים ישנים מחדש כריל ניסיון, ולסמן את הבא</small></button>
   <button type="button" class="gt gReel" data-grp="net" id="gVideos" data-new="1" data-upd="20261117-ilay4"><b>🎬 הסרטונים</b><small>רילים, רילים עתידיים, סטטוס, נרות, מה בצלחת, שחר וקמפיין</small></button>
   <!--
     27.9. The content plan, shared with Ilay who runs the socials. Public on
@@ -19092,6 +19094,57 @@ function vidSheet(tab){
  if(cur.upd)vidMark('tab:'+cur.id,cur.upd);
 }
 on('gVideos',function(){vidSheet();});
+// 29.11.2026, Itzik: "תפתח במוניטור אריח של trial שאני יסמן לך איזה סרטון לעשות". The ready trial reels
+// (REEL_ITEMS named טריאל N), and a box to mark the next one: the link goes to listen.js (Title trial-req),
+// which hands the PC C:/Users/User/clip/trial/RECIPE.md.
+function trialSheet(){
+ var old=document.getElementById('trialSheet');if(old)old.remove();
+ var L=REEL_ITEMS.filter(function(x){return /^טריאל /.test(x.n);});
+ var G={},O=[];L.forEach(function(x){var k=String(x.n).split(' ')[1];if(!G[k]){G[k]=[];O.push(k);}G[k].push(x);});
+ O.sort(function(a,b){return (+b)-(+a);});
+ var sent=[];try{sent=JSON.parse(localStorage.getItem('trialSent')||'[]')||[];}catch(e){}
+ var IN='width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:2px solid #c9d3e3;font:inherit;margin-top:6px';
+ var h='<div class="ycard"><b>🧪 טריאל</b>'
+  +'<small style="display:block;color:#3a4458;margin:4px 0 6px">ריל ישן מחדש: הגדלה קטנה, כותרת פתיחה חדשה וכיתוב חדש. מעלים באינסטגרם, ובמסך השיתוף מדליקים "ריל ניסיון". רק מי שלא עוקב אחריך רואה אותו.</small>'
+  +'<div style="font:800 15px Heebo,sans-serif;margin:10px 0 2px">✍️ לסמן ריל לעשות</div>'
+  +'<input id="trUrl" type="url" dir="ltr" inputmode="url" placeholder="קישור לריל באינסטגרם" style="'+IN+'">'
+  +'<textarea id="trNote" rows="2" dir="auto" placeholder="הערה, לא חובה: איזה הוק, מה לשנות" style="'+IN+'"></textarea>'
+  +'<button type="button" class="yb" data-a="send">🧪 שלח לעריכה</button>'
+  +(sent.length?'<small style="display:block;color:#8a5a00;margin:6px 0">נשלחו לעריכה: '+sent.slice(-5).map(function(x){return esc(x.d);}).join(', ')+'</small>':'')
+  +'<div style="font:800 15px Heebo,sans-serif;margin:14px 0 2px">✅ מוכנים להעלאה</div>'
+  +(O.length?'':'<small>עוד אין</small>');
+ var F=[];
+ O.forEach(function(k){
+  h+='<small style="display:block;margin:12px 0 4px;font-weight:800;font-size:15px;color:#1a2233">טריאל '+esc(k)+'</small>';
+  G[k].forEach(function(it){F.push(it);
+   var ic=/פרסום$/.test(it.n)?'📝 ':(/כריכה$/.test(it.n)?'🖼️ ':'🎬 ');
+   h+='<button type="button" class="yb" data-f="'+(F.length-1)+'">'+ic+esc(it.t)+'</button>';});
+ });
+ h+='<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
+ var w=document.createElement('div');w.id='trialSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','טריאל');
+ w.innerHTML=h;
+ function close(){w.remove();document.removeEventListener('keydown',esckey);}
+ function esckey(e){if(e.key==='Escape')close();}
+ w.onclick=function(e){
+  if(e.target===w)return close();
+  var b=e.target.closest&&e.target.closest('button');if(!b)return;
+  var a=b.getAttribute('data-a'),f=b.getAttribute('data-f');
+  if(a==='x')return close();
+  if(f!==null){var it=F[+f];if(!it)return;close();if(/פרסום$/.test(it.n))return postSheet(it);return fileOpen(it.r);}
+  if(a==='send'){
+   var u=String(document.getElementById('trUrl').value||'').trim(),nt=String(document.getElementById('trNote').value||'').trim();
+   if(!/instagram[.]com[/](reel|reels|p)[/]/.test(u))return toast('צריך קישור לריל באינסטגרם');
+   b.disabled=true;
+   fetch('https://ntfy.sh/'+NTFYIN()+'?filename=trial-req.json',{method:'PUT',headers:{Title:'trial-req'},body:JSON.stringify({url:u,note:nt,code:sendCode(),at:new Date().toISOString()})})
+    .then(function(r){if(!r.ok)throw 0;sent.push({u:u,d:new Date().toLocaleDateString('he-IL')});try{localStorage.setItem('trialSent',JSON.stringify(sent.slice(-20)));}catch(e2){}
+     toast('נשלח לעריכה. כשמוכן הוא מופיע כאן');close();},function(){b.disabled=false;toast('לא נשלח, נסה שוב');});
+  }
+ };
+ document.addEventListener('keydown',esckey);
+ document.body.appendChild(w);
+}
+on('gTrial',function(){trialSheet();});
+
 // 13.11.2026, Itzik: "מסיים להעלות ... כפתור, להשמיד את הלשונית, וזה הכל. ככה לא יהיה בלגן". Ask once, send
 // "🗑 הסרת ריל: <file>" (the listener moves the file aside, lib/reel-remove.js), and hide it on this phone at once.
 function rlGone(){try{return JSON.parse(localStorage.getItem('reelGone')||'[]')||[];}catch(e){return [];}}
