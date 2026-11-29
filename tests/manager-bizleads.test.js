@@ -43,3 +43,15 @@ test('bizLeadsItem: a trial signup that is still new is not on the card', () => 
   const it = bizLeadsItem([{ kind: 'lead', name: 'Shir', status: 'חדש', source: 'signup', at: '2026-11-14T07:30:00Z' }], NOW);
   assert.strictEqual(it.st, 'done');
 });
+
+test('bizLeadsItem: a day that already passed says which day, not "today"', () => {
+  // 20.11.2026: Ofira was due 16.11 and showed as "הגיע היום לחזור"
+  const it = bizLeadsItem([
+    { kind: 'lead', name: 'אופירה', status: 'בשיחה', at: '2026-11-12T22:13:56.953Z', nextAt: '2026-11-11' },
+    { kind: 'lead', name: 'דנה', status: 'בשיחה', at: '2026-11-01T07:30:00Z', nextAt: '2026-11-14' },
+  ], NOW);
+  assert.strictEqual(it.st, 'warn');
+  assert.doesNotMatch(it.sub, /הגיע היום לחזור: אופירה/);
+  assert.match(it.sub, /היה אמור לחזור כבר: אופירה \(ב11\.11\)/);
+  assert.match(it.sub, /הגיע היום לחזור: דנה/);
+});

@@ -928,12 +928,15 @@ function checkClaims(list, began, sessionId) {
   // 6.11: "שלחתי", "קבעתי", "הוצאתי" with no such action in the session's own log.
   let acts = [];
   try { acts = cc.emptyActions(all, list, began, require('os').homedir(), HERE, sessionId).filter((a) => !empty.some((e) => e.msg.id === a.msg.id)); } catch (e) {}
-  if (!empty.length && !acts.length) return;
+  // 23.11.2026: a link to a file the monitor does not have is a false claim too (lib/claim-check.js brokenLinks).
+  let broken = [];
+  try { broken = cc.brokenLinks(all, list, began, inst.dataPath).filter((b) => !empty.some((e) => e.msg.id === b.msg.id) && !acts.some((a) => a.msg.id === b.msg.id)); } catch (e) {}
+  if (!empty.length && !acts.length && !broken.length) return;
   const p = {};
   new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
     .formatToParts(new Date()).forEach((x) => { p[x.type] = x.value; });
   const stamp = p.year + p.month + p.day + '-' + p.hour + p.minute;
-  empty.concat(acts).forEach(({ msg, answer, kinds }) => {
+  empty.concat(acts).concat(broken).forEach(({ msg, answer, kinds, names }) => {
     const f = path.join(CHAT, msg.file);
     const d = readJson(f, null);
     if (!d) return;
@@ -945,11 +948,13 @@ function checkClaims(list, began, sessionId) {
     const at = new Date();
     fs.writeFileSync(path.join(CHAT, stamp + '-claude-claim-fix-' + Math.random().toString(36).slice(2, 6) + '.json'),
       JSON.stringify({ at: at.toISOString(), from: 'claude', re: msg.id, status: 'done',
-        text: kinds ? 'תיקון: התשובה הקודמת אמרה שבוצעה ' + kinds.join(' ו') + ', אבל הסשן לא הריץ שום פעולה כזו, כלומר זה לא יצא. זה חזר לעבודה עכשיו.'
+        text: names ? 'תיקון: התשובה הקודמת קישרה לקובץ ' + names.join(', ') + ', ואין כזה קובץ במוניטור, כלומר הקובץ לא נשמר. זה חזר לעבודה עכשיו.'
+          : kinds ? 'תיקון: התשובה הקודמת אמרה שבוצעה ' + kinds.join(' ו') + ', אבל הסשן לא הריץ שום פעולה כזו, כלומר זה לא יצא. זה חזר לעבודה עכשיו.'
           : 'תיקון: התשובה הקודמת אמרה שזה בוצע, אבל שום קובץ לא השתנה, כלומר זה לא בוצע. זה חזר לעבודה עכשיו.' }, null, 1), 'utf8');
     d.status = 'working';
     d.claimRedo = d.reopenAt = new Date(at.getTime() + 1000).toISOString();
-    d.reopenNote = 'התשובה הקודמת אמרה שבוצע ("' + String(answer.text || '').replace(/\s+/g, ' ').slice(0, 160) +
+    d.reopenNote = names ? 'התשובה הקודמת ("' + String(answer.text || '').replace(/\s+/g, ' ').slice(0, 160) + '") קישרה לקובץ שלא קיים במוניטור (' + names.join(', ') + '). ליצור את הקובץ באמת ולשמור אותו ב files-private, ולכתוב את הקישור רק אחרי שהוא שם. אם אי אפשר ליצור אותו, לכתוב בפירוש שלא נוצר, בלי קישור.'
+      : 'התשובה הקודמת אמרה שבוצע ("' + String(answer.text || '').replace(/\s+/g, ' ').slice(0, 160) +
       (kinds ? '"), והסשן לא הריץ שום פעולת ' + kinds.join(' או ') + '. לבצע באמת (לשלוח, לקבוע, להפיק) ולכתוב שבוצע רק אחרי שהפקודה הצליחה, או לכתוב בפירוש שזה לא יצא ולמה.'
         : '"), ושום קובץ לא השתנה. לבצע באמת: לשנות את הקובץ עצמו, לבנות, לדחוף, ולבדוק באתר החי שהשינוי שם לפני שכותבים שבוצע.');
     fs.writeFileSync(f, JSON.stringify(d, null, 1), 'utf8');

@@ -27,6 +27,11 @@ const STATUS = path.join(inst.dataPath, 'status');
 const LOG = path.join(STATUS, 'pc-pull.log');
 const LIVE = path.join(STATUS, 'pc-pull-live.json');
 const DRY = process.argv.includes('--dry');
+// 25.11.2026: the task runs with an environment that may not have the npm global folder on PATH
+// (two tasks failed in one second with "'claude' is not recognized" and stayed claimed). Use the
+// full path of claude.cmd when it exists, so a missing PATH entry cannot stop a session.
+const NPM_BIN = path.join(process.env.APPDATA || path.join(process.env.USERPROFILE || 'C:/Users/User', 'AppData', 'Roaming'), 'npm');
+const CLAUDE_CMD = fs.existsSync(path.join(NPM_BIN, 'claude.cmd')) ? path.join(NPM_BIN, 'claude.cmd') : 'claude';
 // Two at once is plenty for one PC and one Chrome.
 const MAX_LIVE = 2;
 const MAX_SESSION_MS = 30 * 60 * 1000;
@@ -132,7 +137,7 @@ function work(t) {
     // tasks on the default model cost $30.67 in one morning. Planning is the server's job
     // (Opus); this computer only executes, on the cheapest model. PC_MODEL overrides.
     const model = process.env.PC_MODEL || 'haiku';
-    const child = spawn('claude', ['-p', '--chrome', '--model', model, '--output-format', 'json', '--dangerously-skip-permissions'], { cwd: HERE, shell: true, windowsHide: true });
+    const child = spawn(CLAUDE_CMD, ['-p', '--chrome', '--model', model, '--output-format', 'json', '--dangerously-skip-permissions'], { cwd: HERE, shell: true, windowsHide: true });
     setLive(child.pid, { id: t.id, at: new Date().toISOString() });
     let out = '', err = '';
     child.stdout.on('data', (b) => { out += b; });

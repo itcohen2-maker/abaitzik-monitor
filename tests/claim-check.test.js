@@ -51,3 +51,22 @@ test('emptyClaims: a tile written in data/personal is real work (20.11, false ac
   const all = [{ from: 'claude', re: 'm1', at: new Date().toISOString(), text: 'הוספתי לאריח טלוויזיה בכבלים' }];
   assert.strictEqual(emptyClaims(all, list, since, d, path.join(d, 'data')).length, 0);
 });
+
+// 23.11.2026: the checker mail "יש אליו קישור, אבל הקובץ לא נמצא במוניטור" (Alon, keshet-fixed.jpg)
+test('missingLinks: a files/ link with no file behind it is named, a real file is not', () => {
+  const { missingLinks, brokenLinks } = require('../lib/claim-check.js');
+  const dp = fs.mkdtempSync(path.join(os.tmpdir(), 'dp-'));
+  fs.mkdirSync(path.join(dp, 'files-private'));
+  fs.writeFileSync(path.join(dp, 'files-private', 'ok.pdf'), 'x');
+  assert.deepStrictEqual(missingLinks('הנה: files/ok.pdf.', dp), []);
+  assert.deepStrictEqual(missingLinks('תיקנתי\nfiles/keshet-fixed.jpg', dp), ['keshet-fixed.jpg']);
+  assert.deepStrictEqual(missingLinks('files/%D7%90.pdf', dp), ['א.pdf']);
+  const since = Date.now();
+  const list = [{ id: 'm1', file: 'x.json' }];
+  const all = [{ from: 'claude', re: 'm1', at: new Date(since + 1000).toISOString(), text: 'תיקנתי\nfiles/keshet-fixed.jpg' }];
+  const b = brokenLinks(all, list, since, dp);
+  assert.strictEqual(b.length, 1);
+  assert.deepStrictEqual(b[0].names, ['keshet-fixed.jpg']);
+  fs.writeFileSync(path.join(dp, 'files-private', 'keshet-fixed.jpg'), 'y');
+  assert.deepStrictEqual(brokenLinks(all, list, since, dp), []);
+});
