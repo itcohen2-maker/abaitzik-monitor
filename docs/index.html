@@ -3375,7 +3375,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-11-29T16:52:30.856Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-11-29T16:56:00.065Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -5908,7 +5908,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='64e76d2624';
+var CODE_ID='e904d5a99d';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -15239,7 +15239,7 @@ function trialSheet(){
   +'<div style="font:800 15px Heebo,sans-serif;margin:10px 0 2px">✍️ לסמן ריל לעשות</div>'
   +'<input id="trUrl" type="url" dir="ltr" inputmode="url" placeholder="קישור לריל באינסטגרם" style="'+IN+'">'
   +'<textarea id="trNote" rows="2" dir="auto" placeholder="הערה, לא חובה: איזה הוק, מה לשנות" style="'+IN+'"></textarea>'
-  +'<button type="button" class="yb" data-a="send">🧪 שלח לעריכה</button>'
+  +'<button type="button" data-a="send" style="display:block;width:100%;margin:8px 0 0;padding:12px;border:0;border-radius:14px;background:#1d6fe0;color:#fff;font:800 16px Heebo,sans-serif">🧪 שלח לעריכה</button>'
   +(sent.length?'<small style="display:block;color:#8a5a00;margin:6px 0">נשלחו לעריכה: '+sent.slice(-5).map(function(x){return esc(x.d);}).join(', ')+'</small>':'')
   +'<div style="font:800 15px Heebo,sans-serif;margin:14px 0 2px">✅ מוכנים להעלאה</div>'
   +(O.length?'':'<small>עוד אין</small>');

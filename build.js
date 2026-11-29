@@ -19109,7 +19109,7 @@ function trialSheet(){
   +'<div style="font:800 15px Heebo,sans-serif;margin:10px 0 2px">✍️ לסמן ריל לעשות</div>'
   +'<input id="trUrl" type="url" dir="ltr" inputmode="url" placeholder="קישור לריל באינסטגרם" style="'+IN+'">'
   +'<textarea id="trNote" rows="2" dir="auto" placeholder="הערה, לא חובה: איזה הוק, מה לשנות" style="'+IN+'"></textarea>'
-  +'<button type="button" class="yb" data-a="send">🧪 שלח לעריכה</button>'
+  +'<button type="button" data-a="send" style="display:block;width:100%;margin:8px 0 0;padding:12px;border:0;border-radius:14px;background:#1d6fe0;color:#fff;font:800 16px Heebo,sans-serif">🧪 שלח לעריכה</button>'
   +(sent.length?'<small style="display:block;color:#8a5a00;margin:6px 0">נשלחו לעריכה: '+sent.slice(-5).map(function(x){return esc(x.d);}).join(', ')+'</small>':'')
   +'<div style="font:800 15px Heebo,sans-serif;margin:14px 0 2px">✅ מוכנים להעלאה</div>'
   +(O.length?'':'<small>עוד אין</small>');
