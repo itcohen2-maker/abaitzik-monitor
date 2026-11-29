@@ -806,7 +806,17 @@
   "song": "",
   "song_tt": "",
   "order": 34,
-  "approvedAt": "2026-11-28T16:03:36.941Z"
+  "approvedAt": "2026-11-28T16:03:36.941Z",
+  "posted": true,
+  "postedAt": "2026-11-29T18:02:13.462Z",
+  "auto": {
+   "reel": "18155948905556428",
+   "story": "18361094293175135",
+   "storyError": null,
+   "page": "3068832966806752",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
  },
  {
   "id": "plane-he",
