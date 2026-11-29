@@ -18734,14 +18734,6 @@ on('gClalit',clalitSheet);
   Nothing is published: "אבל אתה לא מפרסם כלום עדיין". Private files (r) show
   only once they are in the monitor; Drive links (u) open the folder.
 */
-// 18.11.2026, Itzik: "תשים אותם בלשונית נפרדת, קמפיין עתידי, תקרא לזה סרטונים להחלפה". Videos waiting to replace ads in Meta.
-var SWAP_ITEMS=[
- // 21.11.2026: the four trade videos (version 5) of the new campaign, waiting for his approval and for Meta.
- {n:"220",v:1,t:"קבלן שיפוצים: גמרת עבודה. והלקוח עוד לא שילם?",r:"trade-gypsum-v6.mp4"},
- {n:"221",v:2,t:"קוסמטיקאית: נמאס לענות כל היום ליש לך מקום?",r:"trade-beauty-v6.mp4"},
- {n:"222",v:3,t:"יועץ עסקי: עוד פגישה. ומי יכתוב את הסיכום?",r:"trade-consult-v6.mp4"},
- {n:"223",v:4,t:"צלם אירועים: הזוג עוד לא חתם. ולא שילם מקדמה?",r:"trade-photo-v6.mp4"},
-];
 var TOM_ITEMS=[
 // 21.11.2026, Itzik: "תוודא שאייקון הקמפיין יהיה מעודכן". Checked in Meta (ads, effective_status ACTIVE) at 16:20 UTC:
 // the rescue campaign (27.10, 25/day, 5 ads) and the old monitor campaign (17.11, 25/day, 6 ads). The trade campaign is not in Meta.
@@ -19005,7 +18997,6 @@ function vidTabs(){
   {id:'st',l:'📲 סטטוס'+(stN?' ('+stN+')':''),h:'סטטוס וואטסאפ: מה עולה היום ומה הבא בתור. לחיצה פותחת את הסרטון והטקסט, 3 נגיעות',L:vqRows('st').concat([{h:'📂 הדף המלא'},{k:'go',t:'📲 פתיחת כל הסטטוסים המוכנים',u:'status/index.html'}])},
   {id:'sr',l:'📱 סטורי'+(srN?' ('+srN+')':''),upd:'20261117-story',h:'סטורי לאינסטגרם ולפייסבוק: סרטון קצר, ובסוף מסגרת להדבקת מדבקת הקישור להרשמה',L:vqRows('sr').concat([{h:'📂 הדף המלא'},{k:'go',t:'📱 פתיחת כל הסטורי המוכן',u:'story/index.html'}])},
   {id:'ads',l:'📣 קמפיין',upd:'20261117-ilay4b',h:'הממומן, וסרטוני המוניטור לסטורי',L:TOM_ITEMS.map(function(it){return it.h?{h:it.h}:{k:'tom',it:it};})},
-  {id:'swap',l:'🔄 סרטונים להחלפה',upd:'20261121-swap',h:'קמפיין המקצועות: סרטונים שמחכים לאישור שלך ולהעלאה למטא',L:[{h:'4 סרטונים, גרסה 5 · קבלן, קוסמטיקאית, יועץ עסקי, צלם'}].concat(SWAP_ITEMS.filter(function(it){return !it.h;}).map(function(it){return {k:'tom',it:it,lab:'🎬 סרטון '+it.v+' מתוך 4 · '+it.t};}))},
   {id:'sh',l:'🌅 שחר',h:'הרילים, הסטורי והפוסטים של שחר',L:[{h:'🎬 מוכן לרשתות'}].concat(R.filter(function(x){return isSh(x.it);}),[{h:'💡 רעיונות'}],F.filter(function(x){return isSh(x.it);}))},
   {id:'pl',l:'🍽️ מה בצלחת'+(plN?' ('+plN+')':''),h:'הסטוריז לפי הסדר, אפשר לסדר ולמחוק',L:vqRows('pl').concat([{h:'📂 הדף המלא'},{h:'💡 רעיונות'}]).concat(F.filter(function(x){return plateN[x.it.n];}))},
   // 8.11, Itzik: the AI channel reels to upload, like the plate tab, split Hebrew and English, what went up and what did not.
