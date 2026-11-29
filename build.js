@@ -15956,9 +15956,7 @@ var REEL_ITEMS=[
 {n:'42 כריכה',t:'הכריכה עם ההוק: מה אופרה הבינה בגיל 72',r:'reel-42-cover.jpg'},
 {n:'42 פרסום',t:'אופרה: כיתוב, מקור, מוזיקה והאשטגים לכל רשת',r:'reel-42-post.txt'},
 // 29.11, Itzik: "שים לי ברילים שלי". Affirmations read slowly, text scrolling over him (source ~/tools/prompter/burn on the PC).
-{n:'43',t:'ריל: תקרא לאט, זום קל (1 להשוואה) · 4K הכי איכותי, לשמירה בגלריה',r:'reel-43-million.mp4'},
-// 29.11, Itzik: "תשלח לי את שני הסרטונים אני יחליט", "שים במוניטור שיוכל להוריד אותם". The close-up sample, like his reference.
-{n:'43 קרוב',t:'דוגמה של 10 שניות: צילום קרוב כמו ברפרנס (2 להשוואה) · לשמירה בגלריה',r:'reel-43-close-sample.mp4'},
+{n:'43',t:'ריל: תקרא לאט, זום קל · 4K הכי איכותי, לשמירה בגלריה',r:'reel-43-million.mp4'},
 {n:'43 כריכה',t:'הכריכה עם ההוק: תקרא את זה לאט ותשמור לעצמך',r:'reel-43-cover.jpg'},
 {n:'43 פרסום',t:'תקרא לאט: כיתוב, מוזיקה שקטה והאשטגים לכל רשת',r:'reel-43-post.txt'},
 // 5.11, Itzik: post "the fire stopped here", his own text; music Sign of the Times.
