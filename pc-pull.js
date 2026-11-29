@@ -204,6 +204,10 @@ async function subSnapshot() {
 
 async function main() {
   if (!DRY) await subSnapshot();
+  // 30.11.2026: YouTube blocks the server, so the chord app's downloads come from here (chords-yt-pull.js, no Claude).
+  if (!DRY && fs.existsSync(path.join(HERE, 'chords-yt-pull.js'))) {
+    try { spawn(process.execPath, [path.join(HERE, 'chords-yt-pull.js')], { cwd: HERE, detached: true, stdio: 'ignore', windowsHide: true }).unref(); } catch (e) {}
+  }
   const live = liveNow();
   const room = MAX_LIVE - Object.keys(live).length;
   if (room <= 0) return;
