@@ -36,9 +36,12 @@ const CHANNELS = {
 const POST_HOUR = '20:00';
 const DRY = process.argv.includes('--dry');
 
-function notify(t, m) {
+// 29.11.2026, Itzik: "לא קיבלתי עדכון במוניטור, בוואטסאפ". notify.js copies to WhatsApp only priority 5,
+// so every post and every failure also goes to his WhatsApp through sendOwner, with the channel link.
+async function notify(t, m) {
   if (DRY) return console.log('notify:', t, m);
   try { execFileSync('node', [path.join(__dirname, 'notify.js'), t, m], { stdio: 'inherit' }); } catch (e) {}
+  try { await require('./lib/wa-out.js').sendOwner(path.join(__dirname, 'data'), t + '\n' + m, { kind: 'ai' }); console.log('wa: sent'); } catch (e) { console.log('wa: ' + (e.message || e)); }
 }
 function israelNow() {
   const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, weekday: 'short' }).formatToParts(new Date());
@@ -123,13 +126,13 @@ function post(it, ch, now) {
       state[it.lang] = now.date;
       fs.writeFileSync(STATE, JSON.stringify(state, null, 1));
       save(q);
-      notify('ערוץ AI עלה', ch.name + ': ' + it.name + (r.story ? ' (ריל וסטורי)' : ' (ריל בלבד, הסטורי נכשל: ' + r.storyError + ')') + (ch.page ? (r.page ? ', וגם בדף ' + ch.page.name : ', הדף נכשל: ' + r.pageError) : ''));
+      await notify('ערוץ AI עלה', ch.name + ': ' + it.name + (r.story ? ' (ריל וסטורי)' : ' (ריל בלבד, הסטורי נכשל: ' + r.storyError + ')') + (ch.page ? (r.page ? ', וגם בדף ' + ch.page.name : ', הדף נכשל: ' + r.pageError) : '') + '\nhttps://www.instagram.com/' + ch.name + '/');
     } catch (e) {
       it.failed = String(e.message || e).slice(0, 200); it.failedAt = new Date().toISOString();
       state[it.lang] = now.date;
       fs.writeFileSync(STATE, JSON.stringify(state, null, 1));
       save(q);
-      notify('ערוץ AI נכשל', ch.name + ': ' + it.name + ' | ' + it.failed);
+      await notify('ערוץ AI נכשל', ch.name + ': ' + it.name + ' | ' + it.failed);
     }
   }
   if (!DRY) push('ai channel: auto post state');
