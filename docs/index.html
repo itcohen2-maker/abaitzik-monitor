@@ -3375,7 +3375,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-11-29T21:50:02.637Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-11-29T21:53:29.805Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4186,6 +4186,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
   <button type="button" class="gt gReel" data-grp="net" id="gTrial" data-new="1" data-upd="20261129-trial1"><b>🧪 טריאל</b><small>רילים ישנים מחדש כריל ניסיון, ולסמן את הבא</small></button>
   <button type="button" class="gt gReel" data-grp="net" id="gVideos" data-new="1" data-upd="20261117-ilay4"><b>🎬 הסרטונים</b><small>רילים, רילים עתידיים, סטטוס, נרות, מה בצלחת, שחר וקמפיין</small></button>
   <button type="button" class="gt gGviya" data-grp="work" id="gGviya" data-new="1"><b>📞 גבייה, יואל ונחמן</b><small>יואל או נחמן, לבחירה</small></button>
+  <button type="button" class="gt gRec" data-grp="home" id="gChords" data-new="1" data-upd="20261130-chords"><b>🎹 אקורדים</b><small>האפליקציה שלי לאורגן, ולשלוח למחשב אחר</small></button>
   <button type="button" class="gt gShop" data-grp="home" id="gShopList"><b>🛒 קניות</b><small>רשימת הקניות המשותפת בדרייב</small></button>
  </div>
 
@@ -5908,7 +5909,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='d8813bc7cc';
+var CODE_ID='b453d78533';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -15223,6 +15224,33 @@ function vidSheet(tab){
  if(cur.upd)vidMark('tab:'+cur.id,cur.upd);
 }
 on('gVideos',function(){vidSheet();});
+function chordsSheet(){
+ var old=document.getElementById('chordsSheet');if(old)old.remove();
+ var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
+ var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
+ var h='<div class="ycard"><b>🎹 אקורדים</b>'
+  +'<small style="display:block;color:#3a4458;margin:4px 0 10px">קישור מיוטיוב או קובץ, ומקבלים סולם, תיבות, בית ופזמון, והעברת טון. הקישור פרטי, רק שלך.</small>'
+  +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח את האפליקציה</a>'
+     +'<div style="font:800 15px Heebo,sans-serif;margin:16px 0 2px">💻 להעביר למחשב שאתה מנגן בו</div>'
+     +'<button type="button" data-a="copy" style="'+B+';background:#1d6fe0;color:#fff">📋 להעתיק את הקישור</button>'
+     +'<a href="https://wa.me/?text='+encodeURIComponent('האקורדים שלי: '+u)+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#05301a">💬 לשלוח בוואטסאפ</a>'
+     +'<a href="mailto:?subject='+encodeURIComponent('האקורדים שלי')+'&body='+encodeURIComponent(u)+'" style="'+B+';background:#eef2f8;color:#1a2233">✉️ לשלוח במייל</a>'
+     +'<small id="chCopied" style="display:block;color:#0a7a4a;margin:8px 0 0;min-height:1.2em"></small>'
+    :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
+  +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
+ var w=document.createElement('div');w.id='chordsSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','אקורדים');
+ w.innerHTML=h;document.body.appendChild(w);
+ w.addEventListener('click',function(e){
+  if(e.target===w){w.remove();return;}
+  var a=e.target.closest('[data-a]');if(!a) return;
+  if(a.getAttribute('data-a')==='x'){w.remove();return;}
+  if(a.getAttribute('data-a')==='copy'){
+   var done=function(){var c=document.getElementById('chCopied');if(c) c.textContent='הקישור הועתק. מדביקים אותו בדפדפן במחשב השני.';};
+   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done,function(){prompt('להעתיק את הקישור:',u);});
+   else prompt('להעתיק את הקישור:',u);
+  }
+ });
+}
 function trialSheet(){
  var old=document.getElementById('trialSheet');if(old)old.remove();
  var L=REEL_ITEMS.filter(function(x){return /^טריאל /.test(x.n);});
@@ -15270,6 +15298,7 @@ function trialSheet(){
  document.body.appendChild(w);
 }
 on('gTrial',function(){trialSheet();});
+on('gChords',function(){chordsSheet();});
 
 function rlGone(){try{return JSON.parse(localStorage.getItem('reelGone')||'[]')||[];}catch(e){return [];}}
 function reelDelAsk(it,after){

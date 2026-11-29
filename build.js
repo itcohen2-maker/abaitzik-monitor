@@ -1301,6 +1301,8 @@ function build() {
         M.kinds = I.values('ru', M.kinds);
       }
     }
+    // 30.11.2026: Itzik's chord app link, sealed with the rest (the page code is public).
+    if (inst.name === 'abaitzik') { try { payload.chordsUrl = 'https://wa.abaitzik.com/chords/' + fs.readFileSync('/home/monitor/.chords-token', 'utf8').trim() + '/'; } catch (e) {} }
     // 14.11.2026: where a customer's page asks for a signing link (lib/csign.js); kept out of the page code itself.
     if (inst.name !== 'abaitzik') payload.payApi = 'https://wa.abaitzik.com';
   } catch (e) { console.error('plan: ' + e.message); }
@@ -5360,6 +5362,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
        Tom's posts, four ad images, the site copy, and the draft of his own site. -->
   <!-- 13.10 night: the Clalit agreement moved inside the lecture tile (item 05). -->
   <button type="button" class="gt gGviya" data-grp="work" id="gGviya" data-new="1"><b>📞 גבייה, יואל ונחמן</b><small>יואל או נחמן, לבחירה</small></button>
+  <!-- 30.11, Itzik: his chord app for the organ (wa.abaitzik.com/chords/<token>/, chords.service). The link itself is sealed in head.json (D.chordsUrl). -->
+  <button type="button" class="gt gRec" data-grp="home" id="gChords" data-new="1" data-upd="20261130-chords"><b>🎹 אקורדים</b><small>האפליקציה שלי לאורגן, ולשלוח למחשב אחר</small></button>
   <button type="button" class="gt gShop" data-grp="home" id="gShopList"><b>🛒 קניות</b><small>רשימת הקניות המשותפת בדרייב</small></button>
   <!-- 12.10 alarm tile: moved 13.10 to the round icons, see gAlarm next to gStk. -->
   <!--
@@ -19097,6 +19101,33 @@ on('gVideos',function(){vidSheet();});
 // 29.11.2026, Itzik: "תפתח במוניטור אריח של trial שאני יסמן לך איזה סרטון לעשות". The ready trial reels
 // (REEL_ITEMS named טריאל N), and a box to mark the next one: the link goes to listen.js (Title trial-req),
 // which hands the PC C:/Users/User/clip/trial/RECIPE.md.
+function chordsSheet(){
+ var old=document.getElementById('chordsSheet');if(old)old.remove();
+ var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
+ var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
+ var h='<div class="ycard"><b>🎹 אקורדים</b>'
+  +'<small style="display:block;color:#3a4458;margin:4px 0 10px">קישור מיוטיוב או קובץ, ומקבלים סולם, תיבות, בית ופזמון, והעברת טון. הקישור פרטי, רק שלך.</small>'
+  +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח את האפליקציה</a>'
+     +'<div style="font:800 15px Heebo,sans-serif;margin:16px 0 2px">💻 להעביר למחשב שאתה מנגן בו</div>'
+     +'<button type="button" data-a="copy" style="'+B+';background:#1d6fe0;color:#fff">📋 להעתיק את הקישור</button>'
+     +'<a href="https://wa.me/?text='+encodeURIComponent('האקורדים שלי: '+u)+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#05301a">💬 לשלוח בוואטסאפ</a>'
+     +'<a href="mailto:?subject='+encodeURIComponent('האקורדים שלי')+'&body='+encodeURIComponent(u)+'" style="'+B+';background:#eef2f8;color:#1a2233">✉️ לשלוח במייל</a>'
+     +'<small id="chCopied" style="display:block;color:#0a7a4a;margin:8px 0 0;min-height:1.2em"></small>'
+    :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
+  +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
+ var w=document.createElement('div');w.id='chordsSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','אקורדים');
+ w.innerHTML=h;document.body.appendChild(w);
+ w.addEventListener('click',function(e){
+  if(e.target===w){w.remove();return;}
+  var a=e.target.closest('[data-a]');if(!a) return;
+  if(a.getAttribute('data-a')==='x'){w.remove();return;}
+  if(a.getAttribute('data-a')==='copy'){
+   var done=function(){var c=document.getElementById('chCopied');if(c) c.textContent='הקישור הועתק. מדביקים אותו בדפדפן במחשב השני.';};
+   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done,function(){prompt('להעתיק את הקישור:',u);});
+   else prompt('להעתיק את הקישור:',u);
+  }
+ });
+}
 function trialSheet(){
  var old=document.getElementById('trialSheet');if(old)old.remove();
  var L=REEL_ITEMS.filter(function(x){return /^טריאל /.test(x.n);});
@@ -19144,6 +19175,7 @@ function trialSheet(){
  document.body.appendChild(w);
 }
 on('gTrial',function(){trialSheet();});
+on('gChords',function(){chordsSheet();});
 
 // 13.11.2026, Itzik: "מסיים להעלות ... כפתור, להשמיד את הלשונית, וזה הכל. ככה לא יהיה בלגן". Ask once, send
 // "🗑 הסרת ריל: <file>" (the listener moves the file aside, lib/reel-remove.js), and hide it on this phone at once.
