@@ -15940,9 +15940,6 @@ var REEL_ITEMS=[
 // 18.11, Itzik: the drive with dual capture; only the text stays here ("אני רק צריך את המלל"), music like the reference (U2).
 // 26.11, Itzik: forward bend stretch edited like his Instagram reference (sticker of the goal pose on top, opening and closing tags, no music burned in).
 // 29.11, Itzik marked four old reels on his profile: again as Instagram trial reels (zoom 1.05, new hook, new caption). Tool: C:/Users/User/clip/trial.
-{n:'טריאל 1',t:'ריל ניסיון: הקפיצה בחוף, הגדלה ומשפטים מתחלפים מהכיתוב, פותח ב: אחרי שני ניתוחי סרטן, מה התירוץ שלך?',r:'trial-beach.mp4',nw:'20261129b'},
-{n:'טריאל 1 כריכה',t:'הכריכה עם ההוק',r:'trial-beach-cover.jpg'},
-{n:'טריאל 1 פרסום',p:'t1',t:'הקפיצה בחוף: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-beach-post.txt'},
 {n:'טריאל 2',t:'ריל ניסיון: הכפיפה קדימה, הגדלה והוק חדש: הידיים שלך מגיעות לרצפה?',r:'trial-bend.mp4',nw:'20261129'},
 {n:'טריאל 2 כריכה',t:'הכריכה עם ההוק',r:'trial-bend-cover.jpg'},
 {n:'טריאל 2 פרסום',p:'t2',t:'הכפיפה קדימה: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-bend-post.txt'},
