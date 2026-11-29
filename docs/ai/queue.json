@@ -962,7 +962,17 @@
   "song": "",
   "song_tt": "",
   "order": 43,
-  "approvedAt": "2026-11-28T20:52:48.136Z"
+  "approvedAt": "2026-11-28T20:52:48.136Z",
+  "posted": true,
+  "postedAt": "2026-11-29T18:04:04.028Z",
+  "auto": {
+   "reel": "18038653580883653",
+   "story": "18139218280679891",
+   "storyError": null,
+   "page": "2199474397595581",
+   "pageError": null,
+   "channel": "itsolution.global"
+  }
  },
  {
   "id": "plane-en",
