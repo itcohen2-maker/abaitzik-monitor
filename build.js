@@ -15952,9 +15952,6 @@ var REEL_ITEMS=[
 {n:'40',t:'ריל: מתיחה, מיושר לפלס, הכיתוב מתחת לרגליים · 4K הכי איכותי, לשמירה בגלריה',r:'reel-40e-stretch.mp4'},
 {n:'40 כריכה',t:'הכריכה · 4K',r:'reel-40-cover.jpg'},
 {n:'40 פרסום',t:'מתיחה: כיתוב עם השלבים, מוזיקה והאשטגים לכל רשת',r:'reel-40-post.txt'},
-{n:'41ג',t:'ריל: מאה צעדים, הסינית מתחילה אחרי שהטלפון אצלך · 4K הכי איכותי, לשמירה בגלריה',r:'reel-41c-100steps.mp4'},
-{n:'41 כריכה',t:'הכריכה עם ההוק: לסינים יש הרגל',r:'reel-41-cover.jpg'},
-{n:'41 פרסום',t:'מאה צעדים: כיתוב, מוזיקה והאשטגים לכל רשת',r:'reel-41-post.txt'},
 {n:'42',t:'ריל: מה אופרה הבינה בגיל 72, אופרה בכרטיס כמו ברפרנס · 4K, לשמירה בגלריה',r:'reel-42-oprah.mp4'},
 {n:'42 כריכה',t:'הכריכה עם ההוק: מה אופרה הבינה בגיל 72',r:'reel-42-cover.jpg'},
 {n:'42 פרסום',t:'אופרה: כיתוב, מקור, מוזיקה והאשטגים לכל רשת',r:'reel-42-post.txt'},
@@ -15967,14 +15964,18 @@ var REEL_ITEMS=[
 ];
 function reelSheet(){
  var old=document.getElementById('rlSheet');if(old)old.remove();
+ // 29.11, Itzik: "ברילים שלי יש את הטריילים גם ... אני לא מוצא את הקובץ של המיליון". Trial reels live only in 🧪 טריאל,
+ // and the newest number is on top (groups by the leading number, each group keeps its own order).
+ var RL=REEL_ITEMS.filter(function(x){return !/^טריאל /.test(String(x.n));});
+ RL=RL.map(function(x,i){return {x:x,i:i,g:parseInt(String(x.n),10)||0};}).sort(function(a,b){return (b.g-a.g)||(a.i-b.i);}).map(function(o){return o.x;});
  var w=document.createElement('div');
  w.id='rlSheet';w.className='ysheet';
  w.setAttribute('role','dialog');
  w.setAttribute('aria-label','הרילים שלי');
  w.innerHTML='<div class="ycard">'
   +'<b>הרילים שלי</b>'
-  +'<small>'+(REEL_ITEMS.length?'שחר קודם, ואחריו החדש למעלה':'אין כרגע רילים. כל מה שהיה כאן עלה')+'</small>'
-  +REEL_ITEMS.map(function(it,i,a){
+  +'<small>'+(RL.length?'החדש למעלה. רילי הניסיון באריח 🧪 טריאל':'אין כרגע רילים. כל מה שהיה כאן עלה')+'</small>'
+  +RL.map(function(it,i,a){
     return '<button type="button" '+ybAttr(a,i)+' data-k="'+i+'">'+it.n+' · '+esc(it.t)+'</button>';
    }).join('')
   +'<button type="button" class="yb yx" data-k="">סגירה</button>'
@@ -15986,7 +15987,7 @@ function reelSheet(){
   var k=e.target.getAttribute&&e.target.getAttribute('data-k');
   if(k===null||k===undefined)return;
   close();
-  var it=REEL_ITEMS[+k];if(k===''||!it)return;
+  var it=RL[+k];if(k===''||!it)return;
   if(it.u)window.open(it.u,'_blank','noopener');
   else if(/פרסום$/.test(it.n))postSheet(it);
   else fileOpen(it.r);
