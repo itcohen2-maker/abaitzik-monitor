@@ -19006,7 +19006,8 @@ function vidTabs(){
   // 7.11, Itzik: a tab for IT Solution reels (ready ones first, then the ideas). upd = the soft blink until the tab is opened.
   {id:'it',l:'💻 IT Solution',upd:'20261113-live',h:'הרילים של IT Solution: המוניטור, הקמפיינים והעסקים',L:[{h:'🎬 מוכן לרשתות'}].concat(R.filter(function(x){return isIt(x.it);}),[{h:'💡 רעיונות'}],F.filter(function(x){return isIt(x.it);}))},
   // 7.11, Itzik: the reels and the future reels too, each in its own tab of the one tile.
-  {id:'me',l:'🎬 הרילים שלי',h:'הרילים והסטוריז שלי, מוכנים לרשתות',L:[{h:'🎬 מוכן לרשתות'}].concat(R.filter(function(x){return !isSh(x.it)&&!isIt(x.it);}))},
+  // 29.11, Itzik: "ברילים שלי יש את הטריילים גם ... לא שמת את זה שם". Trial reels only in 🧪 טריאל; newest number on top.
+  {id:'me',l:'🎬 הרילים שלי',h:'הרילים שלי, החדש למעלה. רילי הניסיון באריח 🧪 טריאל',L:[{h:'🎬 מוכן לרשתות'}].concat(R.filter(function(x){return !isSh(x.it)&&!isIt(x.it)&&!/^טריאל /.test(String(x.it.n));}).map(function(x,i){return {x:x,i:i,g:parseInt(String(x.it.n),10)||0};}).sort(function(p,q){return (q.g-p.g)||(p.i-q.i);}).map(function(o){return o.x;}))},
   {id:'car',l:'🎠 קרוסלות'+(CARON.length?' ('+CARON.length+')':''),pulse:CARON.length,h:'קרוסלות לאבא איציק, כל הנושאים. מה שעוד לא עלה מהבהב חלש',L:carL},
   {id:'fut',l:'💡 רילים עתידיים',h:'רעיונות, רפרנסים ותסריטים לרילים הבאים',L:[{h:'💡 רעיונות לרילים הבאים'}].concat(F.filter(function(x){return !isSh(x.it)&&!isIt(x.it)&&!plateN[x.it.n]&&!candleN[x.it.n];}))}
  ].map(function(t){
