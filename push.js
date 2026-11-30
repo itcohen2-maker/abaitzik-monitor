@@ -71,6 +71,15 @@ if (process.getuid && process.getuid() === 0) {
   }
 }
 
+// 30.11.2026, Itzik: pushes stopped starting the Pages build (since 21.11). After every push we start pages.yml
+// ourselves with a token that can only run Actions on this repo (/etc/monitor-gh-dispatch.token). Fire and forget.
+function kickPages() {
+  try {
+    const tk = fs.readFileSync('/etc/monitor-gh-dispatch.token', 'utf8').trim(); if (!tk) return;
+    const c = require('child_process').spawn('curl', ['-s', '-o', '/dev/null', '-X', 'POST', '-H', 'Authorization: Bearer ' + tk, '-H', 'Accept: application/vnd.github+json', 'https://api.github.com/repos/itcohen2-maker/abaitzik-monitor/actions/workflows/pages.yml/dispatches', '-d', '{"ref":"main"}'], { detached: true, stdio: 'ignore' });
+    c.unref();
+  } catch (e) { /* no token: the PC kick task still covers it */ }
+}
 function say(line) {
   const t = new Date().toTimeString().slice(0, 8);
   try { fs.appendFileSync(LOG, t + '  [' + process.pid + '] ' + line + '\n', 'utf8'); } catch (e) {}
@@ -182,6 +191,7 @@ async function main() {
         return;
       }
     }
+    kickPages();
     say('נדחף: ' + msg.split('\n')[0].slice(0, 70));
   } finally {
     release();
@@ -206,6 +216,7 @@ async function flush() {
       try { git('push'); }
       catch (e) { say('flush: נדחה, מושך ומנסה שוב.'); pullRebase(); git('push'); }
       markPushed();
+      kickPages();
       say('נדחף יחד: ' + ahead + ' קומיטים');
     } finally { release(); }
   } catch (e) { say('!! flush: ' + String(e.message || e).slice(-160)); }
