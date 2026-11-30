@@ -997,7 +997,17 @@
   "song": "",
   "song_tt": "",
   "order": 44,
-  "approvedAt": "2026-11-28T20:53:35.860Z"
+  "approvedAt": "2026-11-28T20:53:35.860Z",
+  "posted": true,
+  "postedAt": "2026-11-30T18:03:30.471Z",
+  "auto": {
+   "reel": "18067719512554759",
+   "story": "18016676360969245",
+   "storyError": null,
+   "page": "2604839333319203",
+   "pageError": null,
+   "channel": "itsolution.global"
+  }
  },
  {
   "id": "delete-en",
