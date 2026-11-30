@@ -15959,12 +15959,11 @@ var REEL_ITEMS=[
 {n:'42',t:'ריל: מה אופרה הבינה בגיל 72, אופרה בכרטיס כמו ברפרנס · 4K, לשמירה בגלריה',r:'reel-42-oprah.mp4'},
 {n:'42 כריכה',t:'הכריכה עם ההוק: מה אופרה הבינה בגיל 72',r:'reel-42-cover.jpg'},
 {n:'42 פרסום',t:'אופרה: כיתוב, מקור, מוזיקה והאשטגים לכל רשת',r:'reel-42-post.txt'},
+{n:'44',t:'ריל: מציאות חדשה, הליכה יחפה בים · 4K הכי איכותי, לשמירה בגלריה',r:'reel-44-new-reality.mp4'},
+{n:'44 כריכה',t:'הכריכה עם ההוק: קמת הבוקר בריא? שמת לב לזה?',r:'reel-44-cover.jpg'},
+{n:'44 פרסום',t:'מציאות חדשה: כיתוב, מוזיקה והאשטגים לכל רשת',r:'reel-44-post.txt'},
 // 29.11, Itzik: "שים לי ברילים שלי". Affirmations read slowly, text scrolling over him (source ~/tools/prompter/burn on the PC).
-{n:'43',t:'ריל: תקרא לאט, צילום קרוב כמו ברפרנס · הכי איכותי, לשמירה בגלריה',r:'reel-43c-close.mp4'},
 // 29.11, Itzik: "שים לי לינק גם לעליה המקורית בלי הקירוב, אני רוצה לבחור". The wider version (light zoom, 4K).
-{n:'43 רחוק',t:'ריל: תקרא לאט, הגרסה בלי הקירוב (זום קל) · 4K, לשמירה בגלריה',r:'reel-43-million.mp4'},
-{n:'43 כריכה',t:'הכריכה עם ההוק: תקרא את זה לאט ותשמור לעצמך',r:'reel-43-cover.jpg'},
-{n:'43 פרסום',t:'תקרא לאט: כיתוב, מוזיקה שקטה והאשטגים לכל רשת',r:'reel-43-post.txt'},
 // 5.11, Itzik: post "the fire stopped here", his own text; music Sign of the Times.
 // 13.11, Itzik: stories from the monitor ads shoot, one now and one half an hour later. "תשים לי את זה ... כמו נגיד הרילים שלי".
 ];
