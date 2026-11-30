@@ -2280,10 +2280,13 @@ button.abtn[disabled]{opacity:.55}
 .carv-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;background:linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,0))}
 .carv-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px}
 .carv-n{font-size:16px;color:#fff;background:rgba(0,0,0,.55);padding:6px 14px;border-radius:16px}
-.carv-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.carv-track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.carv-track.drag{scroll-snap-type:none;cursor:grabbing}
+.carv-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:30px;line-height:52px;padding:0;cursor:pointer}
+.carv-prev{left:10px}.carv-next{right:10px}.carv-nav[hidden]{display:none}
 .carv-track::-webkit-scrollbar{display:none}
-.carv-s{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;color:#fff}
-.carv-s img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.carv-s{flex:0 0 100%;height:100%;min-height:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;color:#fff}
+.carv-s img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .carv-bot{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#000}
 .carv-bot button{flex:1 1 0;min-width:0;white-space:nowrap;padding:12px 4px;border-radius:12px;border:0;background:#1f3a2f;color:#5fe3b0;font:inherit;font-weight:800;font-size:13px}
 .fv-zoom.on{touch-action:none}
@@ -20203,7 +20206,7 @@ function carView(id,n,nm){
  var P=function(i){return (i<10?'0':'')+i;};
  var ov=document.createElement('div');ov.className='carv';
  var sl='';for(var i=1;i<=n;i++)sl+='<div class="carv-s"><div class="empty">טוען</div></div>';
- ov.innerHTML='<div class="carv-top"><button type="button" class="carv-x" aria-label="סגירה">✕</button><b class="carv-n">'+(nm?nm+' · ':'')+'1 / '+n+'</b></div><div class="carv-track">'+sl+'</div><div class="carv-bot"><button type="button" class="carv-save">שמירה לגלריה</button><button type="button" class="carv-all">כל השקפים</button><button type="button" class="carv-cap">הכיתוב</button></div>';
+ ov.innerHTML='<div class="carv-top"><button type="button" class="carv-x" aria-label="סגירה">✕</button><b class="carv-n">'+(nm?nm+' · ':'')+'1 / '+n+'</b></div><div class="carv-track">'+sl+'</div><button type="button" class="carv-nav carv-prev" aria-label="הקודם" hidden>‹</button><button type="button" class="carv-nav carv-next" aria-label="הבא">›</button><div class="carv-bot"><button type="button" class="carv-save">שמירה לגלריה</button><button type="button" class="carv-all">כל השקפים</button><button type="button" class="carv-cap">הכיתוב</button></div>';
  document.body.appendChild(ov);
  var track=ov.querySelector('.carv-track'),cnt=ov.querySelector('.carv-n'),urls=[],files=[],cur=1;
  (function load(i){
@@ -20216,7 +20219,18 @@ function carView(id,n,nm){
    cell.innerHTML='<img src="'+urls[i]+'" alt="">';load(i+1);
   }).catch(function(){cell.innerHTML='<div class="empty">לא נפתח</div>';load(i+1);});
  })(1);
- track.addEventListener('scroll',function(){var w=track.clientWidth||1;cur=Math.min(n,Math.max(1,Math.round(track.scrollLeft/w)+1));cnt.textContent=(nm?nm+' · ':'')+cur+' / '+n;});
+ var prv=ov.querySelector('.carv-prev'),nxt=ov.querySelector('.carv-next');
+ function nav(){prv.hidden=cur<=1;nxt.hidden=cur>=n;}
+ function go(k){k=Math.min(n,Math.max(1,k));track.scrollTo({left:(k-1)*track.clientWidth,behavior:'smooth'});}
+ track.addEventListener('scroll',function(){var w=track.clientWidth||1;cur=Math.min(n,Math.max(1,Math.round(track.scrollLeft/w)+1));cnt.textContent=(nm?nm+' · ':'')+cur+' / '+n;nav();});
+ prv.onclick=function(){go(cur-1);};nxt.onclick=function(){go(cur+1);};
+ function key(e){if(!ov.isConnected)return document.removeEventListener('keydown',key);if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key==='Escape')ov.querySelector('.carv-x').click();}
+ document.addEventListener('keydown',key);
+ var dx=null,dl=0,ds=1;
+ track.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dx=e.clientX;dl=track.scrollLeft;ds=cur;track.classList.add('drag');try{track.setPointerCapture(e.pointerId);}catch(x){}});
+ track.addEventListener('pointermove',function(e){if(dx===null)return;track.scrollLeft=dl-(e.clientX-dx);});
+ function up(e){if(dx===null)return;var d=e.clientX-dx;dx=null;track.classList.remove('drag');go(Math.abs(d)>40?ds+(d<0?1:-1):ds);}
+ track.addEventListener('pointerup',up);track.addEventListener('pointercancel',up);
  function send(list){
   if(!list.length)return toast('השקפים עוד נטענים');
   if(navigator.canShare&&navigator.canShare({files:list}))navigator.share({files:list}).catch(function(){});
