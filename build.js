@@ -10362,7 +10362,7 @@ function checkFresh(){
   if(seen===v.builtAt){pendingCode='';return;}
   try{sessionStorage.setItem('reloadedFor',v.builtAt);}catch(e){}
   carryState();
-  var go=function(){location.replace(location.pathname+'?b='+encodeURIComponent(v.builtAt)+(/^#(file=|ai$|ai=)/.test(location.hash||'')?location.hash:''));};
+  var go=function(){location.replace(location.pathname+'?b='+encodeURIComponent(v.builtAt)+(/^#(file=|ai$|ai=|car=)/.test(location.hash||'')?location.hash:''));};
   try{
    if(window.caches&&caches.keys){
     caches.keys().then(function(keys){
@@ -12399,7 +12399,7 @@ function pane(w){
  // The hash is only an incoming address. Writing it on every move made the
  // app reopen on an inner screen and feel like it jumped on its own.
  try{
-  if(location.hash&&!/^#(file=|ai$|ai=)/.test(location.hash)&&history&&history.replaceState)history.replaceState(null,'',location.pathname);
+  if(location.hash&&!/^#(file=|ai$|ai=|car=)/.test(location.hash)&&history&&history.replaceState)history.replaceState(null,'',location.pathname);
  }catch(e){}
  window.scrollTo(0,0);
 }
@@ -24084,6 +24084,19 @@ if(location.hash==='#chat'){
   if(typeof GKEY!=='undefined'&&GKEY&&NTFYIN()){clearInterval(iv);
    try{if(history&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
    vidGo('ai/ai.html?m=1',id);}
+  else if(++n>1200)clearInterval(iv);
+ },500);
+})();
+// 30.11.2026, Itzik: "הלינק בוואטסאפ הוא לא טוב, פותח את המוניטור רק". A link ending in #car=<id> opens that carousel
+// (the CAR list) slide by slide, once the monitor has decrypted, like #file= does for one file.
+(function(){
+ var mm=/^#car=(.+)$/.exec(location.hash||'');if(!mm)return;
+ var id=mm[1];try{id=decodeURIComponent(id);}catch(e){}
+ var n=0,iv=setInterval(function(){
+  if(typeof GKEY!=='undefined'&&GKEY&&D&&D.files){clearInterval(iv);
+   try{if(history&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+   var c=null;for(var i=0;i<CAR.length;i++)if(CAR[i].id===id)c=CAR[i];
+   if(c)carView(c.id,c.n,'קרוסלה · '+c.t);}
   else if(++n>1200)clearInterval(iv);
  },500);
 })();
