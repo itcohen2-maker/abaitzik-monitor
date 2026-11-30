@@ -1641,7 +1641,8 @@ function tenantCircleLinks(inst) {
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const one = (c, i) => {
     const theatre = c.kind === 'theatre';
-    const face = theatre ? '<span class="c c-th" aria-hidden="true">🎭</span>' : '<span class="c c-nr" aria-hidden="true">' + candle + '</span>';
+    // 30.11.2026: kind "chords", the walnut chords icon (Alon's clean guest page)
+    const face = c.kind === 'chords' ? '<span class="c c-chd" aria-hidden="true"><img src="icons/chords.png?v=wood" alt=""></span>' : theatre ? '<span class="c c-th" aria-hidden="true">🎭</span>' : '<span class="c c-nr" aria-hidden="true">' + candle + '</span>';
     return '\n   <a class="ic icNew" id="icCircle' + i + '" href="' + esc(c.url) + '" target="_blank" rel="noopener" data-new="1">' + face + esc(c.title) + '</a>';
   };
   return '\n  <div class="row" id="blkCircles" role="group" aria-label="קיצורים לאתרים">' + list.map(one).join('') + '\n  </div>';
@@ -3289,6 +3290,7 @@ section#talkCard.talk{padding:8px 10px;gap:6px 10px;margin-bottom:8px}
 .c-sh{background:linear-gradient(160deg,#243a6b,#0B1330);overflow:hidden}
 /* 14.10: the theatre's round icon on a customer's home screen (instance circles). */
 .c-th{background:linear-gradient(160deg,#8b1e3f,#3a0a1c);font-size:26px}
+.c-chd{background:#2a160b;overflow:hidden}.c-chd img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .c-sl{background:linear-gradient(160deg,#f472b6,#be185d)}
 /* 15.10: the IT site, round like the others in this row (Itzik: "אייקון עגול"). */
 .c-its{background:linear-gradient(160deg,#06b6d4,#0a4a5a)}
@@ -5366,7 +5368,6 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 13.10 night: the Clalit agreement moved inside the lecture tile (item 05). -->
   <button type="button" class="gt gGviya" data-grp="work" id="gGviya" data-new="1"><b>📞 גבייה, יואל ונחמן</b><small>יואל או נחמן, לבחירה</small></button>
   <!-- 30.11, Itzik: his chord app for the organ (wa.abaitzik.com/chords/<token>/, chords.service). The link itself is sealed in head.json (D.chordsUrl). -->
-  <button type="button" class="gt gRec" data-grp="home" id="gChords" data-new="1" data-upd="20261130-chords-wood"><b><img class="gi" src="icons/chords.png?v=wood" alt=""> אקורדים</b><small>האפליקציה שלי לאורגן, ולשלוח למחשב אחר</small></button>
   <button type="button" class="gt gShop" data-grp="home" id="gShopList"><b>🛒 קניות</b><small>רשימת הקניות המשותפת בדרייב</small></button>
   <!-- 12.10 alarm tile: moved 13.10 to the round icons, see gAlarm next to gStk. -->
   <!--
@@ -5409,6 +5410,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 11.11.2026, Itzik: "שימו לי במוניטור אייקון של הטופס הזה, שאני אוכל לשלוח אותו לאנשים בוואטסאפ או במייל". The signup page (it-solution.co.il/start). -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icSignup" data-new="1"><span class="c c-its">🚀</span>דף הרשמה</button>' : ''}
   <!-- 21.11.2026, Itzik: "שים לי אייקון במוניטור, מחירון". The price list of the two products, his eyes only. -->
+  <!-- 30.11.2026, Itzik: "תעביר את אקורדים מאריח לאייקון עגול". One tap opens his own chords link (D.chordsUrl); the tile is gone. -->
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1"><span class="c c-chd"><img src="icons/chords.png?v=wood" alt=""></span>אקורדים</button>' : ''}
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icPrices" data-new="1"><span class="c c-its">💰</span>מחירון</button>' : ''}
   ${inst.name === 'abaitzik' && CALLKIT_URL ? '<button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>' : ''}
   <!-- 19.11.2026, Itzik: "תעשה לי אייקון במוניטור, תרשום עליו קמפיין ותיתן לי אופציה לשתף אותו" (round, not a tile). Opens campShare():
@@ -19180,7 +19183,7 @@ function trialSheet(){
  document.body.appendChild(w);
 }
 on('gTrial',function(){trialSheet();});
-on('gChords',function(){chordsSheet();});
+on('icChords',function(){ var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||''; if(u) window.open(u,'_blank','noopener'); else chordsSheet(); });
 
 // 13.11.2026, Itzik: "מסיים להעלות ... כפתור, להשמיד את הלשונית, וזה הכל. ככה לא יהיה בלגן". Ask once, send
 // "🗑 הסרת ריל: <file>" (the listener moves the file aside, lib/reel-remove.js), and hide it on this phone at once.
