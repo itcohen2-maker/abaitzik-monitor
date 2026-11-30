@@ -5363,7 +5363,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 13.10 night: the Clalit agreement moved inside the lecture tile (item 05). -->
   <button type="button" class="gt gGviya" data-grp="work" id="gGviya" data-new="1"><b>📞 גבייה, יואל ונחמן</b><small>יואל או נחמן, לבחירה</small></button>
   <!-- 30.11, Itzik: his chord app for the organ (wa.abaitzik.com/chords/<token>/, chords.service). The link itself is sealed in head.json (D.chordsUrl). -->
-  <button type="button" class="gt gRec" data-grp="home" id="gChords" data-new="1" data-upd="20261130-chords"><b><img class="gi" src="icons/chords.png" alt=""> אקורדים</b><small>האפליקציה שלי לאורגן, ולשלוח למחשב אחר</small></button>
+  <button type="button" class="gt gRec" data-grp="home" id="gChords" data-new="1" data-upd="20261130-chords-wood"><b><img class="gi" src="icons/chords.png" alt=""> אקורדים</b><small>האפליקציה שלי לאורגן, ולשלוח למחשב אחר</small></button>
   <button type="button" class="gt gShop" data-grp="home" id="gShopList"><b>🛒 קניות</b><small>רשימת הקניות המשותפת בדרייב</small></button>
   <!-- 12.10 alarm tile: moved 13.10 to the round icons, see gAlarm next to gStk. -->
   <!--
