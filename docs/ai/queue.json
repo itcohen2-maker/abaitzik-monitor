@@ -831,7 +831,17 @@
   "song": "",
   "song_tt": "",
   "order": 35,
-  "approvedAt": "2026-11-28T16:04:24.214Z"
+  "approvedAt": "2026-11-28T16:04:24.214Z",
+  "posted": true,
+  "postedAt": "2026-11-30T18:01:52.257Z",
+  "auto": {
+   "reel": "18086197940705872",
+   "story": "18112526276357927",
+   "storyError": null,
+   "page": "1109098185290488",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
  },
  {
   "id": "cookies-he",
