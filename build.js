@@ -18760,27 +18760,15 @@ on('gClalit',clalitSheet);
   only once they are in the monitor; Drive links (u) open the folder.
 */
 var TOM_ITEMS=[
-// 21.11.2026, Itzik: "תוודא שאייקון הקמפיין יהיה מעודכן". Checked in Meta (ads, effective_status ACTIVE) at 16:20 UTC:
-// the rescue campaign (27.10, 25/day, 5 ads) and the old monitor campaign (17.11, 25/day, 6 ads). The trade campaign is not in Meta.
-// Full page: form.it-solution.co.il/p/5100c3b8e29eea71ebb2.html
- {h:"🆕 קמפיין המקצועות · מחכה לאישור שלך · עוד לא במטא"},
- {n:"301",t:"📣 קמפיין · 🆕 לאישורך · קבלן שיפוצים · גמרת עבודה. והלקוח עוד לא שילם?",r:"trade-gypsum-v6.mp4"},
- {n:"302",t:"📣 קמפיין · 🆕 לאישורך · קוסמטיקאית · נמאס לענות כל היום ל״יש לך מקום?״",r:"trade-beauty-v6.mp4"},
- {n:"303",t:"📣 קמפיין · 🆕 לאישורך · יועץ עסקי · עוד פגישה. ומי יכתוב את הסיכום?",r:"trade-consult-v6.mp4"},
- {n:"304",t:"📣 קמפיין · 🆕 לאישורך · צלם אירועים · הזוג עוד לא חתם. ולא שילם מקדמה?",r:"trade-photo-v6.mp4"},
- {h:"✅ באוויר: קמפיין החילוץ · 25 ₪ ביום · לצ׳אט"},
- {n:"25",t:"📣 קמפיין · ✅ באוויר מ 21.11 · 🖼️ יש לך פרימיום ואין איך לגבות",r:"camp-live-2111-pay.jpg"},
- {n:"24",t:"📣 קמפיין · ✅ באוויר מ 19.11 · 🖼️ תיקנת באג, נשברו שלושה",r:"camp-live-1911-bug3.jpg"},
- {n:"23",t:"📣 קמפיין · ✅ באוויר מ 13.11 · 🖼️ אתר בלי אפליקציה",r:"camp-live-1311-app.jpg"},
- {n:"22",t:"📣 קמפיין · ✅ באוויר מ 12.11 · 🎬 נתקעת באמצע",r:"camp-live-1211-stuck.mp4"},
- {n:"21",t:"📣 קמפיין · ✅ באוויר מ 2.11 · 🎬 שרפת קרדיטים · המודעה החזקה",r:"ads-nov01-card9-story.mp4"},
- {h:"⏸️ נעצר 21.11: קמפיין המוניטור הישן"},
- {n:"203",t:"📣 קמפיין · ⏸️ נעצר 21.11 · 🎬 איליי 3: מסך אחד",r:"ilay-1711-4-masachim.mp4"},
- {n:"204",t:"📣 קמפיין · ⏸️ נעצר 21.11 · 🎬 איליי 4: קמפיינים",r:"ilay-1711-4-mefotzatz.mp4"},
- {n:"205",t:"📣 קמפיין · ⏸️ נעצר 21.11 · 🎬 תור לרופא שיניים",r:"camp-live-1711-tor.jpg"},
- {n:"200",t:"📣 קמפיין · ⏸️ נעצר 21.11 · 🎬 איליי 1: שבע מערכות",r:"ilay-1711-4-naki.mp4"},
- {n:"202",t:"📣 קמפיין · ⏸️ נעצר 21.11 · 🎬 איליי 2: הכסף",r:"ilay-1711-4-animatziot.mp4"},
- {n:"206",t:"📣 קמפיין · ⏸️ נעצר 21.11 · 🎬 מי לא שילם",r:"camp-live-1711-pay.jpg"},
+// 1.12.2026, Itzik: "תכין לי אייקון במוניטור עם כל המודעות החדשות שרצות עכשיו". The only active campaign in Meta:
+// 52556959006764 "כאבי AI 1.12 · 6 מודעות טקסט · 90 ₪", ad set 52556959014964. All older ads are paused.
+ {h:"✅ באוויר עכשיו · כאבי AI 1.12 · 90 ₪ ליום · פייסבוק ואינסטגרם"},
+ {n:"01",t:"📣 קמפיין ✅ באוויר · מפתח כבר כמה חודשים ולא מגיע למוצר מוגמר?",r:"ads-ai-1201-a1.jpg"},
+ {n:"02",t:"📣 קמפיין ✅ באוויר · 99% שהמוצר שלך פריץ",r:"ads-ai-1201-a2.jpg"},
+ {n:"03",t:"📣 קמפיין ✅ באוויר · שנה וחצי ב Base44. חודש איתנו באוויר",r:"ads-ai-1201-a3.jpg"},
+ {n:"04",t:"📣 קמפיין ✅ באוויר · לקוחות משלמים לא סולחים על באגים",r:"ads-ai-1201-a4.jpg"},
+ {n:"05",t:"📣 קמפיין ✅ באוויר · עוד 3 חודשים? לא יקרה כלום",r:"ads-ai-1201-a5.jpg"},
+ {n:"06",t:"📣 קמפיין ✅ באוויר · 100 משתמשים. והאפליקציה קרסה",r:"ads-ai-1201-a6.jpg"},
 ];
 function tomSheet(){
  var old=document.getElementById('tomSheet');if(old)old.remove();
@@ -19021,7 +19009,7 @@ function vidTabs(){
   {id:'today',l:'⭐ להעלות היום'+(upN?' ('+upN+')':''),pulse:upN,h:'מה שאתה מעלה בעצמך היום. מה שמהבהב עוד לא עלה, וכשהוא עולה הוא עובר ל ✅',L:upTodayRows()},
   {id:'st',l:'📲 סטטוס'+(stN?' ('+stN+')':''),h:'סטטוס וואטסאפ: מה עולה היום ומה הבא בתור. לחיצה פותחת את הסרטון והטקסט, 3 נגיעות',L:vqRows('st').concat([{h:'📂 הדף המלא'},{k:'go',t:'📲 פתיחת כל הסטטוסים המוכנים',u:'status/index.html'}])},
   {id:'sr',l:'📱 סטורי'+(srN?' ('+srN+')':''),upd:'20261117-story',h:'סטורי לאינסטגרם ולפייסבוק: סרטון קצר, ובסוף מסגרת להדבקת מדבקת הקישור להרשמה',L:vqRows('sr').concat([{h:'📂 הדף המלא'},{k:'go',t:'📱 פתיחת כל הסטורי המוכן',u:'story/index.html'}])},
-  {id:'ads',l:'📣 קמפיין',upd:'20261117-ilay4b',h:'הממומן, וסרטוני המוניטור לסטורי',L:TOM_ITEMS.map(function(it){return it.h?{h:it.h}:{k:'tom',it:it};})},
+  {id:'ads',l:'📣 קמפיין',upd:'20261201-ai6',h:'הממומן, וסרטוני המוניטור לסטורי',L:TOM_ITEMS.map(function(it){return it.h?{h:it.h}:{k:'tom',it:it};})},
   {id:'sh',l:'🌅 שחר',h:'הרילים, הסטורי והפוסטים של שחר',L:[{h:'🎬 מוכן לרשתות'}].concat(R.filter(function(x){return isSh(x.it);}),[{h:'💡 רעיונות'}],F.filter(function(x){return isSh(x.it);}))},
   {id:'pl',l:'🍽️ מה בצלחת'+(plN?' ('+plN+')':''),h:'הסטוריז לפי הסדר, אפשר לסדר ולמחוק',L:vqRows('pl').concat([{h:'📂 הדף המלא'},{h:'💡 רעיונות'}]).concat(F.filter(function(x){return plateN[x.it.n];}))},
   // 8.11, Itzik: the AI channel reels to upload, like the plate tab, split Hebrew and English, what went up and what did not.
