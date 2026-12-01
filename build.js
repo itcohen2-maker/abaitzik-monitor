@@ -3290,6 +3290,8 @@ section#talkCard.talk{padding:8px 10px;gap:6px 10px;margin-bottom:8px}
 .c-sh{background:linear-gradient(160deg,#243a6b,#0B1330);overflow:hidden}
 /* 14.10: the theatre's round icon on a customer's home screen (instance circles). */
 .c-th{background:linear-gradient(160deg,#8b1e3f,#3a0a1c);font-size:26px}
+/* 1.12.2026, Itzik: "כמו שיש אייקון לתיאטרון, אותו דבר אני רוצה אייקון לזה": the walk prompter circle (icWalk), its own colour and a full size figure like 🎭. */
+.c-wk{background:linear-gradient(160deg,#2f9e6e,#0b3d2a);font-size:26px}
 .c-chd{background:#2a160b;overflow:hidden}.c-chd img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .c-sl{background:linear-gradient(160deg,#f472b6,#be185d)}
 /* 15.10: the IT site, round like the others in this row (Itzik: "אייקון עגול"). */
@@ -5419,7 +5421,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>' : ''}
   <!-- 1.12.2026, Itzik: "תכין לי במוניטור אייקון עגול עם הבחירה של כל הסרטונים האלה, ואז כל פעם אני אכנס, ילחץ, יצלם וישלח לך".
        Opens the walk prompter (form.it-solution.co.il /p/84e19c..., its scripts from tools/prompter/scripts.json on the PC) inside the monitor; walkOpen(). -->
-  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icWalk" data-new="1"><span class="c c-camp">🚶</span>סרטוני הליכה</button>' : ''}
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icWalk" data-new="1"><span class="c c-wk">🚶‍♂️</span>סרטוני הליכה</button>' : ''}
   <!-- 21.11.2026, Itzik: "תשים בכפתור אחד אייקון את כל הכפתורים שהם אתרים שלי". One circle; sitesSheet() lists the six sites, the six circles are hidden on his page. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="proj" id="icSites" data-new="1" data-upd="20261124-monitor-ru"><span class="c c-its"><em class="icN' + (siteLeads().today ? ' hot' : '') + '">' + siteLeads().n + '</em>🌐</span>האתרים שלי</button>' : ''}
   <!-- 7.11.2026, Itzik: the trainings sit in round icons beside the calendar. Shown only when the chat is allowed (fcBoot). -->

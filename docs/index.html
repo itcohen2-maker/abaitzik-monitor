@@ -1698,6 +1698,7 @@ section#talkCard.talk{padding:8px 10px;gap:6px 10px;margin-bottom:8px}
 .c-gcal{background:linear-gradient(160deg,#4285F4,#1a56c4)}
 .c-sh{background:linear-gradient(160deg,#243a6b,#0B1330);overflow:hidden}
 .c-th{background:linear-gradient(160deg,#8b1e3f,#3a0a1c);font-size:26px}
+.c-wk{background:linear-gradient(160deg,#2f9e6e,#0b3d2a);font-size:26px}
 .c-chd{background:#2a160b;overflow:hidden}.c-chd img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .c-sl{background:linear-gradient(160deg,#f472b6,#be185d)}
 .c-its{background:linear-gradient(160deg,#06b6d4,#0a4a5a)}
@@ -3379,7 +3380,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-01T14:00:02.972Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-01T14:09:25.706Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4208,7 +4209,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
   <button type="button" class="ic icNew" data-grp="work" id="icPrices" data-new="1"><span class="c c-its">💰</span>מחירון</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>
-  <button type="button" class="ic icNew" data-grp="work" id="icWalk" data-new="1"><span class="c c-camp">🚶</span>סרטוני הליכה</button>
+  <button type="button" class="ic icNew" data-grp="work" id="icWalk" data-new="1"><span class="c c-wk">🚶‍♂️</span>סרטוני הליכה</button>
   <button type="button" class="ic icNew" data-grp="proj" id="icSites" data-new="1" data-upd="20261124-monitor-ru"><span class="c c-its"><em class="icN">3</em>🌐</span>האתרים שלי</button>
   <button type="button" class="ic icNew" data-grp="day" id="icFcSales" data-new="1" style="display:none"><span class="c c-fcs">🎯</span>אימון מכירות</button>
   <button type="button" class="ic icNew" data-grp="day" id="icFcCoach" data-new="1" style="display:none"><span class="c c-fcc">🧭</span>אימון עסקי</button>
@@ -5914,7 +5915,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='bc95ce268e';
+var CODE_ID='a2f3163365';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
