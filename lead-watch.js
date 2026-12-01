@@ -34,7 +34,7 @@ function snapshot(id) {
   const quotes = rd(path.join(d, 'biz-home', 'quotes.json'), []);
   const conn = ls(path.join(d, 'conn')).sort();
   const plan = rd('/srv/monitor-changes/' + id + '.plan.json', {});
-  return { name: String(inst.owner || inst.pageTitle || id).replace(/^המוניטור של /, ''), chatDir, chat, visits, quotes: Array.isArray(quotes) ? quotes : [], conn, plan: plan.plan || '' };
+  return { gone: !fs.existsSync(dir), name: String(inst.owner || inst.pageTitle || id).replace(/^המוניטור של /, ''), chatDir, chat, visits, quotes: Array.isArray(quotes) ? quotes : [], conn, plan: plan.plan || '' };
 }
 
 function events(prev, cur) {
@@ -64,17 +64,20 @@ function events(prev, cur) {
   });
   const seenK = new Set(prev.conn || []);
   cur.conn.filter((c) => !seenK.has(c)).forEach((c) => ev.push({ at: Date.now(), line: '🔌 חיבור חדש: ' + c.replace(/\.json$/, '') }));
-  if (prev.plan !== undefined && cur.plan !== prev.plan) ev.push({ at: Date.now(), line: '💳 המסלול השתנה: ' + (prev.plan || 'אין') + ' ← ' + (cur.plan || 'אין') });
+  const PL = { trial: 'שבוע ניסיון', paid: 'משלם', pro: 'משלם', pro20: 'משלם (pro20)', family: 'משפחה' }, pn = (p) => PL[p] || p;
+  if (prev.plan !== undefined && cur.plan !== prev.plan && !cur.gone) ev.push({ at: Date.now(), line: '💳 המסלול השתנה: מ' + (prev.plan ? pn(prev.plan) : 'בלי מסלול') + ' ל' + (cur.plan ? pn(cur.plan) : 'בלי מסלול') });
+  if (cur.gone) ev.push({ at: Date.now(), line: '🗑️ המוניטור שלו נמחק' + (prev.plan === 'trial' ? ': שבוע הניסיון נגמר בלי תשלום, והמחיקה האוטומטית (8 ימים מההרשמה) הורידה אותו. הוא קיבל מייל פרידה עם הזמנה לחזור.' : '.') + ' המעקב אחריו הסתיים.' });
   return ev.sort((a, b) => a.at - b.at);
 }
 
 function main() {
   const ids = rd(LIST, []);
-  const state = rd(STATE, {});
+  const state = rd(STATE, {}), gone = [];
   ids.forEach((id) => {
     const cur = snapshot(id);
     const prev = state[id];
-    const keep = { sids: cur.visits.map((s) => s.sid), chat: cur.chat, qids: cur.quotes.map((q) => q.id), conn: cur.conn, plan: cur.plan };
+    if (cur.gone && prev && prev.name) cur.name = prev.name;
+    const keep = { name: cur.name, sids: cur.visits.map((s) => s.sid), chat: cur.chat, qids: cur.quotes.map((q) => q.id), conn: cur.conn, plan: cur.plan };
     if (!prev) { state[id] = keep; console.log(id + ': snapshot'); return; }
     const ev = events(prev, cur);
     if (ev.length) {
@@ -88,7 +91,9 @@ function main() {
       }
     }
     if (!DRY) state[id] = keep;
+    if (!DRY && cur.gone && prev) { delete state[id]; gone.push(id); }
   });
+  if (!DRY && gone.length) { fs.writeFileSync(LIST, JSON.stringify(ids.filter((x) => gone.indexOf(x) < 0))); spawnSync('chown', ['monitor:monitor', LIST]); }
   if (!DRY) { fs.writeFileSync(STATE, JSON.stringify(state)); spawnSync('chown', ['monitor:monitor', STATE]); }
 }
 main();
