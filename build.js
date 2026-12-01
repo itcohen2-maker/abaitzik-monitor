@@ -19925,7 +19925,8 @@ function walkOpen(){
  document.body.appendChild(w);
  document.getElementById('walkX').onclick=function(){w.remove();};
 }
-on('icWalk',function(){walkOpen();});
+// 1.12.2026, Itzik: every take filmed inside the monitor came out silent (iPhone, mic in the frame). The circle opens the prompter in Safari instead; walkOpen stays unused.
+on('icWalk',function(){window.open(WALK_URL+'?v='+Date.now(),'_blank');});
 window.addEventListener('message',function(e){
  if(e.origin!==WALK_ORIGIN||!e.data||e.data.type!=='walkVideo')return;
  var fr=document.getElementById('walkFr');if(!fr||e.source!==fr.contentWindow)return;
