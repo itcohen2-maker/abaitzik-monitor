@@ -34,3 +34,21 @@ test('worker wires the twin check into both the pending filter and answeredIds',
   assert.ok(src.includes("require('./lib/twin-answer.js').twinIds(all, answeredIds)"));
   assert.ok(src.includes("require('./lib/twin-answer.js').twinIds(records, out)"));
 });
+
+/*
+  1.12.2026: one tap sent two auto lines from the same lead notification (different first line,
+  same "(ההקשר: ...)" tail, one second apart). The answered one covers the other.
+*/
+test('two auto lines from one notification within 2 minutes: the answered one covers the other', () => {
+  const ctx = '(ההקשר: ההודעה האחרונה שהמוניטור שלח לו בוואטסאפ, ביוזמתו: "🔔 הודעה חדשה מעמית גל")';
+  const E = { id: 'E', from: 'itzik', auto: true, text: 'וואטסאפ\nליד להעברה\nעמית גל ' + ctx, at: '2026-12-01T19:24:40.568Z' };
+  const F = { id: 'F', from: 'itzik', auto: true, text: 'וואטסאפ\nתסנן את המודעה ' + ctx, at: '2026-12-01T19:24:41.115Z' };
+  assert.deepStrictEqual([...twinIds([E, F], new Set(['F']))], ['E']);
+});
+
+test('auto lines with the same tail far apart in time are separate requests', () => {
+  const ctx = '(ההקשר: ההודעה האחרונה שהמוניטור שלח לו בוואטסאפ)';
+  const E = { id: 'E', from: 'itzik', auto: true, text: 'א ' + ctx, at: '2026-12-01T19:24:40.000Z' };
+  const G = { id: 'G', from: 'itzik', auto: true, text: 'ב ' + ctx, at: '2026-12-01T20:24:40.000Z' };
+  assert.deepStrictEqual([...twinIds([E, G], new Set(['G']))], []);
+});
