@@ -233,7 +233,8 @@ function leadsTile() {
   // (bareHome), so this tile blinked where he could not see it, and the key came only from status חדש, so a note
   // moved the lead to בשיחה and the blink was gone. Now the key is the newest open lead by arrival, and a strip
   // "🔔 ליד חדש" stands on top of the folded home until he taps it (the same seen mark as this tile).
-  const iso = (r) => { const d = new Date(r.at); return isNaN(d) ? '' : d.toISOString(); };
+  // 1.12.2026, Itzik ("הוא יהבהב?"): a reply from a lead we already have (lastIn, lib/leads.js) counts as arrival, so the tile blinks for it too.
+  const iso = (r) => { const d = new Date(r.lastIn && r.lastIn > (r.at || '') ? r.lastIn : r.at); return isNaN(d) ? '' : d.toISOString(); };
   const open = all.filter((r) => r.status !== 'נסגר' && r.status !== 'אבד' && iso(r));
   const top = open.slice().sort((a, b) => iso(a).localeCompare(iso(b))).pop();
   const newest = top ? iso(top) : '';
