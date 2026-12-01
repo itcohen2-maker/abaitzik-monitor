@@ -5417,6 +5417,9 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 19.11.2026, Itzik: "תעשה לי אייקון במוניטור, תרשום עליו קמפיין ותיתן לי אופציה לשתף אותו" (round, not a tile). Opens campShare():
        the page of every active ad per campaign plus the videos waiting to replace them, built by /root/campaign-page.js. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>' : ''}
+  <!-- 1.12.2026, Itzik: "תכין לי במוניטור אייקון עגול עם הבחירה של כל הסרטונים האלה, ואז כל פעם אני אכנס, ילחץ, יצלם וישלח לך".
+       Opens the walk prompter (form.it-solution.co.il /p/84e19c..., its scripts from tools/prompter/scripts.json on the PC) inside the monitor; walkOpen(). -->
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icWalk" data-new="1"><span class="c c-camp">🚶</span>סרטוני הליכה</button>' : ''}
   <!-- 21.11.2026, Itzik: "תשים בכפתור אחד אייקון את כל הכפתורים שהם אתרים שלי". One circle; sitesSheet() lists the six sites, the six circles are hidden on his page. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="proj" id="icSites" data-new="1" data-upd="20261124-monitor-ru"><span class="c c-its"><em class="icN' + (siteLeads().today ? ' hot' : '') + '">' + siteLeads().n + '</em>🌐</span>האתרים שלי</button>' : ''}
   <!-- 7.11.2026, Itzik: the trainings sit in round icons beside the calendar. Shown only when the chat is allowed (fcBoot). -->
@@ -19903,6 +19906,39 @@ function campShare(){
  document.body.appendChild(w);
 }
 on('icCamp',function(){campShare();});
+/*
+  1.12.2026, Itzik: the walk prompter inside the monitor (icWalk). The page lives on form.it-solution.co.il, which lets
+  only this one page be framed and only by this origin (Caddy @walkp/@notwalk). After a take it posts {type:'walkVideo',
+  blob,name,script} here; this page uploads it with its own code (sendBigs, upload.js) and the caption becomes the request,
+  so the session edits it (cut, subtitles, hook and end question on screen, vidstab; memory teleprompter-tools).
+  Only messages from that origin and from this frame are taken. Gallery save stays in the prompter as the fallback.
+*/
+var WALK_URL='https://form.it-solution.co.il/p/84e19c2a7b184f8f4a06.html',WALK_ORIGIN='https://form.it-solution.co.il';
+function walkOpen(){
+ if(document.getElementById('walkWrap'))return;
+ var w=document.createElement('div');w.id='walkWrap';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','סרטוני הליכה');
+ w.style.cssText='display:block;padding:0;z-index:89;background:#000';
+ w.innerHTML='<iframe id="walkFr" title="פרומפטר להליכה" src="'+WALK_URL+'" allow="camera; microphone; web-share; fullscreen; autoplay" style="position:absolute;inset:0;border:0;width:100%;height:100%"></iframe>'
+  +'<button type="button" id="walkX" aria-label="סגירה" style="position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;line-height:40px;padding:0">✕</button>';
+ document.body.appendChild(w);
+ document.getElementById('walkX').onclick=function(){w.remove();};
+}
+on('icWalk',function(){walkOpen();});
+window.addEventListener('message',function(e){
+ if(e.origin!==WALK_ORIGIN||!e.data||e.data.type!=='walkVideo')return;
+ var fr=document.getElementById('walkFr');if(!fr||e.source!==fr.contentWindow)return;
+ var b=e.data.blob;if(!(b instanceof Blob)||!b.size)return;
+ var src=e.source;
+ function reply(ok,msg){try{src.postMessage({type:'walkSent',ok:ok,msg:msg||''},WALK_ORIGIN);}catch(x){}}
+ if(!UPURL){reply(false,'במוניטור הזה אין העלאה ישירה. אפשר לשמור לגלריה.');return;}
+ var nm=String(e.data.name||'walk.mp4').split('/').join('-').slice(0,80);
+ var f=new File([b],nm,{type:b.type||'video/mp4',lastModified:Date.now()});
+ var cap='🎬 סרטון הליכה מהפרומפטר: '+String(e.data.script||'').slice(0,60)+'. לערוך כמו סרטוני ההליכה: לחתוך פתיחות כושלות, כתוביות, ההוק ושאלת הסוף על המסך, ייצוב.';
+ sendBigs([f],cap).then(function(out){
+  if(out.names.length)reply(false,out.msg||(out.unreachable?'השרת לא ענה. אפשר לשלוח שוב בעוד כמה דקות.':'השליחה נכשלה. אפשר לשלוח שוב.'));
+  else reply(true);
+ },function(){reply(false,'השליחה נכשלה. אפשר לשלוח שוב.');});
+});
 // 21.11.2026, Itzik: all his own sites behind one circle (icSites). Each row opens the site in a new tab.
 // 23.11.2026, Itzik: "שים את האתר באייקון של האתרים שלי": the open monitor page for Google (it-solution.co.il/monitor/).
 // 24.11.2026, Itzik: "תעדכן גם באייקון במוניטור שלי באתרים שלי": the Russian version of the monitor page (?lang=ru) next to it.

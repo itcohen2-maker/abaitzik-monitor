@@ -3379,7 +3379,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-01T13:10:03.968Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-01T13:16:33.401Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4208,6 +4208,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
   <button type="button" class="ic icNew" data-grp="work" id="icPrices" data-new="1"><span class="c c-its">💰</span>מחירון</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>
+  <button type="button" class="ic icNew" data-grp="work" id="icWalk" data-new="1"><span class="c c-camp">🚶</span>סרטוני הליכה</button>
   <button type="button" class="ic icNew" data-grp="proj" id="icSites" data-new="1" data-upd="20261124-monitor-ru"><span class="c c-its"><em class="icN">3</em>🌐</span>האתרים שלי</button>
   <button type="button" class="ic icNew" data-grp="day" id="icFcSales" data-new="1" style="display:none"><span class="c c-fcs">🎯</span>אימון מכירות</button>
   <button type="button" class="ic icNew" data-grp="day" id="icFcCoach" data-new="1" style="display:none"><span class="c c-fcc">🧭</span>אימון עסקי</button>
@@ -5913,7 +5914,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='99043a7bfa';
+var CODE_ID='bc95ce268e';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -15961,6 +15962,32 @@ function campShare(){
  document.body.appendChild(w);
 }
 on('icCamp',function(){campShare();});
+var WALK_URL='https://form.it-solution.co.il/p/84e19c2a7b184f8f4a06.html',WALK_ORIGIN='https://form.it-solution.co.il';
+function walkOpen(){
+ if(document.getElementById('walkWrap'))return;
+ var w=document.createElement('div');w.id='walkWrap';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','סרטוני הליכה');
+ w.style.cssText='display:block;padding:0;z-index:89;background:#000';
+ w.innerHTML='<iframe id="walkFr" title="פרומפטר להליכה" src="'+WALK_URL+'" allow="camera; microphone; web-share; fullscreen; autoplay" style="position:absolute;inset:0;border:0;width:100%;height:100%"></iframe>'
+  +'<button type="button" id="walkX" aria-label="סגירה" style="position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;line-height:40px;padding:0">✕</button>';
+ document.body.appendChild(w);
+ document.getElementById('walkX').onclick=function(){w.remove();};
+}
+on('icWalk',function(){walkOpen();});
+window.addEventListener('message',function(e){
+ if(e.origin!==WALK_ORIGIN||!e.data||e.data.type!=='walkVideo')return;
+ var fr=document.getElementById('walkFr');if(!fr||e.source!==fr.contentWindow)return;
+ var b=e.data.blob;if(!(b instanceof Blob)||!b.size)return;
+ var src=e.source;
+ function reply(ok,msg){try{src.postMessage({type:'walkSent',ok:ok,msg:msg||''},WALK_ORIGIN);}catch(x){}}
+ if(!UPURL){reply(false,'במוניטור הזה אין העלאה ישירה. אפשר לשמור לגלריה.');return;}
+ var nm=String(e.data.name||'walk.mp4').split('/').join('-').slice(0,80);
+ var f=new File([b],nm,{type:b.type||'video/mp4',lastModified:Date.now()});
+ var cap='🎬 סרטון הליכה מהפרומפטר: '+String(e.data.script||'').slice(0,60)+'. לערוך כמו סרטוני ההליכה: לחתוך פתיחות כושלות, כתוביות, ההוק ושאלת הסוף על המסך, ייצוב.';
+ sendBigs([f],cap).then(function(out){
+  if(out.names.length)reply(false,out.msg||(out.unreachable?'השרת לא ענה. אפשר לשלוח שוב בעוד כמה דקות.':'השליחה נכשלה. אפשר לשלוח שוב.'));
+  else reply(true);
+ },function(){reply(false,'השליחה נכשלה. אפשר לשלוח שוב.');});
+});
 function sitesSheet(){
  var S=[['🌍','אבא איציק','https://abaitzik.com/'],['💻','האתר שלי, IT Solution','https://it-solution.co.il'],['🖥️','דף המוניטור (נמצא בגוגל)','https://it-solution.co.il/monitor/'],['🇷🇺','דף המוניטור ברוסית','https://it-solution.co.il/monitor/?lang=ru'],['💬','צ׳אט באתר','https://it-solution.co.il/#chat'],['🕯️','נרות','https://candletimes.com/?me=1'],['📱','סלינדה','https://salinda-mobile.vercel.app/'],['🐎','פגסוס','https://pegasusgame.vercel.app']];
  var w=document.createElement('div');w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','האתרים שלי');
