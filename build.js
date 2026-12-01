@@ -23222,7 +23222,7 @@ function loadVisits(){
     return '<div class="item"><div class="top"><span class="who">'+esc(LABEL[k])+'</span>'
      +'<span class="chip">סך הכל '+esc(String(Number(s.total)||0))+'</span></div>'
      +'<div style="font-size:22px;font-weight:700">היום '+esc(String(Number(s.today)||0))+'</div></div>';
-   }).join('')+visitDays(j.days,order,LABEL)+'<div id="fixCount"></div><div class="empty">נבדק בשעה '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</div>';
+   }).join('')+visitDays(j.days,order,LABEL)+visitSrc(j.dayFrom,j.dayWhere)+'<div id="fixCount"></div><div class="empty">נבדק בשעה '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</div>';
    loadFixCount();
   },function(){again.disabled=false;box.innerHTML='<div class="empty">הכניסות לא נטענו. תנסה שוב.</div>';});
 }
@@ -23244,6 +23244,26 @@ function loadFixCount(){
     +'<span class="chip">'+esc(String(n))+'</span></div>'
     +'<div>'+(n?'יש דיווחים שממתינים. אני קורא אותם ומביא לך בצ׳אט.':'אין דיווחים על טעויות בתרגום.')+'</div></div>';
   },function(){});
+}
+// Itzik, 1.12.2026: "פילוח מקורות לפי יום באתר הנר". Seven days of נר, where each visit came from and the top countries.
+function visitSrc(df,dw){
+ var f=df&&df.ner;if(!f)return '';
+ var SRC={direct:'ישיר או וואטסאפ',homescreen:'מסך הבית',internal:'מתוך האתר',facebook:'פייסבוק',google:'גוגל',ig:'אינסטגרם',bing:'בינג',tiktok:'טיקטוק'};
+ var CC={US:'ארה״ב',IL:'ישראל',NL:'הולנד',FR:'צרפת',DE:'גרמניה',CH:'שווייץ',GB:'בריטניה',CA:'קנדה',SG:'סינגפור',AT:'אוסטריה',IT:'איטליה',AU:'אוסטרליה'};
+ var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'});
+ var out=[];
+ for(var i=0;i<7;i++){
+  var key=fmt.format(new Date(Date.now()-i*864e5)),o=f[key];
+  if(!o)continue;
+  var tot=0,k;for(k in o)tot+=Number(o[k])||0;
+  var src=Object.keys(o).map(function(x){return (SRC[x]||x)+' '+o[x];}).join(', ');
+  var w=dw&&dw.ner&&dw.ner[key];
+  var cc=w?Object.keys(w).slice(0,4).map(function(x){return (CC[x]||x)+' '+w[x];}).join(', '):'';
+  var p=key.split('-');
+  out.push('<div style="padding:6px 0;border-top:1px solid var(--line,#ddd)"><b>'+esc(Number(p[2])+'.'+Number(p[1]))+' · '+tot+' כניסות</b><div>'+esc(src)+'</div>'+(cc?'<div style="opacity:.75">'+esc(cc)+'</div>':'')+'</div>');
+ }
+ if(!out.length)return '';
+ return '<div class="item"><div class="top"><span class="who">נר, מאיפה הגיעו</span></div>'+out.join('')+'</div>';
 }
 function visitDays(d,order,LABEL){
  if(!d)return '';

@@ -3380,7 +3380,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-01T17:00:03.469Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-01T17:07:52.496Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -5915,7 +5915,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='2a948fbed5';
+var CODE_ID='49fcea7a90';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -18777,7 +18777,7 @@ function loadVisits(){
     return '<div class="item"><div class="top"><span class="who">'+esc(LABEL[k])+'</span>'
      +'<span class="chip">סך הכל '+esc(String(Number(s.total)||0))+'</span></div>'
      +'<div style="font-size:22px;font-weight:700">היום '+esc(String(Number(s.today)||0))+'</div></div>';
-   }).join('')+visitDays(j.days,order,LABEL)+'<div id="fixCount"></div><div class="empty">נבדק בשעה '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</div>';
+   }).join('')+visitDays(j.days,order,LABEL)+visitSrc(j.dayFrom,j.dayWhere)+'<div id="fixCount"></div><div class="empty">נבדק בשעה '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</div>';
    loadFixCount();
   },function(){again.disabled=false;box.innerHTML='<div class="empty">הכניסות לא נטענו. תנסה שוב.</div>';});
 }
@@ -18792,6 +18792,25 @@ function loadFixCount(){
     +'<span class="chip">'+esc(String(n))+'</span></div>'
     +'<div>'+(n?'יש דיווחים שממתינים. אני קורא אותם ומביא לך בצ׳אט.':'אין דיווחים על טעויות בתרגום.')+'</div></div>';
   },function(){});
+}
+function visitSrc(df,dw){
+ var f=df&&df.ner;if(!f)return '';
+ var SRC={direct:'ישיר או וואטסאפ',homescreen:'מסך הבית',internal:'מתוך האתר',facebook:'פייסבוק',google:'גוגל',ig:'אינסטגרם',bing:'בינג',tiktok:'טיקטוק'};
+ var CC={US:'ארה״ב',IL:'ישראל',NL:'הולנד',FR:'צרפת',DE:'גרמניה',CH:'שווייץ',GB:'בריטניה',CA:'קנדה',SG:'סינגפור',AT:'אוסטריה',IT:'איטליה',AU:'אוסטרליה'};
+ var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'});
+ var out=[];
+ for(var i=0;i<7;i++){
+  var key=fmt.format(new Date(Date.now()-i*864e5)),o=f[key];
+  if(!o)continue;
+  var tot=0,k;for(k in o)tot+=Number(o[k])||0;
+  var src=Object.keys(o).map(function(x){return (SRC[x]||x)+' '+o[x];}).join(', ');
+  var w=dw&&dw.ner&&dw.ner[key];
+  var cc=w?Object.keys(w).slice(0,4).map(function(x){return (CC[x]||x)+' '+w[x];}).join(', '):'';
+  var p=key.split('-');
+  out.push('<div style="padding:6px 0;border-top:1px solid var(--line,#ddd)"><b>'+esc(Number(p[2])+'.'+Number(p[1]))+' · '+tot+' כניסות</b><div>'+esc(src)+'</div>'+(cc?'<div style="opacity:.75">'+esc(cc)+'</div>':'')+'</div>');
+ }
+ if(!out.length)return '';
+ return '<div class="item"><div class="top"><span class="who">נר, מאיפה הגיעו</span></div>'+out.join('')+'</div>';
 }
 function visitDays(d,order,LABEL){
  if(!d)return '';
