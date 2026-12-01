@@ -19920,7 +19920,7 @@ function walkOpen(){
  if(document.getElementById('walkWrap'))return;
  var w=document.createElement('div');w.id='walkWrap';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','סרטוני הליכה');
  w.style.cssText='display:block;padding:0;z-index:89;background:#000';
- w.innerHTML='<iframe id="walkFr" title="פרומפטר להליכה" src="'+WALK_URL+'" allow="camera; microphone; web-share; fullscreen; autoplay" style="position:absolute;inset:0;border:0;width:100%;height:100%"></iframe>'
+ w.innerHTML='<iframe id="walkFr" title="פרומפטר להליכה" src="'+WALK_URL+'?v='+Date.now()+'" allow="camera; microphone; web-share; fullscreen; autoplay" style="position:absolute;inset:0;border:0;width:100%;height:100%"></iframe>'
   +'<button type="button" id="walkX" aria-label="סגירה" style="position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;line-height:40px;padding:0">✕</button>';
  document.body.appendChild(w);
  document.getElementById('walkX').onclick=function(){w.remove();};
