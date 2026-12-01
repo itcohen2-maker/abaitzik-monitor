@@ -51,8 +51,12 @@ const log = (l) => console.log(ts() + '  ' + l);
 
 if (require.main === module) {
   const tenants = {};
-  tenants[inst.name] = { dataPath: inst.dataPath, origins: origins(), code: ownerCode };
-  const up = createUploadServer({ root: ROOT, tenants, log });
+  // 1.12.2026: dubbing (lib/dub.js) is Itzik's own monitor only: instance.json dub: true.
+  tenants[inst.name] = { dataPath: inst.dataPath, origins: origins(), code: ownerCode, dub: inst.dub === true };
+  const up = createUploadServer({
+    root: ROOT, tenants, log,
+    onDubDone: (id, title) => require('./lib/dub.js').notifyPc(__dirname, title),
+  });
   /*
     14.10: the PC queue for a customer's computer rides on this same service
     (lib/pc-api.js): /up/v1/<name>/pc/* is answered here, with the pcKey from
@@ -80,7 +84,7 @@ if (require.main === module) {
     changes, the process exits once nothing is in flight (no chunk being written, no conversion), and systemd
     (Restart=always) starts the new code. An upload between chunks resumes by itself.
   */
-  const codeFiles = [__filename, path.join(__dirname, 'lib', 'upload-server.js'), path.join(__dirname, 'lib', 'pc-api.js')];
+  const codeFiles = [__filename, path.join(__dirname, 'lib', 'upload-server.js'), path.join(__dirname, 'lib', 'pc-api.js'), path.join(__dirname, 'lib', 'dub.js')];
   const codeStamp = () => codeFiles.map((f) => { try { return require('crypto').createHash('sha1').update(fs.readFileSync(f)).digest('hex'); } catch (e) { return '-'; } }).join(',');
   const born = codeStamp();
   setInterval(() => {

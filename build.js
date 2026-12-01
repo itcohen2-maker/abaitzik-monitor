@@ -3158,6 +3158,7 @@ section#talkCard.talk{border:2px solid var(--accent);box-shadow:0 8px 24px color
 .c-tn{background:linear-gradient(160deg,#facc15,#ca8a04);font-size:22px}
 /* 12.11.2026, Itzik: the personal mode, in the calm colours of the ad (cream, sage, peach, sand), not the business blue. */
 .c-ps{background:linear-gradient(160deg,#a8c99a,#5e8c61);font-size:22px}
+.c-dub{background:linear-gradient(160deg,#a78bfa,#6d28d9);font-size:22px}
 #psSheet .ycard{background:linear-gradient(180deg,#fffaf2,#f6eee2);color:#3b2f25;max-height:88vh;overflow:auto;border:2px solid #e9b48a;font-family:Heebo,sans-serif}
 #psSheet .ycard small{color:#6b5a49}
 #psSheet .psHead{font:900 20px Heebo,sans-serif;color:#3b2f25;display:block;margin-bottom:4px}
@@ -5408,6 +5409,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9.5 13.5h1.5v4M14 13.5h2l-1.5 4"/></svg></span>יומן</a>
   <!-- 12.11.2026, Itzik: "אייקון של מצב אישי כמו בסרטון". The calm side of the monitor, in the ad's colours (personalSheet, lib/personal.js). -->
   <button type="button" class="ic icNew" data-grp="day" id="icPersonal" data-new="1"><span class="c c-ps">🏡</span>מצב אישי</button>
+  <!-- 1.12.2026, Itzik: a round icon, not a tile, for the dubbing screen (lib/dub-ui.js). Only Itzik's monitor: instance.json dub: true. -->
+  ${inst.dub === true ? '<button type="button" class="ic icNew" data-grp="work" id="icDub" data-new="1" data-upd="20261201-dub"><span class="c c-dub">🎙️</span>דיבוב</button>' : ''}
   <!-- 10.11.2026, Itzik: the control board (לוח הפרסומים) is a round icon, one entry point; the old square tile is gone. Opens boardSheet. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icBoard" data-new="1"><span class="c c-board">🎛️</span>לוח בקרה</button><button type="button" class="ic icNew" data-grp="work" id="icLeadBoard" data-new="1"><span class="c c-lboard">🔔</span>לוח לידים</button>' : ''}
   <!-- 11.11.2026, Itzik: "שימו לי במוניטור אייקון של הטופס הזה, שאני אוכל לשלוח אותו לאנשים בוואטסאפ או במייל". The signup page (it-solution.co.il/start). -->
@@ -26319,7 +26322,7 @@ if(bootFailed.length){
 // appears and he has a way out instead of a screen that ignores him.
 try{window.__monAlive();}catch(e){}
 </script>
-${require('./lib/public-demo.js').tail(inst)}</body>
+${require('./lib/public-demo.js').tail(inst)}${require('./lib/dub-ui.js').tail(inst)}</body>
 </html>`;
 
 /*

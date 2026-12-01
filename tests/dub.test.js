@@ -1,0 +1,135 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const dub = require('../lib/dub.js');
+const { createUploadServer } = require('../lib/upload-server.js');
+const { tail } = require('../lib/dub-ui.js');
+
+const ORIGIN = 'https://page.example';
+const CODE = '4821';
+const WAV = Buffer.from('fake-audio-bytes-for-the-test-only');
+
+function dataDir() {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'dub-'));
+  const data = path.join(base, 'data');
+  fs.mkdirSync(path.join(data, 'dub', 'scripts'), { recursive: true });
+  return { base, data, scripts: path.join(data, 'dub', 'scripts') };
+}
+
+test('scripts load from json and from plain text, newest first, json wins over text', () => {
+  const d = dataDir();
+  fs.writeFileSync(path.join(d.scripts, 'a1.json'), JSON.stringify({ id: 'a1', title: 'סרטון א', lines: ['משפט אחד.', '  משפט שני  ', ''] }));
+  fs.writeFileSync(path.join(d.scripts, 'b2-record.txt'), '# סרטון ב\nשורה ראשונה\n\nשורה שנייה\r\n');
+  fs.writeFileSync(path.join(d.scripts, 'a1.txt'), 'לא ייבחר\n');
+  fs.writeFileSync(path.join(d.scripts, 'bad name.json'), '{"lines":["x"]}');
+  fs.writeFileSync(path.join(d.scripts, 'empty.txt'), '\n\n');
+  const list = dub.loadScripts(d.data);
+  assert.deepStrictEqual(list.map((s) => s.id).sort(), ['a1', 'b2']);
+  const a = dub.findScript(d.data, 'a1');
+  assert.strictEqual(a.title, 'סרטון א');
+  assert.deepStrictEqual(a.lines, ['משפט אחד.', 'משפט שני']);
+  const b = dub.findScript(d.data, 'b2');
+  assert.strictEqual(b.title, 'סרטון ב');
+  assert.deepStrictEqual(b.lines, ['שורה ראשונה', 'שורה שנייה']);
+  fs.rmSync(d.base, { recursive: true, force: true });
+});
+
+test('a take keeps the newest as <n>.<ext> and older ones as <n>.take-N.<ext>; completion is announced once', () => {
+  const d = dataDir();
+  fs.writeFileSync(path.join(d.scripts, 'v.json'), JSON.stringify({ id: 'v', title: 'וידאו', lines: ['א', 'ב'] }));
+  assert.throws(() => dub.saveTake(d.data, 'nope', 1, 'audio/mp4', WAV), (e) => e.status === 404);
+  assert.throws(() => dub.saveTake(d.data, 'v', 3, 'audio/mp4', WAV), (e) => e.status === 404);
+  assert.throws(() => dub.saveTake(d.data, 'v', 1, 'text/plain', WAV), (e) => e.status === 415);
+  assert.throws(() => dub.saveTake(d.data, 'v', 1, 'audio/mp4', Buffer.alloc(0)), (e) => e.status === 400);
+
+  const r1 = dub.saveTake(d.data, 'v', 1, 'audio/mp4;codecs=mp4a.40.2', WAV);
+  assert.strictEqual(r1.ext, 'm4a');
+  assert.strictEqual(r1.recorded, 1);
+  assert.strictEqual(r1.justDone, false);
+  assert.ok(fs.existsSync(path.join(d.data, 'dub', 'v', '1.m4a')));
+
+  // A new take in another format: the old one moves to 1.take-1.m4a, the new one is 1.webm.
+  dub.saveTake(d.data, 'v', 1, 'audio/webm;codecs=opus', Buffer.from('second'));
+  assert.ok(fs.existsSync(path.join(d.data, 'dub', 'v', '1.webm')));
+  assert.ok(fs.existsSync(path.join(d.data, 'dub', 'v', '1.take-1.m4a')));
+  assert.ok(!fs.existsSync(path.join(d.data, 'dub', 'v', '1.m4a')));
+  dub.saveTake(d.data, 'v', 1, 'audio/webm', Buffer.from('third'));
+  assert.ok(fs.existsSync(path.join(d.data, 'dub', 'v', '1.take-2.webm')));
+
+  const st = dub.videoState(d.data, 'v');
+  assert.strictEqual(st.lines[0].takes, 3);
+  assert.strictEqual(st.lines[1].recorded, false);
+
+  const r2 = dub.saveTake(d.data, 'v', 2, 'audio/ogg', WAV);
+  assert.strictEqual(r2.done, true);
+  assert.strictEqual(r2.justDone, true);
+  assert.ok(fs.existsSync(path.join(d.data, 'dub', 'v', 'done.json')));
+
+  const again = dub.saveTake(d.data, 'v', 1, 'audio/mp4', WAV);
+  assert.strictEqual(again.done, true);
+  assert.strictEqual(again.justDone, false, 'a re-record does not announce the video a second time');
+
+  const take = dub.takeFile(d.data, 'v', 1);
+  assert.strictEqual(take.type, 'audio/mp4');
+  assert.strictEqual(dub.takeFile(d.data, 'v', 5), null);
+  assert.deepStrictEqual(dub.listVideos(d.data), [{ id: 'v', title: 'וידאו', total: 2, recorded: 2, done: true }]);
+  fs.rmSync(d.base, { recursive: true, force: true });
+});
+
+test('the dubbing routes: code first, only the tenant with dub: true, take in and take out', async () => {
+  const d = dataDir();
+  fs.writeFileSync(path.join(d.scripts, 'r.json'), JSON.stringify({ id: 'r', title: 'מסלול', lines: ['שורה אחת'] }));
+  const announced = [];
+  const up = createUploadServer({
+    root: path.join(d.base, 'stage'),
+    tenants: {
+      abaitzik: { dataPath: d.data, origins: [ORIGIN], code: () => CODE, dub: true },
+      other: { dataPath: d.data, origins: [ORIGIN], code: () => CODE },
+    },
+    log: () => {}, freeBytes: () => 1e12, now: () => Date.now(),
+    onDubDone: (id, title) => announced.push(id + ':' + title),
+  });
+  await new Promise((r) => up.server.listen(0, '127.0.0.1', r));
+  const url = 'http://127.0.0.1:' + up.server.address().port;
+  const H = { 'X-Monitor-Code': CODE };
+  try {
+    let r = await fetch(url + '/up/v1/abaitzik/dub', { headers: { 'X-Monitor-Code': '0000' } });
+    assert.strictEqual(r.status, 401, 'a wrong code is refused');
+    r = await fetch(url + '/up/v1/other/dub', { headers: H });
+    assert.strictEqual(r.status, 404, 'a tenant without dub: true has no dubbing route');
+    r = await fetch(url + '/up/v1/abaitzik/dub', { headers: { ...H, Origin: ORIGIN } });
+    assert.strictEqual(r.status, 200);
+    assert.deepStrictEqual((await r.json()).videos.map((v) => v.id), ['r']);
+    r = await fetch(url + '/up/v1/abaitzik/dub/..%2Fx', { headers: H });
+    assert.strictEqual(r.status, 404, 'an id with a slash is refused');
+    r = await fetch(url + '/up/v1/abaitzik/dub/r/1', { method: 'POST', headers: { ...H, 'Content-Type': 'text/plain' }, body: WAV });
+    assert.strictEqual(r.status, 415);
+    r = await fetch(url + '/up/v1/abaitzik/dub/r/1', { method: 'POST', headers: { ...H, 'Content-Type': 'audio/mp4' }, body: WAV });
+    assert.strictEqual(r.status, 200);
+    const body = await r.json();
+    assert.strictEqual(body.justDone, true);
+    assert.deepStrictEqual(announced, ['r:מסלול']);
+    r = await fetch(url + '/up/v1/abaitzik/dub/r/1', { headers: H });
+    assert.strictEqual(r.status, 200);
+    assert.strictEqual(r.headers.get('content-type'), 'audio/mp4');
+    assert.deepStrictEqual(Buffer.from(await r.arrayBuffer()), WAV);
+    r = await fetch(url + '/up/v1/abaitzik/dub/r', { headers: H });
+    assert.strictEqual((await r.json()).recorded, 1);
+  } finally {
+    up.server.closeAllConnections();
+    await new Promise((res) => up.server.close(res));
+    fs.rmSync(d.base, { recursive: true, force: true });
+  }
+});
+
+test('the dubbing sheet is drawn only for a monitor with dub: true', () => {
+  assert.strictEqual(tail({ name: 'ily' }), '');
+  assert.strictEqual(tail(null), '');
+  const html = tail({ name: 'abaitzik', dub: true });
+  assert.ok(html.indexOf('id="dubSheet"') > -1);
+  assert.ok(html.indexOf('<script>') > -1 && html.indexOf('</script>') > -1);
+  assert.ok(html.indexOf('`') === -1, 'no backtick leaks into the page');
+});
