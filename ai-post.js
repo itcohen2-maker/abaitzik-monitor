@@ -72,6 +72,18 @@ function post(it, ch, now) {
   return social.postAll(ch, BASE + it.file, { caption: it.ig || '', posterUrl: it.poster ? BASE + it.poster : '', noPage: process.argv.includes('--no-page') });
 }
 
+// 1.12.2026: the cookies reel went live at 20:00:58 and Meta answered the last call with "An unexpected
+// error" at 20:01:05, so the item was marked failed while it was up. Before failing, look at the channel:
+// a reel with the same caption, less than 30 minutes old, is this post.
+async function findLive(ch, it) {
+  const head = String(it.ig || '').replace(/s+/g, ' ').trim().slice(0, 40);
+  if (!head) return null;
+  const j = await social.call(ch, ch.id + '/media', { fields: 'id,caption,timestamp', limit: '10' });
+  return (j.data || []).find(function (m) {
+    return String(m.caption || '').replace(/s+/g, ' ').trim().startsWith(head) && Date.now() - Date.parse(m.timestamp) < 30 * 60 * 1000;
+  }) || null;
+}
+
 (async function () {
   const now = israelNow();
   const q = readJson(QUEUE, null);
@@ -128,6 +140,17 @@ function post(it, ch, now) {
       save(q);
       await notify('ערוץ AI עלה', ch.name + ': ' + it.name + (r.story ? ' (ריל וסטורי)' : ' (ריל בלבד, הסטורי נכשל: ' + r.storyError + ')') + (ch.page ? (r.page ? ', וגם בדף ' + ch.page.name : ', הדף נכשל: ' + r.pageError) : '') + '\nhttps://www.instagram.com/' + ch.name + '/');
     } catch (e) {
+      let live = null;
+      try { live = await findLive(ch, it); } catch (e2) {}
+      if (live) {
+        it.posted = true; it.postedAt = new Date().toISOString();
+        it.auto = { reel: live.id, story: null, storyError: 'לא נוסה, מטא החזיר שגיאה אחרי שהריל כבר עלה', page: null, pageError: null, channel: ch.name, recovered: String(e.message || e).slice(0, 200) };
+        state[it.lang] = now.date;
+        fs.writeFileSync(STATE, JSON.stringify(state, null, 1));
+        save(q);
+        await notify('ערוץ AI עלה', ch.name + ': ' + it.name + ' (ריל בלבד, הסטורי לא נוסה)');
+        continue;
+      }
       it.failed = String(e.message || e).slice(0, 200); it.failedAt = new Date().toISOString();
       state[it.lang] = now.date;
       fs.writeFileSync(STATE, JSON.stringify(state, null, 1));

@@ -857,8 +857,17 @@
   "song_tt": "",
   "order": 36,
   "approvedAt": "2026-11-28T16:05:09.359Z",
-  "failed": "An unexpected error has occurred. Please retry your request later.",
-  "failedAt": "2026-12-01T18:01:05.663Z"
+  "posted": true,
+  "postedAt": "2026-12-01T18:15:27.478Z",
+  "auto": {
+   "reel": "18039949913789218",
+   "story": null,
+   "storyError": "לא נוסה, מטא החזיר שגיאה אחרי שהריל כבר עלה",
+   "page": null,
+   "pageError": null,
+   "channel": "itsolution.ai",
+   "recovered": "נרשם ידנית אחרי בדיקה בערוץ"
+  }
  },
  {
   "id": "delete-he",
