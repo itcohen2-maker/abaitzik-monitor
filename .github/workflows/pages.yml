@@ -12,6 +12,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -37,3 +38,14 @@ jobs:
       - id: deploy2
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      # 2.12.2026: the site build (~700MB, all of docs/) stayed as an Actions artifact and filled the Actions storage quota
+      # (GitHub mail 1.12). Once deployed it is not needed (the site is served from Pages), so this run deletes its own copy.
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.run_id }}
+        run: |
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=github-pages&per_page=100" --jq ".artifacts[] | select(.workflow_run.id == $RUN) | .id"); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+            echo "deleted artifact $id"
+          done
