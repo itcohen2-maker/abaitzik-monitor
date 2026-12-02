@@ -21239,7 +21239,7 @@ function bizSheet(t0){
     first, instead of one block.
   */
   // 2.12.2026: the small picture of the ad the lead came from (adImg/adName from ad-thumbs.js), with its name.
-  function ldAdHtml(r){return r&&r.adImg?'<div class="ldAd" style="display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px"><img src="'+esc(r.adImg)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none"><small>📣 הגיע מהמודעה:<br><b>'+esc(r.adName||r.ref||'')+'</b></small></div>':'';}
+  function ldAdHtml(r){return r&&r.adImg?'<div class="ldAd" style="display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px"><img src="'+esc(r.adImg)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none"><small>📣 הגיע מהמודעה:<br><b><bdi>'+esc(r.adName||r.ref||'')+'</bdi></b></small></div>':'';}
   function ldBodyHtml(r,hist,cur,noNote){
    var i=ldInfo(r),dd=i.dd,hm=i.hm,em=i.em,src=i.src,meta=/comment|messenger|dm|leadform/.test(r.source||'');
    var rep='';
