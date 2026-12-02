@@ -3382,7 +3382,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-02T09:30:02.685Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-02T09:31:36.805Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -5918,7 +5918,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='6c6b7498e9';
+var CODE_ID='5b6bea08e3';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -23299,9 +23299,12 @@ function toggleRec(n){
  if(rec){say('עצור קודם את המשפט שמוקלט עכשיו.');return;}
  startRec(n);
 }
-function startRec(n){
+function micMode(m){try{if(typeof audioMode==='function')audioMode(m);else if(navigator.audioSession)navigator.audioSession.type=m;}catch(e){}}
+function dropSfx(){try{if(typeof sfx!=='undefined'&&sfx){var c=sfx;sfx=null;c.close();}}catch(e){}}
+function startRec(n,retried){
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){say('הדפדפן הזה לא תומך בהקלטה.');return;}
- recBusy=true;recN=n;say('פותח את המיקרופון. אם הדפדפן שואל, תאשר.');paintRec();
+ recBusy=true;recN=n;say(retried?'רגע, פותח שוב את המיקרופון…':'פותח את המיקרופון. אם הדפדפן שואל, תאשר.');paintRec();
+ dropSfx();micMode('play-and-record');
  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
   recBusy=false;
   var track=st.getAudioTracks()[0];
@@ -23315,8 +23318,11 @@ function startRec(n){
   rec=me;say('מקליט. לחיצה נוספת על עצור שולחת את המשפט.');paintRec();
   me.start();
  },function(e){
-  recBusy=false;recN=0;
-  say(e&&e.name==='NotAllowedError'?'המיקרופון חסום. תאשר אותו בהגדרות הדפדפן ותנסה שוב.':'המיקרופון לא נפתח. תנסה שוב.');
+  recBusy=false;
+  var nm=(e&&e.name)||'';
+  if(!retried&&nm!=='NotAllowedError'){micMode('auto');setTimeout(function(){recBusy=false;startRec(n,true);},400);return;}
+  recN=0;micMode('auto');
+  say(nm==='NotAllowedError'?'המיקרופון חסום. בהגדרות של ספארי, מיקרופון, תבחר לאפשר ותנסה שוב.':'המיקרופון לא נפתח ('+(nm||'?')+'). תסגור את המוניטור לגמרי ותפתח שוב.');
   paintRec();
  });
 }
@@ -23330,6 +23336,7 @@ function finishRec(me,n,mt){
  me._done=true;
  try{if(recStream)recStream.getTracks().forEach(function(t){t.stop();});}catch(e){}
  recStream=null;
+ micMode('auto');
  var type=me.mimeType||mt||(recChunks[0]&&recChunks[0].type)||'audio/webm';
  var b=new Blob(recChunks,{type:type});
  recChunks=[];
