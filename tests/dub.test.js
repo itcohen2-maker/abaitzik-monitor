@@ -75,7 +75,7 @@ test('a take keeps the newest as <n>.<ext> and older ones as <n>.take-N.<ext>; c
   const take = dub.takeFile(d.data, 'v', 1);
   assert.strictEqual(take.type, 'audio/mp4');
   assert.strictEqual(dub.takeFile(d.data, 'v', 5), null);
-  assert.deepStrictEqual(dub.listVideos(d.data), [{ id: 'v', title: 'וידאו', total: 2, recorded: 2, done: true }]);
+  assert.deepStrictEqual(dub.listVideos(d.data), [{ id: 'v', title: 'וידאו', total: 2, recorded: 2, done: true, funnel: false }]);
   fs.rmSync(d.base, { recursive: true, force: true });
 });
 
@@ -132,4 +132,12 @@ test('the dubbing sheet is drawn only for a monitor with dub: true', () => {
   assert.ok(html.indexOf('id="dubSheet"') > -1);
   assert.ok(html.indexOf('<script>') > -1 && html.indexOf('</script>') > -1);
   assert.ok(html.indexOf('`') === -1, 'no backtick leaks into the page');
+});
+
+test("2.12.2026: a script that promises to send in private is marked as needing a lead funnel", () => {
+  const d = dataDir();
+  fs.writeFileSync(path.join(d.scripts, "f-record.txt"), "# משפך\nשורה\nתגיבו כלים ואשלח לכם בפרטי את הרשימה.\n");
+  fs.writeFileSync(path.join(d.scripts, "q-record.txt"), "# שאלה\nשורה\nתגיבו במילה אחת.\n");
+  const m = Object.fromEntries(dub.listVideos(d.data).map((v) => [v.id, v.funnel]));
+  assert.deepStrictEqual(m, { f: true, q: false });
 });
