@@ -882,7 +882,17 @@
   "song": "",
   "song_tt": "",
   "order": 37,
-  "approvedAt": "2026-11-28T16:05:48.730Z"
+  "approvedAt": "2026-11-28T16:05:48.730Z",
+  "posted": true,
+  "postedAt": "2026-12-02T18:01:31.055Z",
+  "auto": {
+   "reel": "17986182444141291",
+   "story": "18586270468077786",
+   "storyError": null,
+   "page": "1153303210581033",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
  },
  {
   "id": "google-he",
@@ -1118,6 +1128,16 @@
   "song": "",
   "song_tt": "",
   "order": 50,
-  "approvedAt": "2026-11-28T20:58:09.412Z"
+  "approvedAt": "2026-11-28T20:58:09.412Z",
+  "posted": true,
+  "postedAt": "2026-12-02T18:03:35.804Z",
+  "auto": {
+   "reel": "18131233373511285",
+   "story": "18144610027716137",
+   "storyError": null,
+   "page": "1438289224956365",
+   "pageError": null,
+   "channel": "itsolution.global"
+  }
  }
 ]
