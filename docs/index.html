@@ -3382,7 +3382,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-02T19:30:03.609Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-02T19:35:12.432Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -5918,7 +5918,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='a0699b6fab';
+var CODE_ID='fc175c7a15';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -15295,9 +15295,19 @@ function trialSheet(){
  var F=[];
  O.forEach(function(k){
   h+='<small style="display:block;margin:12px 0 4px;font-weight:800;font-size:15px;color:#1a2233">טריאל '+esc(k)+'</small>';
+  var CV={1:['#e6f0ff','#2f6fe0'],2:['#e5f7ec','#1f9d55'],3:['#fff1e3','#e07b1a']},open=0;
   G[k].forEach(function(it){F.push(it);
+   var m=/ גרסה (d)/.exec(String(it.n)),v=m?+m[1]:0;
+   if(open&&open!==v){h+='</div>';open=0;}
+   if(v&&!open){var c=CV[v]||CV[1],hk=String(it.t).split('הוק: ')[1]||'';
+    h+='<div style="background:'+c[0]+';border:3px solid '+c[1]+';border-radius:16px;padding:8px 10px 10px;margin:10px 0">'
+     +'<div style="font:800 17px Heebo,sans-serif;color:'+c[1]+'">סרטון '+v+'</div>'
+     +(hk?'<div style="font:700 14px Heebo,sans-serif;color:#1a2233;margin:2px 0 6px">ההוק: '+esc(hk)+'</div>':'');
+    open=v;}
    var ic=/פרסום$/.test(it.n)?'📝 ':(/כריכה$/.test(it.n)?'🖼️ ':'🎬 ');
-   h+='<button type="button" class="yb" data-f="'+(F.length-1)+'">'+ic+esc(it.t)+'</button>';});
+   var lab=v?(/פרסום$/.test(it.n)?'הכיתוב של סרטון '+v:(/כריכה$/.test(it.n)?'הכריכה של סרטון '+v:'הסרטון עצמו')):esc(it.t);
+   h+='<button type="button" class="yb" data-f="'+(F.length-1)+'"'+(v?' style="background:#fff"':'')+'>'+ic+lab+'</button>';});
+  if(open)h+='</div>';
  });
  h+='<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
  var w=document.createElement('div');w.id='trialSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','טריאל');

@@ -19189,9 +19189,21 @@ function trialSheet(){
  var F=[];
  O.forEach(function(k){
   h+='<small style="display:block;margin:12px 0 4px;font-weight:800;font-size:15px;color:#1a2233">טריאל '+esc(k)+'</small>';
+  // 2.12.2026, Itzik: "הכיתובים ממש מבלבלים... צריך לצבוע כל סרטון עם ההוק שלו והכריכה שלו בנפרד".
+  // Each version (טריאל N גרסה V ...) is its own coloured block: title with the hook, then video, caption, cover.
+  var CV={1:['#e6f0ff','#2f6fe0'],2:['#e5f7ec','#1f9d55'],3:['#fff1e3','#e07b1a']},open=0;
   G[k].forEach(function(it){F.push(it);
+   var m=/ גרסה (\d)/.exec(String(it.n)),v=m?+m[1]:0;
+   if(open&&open!==v){h+='</div>';open=0;}
+   if(v&&!open){var c=CV[v]||CV[1],hk=String(it.t).split('הוק: ')[1]||'';
+    h+='<div style="background:'+c[0]+';border:3px solid '+c[1]+';border-radius:16px;padding:8px 10px 10px;margin:10px 0">'
+     +'<div style="font:800 17px Heebo,sans-serif;color:'+c[1]+'">סרטון '+v+'</div>'
+     +(hk?'<div style="font:700 14px Heebo,sans-serif;color:#1a2233;margin:2px 0 6px">ההוק: '+esc(hk)+'</div>':'');
+    open=v;}
    var ic=/פרסום$/.test(it.n)?'📝 ':(/כריכה$/.test(it.n)?'🖼️ ':'🎬 ');
-   h+='<button type="button" class="yb" data-f="'+(F.length-1)+'">'+ic+esc(it.t)+'</button>';});
+   var lab=v?(/פרסום$/.test(it.n)?'הכיתוב של סרטון '+v:(/כריכה$/.test(it.n)?'הכריכה של סרטון '+v:'הסרטון עצמו')):esc(it.t);
+   h+='<button type="button" class="yb" data-f="'+(F.length-1)+'"'+(v?' style="background:#fff"':'')+'>'+ic+lab+'</button>';});
+  if(open)h+='</div>';
  });
  h+='<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
  var w=document.createElement('div');w.id='trialSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','טריאל');
