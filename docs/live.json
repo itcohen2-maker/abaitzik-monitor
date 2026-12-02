@@ -1,6 +1,6 @@
 {
- "at": "2026-12-02T16:54:02.011Z",
- "up": 0,
+ "at": "2026-12-02T16:57:02.105Z",
+ "up": 181,
  "since": "2026-12-02T16:54:01.963Z",
  "last": "",
  "n": 0,
@@ -47,9 +47,9 @@
   },
   "beat": {
    "label": "פעימה",
-   "used": 27,
+   "used": 28,
    "cap": 30,
-   "left": 3,
+   "left": 2,
    "paid": false,
    "blockedUntil": "",
    "daily": false
@@ -57,7 +57,7 @@
  },
  "queued": 0,
  "pc": {
-  "on": true,
+  "on": false,
   "seen": "2026-12-02T16:53:56.375Z"
  },
  "hold": false,
