@@ -19193,7 +19193,7 @@ function trialSheet(){
   // Each version (טריאל N גרסה V ...) is its own coloured block: title with the hook, then video, caption, cover.
   var CV={1:['#e6f0ff','#2f6fe0'],2:['#e5f7ec','#1f9d55'],3:['#fff1e3','#e07b1a']},open=0;
   G[k].forEach(function(it){F.push(it);
-   var m=/ גרסה (\d)/.exec(String(it.n)),v=m?+m[1]:0;
+   var m=/ גרסה ([0-9])/.exec(String(it.n)),v=m?+m[1]:0;
    if(open&&open!==v){h+='</div>';open=0;}
    if(v&&!open){var c=CV[v]||CV[1],hk=String(it.t).split('הוק: ')[1]||'';
     h+='<div style="background:'+c[0]+';border:3px solid '+c[1]+';border-radius:16px;padding:8px 10px 10px;margin:10px 0">'
