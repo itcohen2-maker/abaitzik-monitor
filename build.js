@@ -1118,6 +1118,8 @@ function build() {
       // 11.11.2026: the leads scanner (lead-scan.js) says when it last looked and what Meta refused.
       try { payload.leadScan = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'lead-scan.json'), 'utf8')); } catch (e) { payload.leadScan = null; }
       const rows = recs.map(bizRow).sort((a, b) => String(b.updatedAt || b.at || '').localeCompare(String(a.updatedAt || a.at || '')));
+      // 2.12.2026, Itzik: "ב CRM של הלידים, תמונה קטנה מאיזה פרסומת זה הגיע". ad-thumbs.js keeps a small picture per ref.
+      try { const T = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'ad-thumbs.json'), 'utf8')); rows.forEach((r) => { const t = r && r.kind === 'lead' && r.ref && T[String(r.ref).toLowerCase()]; if (t) { r.adImg = t.img; r.adName = String(t.name || '').replace(/[‎‏]/g, '').trim(); } }); } catch (e) { /* no pictures yet */ }
       // 18.11.2026: leadsOff, the score, the urgent line and ⏰ צריך לחזור leave the leads out (they stay in the records).
       const sum = biz.summary(leadsHiddenHere() ? recs.filter((r) => r.kind !== 'lead') : recs, Date.now());
       // Both or neither: records without the summary would reach the head unsealed.
@@ -20957,6 +20959,7 @@ function fcTodo(id){
  fcPost('/todo',{id:id}).then(function(){fcS.todo[id]='ok';fcSaveTodo();},function(){delete fcS.todo[id];fcS.err='לא נשלח לביצוע, לנסות שוב';}).then(function(){fcPaintMsgs();});
 }
 function fcSheet(){
+ if(!window.fcAutoOpen)window.fcUserClosed=0;
  var old=document.getElementById('fcSheet');if(old)old.remove();
  var h='<div class="ycard"><b>💬 שיחה עם המוניטור</b>'
   +'<div class="fcMode" id="fcMode" hidden></div>'
@@ -20966,7 +20969,7 @@ function fcSheet(){
   +'<button type="button" class="yb yx" data-k="">סגירה</button></div>';
  var w=document.createElement('div');w.id='fcSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','שיחה עם המוניטור');
  w.innerHTML=h;
- function close(){w.remove();document.removeEventListener('keydown',esckey);}
+ function close(){w.remove();document.removeEventListener('keydown',esckey);window.fcUserClosed=1;}
  function esckey(e){if(e.key==='Escape')close();}
  w.onclick=function(e){
   var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');
@@ -21235,6 +21238,8 @@ function bizSheet(t0){
     note box, forward, contact, where from, the stages and delete. hist (the board): the notes as a history, newest
     first, instead of one block.
   */
+  // 2.12.2026: the small picture of the ad the lead came from (adImg/adName from ad-thumbs.js), with its name.
+  function ldAdHtml(r){return r&&r.adImg?'<div class="ldAd" style="display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px"><img src="'+esc(r.adImg)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none"><small>📣 הגיע מהמודעה:<br><b>'+esc(r.adName||r.ref||'')+'</b></small></div>':'';}
   function ldBodyHtml(r,hist,cur,noNote){
    var i=ldInfo(r),dd=i.dd,hm=i.hm,em=i.em,src=i.src,meta=/comment|messenger|dm|leadform/.test(r.source||'');
    var rep='';
@@ -21256,6 +21261,7 @@ function bizSheet(t0){
     return '<div class="ldBody lbBody">'+LD_NOTE_BOX+fwd
      +'<div class="ldAct">'+(rep||'<small>אין טלפון או מייל. מחכים שיחזור.</small>')+'</div>'
      +LB_TOOLS
+     +ldAdHtml(r)
      +'<div class="ldTop lbInfo">'
      +(dd?'<small>🕐 הגיע ב '+esc(dd)+(hm?' בשעה '+esc(hm):'')+' · 📍 '+esc(src.replace(/^[^ ]+ /,''))+(r.ref?' · '+esc(r.ref):'')+'</small>':'<small>📍 '+esc(src.replace(/^[^ ]+ /,''))+'</small>')
      +(em?'<small>✉️ <bdi>'+esc(em)+'</bdi></small>':'')
@@ -21281,6 +21287,7 @@ function bizSheet(t0){
     +(noNote?'':LD_NOTE_BOX)
     +fwd
     +'<div class="ldAct">'+(rep||'<small>אין טלפון או מייל. מחכים שיחזור.</small>')+'</div>'
+    +ldAdHtml(r)
     +'<div class="ldSrc"><small>📍 מאיפה: '+esc(src.replace(/^[^ ]+ /,''))+(r.ref?' · '+esc(r.ref):'')+'</small>'+(dd?'<small>🕒 נכנס: '+esc(dd+' '+hm)+'</small>':'')+'</div>'
     +'<div class="ldAct">'+BZ_ORDER.filter(function(st){return st!==(cur||r.status);}).map(function(st){return '<button type="button" class="yb" data-bz="ldst" data-s="'+st+'">'+st+'</button>';}).join('')+'</div>'
     +'<div class="ldAct"><button type="button" class="yb ldDel" data-bz="lddel">🗑 מחיקה</button></div>'
