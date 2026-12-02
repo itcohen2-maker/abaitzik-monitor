@@ -12461,6 +12461,15 @@ function dlgClose(){
  if(qs&&qs.classList.contains('on'))return function(){var sh=q('qhShade');if(sh)sh.click();};
  if(dlgShown(q('liveSheet'))&&q('lsClose'))return function(){q('lsClose').click();};
  if(dlgShown(q('noteAiBox'))&&q('noteAiNo'))return function(){q('noteAiNo').click();};
+ // 2.12.2026, Itzik: "תמיד צריך להיות כפתור X, לסגור אותו ולחזור חזרה", the rule for every new window.
+ // A full screen window marks itself data-xsheet and gets back for free: its own xBack() if it has steps
+ // inside (like the dub sheet), otherwise its ✕ ([data-act="close"]).
+ var xs=document.querySelectorAll('[data-xsheet]');
+ for(var xi=xs.length-1;xi>=0;xi--){
+  var xe=xs[xi];if(!dlgShown(xe))continue;
+  if(typeof xe.xBack==='function')return function(){xe.xBack();};
+  var xb=xe.querySelector('[data-act="close"]');if(xb)return function(){xb.click();};
+ }
  // 21.11.2026 (QA 4): a trade monitor (lib/trade-cards.js) says what its own sheets, the + menu and the open tools are.
  // Last in line: a real window or screen is closed first.
  if(window.trBackClose&&!navStack.length&&!overlayOpen(null)){var tb=window.trBackClose();if(tb)return tb;}
