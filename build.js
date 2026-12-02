@@ -13368,6 +13368,9 @@ function renderSearch(){
 // Which tile he actually taps, and which ones just take up room. Everything
 // here lives in the browser, per device, and nothing is ever deleted: a hidden
 // tile is one line away from coming back.
+// 2.12.2026, Itzik: "אני לא מוצא את האריח של הטרייל". Order and hidden tiles live per device, so once per device
+// bring 🧪 טריאל back if it was hidden and put it right after 🎬 הסרטונים.
+(function(){try{if(localStorage.getItem('trialFix1202'))return;var h=JSON.parse(localStorage.getItem('tilesHidden')||'[]');var i=h.indexOf('gTrial');if(i>=0){h.splice(i,1);localStorage.setItem('tilesHidden',JSON.stringify(h));}var o=JSON.parse(localStorage.getItem('tileOrder')||'null');if(Array.isArray(o)){o=o.filter(function(x){return x!=='gTrial';});var j=o.indexOf('gVideos');o.splice(j>=0?j+1:o.length,0,'gTrial');localStorage.setItem('tileOrder',JSON.stringify(o));}localStorage.setItem('trialFix1202','1');}catch(e){}})();
 function tileStore(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d;}catch(e){return d;}}
 function tileSave(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function tileLabel(id){
