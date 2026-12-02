@@ -5331,8 +5331,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <button type="button" class="gt gWin" data-grp="net" id="gWin" data-upd="20261106-win03" hidden><b>🏆 משפטים מנצחים</b><small>מרימים את הראש ולא את הידיים</small></button>
   <!-- 5.11, Itzik: "את כל הסרטונים נעביר לאריח אחד, ובתוכו טאבים". One tile with a tab per kind; the old tiles (reels, future reels, campaign, plate, status, candle.times) were removed; their sheets stay in the code. -->
   <!-- 29.11, Itzik: "תפתח במוניטור אריח של trial שאני יסמן לך איזה סרטון לעשות". Old reels again as Instagram trial reels. -->
-  <button type="button" class="gt gReel" data-grp="net" id="gTrial" data-new="1" data-upd="20261129-trial1"><b>🧪 טריאל</b><small>רילים ישנים מחדש כריל ניסיון, ולסמן את הבא</small></button>
   <button type="button" class="gt gReel" data-grp="net" id="gVideos" data-new="1" data-upd="20261117-ilay4"><b>🎬 הסרטונים</b><small>רילים, רילים עתידיים, סטטוס, נרות, מה בצלחת, שחר וקמפיין</small></button>
+  <button type="button" class="gt gReel" data-grp="net" id="gTrial" data-new="1" data-upd="20261202-trial67"><b>🧪 טריאל</b><small>3 גרסאות לכל סרטון, מוכנים להעלאה, והזוכה</small></button>
   <!--
     27.9. The content plan, shared with Ilay who runs the socials. Public on
     purpose (PUBLIC_FILES) so the link opens for him outside the monitor.
@@ -15988,11 +15988,13 @@ var REEL_ITEMS=[
 {n:'טריאל 6 גרסה 3',t:'איך אתה מרגיש, גרסה 3, הוק: זו השאלה הכי נפוצה בחיים שלי',r:'trial-feel-3.mp4'},
 {n:'טריאל 6 כריכה',t:'הכריכה עם ההוק',r:'trial-feel-cover.jpg'},
 {n:'טריאל 6 פרסום',p:'t6',t:'איך אתה מרגיש: תיאור, מוזיקה, ואיך מעלים 3 רילי ניסיון',r:'trial-feel-post.txt'},
+{n:'טריאל 6 הזוכה',p:'t6w',t:'🏆 הזוכה: נבחר מחר לפי הגרף. תיאור לעוקבים, לפייסבוק ולשורטס ביוטיוב',r:'trial-feel-winner-post.txt'},
 {n:'טריאל 7 גרסה 1',t:'רחמים או כבוד, גרסה 1, הוק: חבר של שנים אמר לי משפט אחד ברחוב',r:'trial-rachamim-1.mp4',nw:'20261202b'},
 {n:'טריאל 7 גרסה 2',t:'רחמים או כבוד, גרסה 2, הוק: אני לא צריך רחמים',r:'trial-rachamim-2.mp4'},
 {n:'טריאל 7 גרסה 3',t:'רחמים או כבוד, גרסה 3, הוק: אחרי הניתוח, כולם ריחמו עליי. כולם',r:'trial-rachamim-3.mp4'},
 {n:'טריאל 7 כריכה',t:'הכריכה עם ההוק',r:'trial-rachamim-cover.jpg'},
 {n:'טריאל 7 פרסום',p:'t7',t:'רחמים או כבוד: תיאור, מוזיקה, ואיך מעלים 3 רילי ניסיון',r:'trial-rachamim-post.txt'},
+{n:'טריאל 7 הזוכה',p:'t7w',t:'🏆 הזוכה: נבחר אחרי הגרף. תיאור לעוקבים, לפייסבוק ולשורטס ביוטיוב',r:'trial-rachamim-winner-post.txt'},
 {n:'40',t:'ריל: מתיחה, מיושר לפלס, הכיתוב מתחת לרגליים · 4K הכי איכותי, לשמירה בגלריה',r:'reel-40e-stretch.mp4'},
 {n:'40 כריכה',t:'הכריכה · 4K',r:'reel-40-cover.jpg'},
 {n:'40 פרסום',t:'מתיחה: כיתוב עם השלבים, מוזיקה והאשטגים לכל רשת',r:'reel-40-post.txt'},
