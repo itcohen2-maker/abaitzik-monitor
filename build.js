@@ -3920,7 +3920,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 #bizSheet .lbBoard.lbX .lbRow.ldRow[open]>summary>.lbName{flex:1 0 100%}
 #bizSheet .lbBoard.lbX .lbRow.ldRow[open]>summary>.lbName b{font-size:22px}
 #bizSheet .lbBoard.lbX .lbRow.ldRow[open]>.lbBody{max-width:720px;padding:0 20px}
-#bizSheet .lbBoard.lbX:not(.lbXm) .lbRow[open] .lbBack{display:none!important}
+.lbxNav .lbxHome{justify-content:center;background:rgba(127,127,127,.2);margin-bottom:6px;min-height:46px}
 .lbBoard.lbX>.lbxNav{display:flex;flex-direction:column;gap:3px;position:absolute;top:0;bottom:0;right:0;width:220px;padding:14px 10px;box-sizing:border-box;overflow-y:auto;border-left:1px solid rgba(127,127,127,.25);background:rgba(127,127,127,.07)}
 .lbBoard.lbX>.lbxList{display:flex;flex-direction:column;position:absolute;top:0;bottom:0;right:220px;width:340px;box-sizing:border-box;border-left:1px solid rgba(127,127,127,.25)}
 .lbBoard.lbX>.lbxEmpty{display:flex;position:absolute;top:0;bottom:0;left:0;right:560px;align-items:center;justify-content:center;flex-direction:column;gap:10px;opacity:.75;font:600 18px Heebo,sans-serif;text-align:center;padding:20px}
@@ -21824,10 +21824,10 @@ function bizSheet(t0){
     var B=el.querySelector('.lbBoard');if(!B)return;
     var sm=!mq.matches;if(B.classList.contains('lbXm')!==sm)B.classList.toggle('lbXm',sm); // 3.12.2026, Itzik: "גם בנייד תפריט צד": on a phone the menu slides in from ☰
     if(!B.querySelector('.lbxNav')){
-     B.insertAdjacentHTML('afterbegin','<nav class="lbxNav"><b class="lbxH">🔔 לידים</b><div class="lbxF"></div><div class="lbxSep"></div>'
+     B.insertAdjacentHTML('afterbegin','<nav class="lbxNav"><button type="button" class="lbxHome" data-lx="x"><span>🏠 חזרה למוניטור</span></button><b class="lbxH">🔔 לידים</b><div class="lbxF"></div><div class="lbxSep"></div>'
       +'<button type="button" data-lx="cal"><span>📅 היומן שלי</span></button><button type="button" data-lx="add"><span>➕ ליד חדש</span></button>'
       +'<div class="lbxAdd" hidden><input class="lbxAn" placeholder="שם, טלפון ומה הוא רוצה"><input class="lbxAm" type="email" placeholder="מייל (לא חובה)"><button type="button" data-lx="addgo">להוסיף</button></div>'
-      +'<button type="button" class="lbxX" data-lx="x"><span>✕ סגירה</span></button></nav>'
+      +'</nav>'
       +'<div class="lbxShade" data-lx="menu"></div><div class="lbxList"><div class="lbxTop"><div class="lbxTr"><button type="button" class="lbxMB" data-lx="menu" aria-label="תפריט">☰</button><b class="lbxTitle"></b></div><input class="lbxQ" type="search" placeholder="🔎 חיפוש לפי שם או טלפון" value="'+esc(LBX.q||'')+'"></div><div class="lbxL"></div></div>'
       +'<div class="lbxEmpty"></div>');
      B.addEventListener('click',function(e){
