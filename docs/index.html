@@ -2127,6 +2127,16 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .bzPane .yb{width:100%;box-sizing:border-box}
 #bzDw{margin-top:12px;--surface:#ffffff;--ink:#16202c;--dim:#5f6b7f}
 #ftText #bzDw{--surface:#1b2230;--ink:#e8eef5;--dim:#a3adbd}
+:root[data-theme="dark"] #bzDw{--surface:#1b2230;--ink:#e8eef5;--dim:#a3adbd;color:var(--ink)}
+:root[data-theme="dark"] .ycard{background:#151a24;color:#e8ecf4}
+:root[data-theme="dark"] .yb:not(.yb1):not(.yb2):not(.ybRed):not(.ybWait):not(.yb3):not(.ybwa):not(.busy){background:#262e3d;color:#e8ecf4}
+:root[data-theme="dark"] .ycard input:not([type=checkbox]):not([type=radio]),:root[data-theme="dark"] .ycard textarea,:root[data-theme="dark"] .ycard select{background:#0f131b;color:#e8ecf4;border-color:#3a4356}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) #bzDw{--surface:#1b2230;--ink:#e8eef5;--dim:#a3adbd;color:var(--ink)}
+:root:not([data-theme="light"]) .ycard{background:#151a24;color:#e8ecf4}
+:root:not([data-theme="light"]) .yb:not(.yb1):not(.yb2):not(.ybRed):not(.ybWait):not(.yb3):not(.ybwa):not(.busy){background:#262e3d;color:#e8ecf4}
+:root:not([data-theme="light"]) .ycard input:not([type=checkbox]):not([type=radio]),:root:not([data-theme="light"]) .ycard textarea,:root:not([data-theme="light"]) .ycard select{background:#0f131b;color:#e8ecf4;border-color:#3a4356}
+}
 #ftText .bzT{background:#26303c;color:#e8eef5}#ftText .bzT.on{background:#e8eef5;color:#16202c}#ftText #bzBody{border-color:#e8eef5}
 .bzSec{font:700 14px Heebo,sans-serif;margin:10px 0 2px;color:#14675a}
 .bzRow{border-bottom:1px solid rgba(128,128,128,.25);padding:8px 0;font:500 14px/1.45 Heebo,sans-serif;display:flex;flex-direction:column;gap:2px}
@@ -2243,6 +2253,23 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .lbTools .yb,.lbEd .yb{width:auto;margin:0;min-height:40px;padding:8px 12px;font-size:14px}
 .lbEd .lbIn{flex:1 1 100%;min-width:0;border-radius:10px;border:1px solid rgba(128,128,128,.5);padding:9px;font:16px Heebo,sans-serif;background:transparent;color:inherit}
 .lbBoard .lbHide{display:none}
+#bizSheet .lbBoard .lbRow.ldRow[open]{position:fixed;inset:0;z-index:10050;margin:0;border-radius:0;border-width:6px 0 0 0;border-style:solid;border-color:var(--c);overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--surface,#fff);color:var(--ink,#1a1a2e);padding-bottom:40px}
+#bizSheet .lbBoard .lbRow.ldRow[open]>summary{position:sticky;top:0;z-index:3;background:var(--surface,#fff);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#bizSheet .lbBoard .lbRow.ldRow[open]>.lbBody{max-width:760px;margin:0 auto}
+.lbBack{display:none}
+#bizSheet .lbBoard .lbRow.ldRow[open] .lbBack{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:8px 0 4px;min-height:44px;font-weight:700}
+.lbTools .yb.lbBig{flex:1 1 46%;min-height:48px;font-weight:700;font-size:15px}
+.lbChips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+.lbEd .lbChips .yb{min-height:36px;padding:6px 10px;font-size:13px}
+.lbEd .lbChips .yb.on{background:#0073ea;color:#fff;border-color:#0073ea}
+.lbEd .lbEdT{flex:1 1 100%;font-size:15px;margin:2px 0}
+.lbEd .lbEdS{flex:1 1 100%;opacity:.75;font-size:12px}
+.lbEd .lbGo{flex:1 1 46%;min-height:46px;font-weight:700}
+.lbMtDay{flex:1 1 100%;border:1px solid rgba(128,128,128,.3);border-radius:10px;padding:8px;font-size:13px}
+.lbMtDay .lbMtE{display:block;padding:3px 0}
+.lbMtDay .lbMtX{color:#e2445c;font-weight:700}
+.lbMtDay .lbMtOk{color:#00a85a;font-weight:700}
+.lbEd label.lbTom{flex:1 1 100%;display:flex;gap:8px;align-items:center;font-size:14px}
 .lbBoard [data-mk="wait"]::after{content:" ⏳"}
 .lbBoard [data-mk="ok"]::after{content:" ✓";color:#8a93a3;font-weight:700}
 .lbBoard .lbRow [data-mk="bad"]{background:#e2445c;color:#fff;opacity:1}
@@ -3382,7 +3409,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-03T16:10:10.520Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-03T16:18:17.530Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -3404,7 +3431,8 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
 </script>
 <script>
 (function(){try{
- window.TRADE_SKIN="";
+ window.TRADE_SKIN="dark";
+ if(window.TRADE_SKIN==='dark'&&!localStorage.getItem('skinDark1')){if(localStorage.getItem('skin')!=='light')localStorage.setItem('skin','dark');localStorage.setItem('skinDark1','1');}
  var t=localStorage.getItem('skin')||window.TRADE_SKIN||'';
  if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
 }catch(e){}
@@ -5918,7 +5946,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='e385caed78';
+var CODE_ID='60e38ef6a9';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -9647,6 +9675,7 @@ function histSync(){
 window.addEventListener('popstate',function(){
  if(histQuiet){histQuiet=false;return;}
  histOn=false;
+ var lbo=document.querySelector('#bizSheet .lbRow[open]');if(lbo){lbo.removeAttribute('open');histSync();return;}
  var dc=dlgClose();
  var ov=dc?null:overlayOpen(null);
  if(dc)dc();
@@ -17142,9 +17171,8 @@ function bizSheet(t0){
    rep+='<button type="button" class="yb" data-bz="ldcopy" data-w="כל הפרטים" data-u="'+esc(all)+'">📋 להעתיק את כל הפרטים</button>';
    var fwd='<a class="yb yb1 ldFwd" href="https://wa.me/?text='+encodeURIComponent('ליד להעברה'+NL+all)+'" target="_blank" rel="noopener">'+LD_FWD+'</a>';
    if(noNote){
-    return '<div class="ldBody lbBody">'+LD_NOTE_BOX+fwd
+    return '<div class="ldBody lbBody"><button type="button" class="yb lbBack" data-tdy="1" data-bz="lbback" aria-label="חזרה לכל הלידים">→ חזרה ללידים</button>'+LD_NOTE_BOX+LB_TOOLS+fwd
      +'<div class="ldAct">'+(rep||'<small>אין טלפון או מייל. מחכים שיחזור.</small>')+'</div>'
-     +LB_TOOLS
      +ldAdHtml(r)
      +'<div class="ldTop lbInfo">'
      +(dd?'<small>🕐 הגיע ב '+esc(dd)+(hm?' בשעה '+esc(hm):'')+' · 📍 '+esc(src.replace(/^[^ ]+ /,''))+(r.ref?' · '+esc(r.ref):'')+'</small>':'<small>📍 '+esc(src.replace(/^[^ ]+ /,''))+'</small>')
@@ -17195,7 +17223,7 @@ function bizSheet(t0){
   var lbRemTxt=function(k){return '⏰'+(k?' '+(+k.slice(8,10))+'.'+(+k.slice(5,7))+' '+k.slice(11):'');};
   var lbSiteIn=function(x){x=String(x||'');if(/^https?:[/][/][^ "'<>]+$/i.test(x))return '<a href="'+esc(x)+'" target="_blank" rel="noopener">🌐 '+esc(x.replace(/^https?:[/][/](www[.])?/i,'').split('/')[0])+'</a>';return x?'🌐 <bdi>'+esc(x)+'</bdi>':'🌐';};
   var LB_HD='<div class="lbHd"><span>שם</span><span>שלב</span><span>הצעד הבא</span><span>⏰ תזכורת</span><span>🌐 אתר</span><span>מקור</span><span>הערה אחרונה</span></div>';
-  var LB_TOOLS='<div class="lbTools"><button type="button" class="yb" data-tdy="1" data-bz="lbed" data-k="next">✏️ הצעד הבא</button><button type="button" class="yb" data-tdy="1" data-bz="lbed" data-k="rem">⏰ תזכורת</button><button type="button" class="yb" data-tdy="1" data-bz="lbed" data-k="site">🌐 אתר</button></div>';
+  var LB_TOOLS='<div class="lbTools"><button type="button" class="yb yb1 lbBig" data-tdy="1" data-bz="lbed" data-k="rem">⏰ תזכורת: לי או להעביר</button><button type="button" class="yb yb2 lbBig lbMeetB" data-tdy="1" data-bz="lbed" data-k="meet">📹 זימון לגוגל מיט</button><button type="button" class="yb" data-tdy="1" data-bz="lbcal">📅 היומן שלי</button><button type="button" class="yb" data-tdy="1" data-bz="lbed" data-k="next">✏️ הצעד הבא</button><button type="button" class="yb" data-tdy="1" data-bz="lbed" data-k="site">🌐 אתר</button></div>';
   var LB_HI_SRC='כל ליד שתכתוב או תגיד למוניטור נרשם כאן: שם, טלפון ומה הוא רוצה. כאן מסמנים באיזה שלב הוא, מה הצעד הבא, ומקבלים תזכורת בזמן שבחרת.';
   LB_HI_SRC='לידים נכנסים לכאן לבד מהצ׳אט באתר ומהוואטסאפ. אפשר גם להוסיף ליד בעצמך.';
   var LB_HI='<div class="lbHi"><b>👋 עוד אין כאן לידים</b><small>'+LB_HI_SRC+'</small><button type="button" class="yb yb1" data-bz="newtoggle">➕ להוסיף ליד</button></div>';
@@ -17265,7 +17293,7 @@ function bizSheet(t0){
    if(!/^https?:[/][/][a-z0-9-]+([.][a-z0-9-]+)*(:[0-9]+)?([/?#]|$)/i.test(x)||x.length>300)return '';
    return x;
   }
-  var lbSeq=LBS.seq,lbMsg=LBS.msg,LB_F={st:'lbSt',next:'lbNext',site:'lbSite',rem:'lbRem',note:'lbLast'};
+  var lbSeq=LBS.seq,lbMsg=LBS.msg,LB_F={st:'lbSt',next:'lbNext',site:'lbSite',rem:'lbRem',note:'lbLast',meet:'lbMeetB'};
   var lbAll=function(p,sel){return Array.prototype.slice.call(p.querySelectorAll(sel));};
   var lbKids=function(p){return lbAll(p,'.lbRow');};
   function lbRows(el,id){return lbKids(el).filter(function(r){return r.getAttribute('data-id')===id;});}
@@ -17395,10 +17423,73 @@ function bizSheet(t0){
    if(k==='st'){var c=row.getAttribute('data-s');return BZ_ORDER.map(function(st){return B+(st===c?' yb2':'')+'" data-bz="lbst" data-s="'+st+'">'+(LB_STL[st]||st)+'</button>';}).join('');}
    if(k==='next')return '<input class="lbIn" maxlength="200" enterkeyhint="done" placeholder="מה הצעד הבא? למשל להתקשר ביום שלישי" value="'+esc(row.querySelector('.lbNext').getAttribute('data-v')||'')+'">'+B+' yb2" data-bz="lbnext">שמירה</button>';
    if(k==='site'){var sv=row.querySelector('.lbSite').getAttribute('data-v')||'';return '<input class="lbIn" type="url" inputmode="url" enterkeyhint="done" placeholder="כתובת האתר, למשל eran.co.il" value="'+esc(sv)+'">'+B+' yb2" data-bz="lbsite">שמירה</button>'+(sv?B+'" data-bz="lbsite" data-x="1">בלי אתר</button>':'');}
-   if(k==='pick')return '<input class="lbIn" type="datetime-local" value="'+lbWhen('tom',Date.now()).replace(' ','T')+'">'+B+' yb2" data-bz="lbrem" data-r="set">שמירה</button>';
-   var now=Date.now(),eve=lbWhen('eve',now).slice(0,10)===lbKey(now).slice(0,10)?'הערב 19:00':'מחר 19:00';
-   return B+'" data-bz="lbrem" data-r="eve">'+eve+'</button>'+B+'" data-bz="lbrem" data-r="tom">מחר 9:00</button>'+B+'" data-bz="lbrem" data-r="week">בעוד שבוע</button>'+B+'" data-bz="lbrem" data-r="pick">📅 תאריך ושעה</button>'
-    +(row.querySelector('.lbRem').getAttribute('data-at')?B+'" data-bz="lbrem" data-r="off">בלי תזכורת</button>':'');
+   var id0=row.getAttribute('data-id'),rc0=lbRc(id0)||{},nm0=rc0.name||row.getAttribute('data-n')||'הליד';
+   if(k==='meet'){
+    var em0='';try{em0=ldInfo(rc0).em||'';}catch(x){em0=rc0.email||'';}
+    return '<b class="lbEdT">📹 פגישה בגוגל מיט עם '+esc(nm0)+'</b>'
+     +'<input class="lbIn lbMtM" type="email" inputmode="email" autocomplete="off" enterkeyhint="done" placeholder="המייל של '+esc(nm0)+'" value="'+esc(em0)+'">'
+     +lbWhenChips()
+     +'<input class="lbIn lbRemAt" type="datetime-local" value="'+(lbWhen('tom',Date.now()).slice(0,10)+'T11:00')+'">'
+     +'<div class="lbChips lbLen">'+[30,45,60,90].map(function(x){return B+(x===45?' on':'')+'" data-bz="lbmlen" data-m="'+x+'">'+x+' דקות</button>';}).join('')+'</div>'
+     +(LB_TOM?'<label class="lbTom"><input type="checkbox" class="lbMtTom" checked> גם טום מוזמן לפגישה</label>':'')
+     +'<div class="lbMtDay"></div>'
+     +B+' yb1 lbGo" data-bz="lbmeet">📹 לשלוח זימון</button>'
+     +'<small class="lbEdS">הזימון נכנס ליומן שלך עם קישור לגוגל מיט ונשלח במייל ל'+esc(nm0)+(LB_TOM?' ולטום':'')+'. זה לוקח עד דקה או שתיים.</small>';
+   }
+   var at0=row.querySelector('.lbRem').getAttribute('data-at')||'',k0=at0?lbRemKey(at0):'';
+   if(!k0||k0<=lbKey(Date.now()))k0=lbWhen('tom',Date.now());
+   return '<b class="lbEdT">⏰ תזכורת על '+esc(nm0)+'</b>'
+    +'<input class="lbIn lbRemT" maxlength="160" enterkeyhint="done" placeholder="על מה להזכיר? למשל להתקשר אליה" value="'+esc(rc0.remText||rc0.next||('לחזור אל '+nm0))+'">'
+    +lbWhenChips()
+    +'<input class="lbIn lbRemAt" type="datetime-local" value="'+k0.replace(' ','T')+'">'
+    +B+' yb1 lbGo" data-bz="lbrem" data-r="set">✅ להזכיר לי</button>'+B+' lbGo" data-bz="lbremfw">📤 להעביר את התזכורת</button>'
+    +(at0?B+'" data-bz="lbrem" data-r="off">בלי תזכורת</button>':'')
+    +'<small class="lbEdS">להזכיר לי: מגיע אליך בוואטסאפ ובמוניטור בזמן שבחרת. להעביר: נפתח וואטסאפ עם התזכורת מוכנה, ואתה בוחר למי.</small>';
+  }
+  var LB_TOM=0;LB_TOM=1;
+  var LB_DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+  function lbRc(id){var o=null;recs.forEach(function(x){if(x.id===id)o=x;});return o;}
+  function lbHeWhen(k){
+   var ds=k.slice(0,10),dt=new Date(Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10))),now=Date.now();
+   var w=ds===lbKey(now).slice(0,10)?'היום':ds===lbWhen('tom',now).slice(0,10)?'מחר':'ביום '+LB_DAYS[dt.getUTCDay()];
+   return w+' '+(+k.slice(8,10))+'.'+(+k.slice(5,7))+' בשעה '+k.slice(11,16);
+  }
+  function lbWhenChips(){
+   var k=lbKey(Date.now()),y=+k.slice(0,4),m=+k.slice(5,7),d=+k.slice(8,10),h='',t='';
+   for(var n=0;n<8;n++){var dt=new Date(Date.UTC(y,m-1,d+n)),wd=dt.getUTCDay();if(wd===6)continue;var ds=dt.toISOString().slice(0,10);
+    h+='<button type="button" class="yb" data-tdy="1" data-bz="lbpk" data-d="'+ds+'">'+(n===0?'היום':n===1?'מחר':LB_DAYS[wd])+' '+(+ds.slice(8,10))+'.'+(+ds.slice(5,7))+'</button>';}
+   ['09:00','10:00','11:00','12:00','14:00','16:00','18:00','20:00'].forEach(function(x){t+='<button type="button" class="yb" data-tdy="1" data-bz="lbpk" data-h="'+x+'">'+x+'</button>';});
+   return '<div class="lbChips lbDays">'+h+'</div><div class="lbChips lbHours">'+t+'</div>';
+  }
+  function lbPkMark(ed){
+   var a=ed&&ed.querySelector('.lbRemAt');if(!a)return;var v=String(a.value||'');
+   lbAll(ed,'[data-bz="lbpk"]').forEach(function(b){var dd=b.getAttribute('data-d'),hh=b.getAttribute('data-h');b.classList.toggle('on',dd?v.slice(0,10)===dd:v.slice(11,16)===hh);});
+  }
+  function lbMtPaint(ed){
+   var box=ed&&ed.querySelector('.lbMtDay');if(!box)return;
+   var a=ed.querySelector('.lbRemAt'),v=String(a&&a.value||'').replace('T',' ').slice(0,16);
+   if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$/.test(v)){box.innerHTML='<small>בוחרים יום ושעה.</small>';return;}
+   if(!window.D||!D.cal||!D.cal.events){box.innerHTML='<small>📅 היומן שלך עוד לא נטען כאן, אז אין בדיקה של התנגשות. הזימון עדיין יישלח.</small>';return;}
+   var lo=ed.querySelector('.lbLen .on'),len=+(lo&&lo.getAttribute('data-m'))||45;
+   var mm=+v.slice(11,13)*60+(+v.slice(14,16))+len,p2=function(x){return ('0'+x).slice(-2);};
+   var end=mm>=1440?v.slice(0,10)+' 23:59':v.slice(0,11)+p2(Math.floor(mm/60))+':'+p2(mm%60);
+   var day=v.slice(0,10),hit=[],rows=[];
+   D.cal.events.slice().sort(function(x,y){return Date.parse(x.start)-Date.parse(y.start);}).forEach(function(e){
+    if(e.allDay){if(String(e.start).slice(0,10)<=day&&String(e.end||e.start).slice(0,10)>day)rows.push('<span class="lbMtE">כל היום · '+esc(e.title)+'</span>');return;}
+    var sk=lbKey(Date.parse(e.start)),ek=lbKey(Date.parse(e.end||e.start));
+    if(sk.slice(0,10)!==day&&ek.slice(0,10)!==day)return;
+    var x=sk<end&&ek>v;if(x)hit.push(e.title);
+    rows.push('<span class="lbMtE'+(x?' lbMtX':'')+'">'+(x?'⚠️ ':'')+sk.slice(11)+' עד '+ek.slice(11)+' · '+esc(e.title)+'</span>');
+   });
+   var ck=D.cal.at?lbKey(Date.parse(D.cal.at)).slice(11):'';
+   box.innerHTML=(hit.length?'<b class="lbMtX">⚠️ מתנגש עם: '+esc(hit.join(', '))+'</b>':'<b class="lbMtOk">✅ '+v.slice(11)+' עד '+end.slice(11)+' פנוי ביומן</b>')
+    +'<small class="lbMtE">📅 '+esc(lbHeWhen(v).replace(/ בשעה.*$/,''))+' ביומן שלך:</small>'+(rows.join('')||'<span class="lbMtE">אין עוד פגישות ביום הזה.</span>')
+    +(ck?'<small class="lbMtE" style="opacity:.6">היומן מתעדכן כל 10 דקות, נבדק ב '+ck+'</small>':'');
+  }
+  function lbCalOpen(){
+   var go=function(){calSheet(false);var c=document.getElementById('calSheet');if(c)c.style.zIndex='10100';};
+   if(window.D&&D.cal)return go();
+   toast('היומן נטען, עוד רגע...');var n=0;(function w(){if(window.D&&D.cal)return go();if(++n<40)setTimeout(w,250);else go();})();
   }
   var LB_STL={'חדש':'🔴 חדש, לחזור אליו','בשיחה':'🟠 בשיחה, מחכה לתשובה','הצעה':'🟣 הצעה','נסגר':'🟢 נסגר','אבד':'⚪ אבד'};
   function lbHold(el,row){
@@ -17416,6 +17507,8 @@ function bizSheet(t0){
    var tl=row.querySelector('.lbTools');if(!tl)return;
    tl.insertAdjacentHTML('afterend','<div class="lbEd bzEd" data-k="'+k+'">'+lbEdHtml(row,k)+'</div>');
    row.setAttribute('open','');
+   var ne=row.querySelector('.lbEd');
+   if(k==='rem'||k==='meet'){lbPkMark(ne);lbMtPaint(ne);var mi=k==='meet'&&ne.querySelector('.lbMtM');if(mi&&!mi.value){try{mi.focus();}catch(x){}}try{ne.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(x){}return;}
    var i=row.querySelector('.lbEd input');if(i){try{i.focus();}catch(x){}}
   }
   function lbTap(e,el){
@@ -17437,6 +17530,22 @@ function bizSheet(t0){
     if(t.getAttribute('data-k')==='note'||tg.closest('a'))return true;
     e.preventDefault();lbEdOpen(row,t.getAttribute('data-k'));return true;
    }
+   if(a==='lbback'){e.preventDefault();row.removeAttribute('open');return true;}
+   if(a==='lbcal'){e.preventDefault();lbCalOpen();return true;}
+   if(a==='lbpk'){
+    var pe=t.closest('.lbEd'),pa=pe&&pe.querySelector('.lbRemAt');if(!pa)return true;
+    var cv=String(pa.value||''),pd=t.getAttribute('data-d'),ph=t.getAttribute('data-h');
+    pa.value=(pd||cv.slice(0,10)||lbWhen('tom',Date.now()).slice(0,10))+'T'+(ph||cv.slice(11,16)||'11:00');
+    lbPkMark(pe);lbMtPaint(pe);return true;
+   }
+   if(a==='lbmlen'){var le=t.closest('.lbEd');lbAll(le,'[data-bz="lbmlen"]').forEach(function(b){b.classList.toggle('on',b===t);});lbMtPaint(le);return true;}
+   if(a==='lbremfw'){
+    var fe=t.closest('.lbEd'),fa=fe&&fe.querySelector('.lbRemAt'),ft=fe&&fe.querySelector('.lbRemT'),fr=lbRc(id)||{};
+    var fk=String(fa&&fa.value||'').replace('T',' ').slice(0,16),fx=String(ft&&ft.value||'').trim();
+    var ftx=['⏰ תזכורת'+(fx?': '+fx:''),'👤 '+(fr.name||row.getAttribute('data-n')||''),fr.phone?'📞 '+fr.phone:'',/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$/.test(fk)?'🕐 '+lbHeWhen(fk):''].filter(Boolean).join(String.fromCharCode(10));
+    try{window.open('https://wa.me/?text='+encodeURIComponent(ftx),'_blank','noopener');}catch(x){}
+    return true;
+   }
    if(a==='lbst'||a==='ldst'){var s=t.getAttribute('data-s');if(BZ_ORDER.indexOf(s)<0||s===row.getAttribute('data-s'))return true;lbStageSet(el,id,s);lbSend(el,id,'st','ליד ['+id+']: סטטוס '+s);return true;}
    var ed=t?t.closest('.lbEd'):null,inp=ed?ed.querySelector('input'):null,v=inp?String(inp.value||'').trim():'';
    var done=function(){if(ed&&ed.parentNode)ed.parentNode.removeChild(ed);};
@@ -17450,14 +17559,30 @@ function bizSheet(t0){
     lbSiteSet(el,id,u);done();lbSend(el,id,'site','ליד ['+id+']: אתר '+(u||'ביטול'));return true;
    }
    if(a==='lbrem'){
-    var w=t.getAttribute('data-r');
-    if(w==='pick'){lbEdOpen(row,'pick');return true;}
-    var key=w==='off'?'':w==='set'?v.replace('T',' ').slice(0,16):lbWhen(w,Date.now());
+    var w=t.getAttribute('data-r'),ra=ed&&ed.querySelector('.lbRemAt'),rt=ed&&ed.querySelector('.lbRemT');
+    var key=w==='off'?'':w==='set'?String(ra?ra.value:v).replace('T',' ').slice(0,16):lbWhen(w,Date.now());
+    var rtx=w==='off'||!rt?'':String(rt.value||'').replace(/[|]/g,' ').replace(/[ ]+/g,' ').trim().slice(0,160);
     if(w!=='off'){
      if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$/.test(key)){toast('צריך לבחור תאריך ושעה.');return true;}
      if(key<=lbKey(Date.now())){toast('הזמן הזה כבר עבר. בוחרים זמן מאוחר יותר.');return true;}
     }
-    done();lbRemSet(el,id,key);lbSend(el,id,'rem','ליד ['+id+']: תזכורת '+(key||'ביטול'));return true;
+    done();lbRemSet(el,id,key);if(rtx)lbRec(id,{remText:rtx});
+    lbSend(el,id,'rem','ליד ['+id+']: תזכורת '+(key?key+(rtx?' | '+rtx:''):'ביטול'));
+    if(key)toast('⏰ אזכיר לך '+lbHeWhen(key)+', בוואטסאפ ובמוניטור');
+    return true;
+   }
+   if(a==='lbmeet'){
+    var mi2=ed&&ed.querySelector('.lbMtM'),ma=ed&&ed.querySelector('.lbRemAt');if(!mi2||!ma)return true;
+    var mails=String(mi2.value||'').trim().toLowerCase().split(/[ ,;]+/).filter(Boolean);
+    if(!mails.length||mails.length>5||mails.some(function(x){return !/^[^@ ]+@[^@ ]+[.][a-z]{2,}$/.test(x);})){toast('צריך מייל תקין של הליד.');try{mi2.focus();}catch(x){}return true;}
+    var mk=String(ma.value||'').replace('T',' ').slice(0,16);
+    if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$/.test(mk)){toast('צריך לבחור יום ושעה.');return true;}
+    if(mk<=lbKey(Date.now())){toast('הזמן הזה כבר עבר. בוחרים זמן מאוחר יותר.');return true;}
+    var ml=ed.querySelector('[data-bz="lbmlen"].on'),mn=+(ml&&ml.getAttribute('data-m'))||45,mt=ed.querySelector('.lbMtTom'),tom=!!(mt&&mt.checked);
+    done();
+    lbSend(el,id,'meet','ליד ['+id+']: זימון '+mk+' | '+mails.join(',')+' | '+mn+(tom?' | טום':''));
+    toast('📹 הזימון בדרך: נכנס ליומן שלך ונשלח במייל תוך דקה או שתיים');
+    return true;
    }
    if(a==='ldsend'){
     var nb=t.closest('.bzEd'),ni=nb?lbAll(nb,'input').filter(function(q){return (q.type||q.getAttribute('type'))!=='checkbox';})[0]:null,nv=ni?String(ni.value||'').trim():'';
@@ -17471,7 +17596,8 @@ function bizSheet(t0){
    var tg=e.target;if(!tg||!tg.classList)return;
    if(e.type==='input'&&tg.classList.contains('lbQ')){lbFilter(el);return;}
    if(e.type==='keydown'&&e.key==='Enter'&&tg.classList.contains('lbAskIn')){var ak=tg.closest('.lbAsk'),ag=ak&&ak.querySelector('[data-bz="lbask"]');if(ag){e.preventDefault();ag.click();}return;}
-   if(e.type==='keydown'&&e.key==='Enter'&&tg.classList.contains('lbIn')){var b=tg.closest('.lbEd'),sv=b&&b.querySelector('[data-bz]');if(sv){e.preventDefault();sv.click();}}
+   if((e.type==='input'||e.type==='change')&&tg.classList.contains('lbRemAt')){var pe2=tg.closest('.lbEd');lbPkMark(pe2);lbMtPaint(pe2);return;}
+   if(e.type==='keydown'&&e.key==='Enter'&&tg.classList.contains('lbIn')){var b=tg.closest('.lbEd'),sv=b&&(b.querySelector('.lbGo')||b.querySelector('[data-bz]'));if(sv){e.preventDefault();sv.click();}}
   }
   function itsHtml(){
    return '<div class="bzHead">💻 IT Solution</div>'+planBoardHtml()
@@ -17585,8 +17711,10 @@ function bizSheet(t0){
     }).join('')+'</div></div>';
   shipOpen('bizSheet','💼 העסק שלי',html,function(el){
    var bm=el.querySelector('#bizMic');if(bm)bm.onclick=toggleRec;LBS.el=el;
-   el.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.open||!d.classList||!d.classList.contains('lbRow'))return;setTimeout(function(){var y=d.getBoundingClientRect();if(y.top<0||y.top>innerHeight*0.35){try{d.scrollIntoView({block:'start',behavior:'smooth'});}catch(x){d.scrollIntoView(true);}}},60);},true);
-   el.addEventListener('input',function(e){lbOnKey(e,el);});el.addEventListener('keydown',function(e){lbOnKey(e,el);});
+   el.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.open||!d.classList||!d.classList.contains('lbRow'))return;
+    lbAll(el,'.lbRow[open]').forEach(function(o){if(o!==d)o.removeAttribute('open');});
+    if(getComputedStyle(d).position==='fixed'){d.scrollTop=0;return;}setTimeout(function(){var y=d.getBoundingClientRect();if(y.top<0||y.top>innerHeight*0.35){try{d.scrollIntoView({block:'start',behavior:'smooth'});}catch(x){d.scrollIntoView(true);}}},60);},true);
+   el.addEventListener('input',function(e){lbOnKey(e,el);});el.addEventListener('change',function(e){lbOnKey(e,el);});el.addEventListener('keydown',function(e){lbOnKey(e,el);});
    var bizHist=[],bzQuiet=false;
    function bzPane(t2){return el.querySelector('.bzPane[data-t="'+t2+'"]');}
    function bzRe(){var p=bzPane(tab);if(p)p.innerHTML=body();}
