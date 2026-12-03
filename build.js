@@ -3965,6 +3965,15 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .lbBoard.lbX.lbXm .lbxIt{padding:13px 12px}
 #bizSheet .lbBoard.lbX.lbXm .lbRow.ldRow[open]{inset:0}
 #bizSheet .lbBoard.lbX.lbXm .lbRow.ldRow[open]>.lbBody{padding:0 12px}
+/* 3.12.2026, Itzik: "במצב מאונך אני לא רואה אותו, אתה מכניס דברים מתחת לשעון". The board and an open lead start under the
+   phone's clock and notch (safe area), and ✕ next to the title always leaves the leads. */
+.lbxTop .lbxTr .lbxTitle{flex:1;min-width:0}
+.lbxClose{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:0;border-radius:12px;background:rgba(127,127,127,.18);color:inherit;font:700 20px Heebo,sans-serif;cursor:pointer}
+.lbBoard.lbX>.lbxList{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.lbBoard.lbX>.lbxNav{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#bizSheet .lbBoard .lbRow.ldRow[open]>summary{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+#bizSheet .lbBoard.lbX .lbRow.ldRow[open]>summary{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+#bizSheet .lbBoard .lbRow.ldRow[open]{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 #toast{z-index:10200}
 .lbTools .yb.lbBig{flex:1 1 46%;min-height:48px;font-weight:700;font-size:15px}
 .lbChips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
@@ -21828,7 +21837,7 @@ function bizSheet(t0){
       +'<button type="button" data-lx="cal"><span>📅 היומן שלי</span></button><button type="button" data-lx="add"><span>➕ ליד חדש</span></button>'
       +'<div class="lbxAdd" hidden><input class="lbxAn" placeholder="שם, טלפון ומה הוא רוצה"><input class="lbxAm" type="email" placeholder="מייל (לא חובה)"><button type="button" data-lx="addgo">להוסיף</button></div>'
       +'</nav>'
-      +'<div class="lbxShade" data-lx="menu"></div><div class="lbxList"><div class="lbxTop"><div class="lbxTr"><button type="button" class="lbxMB" data-lx="menu" aria-label="תפריט">☰</button><b class="lbxTitle"></b></div><input class="lbxQ" type="search" placeholder="🔎 חיפוש לפי שם או טלפון" value="'+esc(LBX.q||'')+'"></div><div class="lbxL"></div></div>'
+      +'<div class="lbxShade" data-lx="menu"></div><div class="lbxList"><div class="lbxTop"><div class="lbxTr"><button type="button" class="lbxMB" data-lx="menu" aria-label="תפריט">☰</button><b class="lbxTitle"></b><button type="button" class="lbxClose" data-lx="x" aria-label="יציאה מהלידים">✕</button></div><input class="lbxQ" type="search" placeholder="🔎 חיפוש לפי שם או טלפון" value="'+esc(LBX.q||'')+'"></div><div class="lbxL"></div></div>'
       +'<div class="lbxEmpty"></div>');
      B.addEventListener('click',function(e){
       var b=e.target.closest?e.target.closest('[data-lx]'):null;if(!b||!B.contains(b))return;
