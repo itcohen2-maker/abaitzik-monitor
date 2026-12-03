@@ -527,8 +527,8 @@ function heldWhy(text) {
 // 1.11, Itzik: "a lead is the very first priority: it pops, it blinks, and it comes by mail too,
 // an IT Solution lead or Shachar". Phone at top priority through quiet hours, a mail, and a rebuild
 // so 💼 העסק שלי blinks (its data-upd carries the time of the newest lead, see build.js).
-function leadAlert(title, body, tags) {
-  ch.notify(title, body, { urgent: true, priority: 5, tags: tags }).then((r) => say(title + ': התראה ' + (r.channel || 'בתור')))
+function leadAlert(title, body, tags, ref) {
+  ch.notify(title, body, { urgent: true, priority: 5, tags: tags, ref: ref || '' }).then((r) => say(title + ': התראה ' + (r.channel || 'בתור')))
     .catch((e) => say('!! ' + title + ': ההתראה נכשלה ' + e.message));
   ch.mail(title, body).then(() => say(title + ': מייל יצא')).catch((e) => say('!! ' + title + ': המייל נכשל ' + e.message));
   setTimeout(() => execFile(process.execPath, ['push.js', 'ליד חדש: העסק שלי מהבהב'], { cwd: __dirname, timeout: 240000 }, function () {}), 4000);
@@ -543,7 +543,9 @@ function alertLead(text) {
   const lab = siteLeadLabel(text);
   let body = String(text || '').replace(/^\s*ליד מהאתר[^\n]*\n/, '');
   if (lab) body = body.replace(/^מקור:.*$/m, 'מקור: ' + lab);
-  leadAlert(lab ? '💼 ' + lab : '💼 ליד חדש מהאתר', body + '\nבמוניטור: במסך הראשי האריח 🔔 יש ליד שהגיע, או 💼 העסק שלי ← לידים', 'rotating_light,moneybag');
+  // 3.12.2026: the "מקור:" ref of a site lead is its ad ref when it came from an ad, so the WhatsApp copy gets the ad's picture.
+  const src = /^מקור:\s*([A-Za-z0-9_-]{2,40})/m.exec(String(text || ''));
+  leadAlert(lab ? '💼 ' + lab : '💼 ליד חדש מהאתר', body + '\nבמוניטור: במסך הראשי האריח 🔔 יש ליד שהגיע, או 💼 העסק שלי ← לידים', 'rotating_light,moneybag', src ? src[1].toLowerCase() : '');
 }
 
 function alertShacharFeedback(text) {

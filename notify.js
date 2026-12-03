@@ -58,7 +58,11 @@ function line(b) {
   const urgent = lead || args.includes('--urgent');
   const k = (args.find(a => a.startsWith('--kind=')) || '').slice(7);
   const kind = k || require('./lib/alert-kinds.js').guess(title) || (urgent ? null : 'answers');
-  const r = await ch.notify(title, body, lead ? { urgent: true, kind: kind, priority: 5 } : { urgent: urgent, kind: kind, noHold: args.includes('--no-hold') });
+  // 3.12.2026: --ref=<ad ref> puts that ad's small picture on the WhatsApp copy (lib/notify-channels.js waCopy).
+  const ref = (args.find(a => a.startsWith('--ref=')) || '').slice(6).toLowerCase();
+  const opts = lead ? { urgent: true, kind: kind, priority: 5 } : { urgent: urgent, kind: kind, noHold: args.includes('--no-hold') };
+  if (ref) opts.ref = ref;
+  const r = await ch.notify(title, body, opts);
   if (r.faultHold) {
     console.log('תקלה: עברה למנהל לתיקון. לאיציק היא תצא רק אם לא תוקנה תוך 10 דקות (lib/fault-hold.js).');
   } else if (r.muted) {
