@@ -632,7 +632,7 @@ function build() {
                  why: x.why || '', url: x.url || '' }))
     .sort((a, b) => ((a.at || '') < (b.at || '') ? 1 : -1));
   const reports = loadDocs('reports')
-    .map(r => ({ title: r.title, at: r.at, body: r.body, nets: reportNets(r) }))
+    .map(r => ({ title: r.title, at: r.at, body: r.body, nets: reportNets(r), img: r.img || '' }))
     .sort((a, b) => ((a.at || '') < (b.at || '') ? 1 : -1));
 
   function busyIds() {
