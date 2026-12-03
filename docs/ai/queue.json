@@ -1078,7 +1078,17 @@
   "song": "",
   "song_tt": "",
   "order": 46,
-  "approvedAt": "2026-11-28T20:55:27.018Z"
+  "approvedAt": "2026-11-28T20:55:27.018Z",
+  "posted": true,
+  "postedAt": "2026-12-03T18:05:09.821Z",
+  "auto": {
+   "reel": "17920892163500745",
+   "story": null,
+   "storyError": "Fatal",
+   "page": "1916784089330937",
+   "pageError": null,
+   "channel": "itsolution.global"
+  }
  },
  {
   "id": "florida-en",
