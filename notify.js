@@ -62,6 +62,9 @@ function line(b) {
   const ref = (args.find(a => a.startsWith('--ref=')) || '').slice(6).toLowerCase();
   const opts = lead ? { urgent: true, kind: kind, priority: 5 } : { urgent: urgent, kind: kind, noHold: args.includes('--no-hold') };
   if (ref) opts.ref = ref;
+  // 3.12.2026: --lead-id=<biz id> sends the WhatsApp copy in the lead shape (lib/lead-wa.js): picture, date, every detail.
+  const leadId = (args.find(a => a.startsWith('--lead-id=')) || '').slice(10);
+  if (leadId) opts.leadId = leadId;
   const r = await ch.notify(title, body, opts);
   if (r.faultHold) {
     console.log('תקלה: עברה למנהל לתיקון. לאיציק היא תצא רק אם לא תוקנה תוך 10 דקות (lib/fault-hold.js).');

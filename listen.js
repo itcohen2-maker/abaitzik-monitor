@@ -527,8 +527,8 @@ function heldWhy(text) {
 // 1.11, Itzik: "a lead is the very first priority: it pops, it blinks, and it comes by mail too,
 // an IT Solution lead or Shachar". Phone at top priority through quiet hours, a mail, and a rebuild
 // so 💼 העסק שלי blinks (its data-upd carries the time of the newest lead, see build.js).
-function leadAlert(title, body, tags, ref) {
-  ch.notify(title, body, { urgent: true, priority: 5, tags: tags, ref: ref || '' }).then((r) => say(title + ': התראה ' + (r.channel || 'בתור')))
+function leadAlert(title, body, tags, ref, leadId) {
+  ch.notify(title, body, { urgent: true, priority: 5, tags: tags, ref: ref || '', leadId: leadId || '' }).then((r) => say(title + ': התראה ' + (r.channel || 'בתור')))
     .catch((e) => say('!! ' + title + ': ההתראה נכשלה ' + e.message));
   ch.mail(title, body).then(() => say(title + ': מייל יצא')).catch((e) => say('!! ' + title + ': המייל נכשל ' + e.message));
   setTimeout(() => execFile(process.execPath, ['push.js', 'ליד חדש: העסק שלי מהבהב'], { cwd: __dirname, timeout: 240000 }, function () {}), 4000);
@@ -538,14 +538,14 @@ function siteLeadLabel(text) {
   if (inst.name !== 'abaitzik') return '';
   try { return require('./affiliates.js').siteLabel(text); } catch (e) { return ''; }
 }
-function alertLead(text) {
+function alertLead(text, leadId) {
   // 12.11.2026: a lead through a referrer's link says so in the title and in the source line ("ליד דרך שי בודק, למוניטור").
   const lab = siteLeadLabel(text);
   let body = String(text || '').replace(/^\s*ליד מהאתר[^\n]*\n/, '');
   if (lab) body = body.replace(/^מקור:.*$/m, 'מקור: ' + lab);
   // 3.12.2026: the "מקור:" ref of a site lead is its ad ref when it came from an ad, so the WhatsApp copy gets the ad's picture.
   const src = /^מקור:\s*([A-Za-z0-9_-]{2,40})/m.exec(String(text || ''));
-  leadAlert(lab ? '💼 ' + lab : '💼 ליד חדש מהאתר', body + '\nבמוניטור: במסך הראשי האריח 🔔 יש ליד שהגיע, או 💼 העסק שלי ← לידים', 'rotating_light,moneybag', src ? src[1].toLowerCase() : '');
+  leadAlert(lab ? '💼 ' + lab : '💼 ליד חדש מהאתר', body + '\nבמוניטור: במסך הראשי האריח 🔔 יש ליד שהגיע, או 💼 העסק שלי ← לידים', 'rotating_light,moneybag', src ? src[1].toLowerCase() : '', leadId);
 }
 
 function alertShacharFeedback(text) {
@@ -782,8 +782,9 @@ function recordIncoming(m) {
       // 📋 לטיפול item, no alert and no urgent push (lib/own-leads.js).
       const own = require('./lib/own-leads.js').isOwnText(inst.dataPath, text);
       try { if (!own && !require('./lib/biz.js').isTestLead(text)) { const nm = /(?:שם|name)\s*[:：]\s*([^\n]{1,60})/i.exec(text); require('./lib/handle.js').add(inst.dataPath, { key: 'lead:' + rec.at, kind: 'lead', who: nm ? nm[1] : 'ליד מהאתר', title: (siteLeadLabel(text) || 'ליד חדש מהאתר') + ', לחזור אליו', link: 'biz', at: rec.at, bizId: 'biz-' + rec.at.replace(/\D/g, '').slice(0, 14) + '-site' }); } } catch (e) { say('!! לטיפול: ' + e.message); }
-      if (!own) alertLead(text);
+      // 3.12.2026: the record first, so the WhatsApp copy can show the lead in full (lib/lead-wa.js).
       saveSiteLead(text, rec.at, own);
+      if (!own) alertLead(text, 'biz-' + rec.at.replace(/\D/g, '').slice(0, 14) + '-site');
       if (own) { say('ליד מהאתר מהכתובת או הטלפון שלך: סומן בדיקה, בלי התראה'); try { require('./lib/handle.js').publishSoon(); } catch (e) { /* the next build carries it */ } }
     }
     if (rec.heldWhy === 'waitlist') alertWaitlist(text);

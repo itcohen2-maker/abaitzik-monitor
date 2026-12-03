@@ -581,6 +581,15 @@ async function onMessage(m, contactName) {
       body = t + String.fromCharCode(10, 10) + '(ההקשר: ההודעה האחרונה שהמוניטור שלח לו בוואטסאפ, ביוזמתו: "' + String(lastOwn.text || '').replace(/\s+/g, ' ').slice(0, 600) + '")';
     }
   }
+  // 3.12.2026, Itzik: "כשאני מבקש בוואטסאפ את רשימת הלידים": answered in code, the ad's picture and every lead under it (lib/lead-wa.js).
+  if (isOwnerInstance() && require('./lib/lead-wa.js').isAsk(t)) {
+    const LW = require('./lib/lead-wa.js');
+    const msgs = LW.list(DATA, LW.pending(DATA));
+    if (!msgs.length) await waSend(m.from, 'אין לידים כרגע.');
+    for (const x of msgs) { try { await waOut.sendOwner(DATA, x.text, { kind: 'alert', image: x.image }); } catch (e) { log('!! leads list: ' + e.message); await waSend(m.from, x.text); } }
+    log('leads list answered in code: ' + msgs.length + ' messages');
+    return;
+  }
   // 13.11.2026: "מה המצב" is answered here, in code. A session took it and sometimes ended with no answer (הוחזר לתור).
   if (require('./lib/wa-status-ask.js').isStatusAsk(t)) {
     const SA = require('./lib/wa-status-ask.js');
@@ -632,7 +641,7 @@ async function strangerMessage(m, contactName) {
   const d = strangerDeps || {
     handle: function (o) { return H.add(DATA, o); },
     publish: function () { H.publishSoon(); },
-    notify: function (title, text, ref) { require('child_process').execFile(process.execPath, [path.join(__dirname, 'notify.js'), '--lead'].concat(ref ? ['--ref=' + ref] : []).concat([title, text]), { cwd: __dirname, timeout: 60000 }, function (e) { if (e) log('stranger push failed: ' + e.message); }); },
+    notify: function (title, text, ref, leadId) { require('child_process').execFile(process.execPath, [path.join(__dirname, 'notify.js'), '--lead'].concat(ref ? ['--ref=' + ref] : []).concat(leadId ? ['--lead-id=' + leadId] : []).concat([title, text]), { cwd: __dirname, timeout: 60000 }, function (e) { if (e) log('stranger push failed: ' + e.message); }); },
     voice: voiceText,
   };
   try {

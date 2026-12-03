@@ -146,7 +146,7 @@ async function pageToken(tk) {
       const where = leads.SOURCES[n.source] || n.source;
       try { require('./lib/handle.js').add(inst.dataPath, { key: 'lead:' + n.id, kind: 'lead', who: n.name, title: 'ליד חדש (' + where + '), לחזור אליו', link: 'biz', at: n.at, bizId: n.id }); }
       catch (e) { console.log('!! handle: ' + e.message); }
-      try { console.log(execFileSync(process.execPath, ['notify.js', '--lead', '🔔 ליד חדש: ' + n.name, where + (n.last ? ': "' + n.last.slice(0, 120) + '"' : '') + '. בעסק שלי, IT Solution, כל הלידים.'], { cwd: __dirname, encoding: 'utf8', timeout: 60000 }).trim()); }
+      try { console.log(execFileSync(process.execPath, ['notify.js', '--lead', '--lead-id=' + n.id, '🔔 ליד חדש: ' + n.name, where + (n.last ? ': "' + n.last.slice(0, 120) + '"' : '') + '. בעסק שלי, IT Solution, כל הלידים.'], { cwd: __dirname, encoding: 'utf8', timeout: 60000 }).trim()); }
       catch (e) { console.log('!! notify: ' + e.message); }
     });
   }
