@@ -23629,7 +23629,7 @@ function visitDays(d,order,LABEL,cd){
  var tr=rows.map(function(r){
   var p=r.key.split('-');
   return '<tr><td style="padding:4px 6px">'+esc(Number(p[2])+'.'+Number(p[1]))+'</td>'
-   +r.n.map(function(v,j){var c=order[j]==='ner'&&cd&&cd.ner&&cd.ner[r.key];return '<td style="text-align:center;padding:4px 6px">'+(c!=null&&c!==undefined?'<b>'+c+'</b> <span style="opacity:.6">('+v+')</span>':v)+'</td>';}).join('')+'</tr>';
+   +r.n.map(function(v,j){var c=(order[j]==='ner'&&cd&&cd.ner)?cd.ner[r.key]:undefined;return '<td style="text-align:center;padding:4px 6px">'+(typeof c==='number'?'<b>'+c+'</b> <span style="opacity:.6">('+v+')</span>':v)+'</td>';}).join('')+'</tr>';
  }).join('');
  return '<div class="item"><div class="top"><span class="who">לפי ימים</span></div>'
   +(cd?'<div style="opacity:.7;font-size:13px">בנר: נקיות מודגש, בסוגריים כל מה שנספר.</div>':'')+'<table style="width:100%;border-collapse:collapse"><thead><tr>'+th+'</tr></thead><tbody>'+tr+'</tbody></table></div>';

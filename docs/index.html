@@ -3464,7 +3464,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-03T19:40:03.216Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-03T19:41:42.797Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6001,7 +6001,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='ce24ee8173';
+var CODE_ID='96a2c508f5';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -19136,7 +19136,7 @@ function visitDays(d,order,LABEL,cd){
  var tr=rows.map(function(r){
   var p=r.key.split('-');
   return '<tr><td style="padding:4px 6px">'+esc(Number(p[2])+'.'+Number(p[1]))+'</td>'
-   +r.n.map(function(v,j){var c=order[j]==='ner'&&cd&&cd.ner&&cd.ner[r.key];return '<td style="text-align:center;padding:4px 6px">'+(c!=null&&c!==undefined?'<b>'+c+'</b> <span style="opacity:.6">('+v+')</span>':v)+'</td>';}).join('')+'</tr>';
+   +r.n.map(function(v,j){var c=(order[j]==='ner'&&cd&&cd.ner)?cd.ner[r.key]:undefined;return '<td style="text-align:center;padding:4px 6px">'+(typeof c==='number'?'<b>'+c+'</b> <span style="opacity:.6">('+v+')</span>':v)+'</td>';}).join('')+'</tr>';
  }).join('');
  return '<div class="item"><div class="top"><span class="who">לפי ימים</span></div>'
   +(cd?'<div style="opacity:.7;font-size:13px">בנר: נקיות מודגש, בסוגריים כל מה שנספר.</div>':'')+'<table style="width:100%;border-collapse:collapse"><thead><tr>'+th+'</tr></thead><tbody>'+tr+'</tbody></table></div>';
