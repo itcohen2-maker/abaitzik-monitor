@@ -23548,12 +23548,15 @@ function loadVisits(){
    if(!c){box.innerHTML='<div class="empty">לא הצלחתי לקרוא את הכניסות.</div>';return;}
    var LABEL={pegasus:'פגסוס',ner:'נר','itzik-site':'האתר',salinda:'סלינדה'};
    var order=['pegasus','ner','itzik-site','salinda'];
+   // Itzik, 3.12.2026: "כניסות נקיות, בלי בוטים ובלי המערכת שלנו". For נר the big number is the clean count.
+   var cl=j.clean&&j.clean.counts&&j.clean.counts.ner;
    box.innerHTML=order.map(function(k){
     var s=c[k]||{total:0,today:0};
+    if(k==='ner'&&cl)return visitNerClean(s,cl,j.drops&&j.drops.ner,j.cleanSince);
     return '<div class="item"><div class="top"><span class="who">'+esc(LABEL[k])+'</span>'
      +'<span class="chip">סך הכל '+esc(String(Number(s.total)||0))+'</span></div>'
      +'<div style="font-size:22px;font-weight:700">היום '+esc(String(Number(s.today)||0))+'</div></div>';
-   }).join('')+visitDays(j.days,order,LABEL)+visitSrc(j.dayFrom,j.dayWhere)+'<div id="fixCount"></div><div class="empty">נבדק בשעה '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</div>';
+   }).join('')+visitDays(j.days,order,LABEL,j.clean&&j.clean.days)+visitSrc(j.dayFrom,j.dayWhere,j.clean)+'<div id="fixCount"></div><div class="empty">נבדק בשעה '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</div>';
    loadFixCount();
   },function(){again.disabled=false;box.innerHTML='<div class="empty">הכניסות לא נטענו. תנסה שוב.</div>';});
 }
@@ -23577,26 +23580,40 @@ function loadFixCount(){
   },function(){});
 }
 // Itzik, 1.12.2026: "פילוח מקורות לפי יום באתר הנר". Seven days of נר, where each visit came from and the top countries.
-function visitSrc(df,dw){
+// 3.12.2026: נר clean. Today big, then how many were counted at all and why the rest was dropped.
+var VIS_WHY={self:'המערכת שלנו',bot:'בוטים',noua:'בלי דפדפן',nopage:'לא מתוך הדף',hidden:'דף שלא הוצג',utc:'שרתים (שעון UTC)'};
+function visitNerClean(raw,cl,drops,since){
+ var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}),t=fmt.format(new Date());
+ var d=(drops&&drops[t])||{},parts=[],k;
+ for(k in d)parts.push((VIS_WHY[k]||k)+' '+(Number(d[k])||0));
+ var sp=String(since||'').split('-');
+ return '<div class="item"><div class="top"><span class="who">נר, כניסות נקיות</span>'
+  +'<span class="chip">נקיות מאז '+esc(sp.length===3?Number(sp[2])+'.'+Number(sp[1]):'')+': '+esc(String(Number(cl.total)||0))+'</span></div>'
+  +'<div style="font-size:22px;font-weight:700">היום '+esc(String(Number(cl.today)||0))+'</div>'
+  +'<div style="opacity:.8">נספרו היום בסך הכל '+esc(String(Number(raw.today)||0))+(parts.length?'. סוננו: '+esc(parts.join(', ')):'')+'</div>'
+  +'<div style="opacity:.65;font-size:13px">הסינון התחיל ב 3.12 בערב, אז היום עוד חלקי. ימים קודמים לא נוקו.</div></div>';
+}
+function visitSrc(df,dw,clean){
  var f=df&&df.ner;if(!f)return '';
+ var cf=clean&&clean.dayFrom&&clean.dayFrom.ner,cwh=clean&&clean.dayWhere&&clean.dayWhere.ner;
  var SRC={direct:'ישיר או וואטסאפ',homescreen:'מסך הבית',internal:'מתוך האתר',facebook:'פייסבוק',google:'גוגל',ig:'אינסטגרם',bing:'בינג',tiktok:'טיקטוק'};
  var CC={US:'ארה״ב',IL:'ישראל',NL:'הולנד',FR:'צרפת',DE:'גרמניה',CH:'שווייץ',GB:'בריטניה',CA:'קנדה',SG:'סינגפור',AT:'אוסטריה',IT:'איטליה',AU:'אוסטרליה'};
  var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'});
  var out=[];
  for(var i=0;i<7;i++){
-  var key=fmt.format(new Date(Date.now()-i*864e5)),o=f[key];
+  var key=fmt.format(new Date(Date.now()-i*864e5)),isC=!!(cf&&cf[key]),o=isC?cf[key]:f[key];
   if(!o)continue;
   var tot=0,k;for(k in o)tot+=Number(o[k])||0;
   var src=Object.keys(o).map(function(x){return (SRC[x]||x)+' '+o[x];}).join(', ');
-  var w=dw&&dw.ner&&dw.ner[key];
+  var w=isC?(cwh&&cwh[key]):(dw&&dw.ner&&dw.ner[key]);
   var cc=w?Object.keys(w).slice(0,4).map(function(x){return (CC[x]||x)+' '+w[x];}).join(', '):'';
   var p=key.split('-');
-  out.push('<div style="padding:6px 0;border-top:1px solid var(--line,#ddd)"><b>'+esc(Number(p[2])+'.'+Number(p[1]))+' · '+tot+' כניסות</b><div>'+esc(src)+'</div>'+(cc?'<div style="opacity:.75">'+esc(cc)+'</div>':'')+'</div>');
+  out.push('<div style="padding:6px 0;border-top:1px solid var(--line,#ddd)"><b>'+esc(Number(p[2])+'.'+Number(p[1]))+' · '+tot+(isC?' כניסות נקיות':' כניסות, לפני הסינון')+'</b><div>'+esc(src)+'</div>'+(cc?'<div style="opacity:.75">'+esc(cc)+'</div>':'')+'</div>');
  }
  if(!out.length)return '';
  return '<div class="item"><div class="top"><span class="who">נר, מאיפה הגיעו</span></div>'+out.join('')+'</div>';
 }
-function visitDays(d,order,LABEL){
+function visitDays(d,order,LABEL,cd){
  if(!d)return '';
  var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'});
  var first=null,rows=[];
@@ -23612,10 +23629,10 @@ function visitDays(d,order,LABEL){
  var tr=rows.map(function(r){
   var p=r.key.split('-');
   return '<tr><td style="padding:4px 6px">'+esc(Number(p[2])+'.'+Number(p[1]))+'</td>'
-   +r.n.map(function(v){return '<td style="text-align:center;padding:4px 6px">'+v+'</td>';}).join('')+'</tr>';
+   +r.n.map(function(v,j){var c=order[j]==='ner'&&cd&&cd.ner&&cd.ner[r.key];return '<td style="text-align:center;padding:4px 6px">'+(c!=null&&c!==undefined?'<b>'+c+'</b> <span style="opacity:.6">('+v+')</span>':v)+'</td>';}).join('')+'</tr>';
  }).join('');
  return '<div class="item"><div class="top"><span class="who">לפי ימים</span></div>'
-  +'<table style="width:100%;border-collapse:collapse"><thead><tr>'+th+'</tr></thead><tbody>'+tr+'</tbody></table></div>';
+  +(cd?'<div style="opacity:.7;font-size:13px">בנר: נקיות מודגש, בסוגריים כל מה שנספר.</div>':'')+'<table style="width:100%;border-collapse:collapse"><thead><tr>'+th+'</tr></thead><tbody>'+tr+'</tbody></table></div>';
 }
 document.getElementById('icVisits').onclick=function(){pane('X');loadVisits();};
 document.getElementById('visitsAgain').onclick=loadVisits;
