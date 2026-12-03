@@ -3918,7 +3918,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .lbMtDay .lbMtE{display:block;padding:3px 0}
 .lbMtDay .lbMtX{color:#e2445c;font-weight:700}
 .lbMtDay .lbMtOk{color:#00a85a;font-weight:700}
-.lbEd label.lbTom{flex:1 1 100%;display:flex;gap:8px;align-items:center;font-size:14px}
+.lbEd label.lbTom{flex:1 1 100%;display:flex;gap:10px;align-items:center;justify-content:flex-start;font-size:15px;font-weight:700;cursor:pointer}.lbEd label.lbTom input{flex:none;width:22px;height:22px;margin:0}
 .lbBoard [data-mk="wait"]::after{content:" ⏳"}
 .lbBoard [data-mk="ok"]::after{content:" ✓";color:#8a93a3;font-weight:700}
 .lbBoard .lbRow [data-mk="bad"]{background:#e2445c;color:#fff;opacity:1}
