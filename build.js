@@ -3911,7 +3911,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
    wider) the board is three columns: the menu on the right, the list in the middle, the open lead on the left (lbxInit). */
 .lbxNav,.lbxList,.lbxEmpty{display:none}
 #bizSheet .lbBoard.lbX{position:fixed;inset:0;z-index:10040;background:var(--surface,#fff);color:var(--ink,#1a1a2e);margin:0;padding:0;overflow:hidden}
-.lbBoard.lbX>*:not(.lbxNav):not(.lbxList):not(.lbxEmpty):not(.lbFlat){display:none!important}
+.lbBoard.lbX>*:not(.lbxNav):not(.lbxList):not(.lbxEmpty):not(.lbFlat):not(.lbxShade){display:none!important}
 .lbBoard.lbX>.lbFlat{display:block!important}
 .lbBoard.lbX>.lbFlat>*:not(.lbRow[open]){display:none!important}
 #bizSheet .lbBoard.lbX .lbRow.ldRow[open]{display:block!important;inset:0 560px 0 0;z-index:10045;border-width:0}
@@ -3920,7 +3920,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 #bizSheet .lbBoard.lbX .lbRow.ldRow[open]>summary>.lbName{flex:1 0 100%}
 #bizSheet .lbBoard.lbX .lbRow.ldRow[open]>summary>.lbName b{font-size:22px}
 #bizSheet .lbBoard.lbX .lbRow.ldRow[open]>.lbBody{max-width:720px;padding:0 20px}
-#bizSheet .lbBoard.lbX .lbRow[open] .lbBack{display:none!important}
+#bizSheet .lbBoard.lbX:not(.lbXm) .lbRow[open] .lbBack{display:none!important}
 .lbBoard.lbX>.lbxNav{display:flex;flex-direction:column;gap:3px;position:absolute;top:0;bottom:0;right:0;width:220px;padding:14px 10px;box-sizing:border-box;overflow-y:auto;border-left:1px solid rgba(127,127,127,.25);background:rgba(127,127,127,.07)}
 .lbBoard.lbX>.lbxList{display:flex;flex-direction:column;position:absolute;top:0;bottom:0;right:220px;width:340px;box-sizing:border-box;border-left:1px solid rgba(127,127,127,.25)}
 .lbBoard.lbX>.lbxEmpty{display:flex;position:absolute;top:0;bottom:0;left:0;right:560px;align-items:center;justify-content:center;flex-direction:column;gap:10px;opacity:.75;font:600 18px Heebo,sans-serif;text-align:center;padding:20px}
@@ -3951,6 +3951,20 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .lbxSt{font:700 11.5px Heebo,sans-serif;font-style:normal;padding:2px 9px;border-radius:99px;color:#fff;background:#808080;align-self:center}
 .lbxSt[data-s="חדש"]{background:#e2445c}.lbxSt[data-s="בשיחה"]{background:#e08a1e}.lbxSt[data-s="הצעה"]{background:#a25ddc}.lbxSt[data-s="נסגר"]{background:#00a862}
 .lbxNo{opacity:.6;padding:16px;font:500 14px Heebo,sans-serif}
+.lbxTr{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lbxTop .lbxTr b{margin:0}
+.lbxMB,.lbxShade{display:none}
+/* 3.12.2026, Itzik: "אני רוצה גם בנייד תפריט צד". A phone: the list takes the width, ☰ slides the same menu in from the right
+   over a shade, a pick closes it, and a lead opens on its whole screen with → חזרה ללידים, as before. */
+.lbBoard.lbXm .lbxMB{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:0;border-radius:12px;background:rgba(127,127,127,.18);color:inherit;font:700 22px Heebo,sans-serif;cursor:pointer}
+.lbBoard.lbX.lbXm>.lbxList{right:0;left:0;width:auto;border:0}
+.lbBoard.lbX.lbXm>.lbxEmpty{display:none!important}
+.lbBoard.lbX.lbXm>.lbxNav{width:min(280px,82vw);z-index:6;background:var(--surface,#fff);box-shadow:-8px 0 24px rgba(0,0,0,.35);transform:translateX(105%);transition:transform .22s ease}
+.lbBoard.lbX.lbXm.lbxMenuOn>.lbxNav{transform:none}
+.lbBoard.lbX.lbXm.lbxMenuOn>.lbxShade{display:block;position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.45)}
+.lbBoard.lbX.lbXm .lbxIt{padding:13px 12px}
+#bizSheet .lbBoard.lbX.lbXm .lbRow.ldRow[open]{inset:0}
+#bizSheet .lbBoard.lbX.lbXm .lbRow.ldRow[open]>.lbBody{padding:0 12px}
 #toast{z-index:10200}
 .lbTools .yb.lbBig{flex:1 1 46%;min-height:48px;font-weight:700;font-size:15px}
 .lbChips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
@@ -21808,20 +21822,21 @@ function bizSheet(t0){
    }
    function apply(){
     var B=el.querySelector('.lbBoard');if(!B)return;
-    if(!mq.matches){if(B.classList.contains('lbX'))B.classList.remove('lbX');return;}
+    var sm=!mq.matches;if(B.classList.contains('lbXm')!==sm)B.classList.toggle('lbXm',sm); // 3.12.2026, Itzik: "גם בנייד תפריט צד": on a phone the menu slides in from ☰
     if(!B.querySelector('.lbxNav')){
      B.insertAdjacentHTML('afterbegin','<nav class="lbxNav"><b class="lbxH">🔔 לידים</b><div class="lbxF"></div><div class="lbxSep"></div>'
       +'<button type="button" data-lx="cal"><span>📅 היומן שלי</span></button><button type="button" data-lx="add"><span>➕ ליד חדש</span></button>'
       +'<div class="lbxAdd" hidden><input class="lbxAn" placeholder="שם, טלפון ומה הוא רוצה"><input class="lbxAm" type="email" placeholder="מייל (לא חובה)"><button type="button" data-lx="addgo">להוסיף</button></div>'
       +'<button type="button" class="lbxX" data-lx="x"><span>✕ סגירה</span></button></nav>'
-      +'<div class="lbxList"><div class="lbxTop"><b class="lbxTitle"></b><input class="lbxQ" type="search" placeholder="🔎 חיפוש לפי שם או טלפון" value="'+esc(LBX.q||'')+'"></div><div class="lbxL"></div></div>'
+      +'<div class="lbxShade" data-lx="menu"></div><div class="lbxList"><div class="lbxTop"><div class="lbxTr"><button type="button" class="lbxMB" data-lx="menu" aria-label="תפריט">☰</button><b class="lbxTitle"></b></div><input class="lbxQ" type="search" placeholder="🔎 חיפוש לפי שם או טלפון" value="'+esc(LBX.q||'')+'"></div><div class="lbxL"></div></div>'
       +'<div class="lbxEmpty"></div>');
      B.addEventListener('click',function(e){
       var b=e.target.closest?e.target.closest('[data-lx]'):null;if(!b||!B.contains(b))return;
       var a=b.getAttribute('data-lx');
-      if(a==='f'){LBX.f=b.getAttribute('data-f');draw(B);B.querySelector('.lbxL').scrollTop=0;return;}
+      if(a==='menu'){B.classList.toggle('lbxMenuOn');return;}
+      if(a==='f'){B.classList.remove('lbxMenuOn');LBX.f=b.getAttribute('data-f');draw(B);B.querySelector('.lbxL').scrollTop=0;return;}
       if(a==='pick'){var r=null;lbAll(B,'.lbFlat .lbRow').forEach(function(x){if(x.parentNode.classList.contains('lbFlat')&&x.getAttribute('data-id')===b.getAttribute('data-id'))r=x;});if(r){r.open=true;draw(B);}return;}
-      if(a==='cal'){lbCalOpen();return;}
+      if(a==='cal'){B.classList.remove('lbxMenuOn');lbCalOpen();return;}
       if(a==='add'){var ad=B.querySelector('.lbxAdd');ad.hidden=!ad.hidden;if(!ad.hidden)B.querySelector('.lbxAn').focus();return;}
       if(a==='addgo'){
        var nm=B.querySelector('.lbxAn').value.trim(),ml=B.querySelector('.lbxAm').value.trim();
@@ -21840,7 +21855,7 @@ function bizSheet(t0){
    }
    function sched(){if(tm)return;tm=setTimeout(function(){tm=0;apply();},40);}
    new MutationObserver(function(ms){
-    for(var i=0;i<ms.length;i++){var n=ms[i].target;if(n.nodeType!==1)n=n.parentNode;if(n&&n.closest&&n.closest('.lbxNav,.lbxList,.lbxEmpty'))continue;if(ms[i].attributeName==='class'&&n&&n.classList&&n.classList.contains('lbBoard'))continue;sched();return;}
+    for(var i=0;i<ms.length;i++){var n=ms[i].target;if(n.nodeType!==1)n=n.parentNode;if(n&&n.closest&&n.closest('.lbxNav,.lbxList,.lbxEmpty,.lbxShade'))continue;if(ms[i].attributeName==='class'&&n&&n.classList&&n.classList.contains('lbBoard'))continue;sched();return;}
    }).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['open','data-s','data-at','data-v','class']});
    try{mq.addEventListener('change',apply);}catch(x){try{mq.addListener(apply);}catch(y){}}
    apply();
