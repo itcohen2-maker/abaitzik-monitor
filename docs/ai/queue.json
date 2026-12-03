@@ -907,7 +907,17 @@
   "song": "",
   "song_tt": "",
   "order": 38,
-  "approvedAt": "2026-11-28T16:06:54.349Z"
+  "approvedAt": "2026-11-28T16:06:54.349Z",
+  "posted": true,
+  "postedAt": "2026-12-03T18:02:44.197Z",
+  "auto": {
+   "reel": "17992891335105838",
+   "story": "17915619741584796",
+   "storyError": null,
+   "page": "1806650713722288",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
  },
  {
   "id": "florida-he",
