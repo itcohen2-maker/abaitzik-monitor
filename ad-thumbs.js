@@ -32,7 +32,7 @@ async function main() {
   let old = {}; try { old = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
   const since = Math.floor((Date.now() - DAYS * 864e5) / 1000);
   const f = encodeURIComponent(JSON.stringify([{ field: 'created_time', operator: 'GREATER_THAN', value: since }]));
-  let p = ACT + '/ads?fields=id,name,effective_status,created_time,creative{thumbnail_url,object_story_spec,asset_feed_spec{link_urls}}&thumbnail_width=160&thumbnail_height=160&limit=100&filtering=' + f;
+  let p = ACT + '/ads?fields=id,name,effective_status,created_time,creative{thumbnail_url,image_url,object_story_spec,asset_feed_spec{link_urls}}&thumbnail_width=160&thumbnail_height=160&limit=100&filtering=' + f;
   const ads = [];
   while (p) { const j = await graph(p, tk); ads.push(...(j.data || [])); p = j.paging && j.paging.next ? j.paging.next.replace(G, '').replace(/&?access_token=[^&]*/, '') : null; }
   // newest ad wins a shared ref; a running one wins over a paused one
@@ -46,6 +46,19 @@ async function main() {
       try { const r = await fetch(u); if (r.ok) { const b = Buffer.from(await r.arrayBuffer()); if (b.length < 60000) img = 'data:' + (r.headers.get('content-type') || 'image/jpeg').split(';')[0] + ';base64,' + b.toString('base64'); } } catch (e) {}
     }
     if (img) out[ref] = { ad: ad.id, name: ad.name, status: ad.effective_status, img };
+  }
+  // 3.12.2026: a sharp strip per ref for the WhatsApp lead alert (ad-banner.py), data/status/ad-wa/<ref>-<ad>.jpg. Made once per ad.
+  const WAD = path.join(__dirname, 'data', 'status', 'ad-wa'); fs.mkdirSync(WAD, { recursive: true });
+  for (const ad of ads) {
+    const ref = refOf(ad); if (!ref || !out[ref] || out[ref].ad !== ad.id) continue;
+    const f = path.join(WAD, ref + '-' + ad.id + '.jpg'); if (fs.existsSync(f)) { out[ref].wa = path.basename(f); continue; }
+    const u = (ad.creative && (ad.creative.image_url || ad.creative.thumbnail_url)) || ''; if (!u) continue;
+    try {
+      const r = await fetch(u); if (!r.ok) continue;
+      const t = f + '.src'; fs.writeFileSync(t, Buffer.from(await r.arrayBuffer()));
+      require('child_process').execFileSync('python3', [path.join(__dirname, 'ad-banner.py'), t, f], { timeout: 30000 }); fs.unlinkSync(t);
+      out[ref].wa = path.basename(f);
+    } catch (e) { console.error('ad-wa ' + ref + ': ' + e.message); }
   }
   const tmp = OUT + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(out)); fs.renameSync(tmp, OUT);
   console.log(new Date().toISOString() + ' ad-thumbs: ' + Object.keys(out).length + ' refs from ' + ads.length + ' ads');
