@@ -39,7 +39,8 @@ async function times(id, day) {
   const j = await r.json();
   const pick = c => (j.items.find(x => x.category === c) || {}).date || '';
   const par = j.items.find(x => x.category === 'parashat');
-  return { c: pick('candles').slice(11, 16), h: pick('havdalah').slice(11, 16), par: par ? (par.hebrew || '') : '' };
+  const chan = j.items.some(x => /Chanukah/i.test(x.title || ''));
+  return { c: pick('candles').slice(11, 16), h: pick('havdalah').slice(11, 16), par: par ? (par.hebrew || '') : '', chan };
 }
 
 (async () => {
@@ -47,11 +48,11 @@ async function times(id, day) {
   const dry = args.includes('--dry');
   const day = args.find(a => /^\d{4}-\d{2}-\d{2}$/.test(a)) || israelDay(Date.now());
   const rows = [];
-  let par = '';
+  let par = '', chan = false;
   for (const [name, id] of CITIES) {
     const t = await times(id, day);
     if (!t.c || !t.h) throw new Error('missing time for ' + name);
-    par = par || t.par;
+    par = par || t.par; chan = chan || t.chan;
     rows.push(`${name} ${t.c} | ${t.h}`);
   }
   const week = Math.floor(Date.parse(day) / (7 * 864e5));
@@ -64,12 +65,20 @@ async function times(id, day) {
     'הדלקה | הבדלה',
     ...rows,
     '',
+    ...(chan ? ['🕎 חנוכה שמח. חוברת הדלקת נרות חנוכה, עמוד לכל לילה, להורדה ולהדפסה: candletimes.com', ''] : []),
     'כל עיר אחרת: candletimes.com',
     'כרטיס שבת שלום אישי לעיר שלך: candletimes.com/card',
-    'מתנה מאבא איציק',
   ].filter((l, i, a) => !(l === '' && a[i - 1] === '')).join('\n');
-  const text = '📢 הודעת שישי לערוץ "זמני שבת | candletimes": מעתיקים ומדביקים בערוץ בוואטסאפ\n\n' + msg;
-  if (dry) { console.log(text); return; }
-  execFileSync('node', [path.join(__dirname, 'remind.js'), 'add', day, text, '--at', '08:00', '--nag'], { stdio: 'inherit' });
-  console.log('channel-friday: reminder set for', day);
+  /*
+    3.12.2026, Itzik: "every Friday morning a reminder on WhatsApp, and then the
+    status, all on WhatsApp, so I share and upload it". Two messages: the reminder,
+    then the text alone so it can be forwarded or copied as is. No monitor nag.
+  */
+  const head = '📢 תזכורת: הודעת שישי לערוץ "זמני שבת | candletimes"\nההודעה הבאה מוכנה, מעבירים או מעתיקים אותה לערוץ.';
+  if (dry) { console.log(head + '\n\n----\n' + msg); return; }
+  const env = { ...process.env, HOME: '/home/monitor' };
+  const wa = t => execFileSync('node', ['/home/monitor/wa-up.js', t], { stdio: 'inherit', env });
+  wa(head);
+  wa(msg);
+  console.log('channel-friday: sent to WhatsApp for', day);
 })().catch(e => { console.error('channel-friday failed:', e.message); process.exit(1); });
