@@ -19948,7 +19948,8 @@ function campShare(){
   if(k&&k.getAttribute('data-k')==='copy'){try{navigator.clipboard.writeText(CAMP_URL).then(function(){toast('הקישור הועתק');},function(){uiPrompt('הקישור:',CAMP_URL);});}catch(x){uiPrompt('הקישור:',CAMP_URL);}}};
  document.body.appendChild(w);
 }
-on('icCamp',function(){campShare();});
+// 3.12.2026, Itzik: "יש אייקון שנקרא קמפיין, תשים את הדף שמה". One tap opens the page itself (it has its own share buttons).
+on('icCamp',function(){window.open(CAMP_URL+'?v='+Date.now(),'_blank');});
 /*
   1.12.2026, Itzik: the walk prompter inside the monitor (icWalk). The page lives on form.it-solution.co.il, which lets
   only this one page be framed and only by this origin (Caddy @walkp/@notwalk). After a take it posts {type:'walkVideo',
