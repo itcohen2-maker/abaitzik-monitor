@@ -3910,7 +3910,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .lbTools .yb.lbBig{flex:1 1 46%;min-height:48px;font-weight:700;font-size:15px}
 .lbChips{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
 .lbEd .lbChips .yb{min-height:36px;padding:6px 10px;font-size:13px}
-.lbEd .lbChips .yb.on{background:#0073ea;color:#fff;border-color:#0073ea}
+.lbEd .lbChips .yb.on,:root .lbEd .lbChips .yb.on{background:#0073ea!important;color:#fff!important;border-color:#0073ea}
 .lbEd .lbEdT{flex:1 1 100%;font-size:15px;margin:2px 0}
 .lbEd .lbEdS{flex:1 1 100%;opacity:.75;font-size:12px}
 .lbEd .lbGo{flex:1 1 46%;min-height:46px;font-weight:700}
