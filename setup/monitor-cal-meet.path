@@ -1,0 +1,7 @@
+[Unit]
+Description=a lead meeting invite was asked (3.12.2026): run the calendar sync now, it sends the Google Meet invite
+[Path]
+DirectoryNotEmpty=/home/monitor/abaitzik-monitor/data/cal/meet
+Unit=monitor-cal.service
+[Install]
+WantedBy=multi-user.target

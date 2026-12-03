@@ -190,6 +190,68 @@ async function pushAdds(src, access) {
   if (n) say(src.name + ': ' + n + ' פריטים נוספו ליומן');
   return n;
 }
+/*
+  3.12.2026, Itzik: "זימון בגוגל מיטינג ... אני אכניס מייל וזה ישלח הזימון אוטומטית ליומן וגם לטום".
+  data/cal/meet/<eid>.json (lib/leads.js meetAdd, from the 📹 button on a lead) becomes a timed event in his primary
+  calendar with a Google Meet link, every guest invited by Google's own mail (sendUpdates=all). The event id is the
+  file's eid, so a second try after a lost answer finds the same event (409) and never invites twice. Then the
+  link is written on the lead, a line goes to his chat and WhatsApp (-push), and the file moves to data/cal/meet-done.
+  monitor-cal-meet.path starts this service as soon as a file lands, so it is not 10 minutes away.
+*/
+function addMin(local, min) {
+  const t = Date.UTC(+local.slice(0, 4), +local.slice(5, 7) - 1, +local.slice(8, 10), +local.slice(11, 13), +local.slice(14, 16)) + min * 60000;
+  return new Date(t).toISOString().slice(0, 16) + ':00';
+}
+function meetBack(src, a, patch, line) {
+  const st = fs.statSync(src.dir);
+  const lf = path.join(src.dir, 'data', 'biz', 'biz', String(a.lead || '').replace(/[^A-Za-z0-9_.-]/g, '') + '.json');
+  const r = readJson(lf, null);
+  if (r) {
+    r.meet = Object.assign({}, r.meet || {}, patch);
+    const d0 = new Date().toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem', day: 'numeric', month: 'numeric' });
+    r.note = (r.note ? r.note + '\n' : '') + d0 + ': ' + line; r.updatedAt = new Date().toISOString();
+    fs.writeFileSync(lf + '.tmp', JSON.stringify(r, null, 1)); fs.renameSync(lf + '.tmp', lf); try { fs.chownSync(lf, st.uid, st.gid); } catch (e) {}
+  }
+  const cd = path.join(src.dir, 'data', 'chat', 'chat'); fs.mkdirSync(cd, { recursive: true });
+  const nm = path.join(cd, new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14) + '-claude-meet-push.json');
+  fs.writeFileSync(nm, JSON.stringify({ at: new Date().toISOString(), from: 'claude', status: 'done', waPush: true, id: 'mt-' + crypto.randomBytes(4).toString('hex'), text: line }, null, 1));
+  try { fs.chownSync(nm, st.uid, st.gid); } catch (e) {}
+}
+async function pushMeets(src, access) {
+  // A failed try waits in meet-retry for the next 10 minute round, so the folder the path unit watches empties at once.
+  const dir = path.join(src.dir, 'data', 'cal', 'meet'), retry = path.join(src.dir, 'data', 'cal', 'meet-retry');
+  const ls = (d) => { try { return fs.readdirSync(d).filter((f) => /^ldm[0-9a-f]{24}\.json$/.test(f)).map((f) => path.join(d, f)); } catch (e) { return []; } };
+  const fl = ls(dir).concat(ls(retry)).slice(0, 10);
+  if (!fl.length || DRY) return 0;
+  const doneDir = path.join(src.dir, 'data', 'cal', 'meet-done'); fs.mkdirSync(doneDir, { recursive: true });
+  let n = 0;
+  for (const full of fl) {
+    const f = path.basename(full), a = readJson(full, null);
+    if (!a || a.kind !== 'meet' || !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(String(a.start || '')) || !(a.guests || []).length) { try { fs.renameSync(full, path.join(doneDir, f + '.bad')); } catch (e) {} continue; }
+    const when = a.start.slice(8, 10).replace(/^0/, '') + '.' + a.start.slice(5, 7).replace(/^0/, '') + ' ' + a.start.slice(11);
+    const body = { id: a.eid, summary: String(a.title || 'פגישה').slice(0, 200), description: String(a.note || '').slice(0, 1000),
+      start: { dateTime: a.start.replace(' ', 'T') + ':00', timeZone: 'Asia/Jerusalem' }, end: { dateTime: addMin(a.start, a.minutes || 45), timeZone: 'Asia/Jerusalem' },
+      attendees: a.guests.map((email) => ({ email })), reminders: { useDefault: true },
+      conferenceData: { createRequest: { requestId: a.eid, conferenceSolutionKey: { type: 'hangoutsMeet' } } } };
+    const H = { Authorization: 'Bearer ' + access, 'Content-Type': 'application/json' };
+    let r = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events?conferenceDataVersion=1&sendUpdates=all', { method: 'POST', headers: H, signal: AbortSignal.timeout(30000), body: JSON.stringify(body) });
+    let j = await r.json().catch(() => ({}));
+    if (r.status === 409) { r = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events/' + a.eid, { headers: H, signal: AbortSignal.timeout(30000) }); j = await r.json().catch(() => ({})); }
+    if (!r.ok) {
+      a.tries = (a.tries || 0) + 1; a.lastError = String((j.error && j.error.message) || r.status).slice(0, 120);
+      say(src.name + ': זימון מיט לא נשלח (' + a.lastError + ')');
+      if (a.tries >= 3) { fs.writeFileSync(path.join(doneDir, f + '.failed'), JSON.stringify(a)); fs.unlinkSync(full); meetBack(src, a, { state: 'failed' }, '⚠️ הזימון לגוגל מיט ל ' + when + ' לא נשלח: ' + a.lastError + '. אפשר לנסות שוב מהליד.'); n++; }
+      else { fs.mkdirSync(retry, { recursive: true }); fs.writeFileSync(path.join(retry, f), JSON.stringify(a)); if (path.dirname(full) !== retry) fs.unlinkSync(full); }
+      continue;
+    }
+    const link = j.hangoutLink || ((j.conferenceData && j.conferenceData.entryPoints) || []).map((x) => x.uri).find((u) => /meet\.google/.test(u || '')) || '';
+    a.eventId = j.id; a.link = link; a.sentAt = new Date().toISOString();
+    fs.writeFileSync(path.join(doneDir, f), JSON.stringify(a)); fs.unlinkSync(full); n++;
+    meetBack(src, a, { state: 'sent', link, event: j.htmlLink || '' }, '📹 הזימון נשלח: ' + when + ', ' + a.guests.join(', ') + (link ? '. קישור לפגישה: ' + link : ''));
+    say(src.name + ': זימון מיט נשלח ' + a.eid);
+  }
+  return n;
+}
 async function one(src, now) {
   const saved = savedFor(src);
   const ms = msSaved(src);
@@ -206,6 +268,7 @@ async function one(src, now) {
     } else {
       flip = status(src, true); googleOk = true;
       try { await pushAdds(src, c.access); } catch (e) { say(src.name + ': הוספה ליומן נכשלה ' + e.message.slice(0, 80)); }
+      try { if (await pushMeets(src, c.access)) flip = true; } catch (e) { say(src.name + ': זימון מיט נכשל ' + e.message.slice(0, 80)); }
       events = (await pull(c.access, now)).map((e) => Object.assign({ src: 'google' }, e));
     }
   }

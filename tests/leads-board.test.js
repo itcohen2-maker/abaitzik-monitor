@@ -483,17 +483,25 @@ test('board: reminder chips set Israel time, join ⏰ היום when due today, o
   const M = mount(fx(), { Date: at('2026-11-18T10:00:00Z') });
   const g = M.grp('בשיחה').querySelector('.lbRow');
   M.tap(g.querySelector('.lbRem'));
-  M.tap(g.querySelector('.lbEd [data-bz="lbrem"][data-r="eve"]'));
-  assert.deepEqual(M.E.sent, ['ליד [biz-2]: תזכורת 2026-11-18 19:00']);
+  // 3.12.2026: a day chip and an hour chip set the picker; the text is his own words
+  M.tap(g.querySelector('.lbEd [data-bz="lbpk"][data-d="2026-11-18"]'));
+  const hr = (h) => g.querySelectorAll('.lbEd [data-bz="lbpk"]').find((b) => b.getAttribute('data-h') === h);
+  M.tap(hr('18:00'));
+  assert.equal(g.querySelector('.lbEd .lbRemAt').value, '2026-11-18T18:00');
+  assert.ok(hr('18:00').classList.contains('on'));
+  g.querySelector('.lbEd .lbRemT').value = '';
+  M.tap(g.querySelector('.lbEd [data-bz="lbrem"][data-r="set"]'));
+  assert.deepEqual(M.E.sent, ['ליד [biz-2]: תזכורת 2026-11-18 18:00']);
+  assert.ok(M.E.toasts.some((x) => x.includes('בוואטסאפ ובמוניטור')));
   assert.ok(inToday(M, 'biz-2'), 'due today: it joins ⏰ היום');
   assert.equal(M.today().querySelector('.lbTh').textContent, '⏰ היום (3)');
   M.rows('biz-2').forEach((r) => {
     const x = r.querySelector('.lbRem');
-    assert.equal(x.textContent, '⏰ 18.11 19:00');
-    assert.ok(!x.classList.contains('lbDue') && !x.classList.contains('lbNone'), 'today at 19:00 is not passed yet');
+    assert.equal(x.textContent, '⏰ 18.11 18:00');
+    assert.ok(!x.classList.contains('lbDue') && !x.classList.contains('lbNone'), 'today at 18:00 is not passed yet');
     assert.equal(x.getAttribute('data-mk'), 'wait');
   });
-  assert.equal(M.recs.find((r) => r.id === 'biz-2').nextAt, '2026-11-18 19:00');
+  assert.equal(M.recs.find((r) => r.id === 'biz-2').nextAt, '2026-11-18 18:00');
   // off, from the ⏰ היום copy
   const t = M.rows('biz-2').find((r) => r.parentNode.classList.contains('lbToday'));
   M.tap(t.querySelector('.lbTools [data-k="rem"]'));
@@ -502,20 +510,42 @@ test('board: reminder chips set Israel time, join ⏰ היום when due today, o
   assert.ok(!inToday(M, 'biz-2'));
   assert.equal(M.today().querySelector('.lbTh').textContent, '⏰ היום (2)');
   assert.ok(M.rows('biz-2')[0].querySelector('.lbRem').classList.contains('lbNone'));
-  // a picked date and time, sent as is (Israel time)
+  // a picked date and time with what to remind, sent as is (Israel time); a | in the text never splits it
   M.tap(g.querySelector('.lbRem'));
-  M.tap(g.querySelector('.lbEd [data-r="pick"]'));
-  const dt = g.querySelector('.lbEd input');
+  const dt = g.querySelector('.lbEd .lbRemAt');
   assert.equal(dt.getAttribute('type'), 'datetime-local');
   dt.value = '2026-11-17T08:00';
   M.tap(g.querySelector('.lbEd [data-r="set"]'));
   assert.equal(M.E.sent.length, 2, 'a passed time is not sent');
   assert.ok(M.E.toasts.some((x) => x.includes('כבר עבר')));
   dt.value = '2026-11-20T08:30';
+  g.querySelector('.lbEd .lbRemT').value = 'להתקשר | אליה';
   M.tap(g.querySelector('.lbEd [data-r="set"]'));
-  assert.equal(M.E.sent[2], 'ליד [biz-2]: תזכורת 2026-11-20 08:30');
+  assert.equal(M.E.sent[2], 'ליד [biz-2]: תזכורת 2026-11-20 08:30 | להתקשר אליה');
   assert.ok(!inToday(M, 'biz-2'));
   assert.equal(M.rows('biz-2')[0].querySelector('.lbRem').textContent, '⏰ 20.11 08:30');
+});
+
+test('board: the reminder editor offers the coming days with no Saturday, and the meeting editor sends one line', async () => {
+  const M = mount(fx(), { Date: at('2026-11-18T10:00:00Z') });
+  const g = M.grp('בשיחה').querySelector('.lbRow');
+  M.tap(g.querySelector('.lbTools [data-k="rem"]'));
+  const days = [...g.querySelectorAll('.lbEd [data-bz="lbpk"][data-d]')].map((b) => b.getAttribute('data-d'));
+  assert.ok(days.includes('2026-11-22'), 'the coming Sunday is there');
+  assert.ok(!days.includes('2026-11-21'), 'no Saturday');
+  assert.ok(g.querySelector('.lbEd [data-bz="lbremfw"]'), 'forward the reminder');
+  // the meeting
+  M.tap(g.querySelector('.lbTools [data-k="meet"]'));
+  const ed = g.querySelector('.lbEd');
+  assert.equal(ed.getAttribute('data-k'), 'meet');
+  ed.querySelector('.lbMtM').value = 'not a mail';
+  M.tap(ed.querySelector('[data-bz="lbmeet"]'));
+  assert.equal(M.E.sent.length, 0, 'a bad mail is not sent');
+  ed.querySelector('.lbMtM').value = 'Lead@Example.co.il';
+  ed.querySelector('.lbRemAt').value = '2026-11-22T11:00';
+  M.tap(ed.querySelector('[data-bz="lbmlen"][data-m="30"]'));
+  M.tap(ed.querySelector('[data-bz="lbmeet"]'));
+  assert.equal(M.E.sent[0], 'ליד [biz-2]: זימון 2026-11-22 11:00 | lead@example.co.il | 30');
 });
 
 test('board: a note goes to the top of the history in both rows, once, and a חדש lead moves to בשיחה like the server does', async () => {
