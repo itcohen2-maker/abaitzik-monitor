@@ -19019,7 +19019,7 @@ function vqRows(id){
  return out;
 }
 // 10.11.2026, Itzik (לוח בקרה): "קרוסלה עלתה היום". up = the day it went up; a posted one leaves the reels menu and the board shows it as posted.
-var CAR=[{id:'whatieat',t:'אני מה שאני אוכל, טיוטה 2',n:9},{id:'life',t:'סיפור חיי',n:11,up:'10.11',where:'אינסטגרם, טיקטוק ופייסבוק'}];
+var CAR=[{id:'life2',t:'סיפור חיי, עיצוב חדש',n:11},{id:'whatieat',t:'אני מה שאני אוכל, טיוטה 2',n:9},{id:'life',t:'סיפור חיי',n:11,up:'10.11',where:'אינסטגרם, טיקטוק ופייסבוק'}];
 var CARON=CAR.filter(function(c){return !c.up;});
 function vidTabs(){
  var isSh=function(it){return /^שחר/.test(String(it.n))||/^sh[0-9]/.test(String(it.n))||/^שחר/.test(String(it.t));};
