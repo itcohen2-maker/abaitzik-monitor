@@ -1113,7 +1113,17 @@
   "song": "",
   "song_tt": "",
   "order": 47,
-  "approvedAt": "2026-11-28T20:56:22.615Z"
+  "approvedAt": "2026-11-28T20:56:22.615Z",
+  "posted": true,
+  "postedAt": "2026-12-04T18:04:44.329Z",
+  "auto": {
+   "reel": "18111506294459434",
+   "story": null,
+   "storyError": "Fatal",
+   "page": "1087868930943925",
+   "pageError": null,
+   "channel": "itsolution.global"
+  }
  },
  {
   "id": "passkey-en",
