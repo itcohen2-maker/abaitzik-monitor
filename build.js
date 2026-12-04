@@ -20150,11 +20150,15 @@ window.addEventListener('message',function(e){
 // 24.11.2026, Itzik: "תעדכן גם באייקון במוניטור שלי באתרים שלי": the Russian version of the monitor page (?lang=ru) next to it.
 function sitesSheet(){
  var S=[['🌍','אבא איציק','https://abaitzik.com/'],['💻','האתר שלי, IT Solution','https://it-solution.co.il'],['🖥️','דף המוניטור (נמצא בגוגל)','https://it-solution.co.il/monitor/'],['🇷🇺','דף המוניטור ברוסית','https://it-solution.co.il/monitor/?lang=ru'],['💬','צ׳אט באתר','https://it-solution.co.il/#chat'],['🕯️','נרות','https://candletimes.com/?me=1'],['📱','סלינדה','https://salinda-mobile.vercel.app/'],['🐎','פגסוס','https://pegasusgame.vercel.app']];
+ var TK=(typeof D!=='undefined'&&D&&D.chordsGuest)||'';
  var w=document.createElement('div');w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','האתרים שלי');
  w.innerHTML='<div class="ycard"><b>🌐 האתרים שלי</b><small>לחיצה פותחת את האתר</small>'
   +S.map(function(s,i){return '<a class="yb'+(i?'':' yb1')+'" style="display:block;text-align:center;text-decoration:none" href="'+s[2]+'" target="_blank" rel="noopener">'+s[0]+' '+s[1]+'</a>';}).join('')
+  // 4.12.2026, Itzik: "תוסיף את טוני קי לאתרים שלי במוניטור. וככה אני אוכל לשלוח לאנשים": the link for other people, and a copy button
+  +(TK?'<a class="yb" style="display:block;text-align:center;text-decoration:none" href="'+TK+'" target="_blank" rel="noopener">🎹 Tonikey, אפליקציית האקורדים</a><button type="button" class="yb" data-k="tk">📋 להעתיק את הקישור של Tonikey ולשלוח</button><small id="tkCopied" style="display:block;text-align:center;color:#0a7a4a;min-height:1.2em"></small>':'')
   +'<button type="button" class="yb yx" data-k="x">סגירה</button></div>';
- w.onclick=function(e){var k=e.target.closest&&e.target.closest('[data-k]');if(e.target===w||(k&&k.getAttribute('data-k')==='x'))return w.remove();};
+ w.onclick=function(e){var k=e.target.closest&&e.target.closest('[data-k]');if(e.target===w||(k&&k.getAttribute('data-k')==='x'))return w.remove();
+  if(k&&k.getAttribute('data-k')==='tk'){var m=document.getElementById('tkCopied');try{navigator.clipboard.writeText(TK).then(function(){m.textContent='הועתק. אפשר להדביק בוואטסאפ.';},function(){m.textContent=TK;});}catch(e2){m.textContent=TK;}}};
  document.body.appendChild(w);
 }
 on('icSites',function(){sitesSheet();});
