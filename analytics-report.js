@@ -119,6 +119,16 @@ async function main() {
     if (sh.usage && sh.usage.at && now - Date.parse(sh.usage.at) > 6 * 3600e3) alarms.push('נתוני השימוש של שחר לא התעדכנו מאז ' + ilShort(sh.usage.at) + '.');
   }
 
+  // 5. Tonikey (4.12.2026): anonymous daily counts from /home/monitor/chords-data/analytics
+  { const AD = '/home/monitor/chords-data/analytics', T = { open: 'כניסות', analyze: 'שירים שנותחו', song_open: 'פתיחת שיר', tuner_start: 'כוונון', speed: 'מהירות', tempo_listen: 'הקשבה לאורגן', live_sync: 'סנכרון חי', dict: 'מילון', record: 'הקלטה', loop: 'חזרה על תיבות', stem: 'הפרדת קול', stem_dl: 'הורדת קבצים', easy: 'גרסה קלה', dock: 'כפתורים בזמן נגינה' };
+    const dd = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(today, -i)), tl = [];
+    const sum = (k) => { const ev = {}; let uq = 0; dd.forEach((d) => { const o = rd(path.join(AD, d + '.json'), null); if (!o) return; uq += (o.uniq || {})[k] || 0; Object.entries(o[k] || {}).forEach(([e, n]) => { ev[e] = (ev[e] || 0) + n; }); }); return { ev, uq }; };
+    const g = sum('guest'), o = sum('owner'), td = rd(path.join(AD, today + '.json'), null) || { uniq: {}, guest: {} };
+    const tools = (ev) => Object.entries(ev).filter(([e]) => e !== 'open' && T[e]).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([e, n]) => T[e] + ' ' + n).join(', ');
+    tl.push('• קישור ציבורי: היום ' + ((td.uniq || {}).guest || 0) + ' דפדפנים, 7 ימים ' + g.uq + ' (' + (g.ev.open || 0) + ' כניסות, ' + (g.ev.analyze || 0) + ' שירים חדשים)' + (tools(g.ev) ? NL + '  כלים: ' + tools(g.ev) : ''));
+    tl.push('• הקישור שלך: 7 ימים ' + (o.ev.open || 0) + ' כניסות' + (tools(o.ev) ? ', ' + tools(o.ev) : ''));
+    parts.push('🎹 Tonikey' + NL + tl.join(NL)); }
+
   const body = (alarms.length ? '⚠️ דורש בדיקה' + NL + alarms.map((a) => '• ' + a).join(NL) + NL + NL : '✅ כל המקורות סופרים.' + NL + NL) + parts.join(NL + NL);
   const title = 'מדידה, כל הנכסים: ' + (alarms.length ? alarms.length + ' תקלות במדידה' : 'הכל סופר');
   const rep = { at: new Date(now).toISOString(), title, body };
