@@ -19374,6 +19374,11 @@ function chordsQASheet(){
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">🎹 לפתוח את קורדיו</a>':'')
   +'<div style="text-align:center;margin-top:6px">'+ch('guitar','טוב','🎸 הגיטרה טובה')+ch('guitar','לא טוב','🎸 הגיטרה לא טובה')+'</div>'
   +'<div style="text-align:center">'+ch('count','טוב','🥁 הספירה טובה')+ch('count','לא טוב','🥁 הספירה לא טובה')+'</div>'
+  +'<div style="'+H+'">Pro והתשלום (5.12, עלה)</div>'
+  +'<small style="'+S+'">בחינם 4 זיהוי שירים ביום ו 3 הפרדות קול בחודש. Pro ב 14.90 ₪ לחודש או 119 ₪ לשנה, דרך סאמיט, כולל מע״מ. כל תשלום, חידוש, ביטול או בעיה מגיעים אליך בהתראה. שיר חינמי נשמר בשרת 7 ימים, עם הודעה ומייל 3 ימים לפני, ותמיד נשמר גם במכשיר. הראשונים יקבלו הודעה ב 9.12.</small>'
+  +'<a href="icons/chordsqa/pro.jpg" target="_blank" rel="noopener"><img src="icons/chordsqa/pro.jpg" alt="חלון Pro" style="'+IMG+';max-width:260px;margin:6px auto"></a>'
+  +'<a href="icons/chordsqa/sumit.jpg" target="_blank" rel="noopener"><img src="icons/chordsqa/sumit.jpg" alt="דף התשלום בסאמיט" style="'+IMG+';max-width:260px;margin:6px auto"></a>'
+  +'<a href="icons/chordsqa/a2hs.jpg" target="_blank" rel="noopener"><img src="icons/chordsqa/a2hs.jpg" alt="הדרכה להוספה למסך הבית" style="'+IMG+';max-width:260px;margin:6px auto"></a>'
   +(function(){var U=(typeof D!=='undefined'&&D&&D.chordsUsage)||null;if(!U)return '';
    var top=function(m){return Object.keys(m).sort(function(a,b){return m[b]-m[a]}).map(function(k){return k+' '+m[k]}).join(' · ')||'עוד אין';};
    var rows=U.days.map(function(x){return '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eef1f6"><span>'+x.d.slice(8,10)+'.'+x.d.slice(5,7)+'</span><span>קישור ציבורי: '+x.g+' אנשים, '+x.go+' כניסות</span><span>שלך: '+x.oo+'</span></div>';}).join('');
