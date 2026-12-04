@@ -932,7 +932,17 @@
   "song": "",
   "song_tt": "",
   "order": 39,
-  "approvedAt": "2026-11-28T16:08:18.893Z"
+  "approvedAt": "2026-11-28T16:08:18.893Z",
+  "posted": true,
+  "postedAt": "2026-12-04T18:02:56.597Z",
+  "auto": {
+   "reel": "18119551244152569",
+   "story": "18135997832500586",
+   "storyError": null,
+   "page": "2568725663624926",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
  },
  {
   "id": "passkey-he",
