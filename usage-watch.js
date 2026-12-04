@@ -145,7 +145,7 @@ function subText(sum, sub, now) {
       const pace = sub.week.pct / gone;
       out.push('שבועית  ' + bar(sub.week.pct, 20) + ' ' + Math.round(sub.week.pct) + '%, מתאפסת ' + when(sub.week.resets) + '.');
       out.push('   עברו ' + Math.round(gone * 100) + '% מהשבוע. ' + (pace <= 100 ? 'בקצב הזה תסיים את השבוע בערך ב ' + Math.round(pace) + '%.'
-        : 'בקצב הזה המכסה נגמרת בערך ' + when(new Date(now + (100 - sub.week.pct) / (sub.week.pct / (gone * 7 * 864e5))).toISOString()) + ', לפני האיפוס.'));
+        : 'בקצב הזה המכסה נגמרת בערך ' + when(new Date(now.getTime() + (100 - sub.week.pct) / (sub.week.pct / (gone * 7 * 864e5))).toISOString()) + ', לפני האיפוס.'));
     }
     if (sub.five) out.push('5 שעות  ' + bar(sub.five.pct, 20) + ' ' + Math.round(sub.five.pct) + '%' + (sub.five.resets ? ', מתאפס ' + when(sub.five.resets) : '') + '.');
     if (sub.ageH > 2) out.push('(נקרא לאחרונה ' + when(sub.at) + ', המחשב כבוי מאז.)');
