@@ -1646,7 +1646,7 @@ function tenantCircleLinks(inst) {
   const one = (c, i) => {
     const theatre = c.kind === 'theatre';
     // 30.11.2026: kind "chords", the walnut chords icon (Alon's clean guest page)
-    const face = c.kind === 'chords' ? '<span class="c c-chd" aria-hidden="true"><img src="icons/chords.png?v=wood" alt=""></span>' : theatre ? '<span class="c c-th" aria-hidden="true">🎭</span>' : '<span class="c c-nr" aria-hidden="true">' + candle + '</span>';
+    const face = c.kind === 'chords' ? '<span class="c c-chd" aria-hidden="true"><img src="icons/chords.png?v=tk" alt=""></span>' : theatre ? '<span class="c c-th" aria-hidden="true">🎭</span>' : '<span class="c c-nr" aria-hidden="true">' + candle + '</span>';
     return '\n   <a class="ic icNew" id="icCircle' + i + '" href="' + esc(c.url) + '" target="_blank" rel="noopener" data-new="1">' + face + esc(c.title) + '</a>';
   };
   return '\n  <div class="row" id="blkCircles" role="group" aria-label="קיצורים לאתרים">' + list.map(one).join('') + '\n  </div>';
@@ -5521,9 +5521,9 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icSignup" data-new="1"><span class="c c-its">🚀</span>דף הרשמה</button>' : ''}
   <!-- 21.11.2026, Itzik: "שים לי אייקון במוניטור, מחירון". The price list of the two products, his eyes only. -->
   <!-- 30.11.2026, Itzik: "תעביר את אקורדים מאריח לאייקון עגול". One tap opens his own chords link (D.chordsUrl); the tile is gone. -->
-  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1"><span class="c c-chd"><img src="icons/chords.png?v=wood" alt=""></span>קורדיו</button>' : ''}
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1"><span class="c c-chd"><img src="icons/chords.png?v=tk" alt=""></span>Tonikey</button>' : ''}
   <!-- 4.12.2026, Itzik: a round icon to test Kordio (name, logo, guest link, iPhone). Opens chordsQASheet. -->
-  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChordsQA" data-new="1"><span class="c c-chd">🧪</span>בדיקת קורדיו</button>' : ''}
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChordsQA" data-new="1" data-upd="20261204-tk"><span class="c c-chd">🧪</span>בדיקת Tonikey</button>' : ''}
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icPrices" data-new="1"><span class="c c-its">💰</span>מחירון</button>' : ''}
   ${inst.name === 'abaitzik' && CALLKIT_URL ? '<button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>' : ''}
   <!-- 19.11.2026, Itzik: "תעשה לי אייקון במוניטור, תרשום עליו קמפיין ותיתן לי אופציה לשתף אותו" (round, not a tile). Opens campShare():
@@ -19349,7 +19349,7 @@ function chordsQASheet(){
  function ch(k,v,lab){var on=pick[k]===v;return '<button type="button" data-k="'+k+'" data-v="'+esc(v)+'" style="display:inline-block;margin:4px;padding:11px 14px;border-radius:12px;border:2px solid '+(on?'#0a7a4a':'#c9d1de')+';background:'+(on?'#e3f6ec':'#fff')+';font:800 15px Heebo,sans-serif;color:#1a2233">'+(on?'✅ ':'')+esc(lab||v)+'</button>';}
  var h='<div class="ycard"><b>🧪 בדיקת קורדיו</b>'
   +'<small style="'+S+'">כל מה שצריך לבדוק באפליקציה נמצא כאן. לחיצה על בחירה שולחת לי אותה, ואני מבצע.</small>'
-  +'<div style="'+H+'">1. השם</div>'
+  +'<div style="'+H+'">1. השם</div>'+'<div style="background:#e3f6ec;color:#0a5a36;border-radius:12px;padding:10px 12px;margin:6px 0;font:800 15px Heebo,sans-serif">✅ בחרת Tonikey, לוגו ב (ה T הכחול). 4.12 הוחלפו באפליקציה השם, האייקון במסך הבית ושם הלשונית.</div>'
   +'<small style="'+S+'">שלושה שמות חדשים, עם שני לוגואים לכל שם. או להשאיר קורדיו.</small>'
   +'<a href="icons/chordsqa/names.jpg" target="_blank" rel="noopener"><img src="icons/chordsqa/names.jpg" alt="הצעות שם ולוגו" style="'+IMG+'"></a>'
   +'<div style="text-align:center">'+ch('name','קורדיו','להשאיר קורדיו')+ch('name','Tonikey')+ch('name','Tonakord')+ch('name','Sonikord')+'</div>'
