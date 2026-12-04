@@ -1646,7 +1646,7 @@ function tenantCircleLinks(inst) {
   const one = (c, i) => {
     const theatre = c.kind === 'theatre';
     // 30.11.2026: kind "chords", the walnut chords icon (Alon's clean guest page)
-    const face = c.kind === 'chords' ? '<span class="c c-chd" aria-hidden="true"><img src="icons/chords.png?v=tk" alt=""></span>' : theatre ? '<span class="c c-th" aria-hidden="true">🎭</span>' : '<span class="c c-nr" aria-hidden="true">' + candle + '</span>';
+    const face = c.kind === 'chords' ? '<span class="c c-chd" aria-hidden="true"><img src="icons/chords.png?v=pick" alt=""></span>' : theatre ? '<span class="c c-th" aria-hidden="true">🎭</span>' : '<span class="c c-nr" aria-hidden="true">' + candle + '</span>';
     return '\n   <a class="ic icNew" id="icCircle' + i + '" href="' + esc(c.url) + '" target="_blank" rel="noopener" data-new="1">' + face + esc(c.title) + '</a>';
   };
   return '\n  <div class="row" id="blkCircles" role="group" aria-label="קיצורים לאתרים">' + list.map(one).join('') + '\n  </div>';
@@ -19364,7 +19364,7 @@ function chordsQASheet(){
   +(g?'<button type="button" data-a="copyg" style="'+B+';background:#1d6fe0;color:#fff">📋 להעתיק את הקישור של משתמש אחר</button><a href="'+esc(g)+'" target="_blank" rel="noopener" style="'+B+';background:#eef2f8;color:#1a2233">🌐 לפתוח אותו כאן</a>':'<small style="'+S+'">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
   +'<small id="chQACopied" style="display:block;color:#0a7a4a;min-height:1.2em"></small>'
   +'<div style="'+H+'">4. באייפון שלך</div>'
-  +'<small style="'+S+'">לפתוח שיר וללחוץ נגן. לבדוק שני דברים: הצליל של הגיטרה, והספירה לפני שהשיר מתחיל.</small>'
+  +'<small style="'+S+'">לפתוח שיר וללחוץ נגן. לבדוק שלושה דברים: צליל גיטרה באקורדים בהכנה לשיר (לא אורגן), הספירה לפני שהשיר מתחיל, ומפרט גדול וברור באייקון.</small>'
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">🎹 לפתוח את קורדיו</a>':'')
   +'<div style="text-align:center;margin-top:6px">'+ch('guitar','טוב','🎸 הגיטרה טובה')+ch('guitar','לא טוב','🎸 הגיטרה לא טובה')+'</div>'
   +'<div style="text-align:center">'+ch('count','טוב','🥁 הספירה טובה')+ch('count','לא טוב','🥁 הספירה לא טובה')+'</div>'
