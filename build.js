@@ -1305,6 +1305,7 @@ function build() {
       }
     }
     // 30.11.2026: Itzik's chord app link, sealed with the rest (the page code is public).
+    if (inst.name === 'abaitzik') { try { payload.chordsGuest = 'https://wa.abaitzik.com/chords/' + fs.readFileSync('/home/monitor/.chords-guest-token', 'utf8').trim() + '/'; } catch (e) {} }
     if (inst.name === 'abaitzik') { try { payload.chordsUrl = 'https://wa.abaitzik.com/chords/' + fs.readFileSync('/home/monitor/.chords-token', 'utf8').trim() + '/'; } catch (e) {} }
     // 14.11.2026: where a customer's page asks for a signing link (lib/csign.js); kept out of the page code itself.
     if (inst.name !== 'abaitzik') payload.payApi = 'https://wa.abaitzik.com';
@@ -5521,6 +5522,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 21.11.2026, Itzik: "שים לי אייקון במוניטור, מחירון". The price list of the two products, his eyes only. -->
   <!-- 30.11.2026, Itzik: "תעביר את אקורדים מאריח לאייקון עגול". One tap opens his own chords link (D.chordsUrl); the tile is gone. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1"><span class="c c-chd"><img src="icons/chords.png?v=wood" alt=""></span>קורדיו</button>' : ''}
+  <!-- 4.12.2026, Itzik: a round icon to test Kordio (name, logo, guest link, iPhone). Opens chordsQASheet. -->
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChordsQA" data-new="1"><span class="c c-chd">🧪</span>בדיקת קורדיו</button>' : ''}
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icPrices" data-new="1"><span class="c c-its">💰</span>מחירון</button>' : ''}
   ${inst.name === 'abaitzik' && CALLKIT_URL ? '<button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>' : ''}
   <!-- 19.11.2026, Itzik: "תעשה לי אייקון במוניטור, תרשום עליו קמפיין ותיתן לי אופציה לשתף אותו" (round, not a tile). Opens campShare():
@@ -19334,6 +19337,59 @@ function trialSheet(){
  document.body.appendChild(w);
 }
 on('gTrial',function(){trialSheet();});
+/* 4.12.2026, Itzik: "שים לי את זה במוניטור... בכל מה שקשור לשם וללוגו, וכל דבר שאתה רוצה להראות לי, ישר למוניטור". One place to test Kordio: name, logo, the guest link, the iPhone checks. A tap on a choice sends it to me. */
+function chordsQASheet(){
+ var old=document.getElementById('chordsQASheet');if(old)old.remove();
+ var g=(typeof D!=='undefined'&&D&&D.chordsGuest)||'', u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
+ var pick={};try{pick=JSON.parse(localStorage.getItem('chordsQAPick')||'{}');}catch(e){}
+ var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
+ var H='font:800 17px Heebo,sans-serif;margin:18px 0 4px';
+ var S='display:block;color:#3a4458;margin:2px 0 8px;font-size:15px;line-height:1.5';
+ var IMG='display:block;width:100%;border-radius:14px;margin:6px 0;border:1px solid #d9dee8';
+ function ch(k,v,lab){var on=pick[k]===v;return '<button type="button" data-k="'+k+'" data-v="'+esc(v)+'" style="display:inline-block;margin:4px;padding:11px 14px;border-radius:12px;border:2px solid '+(on?'#0a7a4a':'#c9d1de')+';background:'+(on?'#e3f6ec':'#fff')+';font:800 15px Heebo,sans-serif;color:#1a2233">'+(on?'✅ ':'')+esc(lab||v)+'</button>';}
+ var h='<div class="ycard"><b>🧪 בדיקת קורדיו</b>'
+  +'<small style="'+S+'">כל מה שצריך לבדוק באפליקציה נמצא כאן. לחיצה על בחירה שולחת לי אותה, ואני מבצע.</small>'
+  +'<div style="'+H+'">1. השם</div>'
+  +'<small style="'+S+'">שלושה שמות חדשים, עם שני לוגואים לכל שם. או להשאיר קורדיו.</small>'
+  +'<a href="icons/chordsqa/names.jpg" target="_blank" rel="noopener"><img src="icons/chordsqa/names.jpg" alt="הצעות שם ולוגו" style="'+IMG+'"></a>'
+  +'<div style="text-align:center">'+ch('name','קורדיו','להשאיר קורדיו')+ch('name','Tonikey')+ch('name','Tonakord')+ch('name','Sonikord')+'</div>'
+  +'<div style="'+H+'">2. הלוגו</div>'
+  +'<small style="'+S+'">אם נשארים עם קורדיו: שלושה לוגואים בזהב, כמו האפליקציה. למטה רואים אותם בגודל אמיתי על מסך הבית. ההמלצה שלי: ב.</small>'
+  +'<a href="icons/chordsqa/kordio.jpg" target="_blank" rel="noopener"><img src="icons/chordsqa/kordio.jpg" alt="שלושה לוגואים לקורדיו" style="'+IMG+'"></a>'
+  +'<div style="text-align:center">'+ch('logo','א','א. אקורד מואר')+ch('logo','ב','ב. מפרט וקלידים')+ch('logo','ג','ג. האות C')+'</div>'
+  +'<small style="'+S+'">אם בחרת שם חדש, תכתוב בפתק למעלה איזה מהשניים שלו (א או ב).</small>'
+  +'<div style="'+H+'">3. ככה רואה את זה משתמש אחר</div>'
+  +'<small style="'+S+'">אצלו אין יוטיוב ושום דבר לא יורד. יש רק הקלטה וקובץ. כדי לבדוק כמוהו: לפתוח את הקישור בחלון גלישה בסתר, להתחבר עם מייל, ללחוץ הקלטה ולנגן שיר ביוטיוב בלשונית אחרת.</small>'
+  +'<a href="icons/chordsqa/guest.jpg" target="_blank" rel="noopener"><img src="icons/chordsqa/guest.jpg" alt="המסך של משתמש אחר" style="'+IMG+';max-width:260px;margin:6px auto"></a>'
+  +(g?'<button type="button" data-a="copyg" style="'+B+';background:#1d6fe0;color:#fff">📋 להעתיק את הקישור של משתמש אחר</button><a href="'+esc(g)+'" target="_blank" rel="noopener" style="'+B+';background:#eef2f8;color:#1a2233">🌐 לפתוח אותו כאן</a>':'<small style="'+S+'">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
+  +'<small id="chQACopied" style="display:block;color:#0a7a4a;min-height:1.2em"></small>'
+  +'<div style="'+H+'">4. באייפון שלך</div>'
+  +'<small style="'+S+'">לפתוח שיר וללחוץ נגן. לבדוק שני דברים: הצליל של הגיטרה, והספירה לפני שהשיר מתחיל.</small>'
+  +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">🎹 לפתוח את קורדיו</a>':'')
+  +'<div style="text-align:center;margin-top:6px">'+ch('guitar','טוב','🎸 הגיטרה טובה')+ch('guitar','לא טוב','🎸 הגיטרה לא טובה')+'</div>'
+  +'<div style="text-align:center">'+ch('count','טוב','🥁 הספירה טובה')+ch('count','לא טוב','🥁 הספירה לא טובה')+'</div>'
+  +'<small style="'+S+'">משהו לא עובד? לכתוב בפתק למעלה, ואני מתקן.</small>'
+  +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
+ var w=document.createElement('div');w.id='chordsQASheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','בדיקת קורדיו');
+ w.innerHTML=h;document.body.appendChild(w);
+ var NAMES={name:'השם',logo:'הלוגו',guitar:'צליל הגיטרה באייפון',count:'הספירה לפני השיר'};
+ w.addEventListener('click',function(e){
+  if(e.target===w){w.remove();return;}
+  var k=e.target.closest('[data-k]');
+  if(k){
+   var key=k.getAttribute('data-k'),v=k.getAttribute('data-v');
+   pick[key]=v;try{localStorage.setItem('chordsQAPick',JSON.stringify(pick));}catch(e2){}
+   k.disabled=true;k.textContent='שולח.';
+   sendText('בדיקת קורדיו','בדיקת קורדיו, '+NAMES[key]+': '+v,'קורדיו').then(function(){chordsQASheet();},function(){k.disabled=false;k.textContent='לא נשלח. ללחוץ שוב';});
+   return;
+  }
+  var a=e.target.closest('[data-a]');if(!a) return;
+  var t=a.getAttribute('data-a');
+  if(t==='x'){w.remove();return;}
+  if(t==='copyg'){var m=document.getElementById('chQACopied');try{navigator.clipboard.writeText(g).then(function(){m.textContent='הועתק. להדביק בחלון גלישה בסתר.';},function(){m.textContent=g;});}catch(e3){m.textContent=g;}}
+ });
+}
+on('icChordsQA',chordsQASheet);
 on('icChords',function(){ var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||''; if(u) window.open(u,'_blank','noopener'); else chordsSheet(); });
 
 // 13.11.2026, Itzik: "מסיים להעלות ... כפתור, להשמיד את הלשונית, וזה הכל. ככה לא יהיה בלגן". Ask once, send
