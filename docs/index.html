@@ -3471,7 +3471,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-04T07:50:02.813Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-04T07:53:02.593Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6009,7 +6009,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='6e252e28b7';
+var CODE_ID='d5000dd513';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -15437,7 +15437,7 @@ function chordsQASheet(){
  function ch(k,v,lab){var on=pick[k]===v;return '<button type="button" data-k="'+k+'" data-v="'+esc(v)+'" style="display:inline-block;margin:4px;padding:11px 14px;border-radius:12px;border:2px solid '+(on?'#0a7a4a':'#c9d1de')+';background:'+(on?'#e3f6ec':'#fff')+';font:800 15px Heebo,sans-serif;color:#1a2233">'+(on?'✅ ':'')+esc(lab||v)+'</button>';}
  var h='<div class="ycard"><b>🧪 בדיקת קורדיו</b>'
   +'<small style="'+S+'">כל מה שצריך לבדוק באפליקציה נמצא כאן. לחיצה על בחירה שולחת לי אותה, ואני מבצע.</small>'
-  +'<a href="files/tonikey-summary-4.12.pdf" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">📄 סיכום האפליקציה ומה נשאר לעשות (4 עמודים)</a>'+'<div style="'+H+'">1. השם</div>'+'<div style="background:#e3f6ec;color:#0a5a36;border-radius:12px;padding:10px 12px;margin:6px 0;font:800 15px Heebo,sans-serif">✅ בחרת Tonikey, לוגו ב (המפרט עם הקלידים בזהב). 4.12 הוא באפליקציה ובמסך הבית, ושם הלשונית הוחלף.</div>'
+  +'<button type="button" onclick="fileOpen(this.dataset.f)" data-f="tonikey-summary-4.12.pdf" style="'+B+';background:#c9a55c;color:#1d1508">📄 סיכום האפליקציה ומה נשאר לעשות (4 עמודים)</button>'+'<div style="'+H+'">1. השם</div>'+'<div style="background:#e3f6ec;color:#0a5a36;border-radius:12px;padding:10px 12px;margin:6px 0;font:800 15px Heebo,sans-serif">✅ בחרת Tonikey, לוגו ב (המפרט עם הקלידים בזהב). 4.12 הוא באפליקציה ובמסך הבית, ושם הלשונית הוחלף.</div>'
   +'<small style="'+S+'">שלושה שמות חדשים, עם שני לוגואים לכל שם. או להשאיר קורדיו.</small>'
   +'<a href="icons/chordsqa/names.jpg" target="_blank" rel="noopener"><img src="icons/chordsqa/names.jpg" alt="הצעות שם ולוגו" style="'+IMG+'"></a>'
   +'<div style="text-align:center">'+ch('name','קורדיו','להשאיר קורדיו')+ch('name','Tonikey')+ch('name','Tonakord')+ch('name','Sonikord')+'</div>'
