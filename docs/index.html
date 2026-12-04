@@ -3471,7 +3471,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-04T22:30:03.142Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-04T22:39:35.731Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6008,7 +6008,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='93c7fe7b20';
+var CODE_ID='d5c415aa90';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -15455,7 +15455,13 @@ function chordsQASheet(){
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">🎹 לפתוח את קורדיו</a>':'')
   +'<div style="text-align:center;margin-top:6px">'+ch('guitar','טוב','🎸 הגיטרה טובה')+ch('guitar','לא טוב','🎸 הגיטרה לא טובה')+'</div>'
   +'<div style="text-align:center">'+ch('count','טוב','🥁 הספירה טובה')+ch('count','לא טוב','🥁 הספירה לא טובה')+'</div>'
-  +'<small style="'+S+'">משהו לא עובד? לכתוב בפתק למעלה, ואני מתקן.</small>'
+  +(function(){var U=(typeof D!=='undefined'&&D&&D.chordsUsage)||null;if(!U)return '';
+   var top=function(m){return Object.keys(m).sort(function(a,b){return m[b]-m[a]}).map(function(k){return k+' '+m[k]}).join(' · ')||'עוד אין';};
+   var rows=U.days.map(function(x){return '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eef1f6"><span>'+x.d.slice(8,10)+'.'+x.d.slice(5,7)+'</span><span>קישור ציבורי: '+x.g+' אנשים, '+x.go+' כניסות</span><span>שלך: '+x.oo+'</span></div>';}).join('');
+   return '<div style="'+H+'">5. מי משתמש ובמה (7 ימים)</div><small style="'+S+'">ספירה אנונימית, בלי עוגיות ובלי פרטים אישיים. רק מספרים לפי יום.</small>'
+    +'<div style="font-size:14px">'+(rows||'עוד אין נתונים')+'</div>'
+    +'<small style="'+S+';margin-top:8px"><b>כלים בקישור הציבורי:</b> '+esc(top(U.g))+'</small><small style="'+S+'"><b>כלים אצלך:</b> '+esc(top(U.o))+'</small>';})()
+ +'<small style="'+S+'">משהו לא עובד? לכתוב בפתק למעלה, ואני מתקן.</small>'
   +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
  var w=document.createElement('div');w.id='chordsQASheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','בדיקת קורדיו');
  w.innerHTML=h;document.body.appendChild(w);

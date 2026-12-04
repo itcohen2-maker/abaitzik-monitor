@@ -1306,6 +1306,14 @@ function build() {
     }
     // 30.11.2026: Itzik's chord app link, sealed with the rest (the page code is public).
     if (inst.name === 'abaitzik') { try { payload.chordsGuest = 'https://wa.abaitzik.com/chords/' + fs.readFileSync('/home/monitor/.chords-guest-token', 'utf8').trim() + '/'; } catch (e) {} }
+    // 5.12.2026: Tonikey anonymous counts for the QA tile (last 7 days, no cookies, counts only)
+    if (inst.name === 'abaitzik') { try { const AD = '/home/monitor/chords-data/analytics', T = { analyze: 'שירים שנותחו', song_open: 'פתיחת שיר', tuner_start: 'כוונון', speed: 'מהירות', stem: 'הפרדת קול', dict: 'מילון', record: 'הקלטה', loop: 'חזרה על תיבות', transpose: 'שינוי טון', print: 'הדפסה', prep: 'הכנה לשיר', easy: 'גרסה קלה', live_sync: 'סנכרון חי' };
+      const days = []; for (let i = 0; i < 7; i++) { const d = new Date(Date.now() + 2 * 3600e3 - i * 864e5); days.push(d.toISOString().slice(0, 10)); }
+      const U = { days: [], g: {}, o: {} };
+      days.forEach((d) => { let o = null; try { o = JSON.parse(fs.readFileSync(AD + '/' + d + '.json', 'utf8')); } catch (e) {} if (!o) return;
+        U.days.push({ d, g: (o.uniq || {}).guest || 0, go: (o.guest || {}).open || 0, oo: (o.owner || {}).open || 0 });
+        ['g', 'o'].forEach((k) => Object.entries(o[k === 'g' ? 'guest' : 'owner'] || {}).forEach(([e, n]) => { if (T[e]) U[k][T[e]] = (U[k][T[e]] || 0) + n; })); });
+      payload.chordsUsage = U; } catch (e) {} }
     if (inst.name === 'abaitzik') { try { payload.chordsUrl = 'https://wa.abaitzik.com/chords/' + fs.readFileSync('/home/monitor/.chords-token', 'utf8').trim() + '/'; } catch (e) {} }
     // 14.11.2026: where a customer's page asks for a signing link (lib/csign.js); kept out of the page code itself.
     if (inst.name !== 'abaitzik') payload.payApi = 'https://wa.abaitzik.com';
@@ -19366,7 +19374,13 @@ function chordsQASheet(){
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">🎹 לפתוח את קורדיו</a>':'')
   +'<div style="text-align:center;margin-top:6px">'+ch('guitar','טוב','🎸 הגיטרה טובה')+ch('guitar','לא טוב','🎸 הגיטרה לא טובה')+'</div>'
   +'<div style="text-align:center">'+ch('count','טוב','🥁 הספירה טובה')+ch('count','לא טוב','🥁 הספירה לא טובה')+'</div>'
-  +'<small style="'+S+'">משהו לא עובד? לכתוב בפתק למעלה, ואני מתקן.</small>'
+  +(function(){var U=(typeof D!=='undefined'&&D&&D.chordsUsage)||null;if(!U)return '';
+   var top=function(m){return Object.keys(m).sort(function(a,b){return m[b]-m[a]}).map(function(k){return k+' '+m[k]}).join(' · ')||'עוד אין';};
+   var rows=U.days.map(function(x){return '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eef1f6"><span>'+x.d.slice(8,10)+'.'+x.d.slice(5,7)+'</span><span>קישור ציבורי: '+x.g+' אנשים, '+x.go+' כניסות</span><span>שלך: '+x.oo+'</span></div>';}).join('');
+   return '<div style="'+H+'">5. מי משתמש ובמה (7 ימים)</div><small style="'+S+'">ספירה אנונימית, בלי עוגיות ובלי פרטים אישיים. רק מספרים לפי יום.</small>'
+    +'<div style="font-size:14px">'+(rows||'עוד אין נתונים')+'</div>'
+    +'<small style="'+S+';margin-top:8px"><b>כלים בקישור הציבורי:</b> '+esc(top(U.g))+'</small><small style="'+S+'"><b>כלים אצלך:</b> '+esc(top(U.o))+'</small>';})()
+ +'<small style="'+S+'">משהו לא עובד? לכתוב בפתק למעלה, ואני מתקן.</small>'
   +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
  var w=document.createElement('div');w.id='chordsQASheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','בדיקת קורדיו');
  w.innerHTML=h;document.body.appendChild(w);
