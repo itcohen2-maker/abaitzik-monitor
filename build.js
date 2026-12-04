@@ -19344,7 +19344,7 @@ function chordsQASheet(){
  var pick={};try{pick=JSON.parse(localStorage.getItem('chordsQAPick')||'{}');}catch(e){}
  var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
  var H='font:800 17px Heebo,sans-serif;margin:18px 0 4px';
- var S='display:block;color:#3a4458;margin:2px 0 8px;font-size:15px;line-height:1.5';
+ var S='display:block;color:inherit;opacity:.85;margin:2px 0 8px;font-size:15px;line-height:1.5';
  var IMG='display:block;width:100%;border-radius:14px;margin:6px 0;border:1px solid #d9dee8';
  function ch(k,v,lab){var on=pick[k]===v;return '<button type="button" data-k="'+k+'" data-v="'+esc(v)+'" style="display:inline-block;margin:4px;padding:11px 14px;border-radius:12px;border:2px solid '+(on?'#0a7a4a':'#c9d1de')+';background:'+(on?'#e3f6ec':'#fff')+';font:800 15px Heebo,sans-serif;color:#1a2233">'+(on?'✅ ':'')+esc(lab||v)+'</button>';}
  var h='<div class="ycard"><b>🧪 בדיקת קורדיו</b>'
