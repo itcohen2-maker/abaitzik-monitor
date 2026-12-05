@@ -19266,12 +19266,6 @@ function chordsSheet(){
   +'<small style="display:block;color:inherit;opacity:.8;margin:4px 0 10px">קישור מיוטיוב או קובץ, ומקבלים סולם, תיבות, בית ופזמון, והעברת טון. הקישור פרטי, רק שלך.</small>'
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח את האפליקציה</a>'
      +'<a href="https://wa.me/?text='+encodeURIComponent(TKSHARE)+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#05301a">📤 לשתף את Tonikey בוואטסאפ</a>'
-     +'<small style="display:block;color:inherit;opacity:.8;margin:4px 0 0">נשלח הקישור הציבורי tonikey.com, עם תמונה וכיתוב. לא הקישור הפרטי שלך.</small>'
-     +'<div style="font:800 15px Heebo,sans-serif;margin:16px 0 2px">💻 להעביר למחשב שאתה מנגן בו</div>'
-     +'<button type="button" data-a="copy" style="'+B+';background:#1d6fe0;color:#fff">📋 להעתיק את הקישור</button>'
-     +'<a href="https://wa.me/?text='+encodeURIComponent('האקורדים שלי: '+u)+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#05301a">💬 לשלוח בוואטסאפ</a>'
-     +'<a href="mailto:?subject='+encodeURIComponent('האקורדים שלי')+'&body='+encodeURIComponent(u)+'" style="'+B+';background:#eef2f8;color:#1a2233">✉️ לשלוח במייל</a>'
-     +'<small id="chCopied" style="display:block;color:#0a7a4a;margin:8px 0 0;min-height:1.2em"></small>'
     :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
   +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
  var w=document.createElement('div');w.id='chordsSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','אקורדים');
