@@ -19261,9 +19261,12 @@ function chordsSheet(){
  var old=document.getElementById('chordsSheet');if(old)old.remove();
  var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
  var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
- var h='<div class="ycard"><b>🎹 אקורדים</b>'
+ var TKSHARE=['מביאים שיר ומקבלים את האקורדים לקלידים ולגיטרה.','Tonikey מזהה גם את המקאם, ויש בה כוונון ומילון אקורדים.','לזמרים ולנגנים. חינם, בלי להתקין.','https://tonikey.com'].join(String.fromCharCode(10));   // 5.12.2026: the public link only, never his private one
+ var h='<div class="ycard"><b>🎹 Tonikey</b>'
   +'<small style="display:block;color:#3a4458;margin:4px 0 10px">קישור מיוטיוב או קובץ, ומקבלים סולם, תיבות, בית ופזמון, והעברת טון. הקישור פרטי, רק שלך.</small>'
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח את האפליקציה</a>'
+     +'<a href="https://wa.me/?text='+encodeURIComponent(TKSHARE)+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#05301a">📤 לשתף את Tonikey בוואטסאפ</a>'
+     +'<small style="display:block;color:#3a4458;margin:4px 0 0">נשלח הקישור הציבורי tonikey.com, עם תמונה וכיתוב. לא הקישור הפרטי שלך.</small>'
      +'<div style="font:800 15px Heebo,sans-serif;margin:16px 0 2px">💻 להעביר למחשב שאתה מנגן בו</div>'
      +'<button type="button" data-a="copy" style="'+B+';background:#1d6fe0;color:#fff">📋 להעתיק את הקישור</button>'
      +'<a href="https://wa.me/?text='+encodeURIComponent('האקורדים שלי: '+u)+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#05301a">💬 לשלוח בוואטסאפ</a>'
@@ -19407,7 +19410,7 @@ function chordsQASheet(){
  });
 }
 on('icChordsQA',chordsQASheet);
-on('icChords',function(){ var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||''; if(u) window.open(u,'_blank','noopener'); else chordsSheet(); });
+on('icChords',chordsSheet);   // 5.12.2026, Itzik: "שים לי את הקישור לוואטסאפ לשיתוף באייקון של טוניקי": the icon opens its sheet, open and share
 
 // 13.11.2026, Itzik: "מסיים להעלות ... כפתור, להשמיד את הלשונית, וזה הכל. ככה לא יהיה בלגן". Ask once, send
 // "🗑 הסרת ריל: <file>" (the listener moves the file aside, lib/reel-remove.js), and hide it on this phone at once.
