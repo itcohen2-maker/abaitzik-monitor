@@ -3471,7 +3471,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-05T15:05:02.460Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-05T15:09:53.172Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6008,7 +6008,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='be51fb69d2';
+var CODE_ID='743fbdaa7b';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -19145,9 +19145,37 @@ function loadVisits(){
     return '<div class="item"><div class="top"><span class="who">'+esc(LABEL[k])+'</span>'
      +'<span class="chip">סך הכל '+esc(String(Number(s.total)||0))+'</span></div>'
      +'<div style="font-size:22px;font-weight:700">היום '+esc(String(Number(s.today)||0))+'</div></div>';
-   }).join('')+visitDays(j.days,order,LABEL,j.clean&&j.clean.days)+visitSrc(j.dayFrom,j.dayWhere,j.clean)+'<div id="fixCount"></div><div class="empty">נבדק בשעה '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</div>';
-   loadFixCount();
+   }).join('')+visitDays(j.days,order,LABEL,j.clean&&j.clean.days)+visitSrc(j.dayFrom,j.dayWhere,j.clean)+'<div id="tkVisits"></div><div id="fixCount"></div><div class="empty">נבדק בשעה '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</div>';
+   loadFixCount();loadTkVisits();
   },function(){again.disabled=false;box.innerHTML='<div class="empty">הכניסות לא נטענו. תנסה שוב.</div>';});
+}
+function loadTkVisits(){
+ var el=document.getElementById('tkVisits');if(!el)return;
+ fetch('https://tonikey.com/chords/71825fcd23354d726766/api/visits',{cache:'no-store',headers:{'x-tk-key':secret('tkVisit')}})
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(j){
+   if(!j||!j.days){el.innerHTML='<div class="item"><div class="top"><span class="who">Tonikey</span></div><div>לא הצלחתי לקרוא את הכניסות של Tonikey.</div></div>';return;}
+   var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}),t=fmt.format(new Date());
+   var WHY={self:'המערכת שלנו',bot:'בוטים',noua:'בלי דפדפן',nopage:'לא מתוך הדף',hidden:'דף שלא הוצג',utc:'שרתים (שעון UTC)',me:'אתה'};
+   var SRC={direct:'ישיר או וואטסאפ',homescreen:'מסך הבית',app:'האפליקציה',internal:'מתוך האתר',google:'גוגל',facebook:'פייסבוק',ig:'אינסטגרם',tiktok:'טיקטוק',bing:'בינג',whatsapp:'וואטסאפ',other:'אתר אחר'};
+   var d=j.days[t]||{},v=d.view||{clean:0,uniq:0,drop:{},src:{}},parts=[],k;
+   for(k in v.drop)parts.push((WHY[k]||k)+' '+(Number(v.drop[k])||0));
+   var rows=[];
+   for(var i=0;i<7;i++){
+    var key=fmt.format(new Date(Date.now()-i*864e5)),o=j.days[key];if(!o)continue;
+    var w=o.view,p=key.split('-');
+    var src=w&&w.src?Object.keys(w.src).sort(function(a,b){return w.src[b]-w.src[a];}).map(function(x){return (SRC[x]||x)+' '+w.src[x];}).join(', '):'';
+    rows.push('<div style="padding:6px 0;border-top:1px solid var(--line,#ddd)"><b>'+esc(Number(p[2])+'.'+Number(p[1]))+' · '
+     +(w?esc(String(Number(w.clean)||0))+' כניסות נקיות, '+esc(String(Number(w.uniq)||0))+' אנשים':'לפני הסינון')
+     +'</b> <span style="opacity:.6">(נספרו '+esc(String(Number(o.open)||0))+')</span>'+(src?'<div>'+esc(src)+'</div>':'')+'</div>');
+   }
+   el.innerHTML='<div class="item"><div class="top"><span class="who">Tonikey, כניסות נקיות</span>'
+    +'<span class="chip">אנשים היום '+esc(String(Number(v.uniq)||0))+'</span></div>'
+    +'<div style="font-size:22px;font-weight:700">היום '+esc(String(Number(v.clean)||0))+'</div>'
+    +'<div style="opacity:.8">נספרו היום בסך הכל '+esc(String(Number(d.open)||0))+(parts.length?'. סוננו: '+esc(parts.join(', ')):'')+'</div>'
+    +'<div style="opacity:.65;font-size:13px">הסינון התחיל ב 5.12 בערב. כדי שמכשיר שלך לא ייספר, פותחים בו פעם אחת tonikey.com/?me=1</div></div>'
+    +(rows.length?'<div class="item"><div class="top"><span class="who">Tonikey, לפי ימים</span></div>'+rows.join('')+'</div>':'');
+  },function(){el.innerHTML='<div class="item"><div class="top"><span class="who">Tonikey</span></div><div>הכניסות של Tonikey לא נטענו.</div></div>';});
 }
 function loadFixCount(){
  fetch('https://candletimes.com/api/fix',{cache:'no-store'})
