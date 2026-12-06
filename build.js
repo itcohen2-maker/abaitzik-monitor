@@ -3796,7 +3796,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .ldAct .yb{text-decoration:none;flex:0 1 auto;width:auto;margin:0}
 /* 18.11.2026, Itzik: "כמו הלוק של Monday". The leads board (ldBoardHtml). His copy first; since the evening of 18.11 every monitor's ("אותו לוח מגיע לכל הלקוחות"). A row is also .ldRow. */
 /* 18.11.2026: the board sits in bizSheet (about 550px even on a wide screen), so the row layout goes by the width of the board itself (a container query), not of the screen. */
-.lbSum{margin:8px 0 10px;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.04)}.lbSum>summary{cursor:pointer;font-weight:800}.lbSumT{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.55;margin:10px 0;direction:rtl}.lbSumB{display:flex;gap:8px;flex-wrap:wrap}.lbBoard{font:500 14px/1.4 Heebo,sans-serif;container-type:inline-size;min-width:0;max-width:100%}
+.lbSum{margin:8px 0 12px;border:2px solid #d9b25a;border-radius:14px;padding:10px 14px;background:rgba(217,178,90,.10)}.lbSum>summary{cursor:pointer;font-weight:800;font-size:17px;color:#e9c46a}.lbSumT{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.55;margin:10px 0;direction:rtl}.lbSumB{display:flex;gap:8px;flex-wrap:wrap}.lbBoard{font:500 14px/1.4 Heebo,sans-serif;container-type:inline-size;min-width:0;max-width:100%}
 .lbBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
 .lbFlt{display:flex;flex-wrap:wrap;gap:4px;background:rgba(128,128,128,.12);border-radius:10px;padding:3px}
 .lbFlt button{border:0;background:none;color:inherit;font:700 15px Heebo,sans-serif;padding:9px 14px;min-height:44px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -21611,7 +21611,7 @@ function bizSheet(t0){
     if(tO.length){out.push('📌 עוד פתוחים');tO.forEach(function(r){var k=lbRemOf(r);out.push(who(r));out.push((r.next||'אין צעד הבא')+(k?' ('+when(k)+')':'')+'.');rem(r);out.push('');});}
     if(!out.length)return;
     var txt='📋 הלידים, '+d+'.'+m+NL+NL+out.join(NL).trim();
-    h+='<details class="lbSum"><summary>📋 סיכום הלידים, כמו בוואטסאפ</summary><pre class="lbSumT">'+esc(txt)+'</pre><div class="lbSumB">'
+    h+='<details class="lbSum" open><summary>📋 סיכום כל הלידים</summary><pre class="lbSumT">'+esc(txt)+'</pre><div class="lbSumB">'
      +'<button type="button" class="yb" data-bz="ldcopy" data-w="הסיכום" data-u="'+esc(txt)+'">📋 להעתיק</button>'
      +'<a class="yb yb2" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">📤 לשלוח לוואטסאפ</a></div></details>';
    })();
