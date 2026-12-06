@@ -19279,7 +19279,11 @@ function chordsSheet(){
  window.tkShareVid=function(){var t=TKSHARE,f=window.tkVidFile;if(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:t}).catch(function(){});return;}window.open('https://wa.me/?text='+encodeURIComponent(t+String.fromCharCode(10)+TKV),'_blank');};
  var h='<div class="ycard"><b>🎹 Tonikey</b>'+'<video src="tk/tonikey-ad-v13.mp4" poster="tk/tonikey-ad-v13.jpg" controls playsinline preload="metadata" style="display:block;width:100%;max-height:60vh;border-radius:14px;background:#000;margin:8px 0"></video>'   /* 5.12.2026 evening, Itzik: put this ad in the monitor icon (v12, docs/tk; abaitzik.com blocks other sites with CORP same-origin) */
   +'<small style="display:block;color:inherit;opacity:.8;margin:4px 0 10px">קישור מיוטיוב או קובץ, ומקבלים סולם, תיבות, בית ופזמון, והעברת טון. הקישור פרטי, רק שלך.</small>'
-  +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח את האפליקציה</a>'
+  // 6.12.2026, Itzik: "הלינק יהיה ישר ל tonikey.com, כי אז נוכל לדעת אם יש בעיה באתר ... אני אתחבר משם". The main button opens the public
+  // site as everyone sees it (?me=1 keeps his visits out of the count); his own link stays below, small, in case the sign in fails.
+  +'<a href="https://tonikey.com/?me=1" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח את האפליקציה (tonikey.com)</a>'
+  +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="display:block;text-align:center;margin:8px 0 0;font:600 14px Heebo,sans-serif;color:inherit;opacity:.7">הקישור הפרטי שלי, אם הכניסה לא עובדת</a>':'')
+  +(u?''
      +'<button type="button" onclick="tkShareVid()" style="'+B+';background:#e08a2e;color:#1a1208">🎬 לשלוח את הסרטון</button>'
      +'<a href="https://wa.me/?text='+encodeURIComponent(TKSHARE)+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#05301a">📤 לשתף את Tonikey בוואטסאפ</a>'
     :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
