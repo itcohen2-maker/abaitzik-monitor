@@ -1069,7 +1069,7 @@ test('the big collections travel in their own files, not in the page', () => {
   // The loader, and a total that survives the head being a slice.
   assert.ok(html.includes('function ensure(keys, fn){'));
   assert.ok(html.includes("function lazyTotal(k){ return LAZY[k] ? LAZY[k].n : ((D[k]||[]).length); }"));
-  assert.ok(html.includes("var url='data/'+k+'.json?b='+encodeURIComponent(D.buildId||'');"));
+  assert.ok(html.includes("var url='data/'+k+'.json?b='+encodeURIComponent(D.buildId||'')+(k==='biz'?'&t='+Date.now():'');"));
   // Every screen that reads a split collection fetches it on the way in.
   assert.ok(html.includes("ensure(['chat','codex','reports'],function(){"));
   assert.ok(html.includes('renderAnswers();paintAnsCount();'));

@@ -88,11 +88,13 @@ test('the deterministic line and the CLI prepare the same message, and answer in
   assert.match(H.handle(w.inst, wire('קישור ליום: 2026-11-24 | עיצוב גבות | | דנה'), NOW).reply, /יש כמה לקוחות בשם דנה/);
   // the CLI: exit 0 when prepared, 2 when refused, one JSON line
   const run = (...a) => spawnSync(process.execPath, [path.join(ROOT, 'booking.js'), ...a, '--data', w.dp], { encoding: 'utf8' });
-  const ok = run('link', '--to', 'רוני', '--day', '2026-11-24', '--service', 'עיצוב גבות', '--time', '14:30');
-  assert.strictEqual(ok.status, 0); const j = JSON.parse(ok.stdout.trim()); assert.strictEqual(j.ok, true); assert.match(j.text, /ביום שלישי 24\.11 בשעה 14:30/);
-  const no = run('link', '--to', 'מישהי', '--day', '2026-11-24');
+  // The CLI reads the real clock, so its day must be a real Tuesday in the booking window (the fixed NOW above is not).
+  const tue = (() => { for (let i = 1; i <= 14; i++) { const x = new Date(Date.now() + i * 864e5); if (x.getUTCDay() === 2) return x.toISOString().slice(0, 10); } return null; })();
+  const ok = run('link', '--to', 'רוני', '--day', tue, '--service', 'עיצוב גבות', '--time', '14:30');
+  assert.strictEqual(ok.status, 0); const j = JSON.parse(ok.stdout.trim()); assert.strictEqual(j.ok, true); assert.match(j.text, / ביום .* בשעה 14:30/);
+  const no = run('link', '--to', 'מישהי', '--day', tue);
   assert.strictEqual(no.status, 2); assert.strictEqual(JSON.parse(no.stdout.trim()).error, 'none');
-  assert.strictEqual(run('link', '--to', 'רוני', '--day', '2026-11-24', '--service', 'x').status, 2);
+  assert.strictEqual(run('link', '--to', 'רוני', '--day', tue, '--service', 'x').status, 2);
   // the worker is told how
   assert.match(B.promptLines().join('\n'), /node booking\.js link --to/);
 });
