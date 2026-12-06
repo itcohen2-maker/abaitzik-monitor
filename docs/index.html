@@ -2157,6 +2157,12 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .ldSrc{border-top:1px dashed rgba(127,127,127,.35);padding-top:6px;opacity:.85;display:flex;flex-direction:column;gap:2px}
 .ldAct{display:flex;flex-wrap:wrap;gap:6px}
 .ldAct .yb{text-decoration:none;flex:0 1 auto;width:auto;margin:0}
+.bzSide{position:fixed;right:0;top:45%;z-index:60}
+.bzSideBtn{width:46px;height:52px;border-radius:14px 0 0 14px;border:1px solid rgba(255,255,255,.25);border-right:0;background:#1f2230;color:#fff;font-size:24px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer}
+.bzSideM{display:none;position:fixed;top:0;right:0;bottom:0;width:min(260px,78vw);overflow-y:auto;background:#1f2230;color:#fff;padding:18px 12px;box-shadow:-8px 0 30px rgba(0,0,0,.45);flex-direction:column;gap:6px}
+.bzSide.on .bzSideM{display:flex}.bzSide.on .bzSideBtn{position:fixed;right:min(260px,78vw);top:45%}
+.bzSideM b{font:800 16px Heebo,sans-serif;margin:0 4px 8px;opacity:.8}
+.bzSideM button{text-align:right;font:700 16px Heebo,sans-serif;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;cursor:pointer}
 .lbSum{margin:8px 0 12px;border:2px solid #d9b25a;border-radius:14px;padding:10px 14px;background:rgba(217,178,90,.10)}.lbSum>summary{cursor:pointer;font-weight:800;font-size:17px;color:#e9c46a}.lbSumT{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.55;margin:10px 0;direction:rtl}.lbSumB{display:flex;gap:8px;flex-wrap:wrap}.lbBoard{font:500 14px/1.4 Heebo,sans-serif;container-type:inline-size;min-width:0;max-width:100%}
 .lbBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
 .lbFlt{display:flex;flex-wrap:wrap;gap:4px;background:rgba(128,128,128,.12);border-radius:10px;padding:3px}
@@ -3471,7 +3477,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-06T06:30:06.485Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-06T06:33:25.241Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6008,7 +6014,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='4ca0adcfb4';
+var CODE_ID='9e90c5f828';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -15346,9 +15352,12 @@ function chordsSheet(){
  var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
  var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
  var TKSHARE=['מביאים שיר ומקבלים את האקורדים לקלידים ולגיטרה.','Tonikey מזהה גם את המקאם, ויש בה כוונון ומילון אקורדים.','לזמרים ולנגנים. חינם, בלי להתקין.','https://tonikey.com'].join(String.fromCharCode(10));   // 5.12.2026: the public link only, never his private one
- var h='<div class="ycard"><b>🎹 Tonikey</b>'+'<video src="tk/tonikey-ad-v12.mp4" poster="tk/tonikey-ad-v12.jpg" controls playsinline preload="metadata" style="display:block;width:100%;max-height:60vh;border-radius:14px;background:#000;margin:8px 0"></video>'   /* 5.12.2026 evening, Itzik: put this ad in the monitor icon (v12, docs/tk; abaitzik.com blocks other sites with CORP same-origin) */
+ var TKV='https://abaitzik.com/assets/tonikey-ad-v13.mp4';window.tkVidFile=null;try{fetch('tk/tonikey-ad-v13.mp4').then(function(r){return r.blob();}).then(function(x){window.tkVidFile=new File([x],'Tonikey.mp4',{type:'video/mp4'});}).catch(function(){});}catch(e){}
+ window.tkShareVid=function(){var t=TKSHARE,f=window.tkVidFile;if(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:t}).catch(function(){});return;}window.open('https://wa.me/?text='+encodeURIComponent(t+String.fromCharCode(10)+TKV),'_blank');};
+ var h='<div class="ycard"><b>🎹 Tonikey</b>'+'<video src="tk/tonikey-ad-v13.mp4" poster="tk/tonikey-ad-v13.jpg" controls playsinline preload="metadata" style="display:block;width:100%;max-height:60vh;border-radius:14px;background:#000;margin:8px 0"></video>'   /* 5.12.2026 evening, Itzik: put this ad in the monitor icon (v12, docs/tk; abaitzik.com blocks other sites with CORP same-origin) */
   +'<small style="display:block;color:inherit;opacity:.8;margin:4px 0 10px">קישור מיוטיוב או קובץ, ומקבלים סולם, תיבות, בית ופזמון, והעברת טון. הקישור פרטי, רק שלך.</small>'
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח את האפליקציה</a>'
+     +'<button type="button" onclick="tkShareVid()" style="'+B+';background:#e08a2e;color:#1a1208">🎬 לשלוח את הסרטון</button>'
      +'<a href="https://wa.me/?text='+encodeURIComponent(TKSHARE)+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#05301a">📤 לשתף את Tonikey בוואטסאפ</a>'
     :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
   +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
@@ -17393,7 +17402,7 @@ function bizSheet(t0){
     if(tT.length){out.push('⏰ היום');tT.forEach(function(r){seen[r.id]=1;var k=lbRemOf(r),hm=k.slice(11),nx=String(r.next||'');out.push(who(r));out.push([nx?nx+(hm!=='09:00'&&nx.indexOf(hm)<0?', ב '+hm:'')+'.':'',said(r)].filter(Boolean).join(' '));rem(r);out.push('');});}
     if(tN.length){out.push('🆕 הלידים שנכנסו');tN.forEach(function(r,i){seen[r.id]=1;var k=lbRemOf(r);out.push((i+1)+'. '+who(r));out.push([lbWhenTxt(r.at,todayK)+', '+ldInfo(r).src+'.',said(r),r.next?r.next+(k?' ('+when(k)+')':'')+'.':''].filter(Boolean).join(' '));rem(r);out.push('');});}
     var tO=L.filter(function(r){return !seen[r.id];});
-    if(tO.length){out.push('📌 עוד פתוחים');tO.forEach(function(r){var k=lbRemOf(r);out.push(who(r));out.push((r.next||'אין צעד הבא')+(k?' ('+when(k)+')':'')+'.');rem(r);out.push('');});}
+    if(tO.length){out.push('📌 עוד פתוחים');tO.forEach(function(r){var k=lbRemOf(r);out.push(who(r));var nx2=String(r.next||'אין צעד הבא');out.push(nx2+(k&&nx2.indexOf((+k.slice(8,10))+'.'+(+k.slice(5,7)))<0?' ('+when(k)+')':'')+'.');rem(r);out.push('');});}
     if(!out.length)return;
     var txt='📋 הלידים, '+d+'.'+m+NL+NL+out.join(NL).trim();
     h+='<details class="lbSum" open><summary>📋 סיכום כל הלידים</summary><pre class="lbSumT">'+esc(txt)+'</pre><div class="lbSumB">'
@@ -17952,6 +17961,25 @@ function bizSheet(t0){
    (function(){var ct=tabs.filter(function(x){return x[0]===tab;})[0];if(ct){try{localStorage.setItem('dwOpen:biz',ct[2]);}catch(x){}}})();
    drawerize(el.querySelector('#bzDw'),{key:'biz',keys:bzOwner?2:4,counts:'data',
     short:{'IT Solution':'IT Solution','לידים ולקוחות':'לידים','כסף החודש':'כסף','צריך לחזור':'לחזור','שחר':'שחר','המשרד':'המשרד','מסמכים':'מסמכים'}});
+   (function(){
+    var old=el.querySelector('.bzSide');if(old)old.remove();
+    var nav=document.createElement('div');nav.className='bzSide';
+    nav.innerHTML='<button type="button" class="bzSideBtn" aria-label="תפריט" aria-expanded="false">☰</button><div class="bzSideM"><b>לאן לעבור</b>'
+     +tabs.map(function(t){return '<button type="button" data-go="'+esc(t[0])+'">'+t[1]+' '+esc(t[2])+'</button>';}).join('')
+     +(tabs.some(function(t){return t[0]==='leads';})?'<button type="button" data-go="lbsum">📋 סיכום הלידים</button>':'')
+     +'<button type="button" data-go="vid">🎬 הסרטונים</button><button type="button" data-go="back">→ חזרה</button></div>';
+    el.appendChild(nav);
+    var sb=nav.querySelector('.bzSideBtn');
+    var shut=function(){nav.classList.remove('on');sb.setAttribute('aria-expanded','false');};
+    nav.addEventListener('click',function(e){
+     var b=e.target.closest&&e.target.closest('button');if(!b)return;e.stopPropagation();
+     if(b===sb){var on=!nav.classList.contains('on');nav.classList.toggle('on',on);sb.setAttribute('aria-expanded',String(on));return;}
+     var g=b.getAttribute('data-go');shut();
+     if(g==='vid'||g==='back'){var x=el.querySelector('[data-bz="'+g+'"]');if(x)x.click();return;}
+     var to=g==='lbsum'?'leads':g;bizShow(to);
+     setTimeout(function(){var tg=g==='lbsum'?el.querySelector('.lbSum'):bzPane(to);if(g==='lbsum'&&tg)tg.open=true;var d=tg&&(g==='lbsum'?tg:tg.closest('details')||tg);if(d){try{d.scrollIntoView({block:'start',behavior:'smooth'});}catch(x){d.scrollIntoView(true);}}},80);
+    });
+   })();
    el.querySelectorAll('#bzDw .dw').forEach(function(d){
     var p=d.querySelector('.bzPane');if(!p)return;var t2=p.getAttribute('data-t');
     if(d.open&&t2!==tab){tab=t2;bzMarkSeen(tab);}
