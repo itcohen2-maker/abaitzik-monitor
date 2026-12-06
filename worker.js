@@ -988,7 +988,10 @@ function reconcile(live) {
   // 4.10: the first short reply comes within two minutes, so closing on any
   // reply emptied "in work now" while the session was still on it. A session
   // that is alive closes its own message; this only catches the ones it forgot.
-  all.filter((m) => m.from === 'itzik' && m.status !== 'done' && m.id && got.has(m.id) && !held.has(m.file) && !reopened(m, all)).forEach((m) => {
+  // 6.12.2026: a repeat the wa-bridge delivered twice is answered by its twin (twin-answer.js). Its record closes too;
+  // before, it stayed "working" forever and the tenant check reported it as a message waiting 15 minutes.
+  const twins = require('./lib/twin-answer.js').twinIds(all, got);
+  all.filter((m) => m.from === 'itzik' && m.status !== 'done' && m.id && (got.has(m.id) || twins.has(m.id)) && !held.has(m.file) && !reopened(m, all)).forEach((m) => {
     const d = readJson(path.join(CHAT, m.file), null);
     if (!d) return;
     d.status = 'done';
