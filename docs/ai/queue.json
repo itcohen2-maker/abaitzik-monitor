@@ -1148,7 +1148,17 @@
   "song": "",
   "song_tt": "",
   "order": 48,
-  "approvedAt": "2026-11-28T20:56:47.583Z"
+  "approvedAt": "2026-11-28T20:56:47.583Z",
+  "posted": true,
+  "postedAt": "2026-12-06T18:04:03.428Z",
+  "auto": {
+   "reel": "18034133990918280",
+   "story": "18134253343884214",
+   "storyError": null,
+   "page": "1862549085092188",
+   "pageError": null,
+   "channel": "itsolution.global"
+  }
  },
  {
   "id": "night-en",
