@@ -905,3 +905,15 @@ test('board 6.12: with no hour on the lead there is no suggestion, and a day the
   M.tap([...ed.querySelectorAll('[data-bz="lbpk"]')].find((b) => b.getAttribute('data-h') === '16:00'));
   assert.equal(ed.querySelector('.lbRemAt').value, '2026-12-08T16:00');
 });
+
+// 6.12.2026, Itzik: "תן לי כל מיני אפשרויות, כי לא תמיד זה בשיחה". An outcome button writes the note and the label shows it.
+test("board: an outcome button writes the note, and the label shows the outcome instead of a bare בשיחה", async () => {
+  const M = mount(fx());
+  const g = M.rows("biz-1").find((r) => r.parentNode.classList.contains("lbGrp"));
+  assert.ok(g.querySelector("summary .lbBack"), "the back button is in the top line, not in the middle");
+  g.querySelector(".ldNoteBox input").value = "אחרי 18:00";
+  M.tap(g.querySelector(".ldNoteBox [data-bz=\"ldout\"]"));
+  assert.deepEqual(M.E.sent, ["ליד [biz-1]: הערה 📵 ניסינו להתקשר, אין מענה. אחרי 18:00"]);
+  assert.equal(inGrp(M, "biz-1"), "בשיחה");
+  M.rows("biz-1").forEach((r) => assert.equal(r.querySelector(".lbSt").textContent, "📵 אין מענה"));
+});
