@@ -3796,7 +3796,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .ldAct .yb{text-decoration:none;flex:0 1 auto;width:auto;margin:0}
 /* 18.11.2026, Itzik: "כמו הלוק של Monday". The leads board (ldBoardHtml). His copy first; since the evening of 18.11 every monitor's ("אותו לוח מגיע לכל הלקוחות"). A row is also .ldRow. */
 /* 18.11.2026: the board sits in bizSheet (about 550px even on a wide screen), so the row layout goes by the width of the board itself (a container query), not of the screen. */
-.lbBoard{font:500 14px/1.4 Heebo,sans-serif;container-type:inline-size;min-width:0;max-width:100%}
+.lbSum{margin:8px 0 10px;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.04)}.lbSum>summary{cursor:pointer;font-weight:800}.lbSumT{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.55;margin:10px 0;direction:rtl}.lbSumB{display:flex;gap:8px;flex-wrap:wrap}.lbBoard{font:500 14px/1.4 Heebo,sans-serif;container-type:inline-size;min-width:0;max-width:100%}
 .lbBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
 .lbFlt{display:flex;flex-wrap:wrap;gap:4px;background:rgba(128,128,128,.12);border-radius:10px;padding:3px}
 .lbFlt button{border:0;background:none;color:inherit;font:700 15px Heebo,sans-serif;padding:9px 14px;min-height:44px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -21592,6 +21592,28 @@ function bizSheet(t0){
      +'<span data-bz="lbed" data-k="note"'+mk('note')+' class="lbLast">'+esc(hist[0]||(r.last?'"'+r.last+'"':''))+'</span>'
      +'</summary>'+ldBodyHtml(r,hist,st,1)+'</details>';
    }
+   // 6.12.2026, Itzik: "ככה אני רוצה את הודעות הריכוז של הוואטסאפ של הלידים. כך גם תתן הודעת סיכום במוניטור בלידים".
+   // The same message as the WhatsApp one: today, the new ones, the other open ones; to copy or to send to his WhatsApp.
+   (function(){
+    var NL=String.fromCharCode(10),L=A.filter(function(r){return !r.test&&r.source!=='signup'&&!lbShut(lbStage(r));}),seen={},out=[];
+    var who=function(r){return (r.name||'בלי שם')+(r.phone?', '+r.phone:'');};
+    var TAG=new RegExp(' *[[][a-z0-9-]+'+String.fromCharCode(92,93),'gi');
+    var said=function(r){var x=String(r.last||'').replace(TAG,'').trim();return x?'"'+(x.length>160?x.slice(0,160)+'…':x)+'".':'';};
+    var when=function(k){return k?(+k.slice(8,10))+'.'+(+k.slice(5,7))+(k.slice(11)!=='09:00'?' ב '+k.slice(11):''):'';};
+    var y=+todayK.slice(0,4),m=+todayK.slice(5,7),d=+todayK.slice(8,10),from=new Date(Date.UTC(y,m-1,d-2)).toISOString().slice(0,10);
+    var tN=L.filter(function(r){return lbStage(r)==='חדש'&&lbKey(ldT(r.at)).slice(0,10)>=from;});
+    tN.forEach(function(r){seen[r.id]=1;});
+    var tT=L.filter(function(r){var k=lbRemOf(r);return !seen[r.id]&&k&&k.slice(0,10)<=todayK;});
+    if(tT.length){out.push('⏰ היום');tT.forEach(function(r){seen[r.id]=1;var k=lbRemOf(r),hm=k.slice(11),nx=String(r.next||'');out.push(who(r));out.push([nx?nx+(hm!=='09:00'&&nx.indexOf(hm)<0?', ב '+hm:'')+'.':'',said(r)].filter(Boolean).join(' '));out.push('');});}
+    if(tN.length){out.push('🆕 הלידים שנכנסו');tN.forEach(function(r,i){seen[r.id]=1;var k=lbRemOf(r);out.push((i+1)+'. '+who(r));out.push([lbWhenTxt(r.at,todayK)+', '+ldInfo(r).src+'.',said(r),r.next?r.next+(k?' ('+when(k)+')':'')+'.':''].filter(Boolean).join(' '));out.push('');});}
+    var tO=L.filter(function(r){return !seen[r.id];});
+    if(tO.length){out.push('📌 עוד פתוחים');tO.forEach(function(r){var k=lbRemOf(r);out.push(who(r));out.push((r.next||'אין צעד הבא')+(k?' ('+when(k)+')':'')+'.');out.push('');});}
+    if(!out.length)return;
+    var txt='📋 הלידים, '+d+'.'+m+NL+NL+out.join(NL).trim();
+    h+='<details class="lbSum"><summary>📋 סיכום הלידים, כמו בוואטסאפ</summary><pre class="lbSumT">'+esc(txt)+'</pre><div class="lbSumB">'
+     +'<button type="button" class="yb" data-bz="ldcopy" data-w="הסיכום" data-u="'+esc(txt)+'">📋 להעתיק</button>'
+     +'<a class="yb yb2" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">📤 לשלוח לוואטסאפ</a></div></details>';
+   })();
    // the filter is for trial week signups (IT Solution's); a board with none has only the search
    h+='<div class="lbBar">'+(A.some(function(r){return r.source==='signup';})?'<div class="lbFlt"><button type="button" class="on" data-bz="lbflt" data-f="other">📞 פניות <i>'+LC.filter(function(r){return r.source!=='signup';}).length+'</i></button><button type="button" data-bz="lbflt" data-f="signup">✅ נרשמו למוניטור <i>'+LC.filter(function(r){return r.source==='signup';}).length+'</i></button></div>':'')
     +'<input class="lbQ" type="search" placeholder="🔎 חיפוש לפי שם או טלפון" enterkeyhint="search"></div>'
