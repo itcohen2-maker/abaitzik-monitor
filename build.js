@@ -3797,6 +3797,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 /* 18.11.2026, Itzik: "כמו הלוק של Monday". The leads board (ldBoardHtml). His copy first; since the evening of 18.11 every monitor's ("אותו לוח מגיע לכל הלקוחות"). A row is also .ldRow. */
 /* 18.11.2026: the board sits in bizSheet (about 550px even on a wide screen), so the row layout goes by the width of the board itself (a container query), not of the screen. */
 .bzSide{position:fixed;right:0;top:45%;z-index:60}
+.lbxSum{padding:12px 14px}.lbxSum .lbSumT{white-space:pre-wrap;font:500 15px/1.6 Heebo,sans-serif;margin:0 0 12px}.lbxSum .lbSumB{display:flex;gap:8px;flex-wrap:wrap}
 .bzSideBtn{width:46px;height:52px;border-radius:14px 0 0 14px;border:1px solid rgba(255,255,255,.25);border-right:0;background:#1f2230;color:#fff;font-size:24px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer}
 .bzSideM{display:none;position:fixed;top:0;right:0;bottom:0;width:min(260px,78vw);overflow-y:auto;background:#1f2230;color:#fff;padding:18px 12px;box-shadow:-8px 0 30px rgba(0,0,0,.45);flex-direction:column;gap:6px}
 .bzSide.on .bzSideM{display:flex}.bzSide.on .bzSideBtn{position:fixed;right:min(260px,78vw);top:45%}
@@ -21902,7 +21903,7 @@ function bizSheet(t0){
   function lbxInit(el){
    if(!window.MutationObserver||!window.matchMedia)return;
    var mq=matchMedia('(min-width:1000px)'),tm=0;
-   var FL=[['due','⏰ תזכורות להיום'],['new','🆕 נכנסו היום'],['all','📋 כל הלידים'],['sep'],['חדש','🔴 חדש, לחזור אליו'],['בשיחה','🟠 בשיחה'],['הצעה','🟣 הצעה'],['נסגר','🟢 נסגר'],['אבד','⚪ אבד'],[LB_SG,'✅ נרשמו למוניטור']];
+   var FL=[['sum','📋 סיכום הלידים'],['due','⏰ תזכורות להיום'],['new','🆕 נכנסו היום'],['all','📋 כל הלידים'],['sep'],['חדש','🔴 חדש, לחזור אליו'],['בשיחה','🟠 בשיחה'],['הצעה','🟣 הצעה'],['נסגר','🟢 נסגר'],['אבד','⚪ אבד'],[LB_SG,'✅ נרשמו למוניטור']];
    function rcOf(id){var o=null;recs.forEach(function(r){if(r.id===id)o=r;});return o;}
    function test(f,rc,todayK){
     var st=lbStage(rc),k=lbRemOf(rc);
@@ -21933,6 +21934,9 @@ function bizSheet(t0){
      var sub=[k?lbRemTxt(k):'',rc.next||'',rc.phone||''].filter(Boolean).join(' · ');
      return '<button type="button" class="lbxIt'+(rc.id===openId?' on':'')+(due?' due':'')+'" data-lx="pick" data-id="'+esc(rc.id)+'"><b>'+esc(rc.name||'בלי שם')+(rc.test?' (בדיקה)':'')+'</b><i class="lbxSt" data-s="'+esc(st)+'">'+esc(lbSign(rc)?'נרשם':st)+'</i><small>'+esc(sub||'אין צעד הבא')+'</small></button>';
     }).join(''):'<div class="lbxNo">אין כאן לידים.</div>';
+    if(LBX.f==='sum'){var sm0=B.querySelector('.lbSum');B.querySelector('.lbxTitle').textContent='📋 סיכום הלידים';
+     B.querySelector('.lbxL').innerHTML=sm0?'<div class="lbxSum">'+sm0.innerHTML.replace(/<summary>[^]*?<[/]summary>/,'')+'</div>':'<div class="lbxNo">אין לידים פתוחים.</div>';}
+    var G=B.querySelector('.lbxGo');if(G&&el.__bizTabs&&!G.childNodes.length)G.innerHTML=el.__bizTabs.filter(function(t){return t[0]!=='leads';}).map(function(t){return '<button type="button" data-lx="go" data-t="'+esc(t[0])+'"><span>'+t[1]+' '+esc(t[2])+'</span></button>';}).join('')+'<button type="button" data-lx="go" data-t="vid"><span>🎬 הסרטונים</span></button>';
     var E=B.querySelector('.lbxEmpty');E.hidden=!!openId;
     if(!openId)E.innerHTML='<span>👉 בוחרים ליד מהרשימה</span><small>⏰ '+cnt('due')+' תזכורות להיום · 🆕 '+cnt('new')+' נכנסו היום · 📋 '+cnt('all')+' לידים</small>';
    }
@@ -21942,6 +21946,7 @@ function bizSheet(t0){
     if(!B.querySelector('.lbxNav')){
      B.insertAdjacentHTML('afterbegin','<nav class="lbxNav"><button type="button" class="lbxHome" data-lx="x"><span>🏠 חזרה למוניטור</span></button><b class="lbxH">🔔 לידים</b><div class="lbxF"></div><div class="lbxSep"></div>'
       +'<button type="button" data-lx="cal"><span>📅 היומן שלי</span></button><button type="button" data-lx="add"><span>➕ ליד חדש</span></button>'
+      +'<div class="lbxSep"></div><b class="lbxH">🧭 לעבור למקום אחר</b><div class="lbxGo"></div>'
       +'<div class="lbxAdd" hidden><input class="lbxAn" placeholder="שם, טלפון ומה הוא רוצה"><input class="lbxAm" type="email" placeholder="מייל (לא חובה)"><button type="button" data-lx="addgo">להוסיף</button></div>'
       +'</nav>'
       +'<div class="lbxShade" data-lx="menu"></div><div class="lbxList"><div class="lbxTop"><div class="lbxTr"><button type="button" class="lbxMB" data-lx="menu" aria-label="תפריט">☰</button><b class="lbxTitle"></b><button type="button" class="lbxClose" data-lx="x" aria-label="יציאה מהלידים">✕</button></div><input class="lbxQ" type="search" placeholder="🔎 חיפוש לפי שם או טלפון" value="'+esc(LBX.q||'')+'"></div><div class="lbxL"></div></div>'
@@ -21953,6 +21958,7 @@ function bizSheet(t0){
       if(a==='f'){B.classList.remove('lbxMenuOn');LBX.f=b.getAttribute('data-f');draw(B);B.querySelector('.lbxL').scrollTop=0;return;}
       if(a==='pick'){var r=null;lbAll(B,'.lbFlat .lbRow').forEach(function(x){if(x.parentNode.classList.contains('lbFlat')&&x.getAttribute('data-id')===b.getAttribute('data-id'))r=x;});if(r){r.open=true;draw(B);}return;}
       if(a==='cal'){B.classList.remove('lbxMenuOn');lbCalOpen();return;}
+      if(a==='go'){B.classList.remove('lbxMenuOn');if(el.__bizGo)el.__bizGo(b.getAttribute('data-t'));return;}
       if(a==='add'){var ad=B.querySelector('.lbxAdd');ad.hidden=!ad.hidden;if(!ad.hidden)B.querySelector('.lbxAn').focus();return;}
       if(a==='addgo'){
        var nm=B.querySelector('.lbxAn').value.trim(),ml=B.querySelector('.lbxAm').value.trim();
@@ -22254,6 +22260,7 @@ function bizSheet(t0){
     el.appendChild(nav);
     var sb=nav.querySelector('.bzSideBtn');
     var shut=function(){nav.classList.remove('on');sb.setAttribute('aria-expanded','false');};
+    el.__bizTabs=tabs;el.__bizGo=function(g){if(g==='vid'||g==='back'){var x=el.querySelector('[data-bz="'+g+'"]');if(x)x.click();return;}bizShow(g);setTimeout(function(){var pn=bzPane(g),d=pn&&(pn.closest('details')||pn);if(d){try{d.scrollIntoView({block:'start',behavior:'smooth'});}catch(x){d.scrollIntoView(true);}}},80);};
     nav.addEventListener('click',function(e){
      var b=e.target.closest&&e.target.closest('button');if(!b)return;e.stopPropagation();
      if(b===sb){var on=!nav.classList.contains('on');nav.classList.toggle('on',on);sb.setAttribute('aria-expanded',String(on));return;}
