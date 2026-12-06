@@ -865,3 +865,34 @@ test('board 25.11: a long press opens the stage buttons with the colours, and a 
   const pg = page(L);
   assert.ok(pg.includes("'pointerdown'") && pg.includes('lbHold(el,r0)') && pg.includes('💡 לחיצה ארוכה על ליד'));
 });
+
+// 6.12.2026, Itzik: "אני לא מבין למה שלחת לשעה 11. הפגישה הייתה אמורה להיות ... בשעה 2". The form takes the day and the
+// hour he wrote on the lead, says so above the button, and warns when it found none.
+test('board 6.12: the meeting form takes "ביום שני ב 1400" from the lead and shows the day and hour before sending', async () => {
+  const recs = [
+    { id: 'roy', kind: 'lead', name: 'רועי', status: 'בשיחה', at: '2026-12-02T18:37:00Z', source: 'whatsapp',
+      note: 'מוואטסאפ, 20:37: יש לי פרויקט. תקציב: 2,000 עד 10,000 ₪\n3.12: צריך להוציא זימון ביום שני ב 1400  מלכה למייל שלו' },
+  ];
+  const M = mount(recs, { Date: at('2026-12-06T10:00:00Z') });
+  const g = M.grp('בשיחה').querySelector('.lbRow');
+  M.tap(g.querySelector('.lbTools [data-k="meet"]'));
+  const ed = g.querySelector('.lbEd');
+  assert.equal(ed.querySelector('.lbRemAt').value, '2026-12-07T14:00', 'Monday 7.12 at 14:00, not 11:00');
+  const sum = ed.querySelector('.lbMtSum').textContent;
+  assert.ok(/7\.12 בשעה 14:00/.test(sum), sum);
+  assert.ok(/לפי מה שרשמת בליד/.test(sum), sum);
+  assert.ok(/14:00/.test(ed.querySelector('[data-bz="lbmeet"]').textContent));
+  ed.querySelector('.lbMtM').value = 'roy@example.com';
+  M.tap(ed.querySelector('[data-bz="lbmeet"]'));
+  assert.ok(M.E.sent.some((x) => /זימון 2026-12-07 14:00 \| roy@example\.com \| 45/.test(x)), M.E.sent.join('\n'));
+});
+
+test('board 6.12: with no hour on the lead the form warns that the monitor picked the hour', async () => {
+  const recs = [{ id: 'nohr', kind: 'lead', name: 'דנה', status: 'בשיחה', at: '2026-12-02T18:37:00Z', source: 'site', note: 'תקציב: 2,000 ₪' }];
+  const M = mount(recs, { Date: at('2026-12-06T10:00:00Z') });
+  const g = M.grp('בשיחה').querySelector('.lbRow');
+  M.tap(g.querySelector('.lbTools [data-k="meet"]'));
+  const ed = g.querySelector('.lbEd');
+  assert.equal(ed.querySelector('.lbRemAt').value, '2026-12-07T11:00');
+  assert.ok(/לא מצאתי שעה בליד/.test(ed.querySelector('.lbMtSum').textContent));
+});

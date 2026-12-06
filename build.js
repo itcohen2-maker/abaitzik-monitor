@@ -4002,6 +4002,9 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .lbMtDay .lbMtE{display:block;padding:3px 0}
 .lbMtDay .lbMtX{color:#e2445c;font-weight:700}
 .lbMtDay .lbMtOk{color:#00a85a;font-weight:700}
+.lbMtSum{flex:1 1 100%;border:2px solid #2d7ff9;border-radius:10px;padding:8px 10px;font-size:15px}
+.lbMtSum small{display:block;font-size:12px;opacity:.85;margin-top:3px}
+.lbMtSum .lbMtX{color:#e2445c;font-weight:700;opacity:1}
 .lbEd label.lbTom{flex:1 1 100%;display:flex;gap:10px;align-items:center;justify-content:flex-start;font-size:15px;font-weight:700;cursor:pointer}.lbEd label.lbTom input{flex:none;width:22px;height:22px;margin:0}
 .lbBoard [data-mk="wait"]::after{content:" ⏳"}
 .lbBoard [data-mk="ok"]::after{content:" ✓";color:#8a93a3;font-weight:700}
@@ -21829,10 +21832,11 @@ function bizSheet(t0){
     return '<b class="lbEdT">📹 פגישה בגוגל מיט עם '+esc(nm0)+'</b>'
      +'<input class="lbIn lbMtM" type="email" inputmode="email" autocomplete="off" enterkeyhint="done" placeholder="המייל של '+esc(nm0)+'" value="'+esc(em0)+'">'
      +lbWhenChips()
-     +'<input class="lbIn lbRemAt" type="datetime-local" value="'+(lbWhen('tom',Date.now()).slice(0,10)+'T11:00')+'">'
+     +(function(){var g=lbMeetGuess(rc0);return '<input class="lbIn lbRemAt" type="datetime-local" data-src="'+esc(g.src)+'" data-g="'+g.k+'" value="'+g.k.replace(' ','T')+'">';})()
      +'<div class="lbChips lbLen">'+[30,45,60,90].map(function(x){return B+(x===45?' on':'')+'" data-bz="lbmlen" data-m="'+x+'">'+x+' דקות</button>';}).join('')+'</div>'
      +(LB_TOM?'<label class="lbTom"><input type="checkbox" class="lbMtTom" checked> גם טום מוזמן לפגישה</label>':'')
      +'<div class="lbMtDay"></div>'
+     +'<div class="lbMtSum"></div>'
      +B+' yb1 lbGo" data-bz="lbmeet">📹 לשלוח זימון</button>'
      +'<small class="lbEdS">הזימון נכנס ליומן שלך עם קישור לגוגל מיט ונשלח במייל ל'+esc(nm0)+(LB_TOM?' ולטום':'')+'. זה לוקח עד דקה או שתיים.</small>';
    }
@@ -21852,6 +21856,30 @@ function bizSheet(t0){
   var LB_DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
   function lbRc(id){var o=null;recs.forEach(function(x){if(x.id===id)o=x;});return o;}
   // "ביום ראשון 6.12 בשעה 11:00" for a key "2026-12-06 11:00" (Israel time)
+  // 6.12.2026, Itzik: "אני לא מבין למה שלחת לשעה 11. הפגישה הייתה אמורה להיות ... בשעה 2". The form used to fill 11:00
+  // tomorrow by itself, while the lead said "ביום שני ב 1400". Now the day and hour come from what he wrote on the lead
+  // (the reminder text, the next step, then the notes, newest first, only lines about a meeting), and the line above
+  // the send button says the exact day and hour, and where they came from.
+  function lbMeetGuess(r){
+   var now=Date.now(),k=lbKey(now),y=+k.slice(0,4),m=+k.slice(5,7),d=+k.slice(8,10);
+   var dayN=function(n){return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10);};
+   var DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+   var NL=String.fromCharCode(10),lines=[r&&r.remText,r&&r.next].concat(String(r&&r.note||'').split(NL).reverse());
+   for(var i=0;i<lines.length;i++){
+    var t=String(lines[i]||'');if(!/זימון|פגישה|מיט|meet/i.test(t))continue;
+    var hm=t.match(/(^|[^0-9.,])([01]?[0-9]|2[0-3]):?([0-5][0-9])(?![0-9])/);if(!hm)continue;
+    var hh=+hm[2];if(hh<7||hh>22)continue;
+    var hour=('0'+hh).slice(-2)+':'+hm[3],day='';
+    var dm=t.replace(/^[0-9]{1,2}[.][0-9]{1,2}:/,'').match(/(^|[^0-9])([0-9]{1,2})[.]([0-9]{1,2})(?![0-9])/);
+    if(dm){var dd=+dm[2],mo=+dm[3];if(dd>=1&&dd<=31&&mo>=1&&mo<=12){var yy=y;if(mo<m-6)yy++;day=yy+'-'+('0'+mo).slice(-2)+'-'+('0'+dd).slice(-2);}}
+    if(!day){var wm=t.match(/(ביום|יום) (ראשון|שני|שלישי|רביעי|חמישי|שישי)/);if(wm){var w=DN.indexOf(wm[2]);for(var n=1;n<=7;n++){if(new Date(Date.UTC(y,m-1,d+n)).getUTCDay()===w){day=dayN(n);break;}}}}
+    if(!day&&/מחר/.test(t))day=dayN(1);
+    if(!day)day=dayN(1);
+    var key=day+' '+hour;if(key<=k)continue;
+    return {k:key,src:t.replace(/\s+/g,' ').trim().slice(0,90)};
+   }
+   return {k:dayN(1)+' 11:00',src:''};
+  }
   function lbHeWhen(k){
    var ds=k.slice(0,10),dt=new Date(Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10))),now=Date.now();
    var w=ds===lbKey(now).slice(0,10)?'היום':ds===lbWhen('tom',now).slice(0,10)?'מחר':'ביום '+LB_DAYS[dt.getUTCDay()];
@@ -21873,6 +21901,10 @@ function bizSheet(t0){
   function lbMtPaint(ed){
    var box=ed&&ed.querySelector('.lbMtDay');if(!box)return;
    var a=ed.querySelector('.lbRemAt'),v=String(a&&a.value||'').replace('T',' ').slice(0,16);
+   var sm=ed.querySelector('.lbMtSum'),go=ed.querySelector('[data-bz="lbmeet"]');
+   if(sm){var ok=/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$/.test(v),src=a&&a.getAttribute('data-src')||'',lo0=ed.querySelector('.lbLen .on'),ln0=+(lo0&&lo0.getAttribute('data-m'))||45;
+    sm.innerHTML=ok?'<b>📹 הזימון יישלח ל'+esc(lbHeWhen(v))+', '+ln0+' דקות</b>'+(a.getAttribute('data-g')!==v?'':src?'<small>השעה לפי מה שרשמת בליד: "'+esc(src)+'"</small>':'<small class="lbMtX">⚠️ לא מצאתי שעה בליד. זו שעה שהמוניטור בחר, לבדוק לפני שליחה.</small>'):'';
+    if(go)go.textContent=ok?'📹 לשלוח זימון ל '+v.slice(11,16):'📹 לשלוח זימון';}
    if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$/.test(v)){box.innerHTML='<small>בוחרים יום ושעה.</small>';return;}
    if(!window.D||!D.cal||!D.cal.events){box.innerHTML='<small>📅 היומן שלך עוד לא נטען כאן, אז אין בדיקה של התנגשות. הזימון עדיין יישלח.</small>';return;}
    var lo=ed.querySelector('.lbLen .on'),len=+(lo&&lo.getAttribute('data-m'))||45;
@@ -22076,7 +22108,7 @@ function bizSheet(t0){
     var ml=ed.querySelector('[data-bz="lbmlen"].on'),mn=+(ml&&ml.getAttribute('data-m'))||45,mt=ed.querySelector('.lbMtTom'),tom=!!(mt&&mt.checked);
     done();
     lbSend(el,id,'meet','ליד ['+id+']: זימון '+mk+' | '+mails.join(',')+' | '+mn+(tom?' | טום':''));
-    toast('📹 הזימון בדרך: נכנס ליומן שלך ונשלח במייל תוך דקה או שתיים');
+    toast('📹 הזימון ל'+lbHeWhen(mk)+' בדרך: נכנס ליומן שלך ונשלח במייל תוך דקה או שתיים');
     return true;
    }
    if(a==='ldsend'){
