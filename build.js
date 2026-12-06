@@ -6592,7 +6592,7 @@ __RIVSHARE__
    <button type="button" id="recBtn" aria-label="הקלטת הודעה קולית">&#127908;</button>
    <span id="recSaid">לחיצה מתחילה הקלטה. לחיצה שנייה עוצרת ושולחת. אם בחרת קבצים או כתבת משהו, הכל יוצא יחד בהודעה אחת.</span>
    <button type="button" id="recqBtn" hidden onclick="recqResend()">לשלוח שוב</button>
-   <button type="button" id="micReBtn" onclick="micReset()">🔄 להפעיל שוב את המיקרופון</button>
+   <button type="button" id="micReBtn" class="micRe" onclick="micReset()">🔄 להפעיל שוב את המיקרופון</button>
   </div>
  </form>
  <div class="msgsaid" id="fSaid"></div>
@@ -25247,7 +25247,9 @@ function diagText(d){return Object.keys(d).map(function(k){return k+'='+d[k];}).
    microphone, opens it once to check, and says whether it is back. A take in
    progress is never touched. */
 function micReset(){
- var b=document.getElementById('micReBtn');
+ var bs=[].slice.call(document.querySelectorAll('.micRe'));
+ function lab(t){bs.forEach(function(x){if(!x.dataset.t)x.dataset.t=x.textContent;x.textContent=t||x.dataset.t;});}
+ function dis(v){bs.forEach(function(x){x.disabled=v;});}
  if(rec&&rec.state==='recording'){recSaid.textContent='מקליט עכשיו. לחיצה על המיקרופון עוצרת ושולחת, ואחרי זה אפשר להפעיל שוב.';return;}
  recAsk++;recStarting=false;recRetried=false;micStuckRetried=false;
  try{if(recStream){recStream.getTracks().forEach(function(t){t.stop();});recStream=null;}}catch(e){}
@@ -25257,11 +25259,11 @@ function micReset(){
  var sh=document.getElementById('micSheet');if(sh)sh.remove();
  recBtn.disabled=false;audioMode('auto');
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){recSaid.textContent='הדפדפן הזה לא נותן גישה למיקרופון.';paintMics('bad');return;}
- if(b)b.disabled=true;
+ dis(true);lab('⏳ מפעיל מחדש...');
  recSaid.textContent='מפעיל מחדש את המיקרופון...';
  paintMics('send');
  function fin(ok,why){
-  audioMode('auto');if(b)b.disabled=false;
+  audioMode('auto');dis(false);lab(ok?'✓ המיקרופון חזר':'✗ המיקרופון לא חזר');setTimeout(function(){lab('');},4000);
   if(ok){paintMics('idle');recSaid.textContent='המיקרופון חזר. לחיצה על המיקרופון מתחילה הקלטה.';return;}
   paintMics('bad');
   recSaid.textContent=why==='denied'?'המיקרופון חסום לדף הזה.':'המיקרופון עדיין לא עונה.';
