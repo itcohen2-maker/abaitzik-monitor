@@ -3874,6 +3874,8 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .lbHist{display:flex;flex-direction:column;gap:2px;border-inline-start:3px solid rgba(128,128,128,.3);padding-inline-start:8px}
 .lbHist:empty{display:none}
 .lbBody>.ldNoteBox{margin:2px 0 0}
+.lbOuts{display:flex;flex-wrap:wrap;gap:6px;flex:1 0 100%;order:-1;margin:0 0 6px}
+.lbOuts .yb{width:auto;margin:0;min-height:40px;padding:8px 12px;font-size:14px;flex:1 1 auto}
 .lbBody .lbTools{padding:0}
 /* 20.11.2026 (2), a phone held upright: a lead with no site had an empty 🌐 chip on its own line (the 🌐 אתר button inside
    sets it), and the four contact buttons took three lines. Now the chip hides until there is a site, and the buttons go two by
@@ -3924,7 +3926,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 #bizSheet .lbBoard .lbRow.ldRow[open]>summary{position:sticky;top:0;z-index:3;background:var(--surface,#fff);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 #bizSheet .lbBoard .lbRow.ldRow[open]>.lbBody{max-width:760px;margin:0 auto}
 .lbBack{display:none}
-#bizSheet .lbBoard .lbRow.ldRow[open] .lbBack{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:8px 0 4px;min-height:44px;font-weight:700}
+#bizSheet .lbBoard .lbRow.ldRow[open] .lbBack{order:-1;flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:8px 0 4px;min-height:44px;font-weight:700}
 /* 3.12.2026, Itzik: "אני רוצה תפריט בצד, רשימת לידים, מה נכנס ... כפתורים מסודרים בצורה הגיונית". On a computer (1000px and
    wider) the board is three columns: the menu on the right, the list in the middle, the open lead on the left (lbxInit). */
 .lbxNav,.lbxList,.lbxEmpty{display:none}
@@ -21487,7 +21489,7 @@ function bizSheet(t0){
     // 20.11.2026, Itzik: "לפני להעביר בוואטסאפ, להתקשר, להעתיק ... תן לי לרשום תגובה לידו. ושזה לא ייפתח פעמיים במסך".
     // On the board: the note box with the forward and contact buttons right under it, then the row's tools, and the
     // details only once (name and phone are already in the row's summary, so they are not repeated here).
-    return '<div class="ldBody lbBody"><button type="button" class="yb lbBack" data-tdy="1" data-bz="lbback" aria-label="חזרה לכל הלידים">→ חזרה ללידים</button>'+LD_NOTE_BOX+LB_TOOLS+fwd
+    return '<div class="ldBody lbBody">'+LD_NOTE_BOX.replace(/<[/]div>$/,LB_OUTS+'</div>')+LB_TOOLS+fwd
      +'<div class="ldAct">'+(rep||'<small>אין טלפון או מייל. מחכים שיחזור.</small>')+'</div>'
      +ldAdHtml(r)
      +'<div class="ldTop lbInfo">'
@@ -21535,6 +21537,14 @@ function bizSheet(t0){
   */
   // 20.11.2026, Itzik: "עד שאני מגיע לרשום תגובה על הליד אני צריך לגלול". On the board the note box sat under the
   // tools and a second copy of the details, below the phone's screen. Now it is the first thing under the row's summary.
+  /* 6.12.2026, Itzik: "שאני מגיב על ליד, אז הוא רושם לי בשיחה. תן לי כל מיני אפשרויות, כי לא תמיד זה בשיחה. ניסינו
+     לחזור ולא ענתה ... או תהיה שיחת המשך". One tap writes the outcome as a note (with whatever is typed in the box after it),
+     and a lead in בשיחה shows its last outcome on its label. The stage itself stays one of the five, so the server is unchanged. */
+  var LB_OUT=[['📵 אין מענה','📵 ניסינו להתקשר, אין מענה'],['💬 שלחתי הודעה','💬 שלחתי הודעה, מחכה לתשובה'],['🔁 שיחת המשך','🔁 קבענו שיחת המשך'],['🗣️ דיברנו','🗣️ דיברנו'],['🚫 לא מעוניין','🚫 לא מעוניין']];
+  var LB_OUTS='<div class="lbOuts">'+LB_OUT.map(function(o){return '<button type="button" class="yb" data-tdy="1" data-bz="ldout" data-o="'+o[1]+'">'+o[0]+'</button>';}).join('')+'</div>';
+  var LB_OUTRX=[[/אין מענה|לא ענ[הותי]|לא עונ[הת]/,'📵 אין מענה'],[/מחכה לתשובה|שלחתי (לו |לה )?(הודעה|וואטסאפ|ווטסאפ)/,'💬 מחכה לתשובה'],[/שיחת המשך/,'🔁 שיחת המשך'],[/דיברנו|דיברתי/,'🗣️ דיברנו']];
+  function lbStTxt(st,line){if(st!=='בשיחה')return st;line=String(line||'');for(var i=0;i<LB_OUTRX.length;i++){if(LB_OUTRX[i][0].test(line))return LB_OUTRX[i][1];}return st;}
+  function lbLastLine(rc){var a=rc&&rc.note?ldNote(rc.note).split(String.fromCharCode(10)).filter(Boolean):[];return a.length?a[a.length-1]:'';}
   var LD_NOTE_BOX='<div class="bzEd ldNoteBox"><input placeholder="📝 הערה על הליד" enterkeyhint="send"><button type="button" class="yb yb2" data-tdy="1" data-bz="ldsend">לרשום</button></div>';
   var LBS=window.ldBoardSt||(window.ldBoardSt={mk:{},msg:{},seq:{},nq:{},el:null});
   /*
@@ -21604,9 +21614,9 @@ function bizSheet(t0){
     var site=String(r.site||'').trim();
     var hist=r.note?ldNote(r.note).split(String.fromCharCode(10)).filter(Boolean).reverse():[];
     var tel=String(r.phone||'').replace(/[^0-9]/g,'');
-    return '<details class="lbRow ldRow'+(r.test?' ldTest':(st==='חדש'?' ldNew':''))+(hasSg&&r.source==='signup'?' lbHide':'')+'" data-id="'+esc(r.id)+'" data-n="'+esc(r.name||'')+'" data-at="'+esc(r.at||'')+'" data-s="'+esc(st)+'" data-src="'+(r.source==='signup'?'signup':'other')+'" data-q="'+esc((String(r.name||'')+' '+String(r.email||'')).toLowerCase()+' '+tel)+'"><summary>'
+    return '<details class="lbRow ldRow'+(r.test?' ldTest':(st==='חדש'?' ldNew':''))+(hasSg&&r.source==='signup'?' lbHide':'')+'" data-id="'+esc(r.id)+'" data-n="'+esc(r.name||'')+'" data-at="'+esc(r.at||'')+'" data-s="'+esc(st)+'" data-src="'+(r.source==='signup'?'signup':'other')+'" data-q="'+esc((String(r.name||'')+' '+String(r.email||'')).toLowerCase()+' '+tel)+'"><summary><button type="button" class="yb lbBack" data-tdy="1" data-bz="lbback" aria-label="חזרה לכל הלידים">→ חזרה ללידים</button>'
      +'<span class="lbName"><b>'+esc(r.name||'בלי שם')+(r.test?'<span class="ldTestTag">בדיקה שלך</span>':'')+'</b><small><bdi>'+esc(r.phone||i.em||'אין טלפון')+'</bdi></small>'+LB_TAGS+'</span>'
-     +'<span data-bz="lbed" data-k="st"'+mk('st')+' class="lbSt ldSt" data-s="'+esc(st)+'">'+esc(st)+'</span>'
+     +'<span data-bz="lbed" data-k="st"'+mk('st')+' class="lbSt ldSt" data-s="'+esc(st)+'">'+esc(lbStTxt(st,hist[0]||''))+'</span>'
      +'<span class="lbWhen">'+esc(lbWhenTxt(r.at,todayK))+'</span>'
      +'<span data-bz="lbed" data-k="next"'+mk('next')+' class="lbNext'+(r.next?'':' lbNone')+'" data-v="'+esc(r.next||'')+'">'+esc(r.next||(lbSign(r)?'לחזור אחרי שבוע':'צעד הבא'))+'</span>'
      +'<span data-bz="lbed" data-k="rem"'+mk('rem')+' class="lbRem'+(due?' lbDue':'')+(k?'':' lbNone')+'" data-at="'+esc(r.nextAt||'')+'">'+lbRemTxt(k)+'</span>'
@@ -21810,6 +21820,7 @@ function bizSheet(t0){
    if(rec)rec.note=(rec.note?rec.note+String.fromCharCode(10):'')+line;
    if(/לא מעוניי?[ןנ]|לא רלוונטי/.test(v)){if(was!=='אבד')lbStageSet(el,id,'אבד');}
    else if(was==='חדש')lbStageSet(el,id,'בשיחה');
+   lbRows(el,id).forEach(function(r){var b=r.querySelector('.lbSt');if(b)b.textContent=lbStTxt(b.getAttribute('data-s'),line);});
   }
   function lbGone(el,id){
    lbRows(el,id).forEach(function(r){var p=r.parentNode;p.removeChild(r);lbTidy(p);});
@@ -21978,7 +21989,7 @@ function bizSheet(t0){
     B.querySelector('.lbxL').innerHTML=V.length?V.map(function(x){
      var rc=x.rc,st=lbStage(rc),k=lbRemOf(rc),due=!!k&&k.slice(0,10)<=todayK&&!lbShut(st);
      var sub=[k?lbRemTxt(k):'',rc.next||'',rc.phone||''].filter(Boolean).join(' · ');
-     return '<button type="button" class="lbxIt'+(rc.id===openId?' on':'')+(due?' due':'')+'" data-lx="pick" data-id="'+esc(rc.id)+'"><b>'+esc(rc.name||'בלי שם')+(rc.test?' (בדיקה)':'')+'</b><i class="lbxSt" data-s="'+esc(st)+'">'+esc(lbSign(rc)?'נרשם':st)+'</i><small>'+esc(sub||'אין צעד הבא')+'</small></button>';
+     return '<button type="button" class="lbxIt'+(rc.id===openId?' on':'')+(due?' due':'')+'" data-lx="pick" data-id="'+esc(rc.id)+'"><b>'+esc(rc.name||'בלי שם')+(rc.test?' (בדיקה)':'')+'</b><i class="lbxSt" data-s="'+esc(st)+'">'+esc(lbSign(rc)?'נרשם':lbStTxt(st,lbLastLine(rc)))+'</i><small>'+esc(sub||'אין צעד הבא')+'</small></button>';
     }).join(''):'<div class="lbxNo">אין כאן לידים.</div>';
     if(LBX.f==='sum'){var sm0=B.querySelector('.lbSum');B.querySelector('.lbxTitle').textContent='📋 סיכום הלידים';
      B.querySelector('.lbxL').innerHTML=sm0?'<div class="lbxSum">'+sm0.innerHTML.replace(/<summary>[^]*?<[/]summary>/,'')+'</div>':'<div class="lbxNo">אין לידים פתוחים.</div>';}
@@ -22129,6 +22140,12 @@ function bizSheet(t0){
     done();
     lbSend(el,id,'meet','ליד ['+id+']: זימון '+mk+' | '+mails.join(',')+' | '+mn+(tom?' | טום':''));
     toast('📹 הזימון ל'+lbHeWhen(mk)+' בדרך: נכנס ליומן שלך ונשלח במייל תוך דקה או שתיים');
+    return true;
+   }
+   if(a==='ldout'){
+    var ob=t.closest('.bzEd'),oi=ob?ob.querySelector('input'):null,ox=oi?String(oi.value||'').trim():'',ov=t.getAttribute('data-o')+(ox?'. '+ox:'');
+    if(oi)oi.value='';lbNote(el,id,ov);lbNoteSend(el,id,'ליד ['+id+']: הערה '+ov);
+    if(/שיחת המשך/.test(ov)){var rb=row.querySelector('.lbTools [data-k="rem"]');if(rb&&rb.click)rb.click();toast('🔁 רשמתי. מתי שיחת ההמשך? בוחרים יום ושעה בתזכורת.');}
     return true;
    }
    if(a==='ldsend'){
