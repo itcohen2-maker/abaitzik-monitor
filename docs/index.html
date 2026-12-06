@@ -3478,7 +3478,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-06T06:40:02.720Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-06T06:47:33.172Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6015,7 +6015,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='b587abb5bd';
+var CODE_ID='def32e97fb';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -15352,7 +15352,7 @@ function chordsSheet(){
  var old=document.getElementById('chordsSheet');if(old)old.remove();
  var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
  var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
- var TKSHARE=['מביאים שיר ומקבלים את האקורדים לקלידים ולגיטרה.','Tonikey מזהה גם את המקאם, ויש בה כוונון ומילון אקורדים.','לזמרים ולנגנים. חינם, בלי להתקין.','https://tonikey.com'].join(String.fromCharCode(10));   // 5.12.2026: the public link only, never his private one
+ var TKSHARE=['מביאים שיר ומקבלים את האקורדים לקלידים ולגיטרה.','אפשר להוריד את קול הזמר ולשיר עם המוזיקה, או להוריד את המוזיקה ולנגן עם הזמר.','Tonikey מזהה גם את המקאם, ויש בה האטה, העברת טון, כוונון ומילון אקורדים.','לזמרים ולנגנים. חינם, בלי להתקין.','https://tonikey.com']   /* 6.12.2026, Itzik: add removing the voice or the music to the share text */.join(String.fromCharCode(10));   // 5.12.2026: the public link only, never his private one
  var TKV='https://abaitzik.com/assets/tonikey-ad-v13.mp4';window.tkVidFile=null;try{fetch('tk/tonikey-ad-v13.mp4').then(function(r){return r.blob();}).then(function(x){window.tkVidFile=new File([x],'Tonikey.mp4',{type:'video/mp4'});}).catch(function(){});}catch(e){}
  window.tkShareVid=function(){var t=TKSHARE,f=window.tkVidFile;if(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:t}).catch(function(){});return;}window.open('https://wa.me/?text='+encodeURIComponent(t+String.fromCharCode(10)+TKV),'_blank');};
  var h='<div class="ycard"><b>🎹 Tonikey</b>'+'<video src="tk/tonikey-ad-v13.mp4" poster="tk/tonikey-ad-v13.jpg" controls playsinline preload="metadata" style="display:block;width:100%;max-height:60vh;border-radius:14px;background:#000;margin:8px 0"></video>'   /* 5.12.2026 evening, Itzik: put this ad in the monitor icon (v12, docs/tk; abaitzik.com blocks other sites with CORP same-origin) */
