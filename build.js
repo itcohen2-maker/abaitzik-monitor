@@ -2740,6 +2740,8 @@ section{margin-bottom:30px}
 #recBtn[disabled]{opacity:.5;cursor:default}
 #recqBtn{border:0;border-radius:18px;padding:8px 14px;background:var(--accent);color:var(--on-accent);font:600 14px Heebo,sans-serif;cursor:pointer;white-space:nowrap}
 #recqBtn[disabled]{opacity:.5;cursor:default}
+#micReBtn{border:1px solid var(--accent);border-radius:18px;padding:8px 12px;background:transparent;color:var(--accent);font:600 13px Heebo,sans-serif;cursor:pointer;white-space:nowrap}
+#micReBtn[disabled]{opacity:.5;cursor:default}
 #recSaid{font-size:14px;color:var(--dim);font-weight:300}
 @media(prefers-reduced-motion:reduce){#recBtn.on{animation:none}}
 .note{font-size:13px;color:var(--dim);font-weight:300;border-top:1px solid var(--line);
@@ -6590,6 +6592,7 @@ __RIVSHARE__
    <button type="button" id="recBtn" aria-label="הקלטת הודעה קולית">&#127908;</button>
    <span id="recSaid">לחיצה מתחילה הקלטה. לחיצה שנייה עוצרת ושולחת. אם בחרת קבצים או כתבת משהו, הכל יוצא יחד בהודעה אחת.</span>
    <button type="button" id="recqBtn" hidden onclick="recqResend()">לשלוח שוב</button>
+   <button type="button" id="micReBtn" onclick="micReset()">🔄 להפעיל שוב את המיקרופון</button>
   </div>
  </form>
  <div class="msgsaid" id="fSaid"></div>
@@ -25239,6 +25242,44 @@ function micDiagLine(){
  return out.length?'\\nאבחון מיקרופון: '+out.join(' | '):'';
 }
 function diagText(d){return Object.keys(d).map(function(k){return k+'='+d[k];}).join(' ');}
+/* 6.12.2026, Itzik: "שהמיקרופון שהוא נתקע אז אני יוכל ללחוץ להפעיל שוב אותו".
+   Like the tuner in Tonikey: one button that lets go of everything holding the
+   microphone, opens it once to check, and says whether it is back. A take in
+   progress is never touched. */
+function micReset(){
+ var b=document.getElementById('micReBtn');
+ if(rec&&rec.state==='recording'){recSaid.textContent='מקליט עכשיו. לחיצה על המיקרופון עוצרת ושולחת, ואחרי זה אפשר להפעיל שוב.';return;}
+ recAsk++;recStarting=false;recRetried=false;micStuckRetried=false;
+ try{if(recStream){recStream.getTracks().forEach(function(t){t.stop();});recStream=null;}}catch(e){}
+ try{if(sfx){sfx.close();sfx=null;}}catch(e){}
+ rec=null;
+ try{recModal(false);}catch(e){}
+ var sh=document.getElementById('micSheet');if(sh)sh.remove();
+ recBtn.disabled=false;audioMode('auto');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){recSaid.textContent='הדפדפן הזה לא נותן גישה למיקרופון.';paintMics('bad');return;}
+ if(b)b.disabled=true;
+ recSaid.textContent='מפעיל מחדש את המיקרופון...';
+ paintMics('send');
+ function fin(ok,why){
+  audioMode('auto');if(b)b.disabled=false;
+  if(ok){paintMics('idle');recSaid.textContent='המיקרופון חזר. לחיצה על המיקרופון מתחילה הקלטה.';return;}
+  paintMics('bad');
+  recSaid.textContent=why==='denied'?'המיקרופון חסום לדף הזה.':'המיקרופון עדיין לא עונה.';
+  try{micSheet(why==='denied');}catch(e){}
+ }
+ setTimeout(function(){
+  var done=false;
+  audioMode('play-and-record');
+  var to=setTimeout(function(){if(done)return;done=true;fin(false,'hang');},8000);
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+   try{st.getTracks().forEach(function(t){t.stop();});}catch(e){}
+   if(done)return;done=true;clearTimeout(to);fin(true);
+  }).catch(function(e){
+   if(done)return;done=true;clearTimeout(to);
+   fin(false,/NotAllowed|Permission/i.test((e&&(e.name+' '+e.message))||'')?'denied':'err');
+  });
+ },400);
+}
 function micStuck(why){
  try{localStorage.setItem('micDiag',JSON.stringify({why:why,d:diagText(recDiag||{})+(micAppMode()?' app':' tab'),at:Date.now()}));}catch(e){}
  try{if(recStream){recStream.getTracks().forEach(function(t){t.stop();});recStream=null;}}catch(e){}
