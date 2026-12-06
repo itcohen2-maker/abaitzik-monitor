@@ -971,7 +971,7 @@
   "poster": "media/night-he.jpg",
   "song": "",
   "song_tt": "",
-  "order": 41,
+  "order": 61,
   "approvedAt": "2026-11-28T16:10:01.882Z"
  },
  {
@@ -1243,7 +1243,17 @@
   "song": "",
   "song_tt": "",
   "order": 53,
-  "approvedAt": "2026-12-03T07:05:14.183Z"
+  "approvedAt": "2026-12-03T07:05:14.183Z",
+  "posted": true,
+  "postedAt": "2026-12-06T15:42:02.006Z",
+  "auto": {
+   "reel": "17965603773000413",
+   "story": "18149471707607402",
+   "storyError": null,
+   "page": "2650250188822713",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
  },
  {
   "id": "oref-he",
