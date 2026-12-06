@@ -1028,7 +1028,7 @@ function reconcile(live) {
   const autoFile = (m) => (m.auto && Array.isArray(m.files) && /^קובץ:/.test(String(m.text || ''))) || (m.auto && /\sפתח את (?:.*לחתימה|דף ההקמה עכשיו)\.\s*$/.test(String(m.text || "")));
   const handed = new Set(require('./lib/pc-handed.js')());
   const takenAt = (m) => Date.parse(seen[m.file] || m.at);
-  all.filter((m) => m.from === 'itzik' && !(m.id && (got.has(m.id) || handed.has(m.id))) && !held.has(m.file))
+  all.filter((m) => m.from === 'itzik' && !(m.id && (got.has(m.id) || twins.has(m.id) || handed.has(m.id))) && !held.has(m.file))
     .filter((m) => (seen[m.file] && m.status !== 'done') || (m.status === 'done' && m.id && !autoFile(m)))
     .filter((m) => now - takenAt(m) > MAX_SESSION_MS + 2 * 60 * 1000)
     // Only today's notes: older done notes were answered in days when replies carried no re.
