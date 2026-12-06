@@ -957,7 +957,17 @@
   "song": "",
   "song_tt": "",
   "order": 40,
-  "approvedAt": "2026-11-28T16:09:06.301Z"
+  "approvedAt": "2026-11-28T16:09:06.301Z",
+  "posted": true,
+  "postedAt": "2026-12-06T18:01:37.242Z",
+  "auto": {
+   "reel": "18176955496467171",
+   "story": "18444482122182188",
+   "storyError": null,
+   "page": "1163981796497233",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
  },
  {
   "id": "night-he",
