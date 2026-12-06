@@ -100,7 +100,7 @@ function main() {
   // The first check of the day covers since 08:00. After that, the last two hours.
   const first = state.n === 0;
   const start = first
-    ? new Date(now.getFullYear(), now.getMonth(), now.getDate(), 8, 0)
+    ? new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 16, 0)   // 6.12.2026: was 08:00 today, so mail between 16:00 and 08:00 (ACUM's reply at 07:44) was never shown
     : new Date(now.getTime() - 2 * 3600 * 1000);
   const fresh = rows
     .filter(r => r.at >= start && r.at <= now && !state.seen.includes(r.uid))
@@ -109,6 +109,7 @@ function main() {
   state.n += 1;
   state.seen = state.seen.concat(fresh.map(r => r.uid));
   state.checkedAt = now.toISOString();
+  try { urgentToWhatsApp(fresh); } catch (e) { console.error('urgent wa failed: ' + String(e.message || e).slice(0, 300)); }
   fs.mkdirSync(path.dirname(STATE), { recursive: true });
   fs.writeFileSync(STATE, JSON.stringify(state, null, 1));
 
@@ -160,6 +161,24 @@ function billsOnly(now) {
   const stamp = `${ymd(now)}-${hm(now).replace(':', '')}`;
   fs.writeFileSync(path.join(CHAT, `${stamp}-claude-bills.json`), JSON.stringify({ at: now.toISOString(), from: 'claude', text: `חשבוניות (${hm(now)}):${note}` }, null, 1) + '\n');
   spawnSync('/usr/bin/node', ['push.js', 'bills ' + hm(now)], { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
+}
+
+// 6.12.2026, Itzik ("איך אתה לא מתריע ולא אומר לי"): the Vercel mail "verify within 15 days or the domain is disabled",
+// ACUM's answer and the bank's request sat in the inbox, one line among many in the chat. Now each of them goes to his
+// WhatsApp by itself: a mail that asks him to act before something stops, or a real person answering a mail he sent.
+const URGENT = /(action required|נדרשת פעולה|verify your|יש לאמת|עליך לאמת|will be (disabled|suspended)|suspend|ייחסם|יושבת|expir|יפוג|פג תוקף|final notice|התראה אחרונה|payment failed|התשלום נכשל|דרישת תשלום|overdue|לא שולם)/i;
+const REPLY = /^\s*(re|השב|תשובה)\s*:/i;
+const ROBOT = /(no-?reply|noreply|notification|mailer-daemon|newsletter|marketing|promo)/i;
+function urgentToWhatsApp(fresh) {
+  const inst = require('./lib/instance.js');
+  if (inst.name !== 'abaitzik') return;
+  const hits = fresh.filter(r => !NOT_RECEIPT.test(r.subject) && (URGENT.test(r.subject) || (REPLY.test(r.subject) && !ROBOT.test(r.from))));
+  if (!hits.length) return;
+  const lines = hits.slice(0, 8).map(r => `• ${r.from}: ${r.subject}`.slice(0, 170));
+  const text = `📬 ${hits.length === 1 ? 'מייל שצריך את תשומת הלב שלך' : hits.length + ' מיילים שצריכים את תשומת הלב שלך'}:\n${lines.join('\n')}\nאפשר לכתוב לי "מה במייל" ואסביר מה צריך לעשות.`;
+  require('./lib/wa-out.js').sendOwner(inst.dataPath, text, { kind: 'mail-urgent' })
+    .then(r => console.log('urgent wa ' + r.via))
+    .catch(e => console.error('urgent wa failed: ' + String(e.message || e).slice(0, 300)));
 }
 
 // What came, to his WhatsApp (never swallowed: the reason goes to the log).
