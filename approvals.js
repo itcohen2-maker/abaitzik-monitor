@@ -5,7 +5,7 @@
   and no email came; the answer sat in the Security Center until he asked.
 
   data/manager/approvals.json: [{id, title, since, expectBy, status, note, checkedAt, check}]
-    status: pending | needsInfo | rejected | approved | notSubmitted
+    status: pending | needsInfo | rejected | approved | notSubmitted | dropped (closed, not checked)
     check:  what the PC does to read the real status (browser page + mail search)
   Every round (manager.js) an open item not checked for 20 hours goes to the PC queue as a quiet
   task; the PC answers here with `set`. A status change pushes once (notify.js), nothing else does.
@@ -20,7 +20,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const inst = require('./lib/instance.js');
 const FILE = path.join(inst.dataPath, 'manager', 'approvals.json');
-const LABEL = { pending: 'ממתין לתשובה', needsInfo: 'נדרש מידע נוסף', rejected: 'נדחה', approved: 'אושר', notSubmitted: 'לא הוגש' };
+const LABEL = { pending: 'ממתין לתשובה', needsInfo: 'נדרש מידע נוסף', rejected: 'נדחה', approved: 'אושר', notSubmitted: 'לא הוגש', dropped: 'ויתרנו' };  // 6.12.2026: dropped = Itzik gave it up, closed, no checks
 
 function load() { try { return JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { return []; } }
 function save(l) { fs.mkdirSync(path.dirname(FILE), { recursive: true }); fs.writeFileSync(FILE, JSON.stringify(l, null, 1)); }
