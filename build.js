@@ -21596,6 +21596,7 @@ function bizSheet(t0){
    // The same message as the WhatsApp one: today, the new ones, the other open ones; to copy or to send to his WhatsApp.
    (function(){
     var NL=String.fromCharCode(10),L=A.filter(function(r){return !r.test&&r.source!=='signup'&&!lbShut(lbStage(r));}),seen={},out=[];
+    var rem=function(r){var x=String(r.remText||'').trim();if(x&&x!==String(r.next||'').trim())out.push('⏰ '+x);};
     var who=function(r){return (r.name||'בלי שם')+(r.phone?', '+r.phone:'');};
     var TAG=new RegExp(' *[[][a-z0-9-]+'+String.fromCharCode(92,93),'gi');
     var said=function(r){var x=String(r.last||'').replace(TAG,'').trim();return x?'"'+(x.length>160?x.slice(0,160)+'…':x)+'".':'';};
@@ -21604,10 +21605,10 @@ function bizSheet(t0){
     var tN=L.filter(function(r){return lbStage(r)==='חדש'&&lbKey(ldT(r.at)).slice(0,10)>=from;});
     tN.forEach(function(r){seen[r.id]=1;});
     var tT=L.filter(function(r){var k=lbRemOf(r);return !seen[r.id]&&k&&k.slice(0,10)<=todayK;});
-    if(tT.length){out.push('⏰ היום');tT.forEach(function(r){seen[r.id]=1;var k=lbRemOf(r),hm=k.slice(11),nx=String(r.next||'');out.push(who(r));out.push([nx?nx+(hm!=='09:00'&&nx.indexOf(hm)<0?', ב '+hm:'')+'.':'',said(r)].filter(Boolean).join(' '));out.push('');});}
-    if(tN.length){out.push('🆕 הלידים שנכנסו');tN.forEach(function(r,i){seen[r.id]=1;var k=lbRemOf(r);out.push((i+1)+'. '+who(r));out.push([lbWhenTxt(r.at,todayK)+', '+ldInfo(r).src+'.',said(r),r.next?r.next+(k?' ('+when(k)+')':'')+'.':''].filter(Boolean).join(' '));out.push('');});}
+    if(tT.length){out.push('⏰ היום');tT.forEach(function(r){seen[r.id]=1;var k=lbRemOf(r),hm=k.slice(11),nx=String(r.next||'');out.push(who(r));out.push([nx?nx+(hm!=='09:00'&&nx.indexOf(hm)<0?', ב '+hm:'')+'.':'',said(r)].filter(Boolean).join(' '));rem(r);out.push('');});}
+    if(tN.length){out.push('🆕 הלידים שנכנסו');tN.forEach(function(r,i){seen[r.id]=1;var k=lbRemOf(r);out.push((i+1)+'. '+who(r));out.push([lbWhenTxt(r.at,todayK)+', '+ldInfo(r).src+'.',said(r),r.next?r.next+(k?' ('+when(k)+')':'')+'.':''].filter(Boolean).join(' '));rem(r);out.push('');});}
     var tO=L.filter(function(r){return !seen[r.id];});
-    if(tO.length){out.push('📌 עוד פתוחים');tO.forEach(function(r){var k=lbRemOf(r);out.push(who(r));out.push((r.next||'אין צעד הבא')+(k?' ('+when(k)+')':'')+'.');out.push('');});}
+    if(tO.length){out.push('📌 עוד פתוחים');tO.forEach(function(r){var k=lbRemOf(r);out.push(who(r));out.push((r.next||'אין צעד הבא')+(k?' ('+when(k)+')':'')+'.');rem(r);out.push('');});}
     if(!out.length)return;
     var txt='📋 הלידים, '+d+'.'+m+NL+NL+out.join(NL).trim();
     h+='<details class="lbSum"><summary>📋 סיכום הלידים, כמו בוואטסאפ</summary><pre class="lbSumT">'+esc(txt)+'</pre><div class="lbSumB">'
