@@ -256,3 +256,26 @@ test('25.11: a trial signup is created with no "לחזור מחר", every other 
   assert.strictEqual(a.next, ''); assert.strictEqual(a.nextAt, '');
   assert.strictEqual(b.next, 'לחזור מחר'); assert.ok(b.nextAt);
 });
+
+// 6.12.2026, Itzik: "וייתן לנו מחר תזכורת בבוקר שיש לנו פגישה". A meet with Tom also sets an 08:00 reminder that day.
+test('a meet invite adds Tom from meet-guests.json and a morning reminder at 08:00', () => {
+  const d = tmp();
+  try {
+    const r = L.addFound(d, { src: 'fb-comment', key: 'c:9', name: 'רועי', text: 'פגישה', at: '2026-12-06T10:00:00Z' });
+    fs.mkdirSync(path.join(d, 'cal'), { recursive: true });
+    fs.writeFileSync(path.join(d, 'cal', 'meet-guests.json'), JSON.stringify({ 'טום': 'tom@example.com' }));
+    const now = Date.parse('2026-12-06T12:00:00Z');
+    const res = L.apply(d, 'ליד [' + r.id + ']: זימון 2026-12-07 11:00 | roei@example.com | 45 | טום', now);
+    assert.ok(res.ok, res.reply);
+    assert.match(res.reply, /08:00/);
+    const item = JSON.parse(fs.readFileSync(path.join(d, 'cal', 'meet', fs.readdirSync(path.join(d, 'cal', 'meet'))[0]), 'utf8'));
+    assert.deepStrictEqual(item.guests, ['roei@example.com', 'tom@example.com']);
+    const al = A.list(d).filter(A.isOpen);
+    assert.strictEqual(al.length, 1);
+    assert.strictEqual(al[0].due, new Date(A.parseLocal('2026-12-07 08:00')).toISOString());
+    assert.match(al[0].text, /11:00/);
+    // a meeting at 07:30 gets no morning reminder after it
+    const r2 = L.apply(d, 'ליד [' + r.id + ']: זימון 2026-12-08 07:30 | roei@example.com | 30', now);
+    assert.ok(r2.ok && !/08:00/.test(r2.reply));
+  } finally { fs.rmSync(d, { recursive: true, force: true }); }
+});
