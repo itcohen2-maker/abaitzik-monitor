@@ -25,6 +25,8 @@ const BILL_HOURS = [8, 13, 18];
 const LINE = /^\[(\d+)\] (\d{2})\.(\d{2})\.(\d{4}) (\d{2}):(\d{2}) \| (.*)$/;
 // What counts as an invoice or receipt by its subject, and what does not (card statements, ads).
 const RECEIPT = /(קבלה|חשבונית|receipt|invoice)/i;
+// 6.12.2026: Google Payments sends its receipts with the subject "Google: תודה" (the 25$ Play developer fee of 4.12 was missed)
+const isBill = r => RECEIPT.test(r.subject) || /payments-noreply@google|Google Payments/i.test(r.from);
 const NOT_RECEIPT = /(פירוט|פרסומת|newsletter)/i;
 
 const pad = n => String(n).padStart(2, '0');
@@ -146,7 +148,7 @@ function billsPass() {
   } catch (e) { console.error('bills search failed:', String(e.message || e).slice(0, 300)); return ''; }
   const fresh = rows.filter(r => !seen.includes(r.uid));
   const note = bills(fresh);
-  const found = fresh.filter(r => RECEIPT.test(r.subject) && !NOT_RECEIPT.test(r.subject + ' ' + r.from));
+  const found = fresh.filter(r => isBill(r) && !NOT_RECEIPT.test(r.subject + ' ' + r.from));
   if (found.length) fs.writeFileSync(BILLS, JSON.stringify(seen.concat(found.map(r => r.uid)).slice(-2000)));
   return note;
 }
@@ -165,20 +167,23 @@ function billsToWhatsApp(found) {
   const inst = require('./lib/instance.js');
   if (inst.name !== 'abaitzik') return;
   const lines = found.slice(0, 10).map(r => `• ${r.at.toLocaleDateString('he-IL')} ${r.from}: ${r.subject}`.slice(0, 160));
-  const text = `🧾 הגיעו ${found.length} חשבוניות או קבלות:\n${lines.join('\n')}${found.length > 10 ? `\nועוד ${found.length - 10}.` : ''}\nנשמרות בדרייב בתיקיית החודש, ואחרי השמירה עוברות מהתיבה הראשית לתווית "חשבוניות 2026" (לא נמחקות). ההדפסה בסוף החודש.`;
+  const text = `🧾 הגיעו ${found.length} חשבוניות:\n${lines.join('\n')}${found.length > 10 ? `\nועוד ${found.length - 10}.` : ''}\nנשמרות בדרייב בתיקיית החודש, ואחרי השמירה עוברות מהתיבה הראשית לתווית "חשבוניות 2026" (לא נמחקות). ההדפסה בסוף החודש.`;
   require('./lib/wa-out.js').sendOwner(inst.dataPath, text, { kind: 'bills' })
     .then(r => console.log('bills wa ' + r.via))
     .catch(e => console.error('bills wa failed: ' + String(e.message || e).slice(0, 300)));
 }
 
+// 6.12.2026, Itzik: "אני לא רוצה את הקבלות. אני רוצה רק חשבוניות מס". A PayPal payment receipt only repeats the
+// supplier's own document (Meta, Apple, Google), so it is marked seen and never collected or printed.
+const PAY_RECEIPT = /paypal/i;
 function bills(fresh) {
-  const found = fresh.filter(r => RECEIPT.test(r.subject) && !NOT_RECEIPT.test(r.subject + ' ' + r.from));
+  const found = fresh.filter(r => isBill(r) && !NOT_RECEIPT.test(r.subject + ' ' + r.from) && !PAY_RECEIPT.test(r.from));
   if (!found.length) return '';
   const list = found.map(r => `${r.at.toLocaleDateString('he-IL')} ${r.from}: ${r.subject}`).join('\n');
   if (require('./lib/instance.js').name !== 'abaitzik') {
     return `\n\n🧾 נמצאו ${found.length} חשבוניות או קבלות:\n${list}\nלשמור אותן אצלך ולהדפיס? כתוב "אסוף חשבוניות".`;
   }
-  const job = 'חשבוניות וקבלות חדשות מבדיקת המייל (כלל ברזל 27.10: לרשום ולהודיע; מ 12.11 ההדפסה פעם בחודש). לכל אחת:\n' + list + '\n\n'
+  const job = 'חשבוניות חדשות מבדיקת המייל (כלל ברזל 27.10: לרשום ולהודיע; מ 12.11 ההדפסה פעם בחודש). רק חשבוניות, בלי קבלות תשלום כפולות (איציק 6.12.2026: "אני לא רוצה את הקבלות. אני רוצה רק חשבוניות מס"): קבלה של PayPal או של חברת אשראי על תשלום לספק לא נשמרת ולא מודפסת. נשמר רק המסמך של הספק עצמו (חשבונית מס, ומספק בחו״ל המסמך שהוא שולח, כמו Meta, Apple, Vercel). אם לחיוב אין מסמך מהספק, לא שומרים את קבלת PayPal אלא כותבים לאיציק בוואטסאפ איזו חשבונית חסרה. לכל אחת:\n' + list + '\n\n'
     + '1) בג׳ימייל בכרום (itcohen2, וגם itcohen2p1, וגם ' + (require('./lib/private-ids.js').ids().lolos || 'חשבון הג׳ימייל של לולוס') + ' שאליו מגיעות הקבלות של מטא; את מספר u בודקים לפי הכתובת, היום החשבון של לולוס הוא mail/u/5) למצוא את המייל לפי השולח, הנושא והתאריך. '
     + '2) אם יש PDF מצורף, להוריד אותו; אם אין, להפיק PDF מהמייל עצמו (העתק קבלה: ספק, תאריך, סכום, מספר עסקה). '
     + 'אם החשבונית רק מאחורי כניסה לאתר הספק, לא להקליד סיסמה: לכתוב לאיציק שצריך להיכנס. '
@@ -189,7 +194,7 @@ function bills(fresh) {
     + '6) לענות שורה אחת: מה נשמר והסכום, ושזה נאסף להדפסה של סוף החודש. לא דפי פירוט אשראי, לא לולוס, לא מסמכים רפואיים.';
   spawnSync('/usr/bin/node', ['pc-task.js', 'add', '--quiet', '--re', 'mail-check-bills', job], { cwd: ROOT, stdio: 'ignore', timeout: 60000 });
   billsToWhatsApp(found);
-  return `\n\n🧾 ${found.length} חשבוניות או קבלות: המחשב שומר אותן בתיקיית החודש בדרייב, ואחר כך הן עוברות מהתיבה הראשית לתווית "חשבוניות 2026". ההדפסה בסוף החודש.`;
+  return `\n\n🧾 ${found.length} חשבוניות: המחשב שומר אותן בתיקיית החודש בדרייב, ואחר כך הן עוברות מהתיבה הראשית לתווית "חשבוניות 2026". ההדפסה בסוף החודש.`;
 }
 
 main();
