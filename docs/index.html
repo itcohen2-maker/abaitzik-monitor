@@ -2340,6 +2340,8 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .lbMtDay .lbMtOk{color:#00a85a;font-weight:700}
 .lbMtSum{flex:1 1 100%;border:2px solid #2d7ff9;border-radius:10px;padding:8px 10px;font-size:15px}
 .lbMtSum small{display:block;font-size:12px;opacity:.85;margin-top:3px}
+.lbMtSum.lbMtAsk{border-color:#f5a623}
+.lbMtSum .yb{margin-top:6px}
 .lbMtSum .lbMtX{color:#e2445c;font-weight:700;opacity:1}
 .lbEd label.lbTom{flex:1 1 100%;display:flex;gap:10px;align-items:center;justify-content:flex-start;font-size:15px;font-weight:700;cursor:pointer}.lbEd label.lbTom input{flex:none;width:22px;height:22px;margin:0}
 .lbBoard [data-mk="wait"]::after{content:" ⏳"}
@@ -3481,7 +3483,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-06T09:00:19.397Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-06T09:05:02.992Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6018,7 +6020,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='b9ee679f4a';
+var CODE_ID='6ef1680315';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -17588,7 +17590,7 @@ function bizSheet(t0){
     return '<b class="lbEdT">📹 פגישה בגוגל מיט עם '+esc(nm0)+'</b>'
      +'<input class="lbIn lbMtM" type="email" inputmode="email" autocomplete="off" enterkeyhint="done" placeholder="המייל של '+esc(nm0)+'" value="'+esc(em0)+'">'
      +lbWhenChips()
-     +(function(){var g=lbMeetGuess(rc0);return '<input class="lbIn lbRemAt" type="datetime-local" data-src="'+esc(g.src)+'" data-g="'+g.k+'" value="'+g.k.replace(' ','T')+'">';})()
+     +(function(){var g=lbMeetGuess(rc0);return '<input class="lbIn lbRemAt lbMtAt" type="datetime-local" data-src="'+esc(g.src)+'" data-d="'+g.d+'" data-h="" data-sh="'+g.h+'" value="">';})()
      +'<div class="lbChips lbLen">'+[30,45,60,90].map(function(x){return B+(x===45?' on':'')+'" data-bz="lbmlen" data-m="'+x+'">'+x+' דקות</button>';}).join('')+'</div>'
      +(LB_TOM?'<label class="lbTom"><input type="checkbox" class="lbMtTom" checked> גם טום מוזמן לפגישה</label>':'')
      +'<div class="lbMtDay"></div>'
@@ -17625,9 +17627,9 @@ function bizSheet(t0){
     if(!day&&/מחר/.test(t))day=dayN(1);
     if(!day)day=dayN(1);
     var key=day+' '+hour;if(key<=k)continue;
-    return {k:key,src:t.replace(/s+/g,' ').trim().slice(0,90)};
+    return {d:day,h:hour,src:t.replace(/s+/g,' ').trim().slice(0,90)};
    }
-   return {k:dayN(1)+' 11:00',src:''};
+   return {d:dayN(1),h:'',src:''};
   }
   function lbHeWhen(k){
    var ds=k.slice(0,10),dt=new Date(Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10))),now=Date.now();
@@ -17643,14 +17645,19 @@ function bizSheet(t0){
   }
   function lbPkMark(ed){
    var a=ed&&ed.querySelector('.lbRemAt');if(!a)return;var v=String(a.value||'');
+   if(!v&&a.classList.contains('lbMtAt'))v=(a.getAttribute('data-d')||'')+'T'+(a.getAttribute('data-h')||'');
    lbAll(ed,'[data-bz="lbpk"]').forEach(function(b){var dd=b.getAttribute('data-d'),hh=b.getAttribute('data-h');b.classList.toggle('on',dd?v.slice(0,10)===dd:v.slice(11,16)===hh);});
   }
   function lbMtPaint(ed){
    var box=ed&&ed.querySelector('.lbMtDay');if(!box)return;
    var a=ed.querySelector('.lbRemAt'),v=String(a&&a.value||'').replace('T',' ').slice(0,16);
    var sm=ed.querySelector('.lbMtSum'),go=ed.querySelector('[data-bz="lbmeet"]');
-   if(sm){var ok=/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$/.test(v),src=a&&a.getAttribute('data-src')||'',lo0=ed.querySelector('.lbLen .on'),ln0=+(lo0&&lo0.getAttribute('data-m'))||45;
-    sm.innerHTML=ok?'<b>📹 הזימון יישלח ל'+esc(lbHeWhen(v))+', '+ln0+' דקות</b>'+(a.getAttribute('data-g')!==v?'':src?'<small>השעה לפי מה שרשמת בליד: "'+esc(src)+'"</small>':'<small class="lbMtX">⚠️ לא מצאתי שעה בליד. זו שעה שהמוניטור בחר, לבדוק לפני שליחה.</small>'):'';
+   if(a&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}/.test(a.value)){a.setAttribute('data-d',a.value.slice(0,10));a.setAttribute('data-h',a.value.slice(11,16));}
+   if(sm){var ok=/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$/.test(v),src=a&&a.getAttribute('data-src')||'',sh=a&&a.getAttribute('data-sh')||'',sd=a&&a.getAttribute('data-d')||'',lo0=ed.querySelector('.lbLen .on'),ln0=+(lo0&&lo0.getAttribute('data-m'))||45;
+    sm.classList.toggle('lbMtAsk',!ok);
+    sm.innerHTML=ok?'<b>📹 הזימון יישלח ל'+esc(lbHeWhen(v))+', '+ln0+' דקות</b>'
+     :'<b>⏰ באיזו שעה הפגישה'+(sd?' ('+esc(lbHeWhen(sd+' 00:00').replace(/ בשעה.*$/,''))+')':'')+'? בוחרים שעה למעלה.</b>'
+      +(sh?'<button type="button" class="yb yb2" data-tdy="1" data-bz="lbpk" data-h="'+esc(sh)+'">לפי מה שרשמת בליד: '+esc(sh)+'</button><small>"'+esc(src)+'"</small>':'');
     if(go)go.textContent=ok?'📹 לשלוח זימון ל '+v.slice(11,16):'📹 לשלוח זימון';}
    if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$/.test(v)){box.innerHTML='<small>בוחרים יום ושעה.</small>';return;}
    if(!window.D||!D.cal||!D.cal.events){box.innerHTML='<small>📅 היומן שלך עוד לא נטען כאן, אז אין בדיקה של התנגשות. הזימון עדיין יישלח.</small>';return;}
@@ -17802,6 +17809,12 @@ function bizSheet(t0){
    if(a==='lbpk'){
     var pe=t.closest('.lbEd'),pa=pe&&pe.querySelector('.lbRemAt');if(!pa)return true;
     var cv=String(pa.value||''),pd=t.getAttribute('data-d'),ph=t.getAttribute('data-h');
+    if(pa.classList.contains('lbMtAt')){
+     if(pd)pa.setAttribute('data-d',pd);if(ph)pa.setAttribute('data-h',ph);
+     var md=pa.getAttribute('data-d')||'',mh=pa.getAttribute('data-h')||'';
+     pa.value=md&&mh?md+'T'+mh:'';
+     lbPkMark(pe);lbMtPaint(pe);return true;
+    }
     pa.value=(pd||cv.slice(0,10)||lbWhen('tom',Date.now()).slice(0,10))+'T'+(ph||cv.slice(11,16)||'11:00');
     lbPkMark(pe);lbMtPaint(pe);return true;
    }
@@ -17843,7 +17856,7 @@ function bizSheet(t0){
     var mails=String(mi2.value||'').trim().toLowerCase().split(/[ ,;]+/).filter(Boolean);
     if(!mails.length||mails.length>5||mails.some(function(x){return !/^[^@ ]+@[^@ ]+[.][a-z]{2,}$/.test(x);})){toast('צריך מייל תקין של הליד.');try{mi2.focus();}catch(x){}return true;}
     var mk=String(ma.value||'').replace('T',' ').slice(0,16);
-    if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$/.test(mk)){toast('צריך לבחור יום ושעה.');return true;}
+    if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$/.test(mk)){toast('⏰ באיזו שעה הפגישה? בוחרים שעה ואז שולחים.');return true;}
     if(mk<=lbKey(Date.now())){toast('הזמן הזה כבר עבר. בוחרים זמן מאוחר יותר.');return true;}
     var ml=ed.querySelector('[data-bz="lbmlen"].on'),mn=+(ml&&ml.getAttribute('data-m'))||45,mt=ed.querySelector('.lbMtTom'),tom=!!(mt&&mt.checked);
     done();
