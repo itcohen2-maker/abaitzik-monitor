@@ -162,6 +162,9 @@ pages = [os.path.join(REPO, 'docs', 'index.html')] + [os.path.join(d, 'docs', 'i
 for pg in pages:
     try:
         txt = open(pg, encoding='utf-8', errors='ignore').read()
+        # 6.12.2026: CODE_ID is a sha1 hash (10 hex chars), not a phone. An all-digit hash starting 05 matched the
+        # mobile pattern and raised a false alarm. Only that id is removed before the scan.
+        txt = re.sub(r"var CODE_ID='[^']*'", '', txt)
     except Exception:
         continue
     ph = set(re.findall(r'(?<![0-9])(?:\+972|0)5[0-9][- ]?[0-9]{3}[- ]?[0-9]{4}(?![0-9])', txt))
