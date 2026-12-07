@@ -3689,6 +3689,8 @@ body.tdrag{-webkit-user-select:none;user-select:none}
 .pj-next{opacity:.7}
 .pjAg{padding:6px 0;border-bottom:1px solid var(--line,#333)}
 .pjF{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pjF[hidden],.pjFall[hidden]{display:none}
+.pjFq{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line,#333);background:transparent;color:inherit}
 .pjBox[hidden]{display:none}
 .pjBox input{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line,#333);background:transparent;color:inherit}
 .pjFbox textarea{min-height:48px}
@@ -22623,8 +22625,11 @@ function projSheet(p){
   return '<div class="pjAg"><b>'+esc((a.icon||'🤖')+' '+a.name)+'</b><small>'+esc(a.role||'')+'</small>'
    +(nx?'<small>מעביר ל'+esc(nx.name)+': '+esc(a.handoff||'')+'</small>':'')+'</div>';
  }).join('');
- var files=(p.files||[]).slice(-12).reverse().filter(function(n){return fileEntry(n);}).map(function(n){
-  return '<div class="pjF"><button type="button" class="gotile" data-file="'+esc(n)+'">'+fileThumb(n)+esc(n.split('/').pop())+'</button>'
+ // Every file of the project, newest first: the first 12 show, the rest wait behind
+ // "show all" and the search box, so an old file from months ago can still be found.
+ var fAll=(p.files||[]).slice().reverse().filter(function(n){return fileEntry(n);});
+ var files=fAll.map(function(n,i){
+  return '<div class="pjF" data-fn="'+esc(n.split('/').pop().toLowerCase())+'"'+(i>=12?' data-more="1" hidden':'')+'><button type="button" class="gotile" data-file="'+esc(n)+'">'+fileThumb(n)+esc(n.split('/').pop())+'</button>'
    +'<button type="button" class="gotile fsave" data-fdl="'+esc(n)+'">⬇ הורדה</button></div>';
  }).join('');
  var now=c?'<div class="pjNow"><b>עכשיו: '+esc(c.title)+'</b>'
@@ -22635,7 +22640,10 @@ function projSheet(p){
   +(p.goal?'<p class="pjGoal">'+esc(p.goal)+'</p>':'')
   +now
   +'<div id="pjBoard"></div>'
-  +(files?'<div class="pjSec">הקבצים של הפרויקט</div>'+files:'')
+  +(files?'<div class="pjSec">הקבצים של הפרויקט</div>'
+   +(fAll.length>12?'<input type="search" class="pjFq" placeholder="חיפוש קובץ בפרויקט" aria-label="חיפוש קובץ בפרויקט">':'')
+   +files
+   +(fAll.length>12?'<button type="button" class="gotile pjFall">הצג את כל הקבצים ('+fAll.length+')</button>':''):'')
   +(stages?'<div class="pjSec">הדרך, שלב אחרי שלב</div>'+stages:'')
   +(agents?'<details class="pjAgs"><summary>הסוכנים של הפרויקט</summary>'+agents+'</details>':'')
   +'</div>';
@@ -22648,6 +22656,16 @@ function projSheet(p){
   }
   paint();
   projBindBoard(el,p,st,paint);
+  var fq=el.querySelector('.pjFq'),fb=el.querySelector('.pjFall'),fAllOn=false;
+  function fShow(){
+   var q=fq?fq.value.trim().toLowerCase():'';
+   el.querySelectorAll('.pjF').forEach(function(r){
+    r.hidden=q?(r.getAttribute('data-fn')||'').indexOf(q)<0:(!fAllOn&&r.hasAttribute('data-more'));
+   });
+   if(fb)fb.hidden=fAllOn||!!q;
+  }
+  if(fq)fq.addEventListener('input',fShow);
+  if(fb)fb.addEventListener('click',function(){fAllOn=true;fShow();});
  });
 }
 boot('projects',projTiles);
