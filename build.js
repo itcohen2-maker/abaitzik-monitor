@@ -949,7 +949,7 @@ function build() {
         plan: require('./lib/post-plan.js').read(inst.dataPath), rows: require('./lib/post-plan.js').ROWS.filter((x) => x.id !== 'it' /* 11.11, Itzik: "רילים של IT Solution ... זה סתם כפילות", the AI rows are it */).map((x) => ({ id: x.id, ic: x.ic, n: x.n, sub: x.sub || '', kind: x.kind, tab: x.tab })),
         stDone: r('/home/monitor/wa-status-done.json', {}),
         // 10.11.2026, Itzik: "לוח בקרה שחולש על כל הקמפיין והאוטומציות לרשתות". The last line of each automation's log.
-        auto: [['ai', '🤖', 'ערוץ AI לאינסטגרם', 'כל יום 20:00, לא בשבת', '/home/monitor/ai-post.log'],
+        auto: [['ai', '🤖', 'ערוץ AI לאינסטגרם', 'כל יום 10:00, לא בשבת', '/home/monitor/ai-post.log'],
           ['nr', '🕯️', 'נרות candle.times', 'כל 10 דקות, בשעה של כל פריט מאושר', '/home/monitor/ner-post.log'],
           ['li', '💼', 'לינקדין', 'בשעה שנקבעה, אחרי אישור, 08:00 עד 21:00', '/home/monitor/linkedin-post.log'],
           ['st', '📲', 'תזכורת סטטוס וואטסאפ', 'א׳ עד ו׳ 08:30', '/home/monitor/wa-status-morning.log'],
@@ -19174,10 +19174,10 @@ function vqRows(id){
   // 11.11.2026, Itzik: "אני לא רואה משהו שסימנת לי שהוא חדש ואני צריך לאשר. תסדר את כל הרשימה מההתחלה".
   // No section titles (this sheet regroups its buttons, so titles lost their place): every line says it all.
   // First what waits for his approval, blinking; then the approved ones by the day each goes up (one a day per language, 20:00, no Saturday).
-  var nowIL=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jerusalem'})),d0=new Date(nowIL);if(nowIL.getHours()>=20)d0.setDate(d0.getDate()+1);
+  var nowIL=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jerusalem'})),d0=new Date(nowIL);if(nowIL.getHours()>=10)d0.setDate(d0.getDate()+1);
   var DNs=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
   var slot=function(i){var d=new Date(d0),k=-1;for(;;){if(d.getDay()!==6){k++;if(k===i)break;}d.setDate(d.getDate()+1);}return d;};
-  var nice=function(d){return (d.toDateString()===nowIL.toDateString()?'היום':'יום '+DNs[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1))+' ב 20:00';};
+  var nice=function(d){return (d.toDateString()===nowIL.toDateString()?'היום':'יום '+DNs[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1))+' ב 10:00';};
   var fl=function(x){return x.lang==='en'?'🇺🇸':'🇮🇱';};
   var live=Q.filter(function(x){return !x.posted&&!x.failed;}).sort(function(p,q2){return (p.order||0)-(q2.order||0);});
   var wt=live.filter(function(x){return x.hold;});
@@ -20105,11 +20105,11 @@ function boardMore(){
   var held=L.filter(function(x){return !x.posted&&x.hold;}).length,k=0;
   days.forEach(function(d){
    var done=L.filter(function(x){return x.posted&&upDay(x)===d;});
-   if(done.length){o[d].push({c:'ok',t:'✅ 20:00'});return;}
+   var hr=g[0]==='en'?'20:00':'10:00';if(done.length){o[d].push({c:'ok',t:'✅ '+hr});return;}
    if(isSat(d))return;
-   if(k<next.length){o[d].push({c:'auto',t:'🤖 20:00'});k++;}else o[d].push({c:'miss',t:held?'⏸️ מושהה':'חסר'});
+   if(k<next.length){o[d].push({c:'auto',t:'🤖 '+hr});k++;}else o[d].push({c:'miss',t:held?'⏸️ מושהה':'חסר'});
   });
-  R.push({id:'ai-'+g[0],tab:'ai',ic:g[1],n:g[2],cnt:next.length,how:'אוטומטי כל יום ב 20:00'+(held?', '+held+' מושהים':''),o:o});
+  R.push({id:'ai-'+g[0],tab:'ai',ic:g[1],n:g[2],cnt:next.length,how:'אוטומטי כל יום ב '+(g[0]==='en'?'20:00':'10:00')+(held?', '+held+' מושהים':''),o:o});
  });
  // 💼 LinkedIn: automatic at its time, only after his approval
  (function(){var o=empty(),li=(B.li||[]).filter(function(x){return !x.bad;});

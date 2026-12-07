@@ -122,7 +122,8 @@ async function findLive(ch, it) {
       // a video whose twin in the other language already went up goes first, so the two never drift apart.
       const base = function (x) { return String(x.id).replace(/-(he|en)$/, ''); };
       const twinUp = function (x) { return q.some(function (y) { return y.lang !== l && base(y) === base(x) && y.posted; }); };
-      const next = cand.filter(twinUp)[0] || cand[0];
+      // 8.12.2026: an item marked first goes before the twin rule (the animated stories Itzik approved).
+      const next = cand.filter(function (x) { return x.first; })[0] || cand.filter(twinUp)[0] || cand[0];
       if (next) jobs.push(next);
     });
   }
