@@ -150,7 +150,7 @@ test("a reference strip is listed and served from data/dub-ref, never from the t
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ lines: [{ sec: 2, vibe: "v", shot: "s" }] }));
   fs.writeFileSync(path.join(dir, "1.m4a"), "x");
   const v = dub.videoState(d.data, "r");
-  assert.deepStrictEqual(v.lines[0].ref, { sec: 2, vibe: "v", shot: "s" });
+  assert.deepStrictEqual(v.lines[0].ref, { sec: 2, vibe: "v", shot: "s", audio: true });
   assert.strictEqual(v.lines[1].ref, undefined);
   assert.strictEqual(v.recorded, 0);
   assert.strictEqual(dub.listVideos(d.data)[0].ref, true);
