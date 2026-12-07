@@ -1314,7 +1314,7 @@ function build() {
         U.days.push({ d, g: (o.uniq || {}).guest || 0, go: (o.guest || {}).open || 0, oo: (o.owner || {}).open || 0 });
         ['g', 'o'].forEach((k) => Object.entries(o[k === 'g' ? 'guest' : 'owner'] || {}).forEach(([e, n]) => { if (T[e]) U[k][T[e]] = (U[k][T[e]] || 0) + n; })); });
       payload.chordsUsage = U; } catch (e) {} }
-    if (inst.name === 'abaitzik') { try { payload.chordsUrl = 'https://wa.abaitzik.com/chords/' + fs.readFileSync('/home/monitor/.chords-token', 'utf8').trim() + '/'; } catch (e) {} }
+    if (inst.name === 'abaitzik') { try { payload.chordsUrl = 'https://wa.abaitzik.com/chords/' + fs.readFileSync('/home/monitor/.chords-token', 'utf8').trim() + '/'; if (gate.enabled()) payload.chordsUrl += '#k=' + fs.readFileSync('/home/monitor/.chords-owner-key', 'utf8').trim(); } catch (e) {} }   // 7.12.2026, Itzik: his button opens with no mail login (chords-door.js); only ever in the sealed file
     // 14.11.2026: where a customer's page asks for a signing link (lib/csign.js); kept out of the page code itself.
     if (inst.name !== 'abaitzik') payload.payApi = 'https://wa.abaitzik.com';
   } catch (e) { console.error('plan: ' + e.message); }
