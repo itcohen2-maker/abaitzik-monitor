@@ -3493,7 +3493,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-07T23:15:08.600Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-07T23:19:13.067Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6075,7 +6075,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='6bd07972bd';
+var CODE_ID='76e58aba22';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -23959,17 +23959,17 @@ function startRec(n,retried){
  recBusy=true;recN=n;say(retried?'רגע, פותח שוב את המיקרופון…':'פותח את המיקרופון. אם הדפדפן שואל, תאשר.');paintRec();
  try{if(A)A.pause();}catch(e){}
  dropSfx();micMode('play-and-record');
- navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+ navigator.mediaDevices.getUserMedia({audio:retried?true:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(st){
   recBusy=false;
   var track=st.getAudioTracks()[0];
   if(!track||track.readyState!=='live'){try{st.getTracks().forEach(function(t){t.stop();});}catch(e){}recN=0;say('המיקרופון לא זמין עכשיו. תנסה שוב.');paintRec();return;}
   recStream=st;recChunks=[];
   var mt=(typeof recPickType==='function')?recPickType():'';
   var me;
-  try{me=mt?new MediaRecorder(st,{mimeType:mt}):new MediaRecorder(st);}catch(e){me=new MediaRecorder(st);}
+  try{me=mt?new MediaRecorder(st,{mimeType:mt,audioBitsPerSecond:192000}):new MediaRecorder(st);}catch(e){me=new MediaRecorder(st);}
   me.ondataavailable=function(ev){if(ev.data&&ev.data.size)recChunks.push(ev.data);};
   me.onstop=function(){finishRec(me,n,mt);};
-  rec=me;say('מקליט. לחיצה נוספת על עצור שולחת את המשפט.');paintRec();
+  rec=me;say('מקליט'+(track.label?' דרך: '+track.label:'')+'. לחיצה נוספת על עצור שולחת את המשפט.');paintRec();
   me.start();paintRec();
  },function(e){
   recBusy=false;
