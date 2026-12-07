@@ -5548,6 +5548,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 21.11.2026, Itzik: "שים לי אייקון במוניטור, מחירון". The price list of the two products, his eyes only. -->
   <!-- 30.11.2026, Itzik: "תעביר את אקורדים מאריח לאייקון עגול". One tap opens his own chords link (D.chordsUrl); the tile is gone. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1" data-upd="20261204-pick"><span class="c c-chd"><img src="icons/chords.png?v=strings1" alt=""></span>Tonikey</button>' : ''}
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>' : ''}
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icPrices" data-new="1"><span class="c c-its">💰</span>מחירון</button>' : ''}
   ${inst.name === 'abaitzik' && CALLKIT_URL ? '<button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>' : ''}
   <!-- 19.11.2026, Itzik: "תעשה לי אייקון במוניטור, תרשום עליו קמפיין ותיתן לי אופציה לשתף אותו" (round, not a tile). Opens campShare():
@@ -23956,6 +23957,9 @@ function kanabisSheet(showAll){
  };
  document.body.appendChild(w);
 }
+// 7.12.2026, Itzik: Tom's wedding guest list, an Excel he opens and shares from the icon.
+window.TOMWED_ITEMS=[{r:'tom-wedding.xlsx',t:'הרשימה של טום לחתונה'}];
+var twIc=document.getElementById('icTomWed');if(twIc)twIc.onclick=function(){fileOpen('tom-wedding.xlsx');};
 var knIc=document.getElementById('icKanabis');if(knIc)knIc.onclick=kanabisSheet;
 // 22.11.2026, Itzik: "את כל מה שביררנו היום בנוגע למרצדס, תשמור, שים לי במסך אישי את כל הפרטים". From D.car (data/personal/car.json).
 function carSheet(){
