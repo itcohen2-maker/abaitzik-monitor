@@ -141,3 +141,21 @@ test("2.12.2026: a script that promises to send in private is marked as needing 
   const m = Object.fromEntries(dub.listVideos(d.data).map((v) => [v.id, v.funnel]));
   assert.deepStrictEqual(m, { f: true, q: false });
 });
+
+test("a reference strip is listed and served from data/dub-ref, never from the takes folder", () => {
+  const d = dataDir();
+  fs.writeFileSync(path.join(d.scripts, "r.json"), JSON.stringify({ id: "r", title: "r", lines: ["א", "ב"] }));
+  const dir = path.join(d.data, "dub-ref", "r");
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ lines: [{ sec: 2, vibe: "v", shot: "s" }] }));
+  fs.writeFileSync(path.join(dir, "1.m4a"), "x");
+  const v = dub.videoState(d.data, "r");
+  assert.deepStrictEqual(v.lines[0].ref, { sec: 2, vibe: "v", shot: "s" });
+  assert.strictEqual(v.lines[1].ref, undefined);
+  assert.strictEqual(v.recorded, 0);
+  assert.strictEqual(dub.listVideos(d.data)[0].ref, true);
+  assert.ok(dub.refFile(d.data, "r", 1));
+  assert.strictEqual(dub.refFile(d.data, "r", 2), null);
+  assert.strictEqual(dub.refFile(d.data, "../r", 1), null);
+  fs.rmSync(d.base, { recursive: true, force: true });
+});
