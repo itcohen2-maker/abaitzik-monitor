@@ -1313,7 +1313,17 @@
   "song": "",
   "song_tt": "",
   "order": 55,
-  "approvedAt": "2026-12-03T07:05:14.183Z"
+  "approvedAt": "2026-12-03T07:05:14.183Z",
+  "posted": true,
+  "postedAt": "2026-12-07T18:02:00.094Z",
+  "auto": {
+   "reel": "18579303361076274",
+   "story": "18041735942909661",
+   "storyError": null,
+   "page": "1432931225491998",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
  },
  {
   "id": "faceid-he",
