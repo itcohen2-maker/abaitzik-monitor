@@ -3194,6 +3194,7 @@ section#talkCard.talk{border:2px solid var(--accent);box-shadow:0 8px 24px color
 @keyframes psIn{from{opacity:.3}to{opacity:1}}
 #psSheet.psFull .ycard{max-width:none;width:100%;max-height:none;height:100%;margin:0;border:0;border-radius:0;box-sizing:border-box;overflow:hidden auto;overflow-wrap:anywhere;padding:0 16px;background:linear-gradient(180deg,#fffaf2,#f3e8d8)}
 /* 7.12.2026, Itzik could not get out of the personal screen: the way back also stays at the bottom, under the thumb. */
+#psSheet.psFull .ycard{padding-top:0!important;padding-bottom:0!important}
 #psSheet .psEnd{position:sticky;bottom:0;z-index:2;margin-top:14px;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:#f3e8d8;border-top:1px solid #eadcc4}
 #psSheet .psEnd .psBack{display:block;width:100%;min-height:52px;font-size:17px}
 #psSheet .psBack{touch-action:manipulation}

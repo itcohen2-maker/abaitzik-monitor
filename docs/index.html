@@ -1593,6 +1593,7 @@ section#talkCard.talk{border:2px solid var(--accent);box-shadow:0 8px 24px color
 #psSheet.psDone{animation:none!important;clip-path:none!important}
 @keyframes psIn{from{opacity:.3}to{opacity:1}}
 #psSheet.psFull .ycard{max-width:none;width:100%;max-height:none;height:100%;margin:0;border:0;border-radius:0;box-sizing:border-box;overflow:hidden auto;overflow-wrap:anywhere;padding:0 16px;background:linear-gradient(180deg,#fffaf2,#f3e8d8)}
+#psSheet.psFull .ycard{padding-top:0!important;padding-bottom:0!important}
 #psSheet .psEnd{position:sticky;bottom:0;z-index:2;margin-top:14px;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:#f3e8d8;border-top:1px solid #eadcc4}
 #psSheet .psEnd .psBack{display:block;width:100%;min-height:52px;font-size:17px}
 #psSheet .psBack{touch-action:manipulation}
@@ -3492,7 +3493,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-07T21:10:02.150Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-07T21:11:45.726Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6074,7 +6075,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='7bdc117c4a';
+var CODE_ID='d60eadc469';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
