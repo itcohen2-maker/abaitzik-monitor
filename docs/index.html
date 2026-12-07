@@ -3489,7 +3489,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-07T11:40:13.817Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-07T11:41:24.650Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6027,7 +6027,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='e3f9b738ea';
+var CODE_ID='6a54ebbd4b';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -15365,15 +15365,12 @@ function chordsSheet(){
  var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
  var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
  var TKSHARE=['מביאים שיר ומקבלים את האקורדים לקלידים ולגיטרה.','אפשר להסיר את קול הזמר ולשיר עם המוזיקה, או להשאיר רק את הקול ולנגן עם הזמר.','יש גם מקאמים ורבעי טון, האטה, העברת טון, כוונון ומילון אקורדים.','לזמרים ולנגנים. מתחילים בחינם, בלי להתקין.','https://tonikey.com']   /* 6.12.2026, Itzik: add removing the voice or the music to the share text */.join(String.fromCharCode(10));   // 5.12.2026: the public link only, never his private one
- var TKV='https://abaitzik.com/assets/tonikey-ad-v16.mp4';window.tkVidFile=null;try{fetch('tk/tonikey-ad-v16.mp4').then(function(r){return r.blob();}).then(function(x){window.tkVidFile=new File([x],'Tonikey.mp4',{type:'video/mp4'});}).catch(function(){});}catch(e){}
+ var TKV='https://abaitzik.com/assets/tonikey-ad-v16.mp4';window.tkVidFile=null;if(0)try{fetch('tk/tonikey-ad-v16.mp4').then(function(r){return r.blob();}).then(function(x){window.tkVidFile=new File([x],'Tonikey.mp4',{type:'video/mp4'});}).catch(function(){});}catch(e){}
  window.tkShareVid=function(){var t=TKSHARE,f=window.tkVidFile;if(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:t}).catch(function(){});return;}window.open('https://wa.me/?text='+encodeURIComponent(t+String.fromCharCode(10)+TKV),'_blank');};
- var h='<div class="ycard"><b>🎹 Tonikey</b>'+'<video src="tk/tonikey-ad-v16.mp4" poster="tk/tonikey-ad-v16.jpg" controls playsinline preload="metadata" style="display:block;width:100%;max-height:60vh;border-radius:14px;background:#000;margin:8px 0"></video>'   /* 5.12.2026 evening, Itzik: put this ad in the monitor icon (v12, docs/tk; abaitzik.com blocks other sites with CORP same-origin) */
-  +'<small style="display:block;color:inherit;opacity:.8;margin:4px 0 10px">קישור מיוטיוב או קובץ, ומקבלים סולם, תיבות, בית ופזמון, והעברת טון. הקישור פרטי, רק שלך.</small>'
-  +'<a href="https://tonikey.com/?me=1" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח את האפליקציה (tonikey.com)</a>'
-  +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="display:block;text-align:center;margin:8px 0 0;font:600 14px Heebo,sans-serif;color:inherit;opacity:.7">הקישור הפרטי שלי, אם הכניסה לא עובדת</a>':'')
+ var h='<div class="ycard"><b>🎹 Tonikey</b>'   /* 5.12.2026 evening, Itzik: put this ad in the monitor icon (v12, docs/tk; abaitzik.com blocks other sites with CORP same-origin) */
+  +'<small style="display:block;color:inherit;opacity:.8;margin:4px 0 10px">קישור מיוטיוב או קובץ, ומקבלים סולם, תיבות, בית ופזמון, והעברת טון. הקישור פרטי, ונכנסים עם המייל שלך.</small>'
+  +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח</a>':'')   // 7.12.2026, Itzik: tonikey.com is off, only his own address, with a mail login
   +(u?''
-     +'<button type="button" onclick="tkShareVid()" style="'+B+';background:#e08a2e;color:#1a1208">🎬 לשלוח את הסרטון</button>'
-     +'<a href="https://wa.me/?text='+encodeURIComponent(TKSHARE)+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#05301a">📤 לשתף את Tonikey בוואטסאפ</a>'
     :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
   +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
  var w=document.createElement('div');w.id='chordsSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','אקורדים');
@@ -15448,7 +15445,7 @@ function trialSheet(){
 on('gTrial',function(){trialSheet();});
 function chordsQASheet(){
  var old=document.getElementById('chordsQASheet');if(old)old.remove();
- var g=(typeof D!=='undefined'&&D&&D.chordsGuest)||'', u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
+ var g='', u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
  var pick={};try{pick=JSON.parse(localStorage.getItem('chordsQAPick')||'{}');}catch(e){}
  var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
  var H='font:800 17px Heebo,sans-serif;margin:18px 0 4px';
@@ -16194,7 +16191,7 @@ window.addEventListener('message',function(e){
 });
 function sitesSheet(){
  var S=[['🌍','אבא איציק','https://abaitzik.com/'],['💻','האתר שלי, IT Solution','https://it-solution.co.il'],['🖥️','דף המוניטור (נמצא בגוגל)','https://it-solution.co.il/monitor/'],['🇷🇺','דף המוניטור ברוסית','https://it-solution.co.il/monitor/?lang=ru'],['💬','צ׳אט באתר','https://it-solution.co.il/#chat'],['🕯️','נרות','https://candletimes.com/?me=1'],['📱','סלינדה','https://salinda-mobile.vercel.app/'],['🐎','פגסוס','https://pegasusgame.vercel.app']];
- var TK=(typeof D!=='undefined'&&D&&D.chordsGuest)||'';
+ var TK='';   // 7.12.2026: Tonikey is closed, no link to send
  var w=document.createElement('div');w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','האתרים שלי');
  w.innerHTML='<div class="ycard"><b>🌐 האתרים שלי</b><small>לחיצה פותחת את האתר</small>'
   +S.map(function(s,i){return '<a class="yb'+(i?'':' yb1')+'" style="display:block;text-align:center;text-decoration:none" href="'+s[2]+'" target="_blank" rel="noopener">'+s[0]+' '+s[1]+'</a>';}).join('')
@@ -19279,6 +19276,7 @@ function loadVisits(){
   },function(){again.disabled=false;box.innerHTML='<div class="empty">הכניסות לא נטענו. תנסה שוב.</div>';});
 }
 function loadTkVisits(){
+ return;   // 7.12.2026: tonikey.com is off
  var el=document.getElementById('tkVisits');if(!el)return;
  fetch('https://tonikey.com/chords/71825fcd23354d726766/api/visits',{cache:'no-store',headers:{'x-tk-key':secret('tkVisit')}})
   .then(function(r){return r.ok?r.json():null;})

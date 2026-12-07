@@ -19282,17 +19282,14 @@ function chordsSheet(){
  var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
  var TKSHARE=['מביאים שיר ומקבלים את האקורדים לקלידים ולגיטרה.','אפשר להסיר את קול הזמר ולשיר עם המוזיקה, או להשאיר רק את הקול ולנגן עם הזמר.','יש גם מקאמים ורבעי טון, האטה, העברת טון, כוונון ומילון אקורדים.','לזמרים ולנגנים. מתחילים בחינם, בלי להתקין.','https://tonikey.com']   /* 6.12.2026, Itzik: add removing the voice or the music to the share text */.join(String.fromCharCode(10));   // 5.12.2026: the public link only, never his private one
  /* 6.12.2026, Itzik: a link in the monitor to send the video too. The file is loaded when the sheet opens, so the tap shares it at once (iPhone needs the share inside the tap); otherwise WhatsApp with the public link on abaitzik.com */
- var TKV='https://abaitzik.com/assets/tonikey-ad-v16.mp4';window.tkVidFile=null;try{fetch('tk/tonikey-ad-v16.mp4').then(function(r){return r.blob();}).then(function(x){window.tkVidFile=new File([x],'Tonikey.mp4',{type:'video/mp4'});}).catch(function(){});}catch(e){}
+ var TKV='https://abaitzik.com/assets/tonikey-ad-v16.mp4';window.tkVidFile=null;if(0)try{fetch('tk/tonikey-ad-v16.mp4').then(function(r){return r.blob();}).then(function(x){window.tkVidFile=new File([x],'Tonikey.mp4',{type:'video/mp4'});}).catch(function(){});}catch(e){}
  window.tkShareVid=function(){var t=TKSHARE,f=window.tkVidFile;if(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:t}).catch(function(){});return;}window.open('https://wa.me/?text='+encodeURIComponent(t+String.fromCharCode(10)+TKV),'_blank');};
- var h='<div class="ycard"><b>🎹 Tonikey</b>'+'<video src="tk/tonikey-ad-v16.mp4" poster="tk/tonikey-ad-v16.jpg" controls playsinline preload="metadata" style="display:block;width:100%;max-height:60vh;border-radius:14px;background:#000;margin:8px 0"></video>'   /* 5.12.2026 evening, Itzik: put this ad in the monitor icon (v12, docs/tk; abaitzik.com blocks other sites with CORP same-origin) */
-  +'<small style="display:block;color:inherit;opacity:.8;margin:4px 0 10px">קישור מיוטיוב או קובץ, ומקבלים סולם, תיבות, בית ופזמון, והעברת טון. הקישור פרטי, רק שלך.</small>'
+ var h='<div class="ycard"><b>🎹 Tonikey</b>'   /* 5.12.2026 evening, Itzik: put this ad in the monitor icon (v12, docs/tk; abaitzik.com blocks other sites with CORP same-origin) */
+  +'<small style="display:block;color:inherit;opacity:.8;margin:4px 0 10px">קישור מיוטיוב או קובץ, ומקבלים סולם, תיבות, בית ופזמון, והעברת טון. הקישור פרטי, ונכנסים עם המייל שלך.</small>'
   // 6.12.2026, Itzik: "הלינק יהיה ישר ל tonikey.com, כי אז נוכל לדעת אם יש בעיה באתר ... אני אתחבר משם". The main button opens the public
   // site as everyone sees it (?me=1 keeps his visits out of the count); his own link stays below, small, in case the sign in fails.
-  +'<a href="https://tonikey.com/?me=1" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח את האפליקציה (tonikey.com)</a>'
-  +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="display:block;text-align:center;margin:8px 0 0;font:600 14px Heebo,sans-serif;color:inherit;opacity:.7">הקישור הפרטי שלי, אם הכניסה לא עובדת</a>':'')
+  +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח</a>':'')   // 7.12.2026, Itzik: tonikey.com is off, only his own address, with a mail login
   +(u?''
-     +'<button type="button" onclick="tkShareVid()" style="'+B+';background:#e08a2e;color:#1a1208">🎬 לשלוח את הסרטון</button>'
-     +'<a href="https://wa.me/?text='+encodeURIComponent(TKSHARE)+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#05301a">📤 לשתף את Tonikey בוואטסאפ</a>'
     :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
   +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
  var w=document.createElement('div');w.id='chordsSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','אקורדים');
@@ -19370,7 +19367,7 @@ on('gTrial',function(){trialSheet();});
 /* 4.12.2026, Itzik: "שים לי את זה במוניטור... בכל מה שקשור לשם וללוגו, וכל דבר שאתה רוצה להראות לי, ישר למוניטור". One place to test Kordio: name, logo, the guest link, the iPhone checks. A tap on a choice sends it to me. */
 function chordsQASheet(){
  var old=document.getElementById('chordsQASheet');if(old)old.remove();
- var g=(typeof D!=='undefined'&&D&&D.chordsGuest)||'', u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
+ var g='', u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
  var pick={};try{pick=JSON.parse(localStorage.getItem('chordsQAPick')||'{}');}catch(e){}
  var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
  var H='font:800 17px Heebo,sans-serif;margin:18px 0 4px';
@@ -20191,7 +20188,7 @@ window.addEventListener('message',function(e){
 // 24.11.2026, Itzik: "תעדכן גם באייקון במוניטור שלי באתרים שלי": the Russian version of the monitor page (?lang=ru) next to it.
 function sitesSheet(){
  var S=[['🌍','אבא איציק','https://abaitzik.com/'],['💻','האתר שלי, IT Solution','https://it-solution.co.il'],['🖥️','דף המוניטור (נמצא בגוגל)','https://it-solution.co.il/monitor/'],['🇷🇺','דף המוניטור ברוסית','https://it-solution.co.il/monitor/?lang=ru'],['💬','צ׳אט באתר','https://it-solution.co.il/#chat'],['🕯️','נרות','https://candletimes.com/?me=1'],['📱','סלינדה','https://salinda-mobile.vercel.app/'],['🐎','פגסוס','https://pegasusgame.vercel.app']];
- var TK=(typeof D!=='undefined'&&D&&D.chordsGuest)||'';
+ var TK='';   // 7.12.2026: Tonikey is closed, no link to send
  var w=document.createElement('div');w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','האתרים שלי');
  w.innerHTML='<div class="ycard"><b>🌐 האתרים שלי</b><small>לחיצה פותחת את האתר</small>'
   +S.map(function(s,i){return '<a class="yb'+(i?'':' yb1')+'" style="display:block;text-align:center;text-decoration:none" href="'+s[2]+'" target="_blank" rel="noopener">'+s[0]+' '+s[1]+'</a>';}).join('')
@@ -23803,6 +23800,7 @@ function loadVisits(){
   with tonikey.com/?me=1). The read only key tkVisit is in the sealed keys.json, the same way as nerVisit.
 */
 function loadTkVisits(){
+ return;   // 7.12.2026: tonikey.com is off
  var el=document.getElementById('tkVisits');if(!el)return;
  fetch('https://tonikey.com/chords/71825fcd23354d726766/api/visits',{cache:'no-store',headers:{'x-tk-key':secret('tkVisit')}})
   .then(function(r){return r.ok?r.json():null;})
