@@ -3175,7 +3175,7 @@ section#talkCard.talk{border:2px solid var(--accent);box-shadow:0 8px 24px color
 #psSheet .ycard{background:linear-gradient(180deg,#fffaf2,#f6eee2);color:#3b2f25;max-height:88vh;overflow:auto;border:2px solid #e9b48a;font-family:Heebo,sans-serif}
 #psSheet .ycard small{color:#6b5a49}
 #psSheet .psHead{font:900 20px Heebo,sans-serif;color:#3b2f25;display:block;margin-bottom:4px}
-#psSheet .psGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#psSheet .psGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0}
 #psSheet .psT{display:flex;gap:8px;align-items:center;text-align:right;border-radius:16px;padding:10px;border:0;font:800 14px/1.25 Heebo,sans-serif;color:#3b2f25;background:var(--c,#efe2c6)}
 #psSheet .psT i{font-style:normal;font-size:20px;flex:none}
 #psSheet .psT small{display:block;font-weight:600;font-size:12px;color:#5b4a3a}
@@ -3189,16 +3189,20 @@ section#talkCard.talk{border:2px solid var(--accent);box-shadow:0 8px 24px color
 #psSheet textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid #e3d3b5;background:#fffdf8;padding:10px;font:15px Heebo,sans-serif;color:#3b2f25}
 #psSheet .psSent{background:#d6e6cf;color:#2f4a2a;border-radius:14px;padding:12px;margin:8px 0;font:800 15px/1.4 Heebo,sans-serif;text-align:right}
 #psSheet textarea{width:100%;box-sizing:border-box}
-#psSheet.psFull{background:#f6eee2;padding:0;align-items:stretch;justify-content:stretch;animation:psIn .7s cubic-bezier(.2,.7,.2,1) backwards}
+#psSheet.psFull{background:#f6eee2;padding:0;align-items:stretch;justify-content:stretch;animation:psIn .18s ease-out backwards}
 #psSheet.psDone{animation:none!important;clip-path:none!important}
-@keyframes psIn{from{clip-path:circle(0 at 12% 6%)}to{clip-path:circle(150% at 12% 6%)}}
-#psSheet.psFull .ycard{max-width:none;width:100%;max-height:none;height:100%;margin:0;border:0;border-radius:0;box-sizing:border-box;overflow:auto;padding:0 16px 28px;background:linear-gradient(180deg,#fffaf2,#f3e8d8)}
-#psSheet .psTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(14px,env(safe-area-inset-top)) 0 10px;background:#fffaf2;border-bottom:1px solid #eadcc4;margin-bottom:10px}
+@keyframes psIn{from{opacity:.3}to{opacity:1}}
+#psSheet.psFull .ycard{max-width:none;width:100%;max-height:none;height:100%;margin:0;border:0;border-radius:0;box-sizing:border-box;overflow:hidden auto;overflow-wrap:anywhere;padding:0 16px;background:linear-gradient(180deg,#fffaf2,#f3e8d8)}
+/* 7.12.2026, Itzik could not get out of the personal screen: the way back also stays at the bottom, under the thumb. */
+#psSheet .psEnd{position:sticky;bottom:0;z-index:2;margin-top:14px;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:#f3e8d8;border-top:1px solid #eadcc4}
+#psSheet .psEnd .psBack{display:block;width:100%;min-height:52px;font-size:17px}
+#psSheet .psBack{touch-action:manipulation}
+#psSheet .psTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 0 10px;background:#fffaf2;border-bottom:1px solid #eadcc4;margin-bottom:10px}
 #psSheet .psTop b{font:900 22px Heebo,sans-serif;color:#3b2f25}
 #psSheet .psBack{flex:none;border:0;border-radius:99px;padding:10px 16px;font:800 14px Heebo,sans-serif;background:#1f3a5f;color:#fff;cursor:pointer}
 #psSheet.psFull .psGrid{gap:10px}
 #psSheet.psFull .psT{padding:14px;font-size:15px;min-height:64px}
-@media(min-width:720px){#psSheet.psFull .ycard{padding:0 max(16px,calc(50% - 360px)) 28px}#psSheet.psFull .psGrid{grid-template-columns:1fr 1fr 1fr}}
+@media(min-width:720px){#psSheet.psFull .ycard{padding:0 max(16px,calc(50% - 360px))}#psSheet.psFull .psGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #psSheet .psReq{background:#fffdf8;border-radius:12px;padding:8px 10px;margin:6px 0;font:600 13px Heebo,sans-serif;text-align:right}
 .c-board{background:linear-gradient(160deg,#0e7490,#164e63);font-size:22px}
 .c-kn{background:linear-gradient(160deg,#4d7c0f,#365314);font-size:22px}
@@ -17075,7 +17079,8 @@ var PS_GO={doctor:'appts',shop:'https://docs.google.com/document/d/1A2tvet0ucYND
    +'<textarea id="psText" rows="3" placeholder="מה לשים, מה להוריד, מה ראשון"></textarea>'
    +'<button type="button" class="psBtn lt" data-a="mic" data-t="psText">🎤 להגיד במקום לכתוב</button>'
    +'<button type="button" class="psBtn" data-a="send">לשלוח</button>'
-   +reqHtml();
+   +reqHtml()
+   +'<div class="psEnd"><button type="button" class="psBack" data-a="x">💼 חזרה לעסקי</button></div>';
  }
  function draw(){
   // psClipFix (15.11.2026, Itzik: "בפרופיל האישי ... שום כפתור לא עובד", on the iPhone): once the colour wave ends the
