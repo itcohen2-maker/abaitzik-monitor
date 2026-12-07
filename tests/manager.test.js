@@ -24,7 +24,7 @@ const base = {
 
 test('a full round has every item in order', () => {
   const m = M.build(base);
-  assert.deepStrictEqual(m.items.map(i => i.k), ['brief', 'mail', 'cal', 'clients', 'leads', 'plate', 'status']);
+  assert.deepStrictEqual(m.items.map(i => i.k), ['brief', 'mail', 'cal', 'clients', 'leads', 'plate']);
   const by = Object.fromEntries(m.items.map(i => [i.k, i]));
   assert.strictEqual(by.mail.st, 'warn');
   assert.match(by.mail.t, /2 דברים דחופים/);
@@ -34,7 +34,6 @@ test('a full round has every item in order', () => {
   assert.match(by.clients.sub, /רינת/);
   assert.strictEqual(by.leads.st, 'warn');
   assert.match(by.plate.sub, /אפונה/);
-  assert.strictEqual(by.status.st, 'todo');
 });
 
 test('no dashes anywhere in the visible text', () => {
@@ -48,10 +47,9 @@ test('missing brief and stale calendar are warnings, not silence', () => {
   assert.strictEqual(m.items.find(i => i.k === 'cal').st, 'warn');
 });
 
-test('plate posted today is done; Saturday has no status', () => {
+test('plate posted today is done', () => {
   const m = M.build({ ...base, now: SAT, plate: [{ name: 'אפונה', posted: true, postedAt: '2026-11-07T06:00:00Z' }] });
   assert.strictEqual(m.items.find(i => i.k === 'plate').st, 'done');
-  assert.strictEqual(m.items.find(i => i.k === 'status').st, 'done');
 });
 
 test('alarms only for timed events still ahead, once', () => {
