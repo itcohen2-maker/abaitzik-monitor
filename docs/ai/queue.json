@@ -1288,7 +1288,17 @@
   "song": "",
   "song_tt": "",
   "order": 54,
-  "approvedAt": "2026-12-03T07:05:14.183Z"
+  "approvedAt": "2026-12-03T07:05:14.183Z",
+  "posted": true,
+  "postedAt": "2026-12-07T13:02:20.997Z",
+  "auto": {
+   "reel": "18651212656061252",
+   "story": "18130992322882579",
+   "storyError": null,
+   "page": "994026910054750",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
  },
  {
   "id": "netflix-he",
