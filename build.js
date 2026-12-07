@@ -7072,6 +7072,51 @@ function fvCommentBox(name){
  };
  return w;
 }
+/*
+  7.12.2026, Itzik on the wedding list: "הקובץ לא נפתח". A home-screen iPhone app cannot open a blob in a new window,
+  so an Excel file is read here (first sheet) and drawn as a table inside the viewer. Plain zip + XML, no library.
+*/
+async function xlsxRows(blob){
+ var buf=await blob.arrayBuffer(),v=new DataView(buf),u=new Uint8Array(buf),i=buf.byteLength-22,td=new TextDecoder();
+ while(i>=0&&v.getUint32(i,true)!==0x06054b50)i--;
+ if(i<0)throw new Error('not a zip');
+ var n=v.getUint16(i+10,true),p=v.getUint32(i+16,true),dir={};
+ while(n-->0){
+  var nl=v.getUint16(p+28,true);
+  dir[td.decode(u.subarray(p+46,p+46+nl))]={m:v.getUint16(p+10,true),s:v.getUint32(p+20,true),o:v.getUint32(p+42,true)};
+  p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true);
+ }
+ async function xml(name){
+  var e=dir[name];if(!e)return null;
+  var a=e.o+30+v.getUint16(e.o+26,true)+v.getUint16(e.o+28,true),d=u.slice(a,a+e.s);
+  var t=e.m===0?td.decode(d):await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  return new DOMParser().parseFromString(t,'application/xml');
+ }
+ function txt(el){return Array.prototype.map.call(el.getElementsByTagName('t'),function(t){return t.textContent;}).join('');}
+ var ss=await xml('xl/sharedStrings.xml'),str=ss?Array.prototype.map.call(ss.getElementsByTagName('si'),txt):[];
+ var sh=await xml('xl/worksheets/sheet1.xml');if(!sh)throw new Error('no sheet');
+ return Array.prototype.slice.call(sh.getElementsByTagName('row'),0,500).map(function(r){
+  var out=[];
+  Array.prototype.forEach.call(r.getElementsByTagName('c'),function(c){
+   var col=0,ref=c.getAttribute('r')||'',k=0;
+   for(;k<ref.length&&ref.charCodeAt(k)>64;k++)col=col*26+ref.charCodeAt(k)-64;
+   var x=c.getElementsByTagName('v')[0],t=c.getAttribute('t'),s=t==='inlineStr'?txt(c):x?x.textContent:'';
+   out[(col||out.length+1)-1]=t==='s'?(str[+s]||''):s;
+  });
+  for(var q=0;q<out.length;q++)if(out[q]==null)out[q]='';
+  return out;
+ });
+}
+function xlsxDraw(b,host){
+ xlsxRows(b).then(function(rows){
+  var td='padding:10px 8px;border-bottom:1px solid #d5dbe3;text-align:right;unicode-bidi:plaintext';
+  host.innerHTML='<div style="overflow-x:auto;background:#fff;border-radius:10px"><table dir="rtl" style="width:100%;border-collapse:collapse;color:#111;font-size:16px">'
+   +rows.map(function(r,i){return '<tr'+(i?'':' style="background:#1f3a5f;color:#fff;font-weight:700"')+'>'+r.map(function(c){return '<td style="'+td+'">'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</table></div>'
+   +(navigator.share?'<button type="button" class="ask fv-xmsg">שליחת הרשימה כהודעה כתובה</button>':'');
+  var m=host.querySelector('.fv-xmsg');
+  if(m)m.onclick=function(){navigator.share({text:rows.map(function(r){return r.filter(Boolean).join(', ');}).join(String.fromCharCode(10))}).catch(shareFail);};
+ }).catch(function(e){try{console.warn('xlsx',e&&e.message);}catch(x){}host.innerHTML='<div class="empty">לא הצלחתי להציג את הטבלה כאן. אפשר לשלוח או לשמור את הקובץ למטה.</div>';});
+}
 function fileView(name){
  var e=fileEntry(name);if(!e||!GKEY)return false;
  var ov=document.createElement('div');ov.className='fview';
@@ -7107,6 +7152,7 @@ function fileView(name){
    +'<button type="button" class="ask fv-tnote">📝 לפתקים שלי, לעריכה</button>';}
   else if(t==='application/pdf')h='<div class="fv-pdf"><div class="empty">מציג את העמודים.</div></div>'
    +'<a class="ask" href="'+url+'" target="_blank" rel="noopener">פתיחת הקובץ</a>';
+  else if(t.indexOf('spreadsheetml')>0)h='<div class="fv-xls"><div class="empty">פותח את הטבלה.</div></div>';
   else h='<a class="ask" href="'+url+'" target="_blank" rel="noopener">פתיחת הקובץ</a>';
   // Itzik, 29.9: the machine sale document has to go out to the buyer from the
   // phone. Safari does not keep a blob download, so the share sheet carries the
@@ -7131,6 +7177,7 @@ function fileView(name){
   if(gal)h+='<button type="button" class="ask fv-gal">שמירה לגלריה</button><div class="empty" style="font-size:13px">בחלון שנפתח: '+(t.indexOf('video/')===0?'שמור וידאו':'שמור תמונה')+'</div>';
   else h+='<a class="ask fv-save" href="'+url+'" download="'+esc(short)+'">'+((ios||/Android/i.test(navigator.userAgent||''))?'שמירה בטלפון':'הורדה למחשב')+'</a>';
   var body=ov.querySelector('.fv-body');body.innerHTML=h;
+  var xl=body.querySelector('.fv-xls');if(xl)xlsxDraw(b,xl);
   if(media||t==='application/pdf'){var cmx=fvCommentBox(name);if(cmx)ov.querySelector('.fv-body').appendChild(cmx);}
   var zb=body.querySelector('.fv-zoom');if(zb)fvZoom(zb);
   // fvFullPic (15.11.2026, Itzik: "בלחיצה על תעודת נכה אני רוצה לראות תמונה מלאה תמיד בכל התמונות"): a picture opens whole, on the full screen, every time.
