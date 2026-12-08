@@ -3493,7 +3493,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-08T11:46:54.903Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-08T11:47:42.036Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4415,14 +4415,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
 
 <details class="setmore" id="moreSet">
 <summary>עוד הגדרות</summary>
-<div class="alerts" id="pushBox" hidden>
- <div>
-  <b>התראות לטלפון</b>
-  <small id="pushSaid">כל תשובה קופצת בטלפון, גם כשהמוניטור סגור.</small>
- </div>
- <div class="pushGuide" id="pushGuide" hidden>כדי לקבל התראות באייפון: שיתוף ← הוספה למסך הבית, ואז לפתוח מהאייקון</div>
- <button type="button" class="abtn" id="pushBtn" hidden>להפעיל התראות</button>
-</div>
+
 <div class="alerts" id="quietBox">
  <div>
   <b>שעות שקטות</b>
@@ -6082,7 +6075,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='e4cef6f906';
+var CODE_ID='ed0c05fb1b';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -19485,8 +19478,39 @@ function kanabisSheet(showAll){
  };
  document.body.appendChild(w);
 }
-window.TOMWED_ITEMS=[{r:'tom-wedding.xlsx',t:'הרשימה של טום לחתונה'}];
-var twIc=document.getElementById('icTomWed');if(twIc)twIc.onclick=function(){fileOpen('tom-wedding.xlsx');};
+window.TOMWED_ITEMS=[{r:'tom-wedding-invite.jpg',t:'ההזמנה לחתונה של נטע וטום'},{r:'tom-wedding.xlsx',t:'הרשימה של טום לחתונה'}];
+function tomWedSheet(){
+ var old=document.getElementById('twSheet');if(old)old.remove();
+ var inv='tom-wedding-invite.jpg',url='';
+ var w=document.createElement('div');w.id='twSheet';w.className='ysheet';
+ w.setAttribute('role','dialog');w.setAttribute('aria-label','חתונה של טום');
+ w.innerHTML='<div class="ycard"><b>💍 חתונה של טום</b>'
+  +'<img class="twImg" data-f="'+inv+'" alt="ההזמנה לחתונה של נטע וטום" style="display:block;height:42vh;max-width:100%;object-fit:contain;margin:8px auto;border-radius:12px;cursor:pointer">'
+  +'<button type="button" class="yb yb1" data-s="1">📲 שיתוף ההזמנה בוואטסאפ</button>'
+  +'<button type="button" class="yb" data-f="'+inv+'">🔍 ההזמנה בגדול</button>'
+  +'<button type="button" class="yb" data-f="tom-wedding.xlsx">📋 רשימת המוזמנים</button>'
+  +'<button type="button" class="yb yx" data-x="1">סגירה</button></div>';
+ var st=null;
+ function prep(){
+  if(!w.isConnected)return;
+  var e=GKEY&&D.files?fileEntry(inv):null;
+  if(!e){setTimeout(prep,1000);return;}
+  st=sheetAllPrep([{r:inv}]);
+  fileBlob(e).then(function(b){url=URL.createObjectURL(b);w.querySelector('.twImg').src=url;}).catch(function(){});
+ }
+ function close(){w.remove();if(url)setTimeout(function(){URL.revokeObjectURL(url);},1000);}
+ w.onclick=function(e){
+  var bt=e.target.closest?e.target.closest('button,img'):null;
+  if(e.target===w||(bt&&bt.getAttribute('data-x')))return close();
+  if(bt&&bt.getAttribute('data-s')){
+   if(!navigator.share){close();fileOpen(inv);return;}
+   sheetAllShare(st);return;
+  }
+  var f=bt&&bt.getAttribute('data-f');if(f){close();fileOpen(f);}
+ };
+ document.body.appendChild(w);prep();
+}
+var twIc=document.getElementById('icTomWed');if(twIc)twIc.onclick=tomWedSheet;
 var knIc=document.getElementById('icKanabis');if(knIc)knIc.onclick=kanabisSheet;
 function carSheet(){
  var C=D.car;if(!C)return;var old=document.getElementById('carSheet');if(old)old.remove();
@@ -23703,7 +23727,7 @@ function bhQuoteShow(q,w){
 function dzBoot(){try{localStorage.removeItem('designSkin');}catch(e){}document.documentElement.removeAttribute('data-skin');}
 
 boot('design',dzBoot);
-var PUSH_KEY="BAJSdIafAtGxgHzJr3tOJLTViE1Gkn6rNyAReKPb5ZiMM-6xXp2c1PD7V5VKOXkQRWLI9-Wdq7-Q4hyMCcYp2iQ";
+var PUSH_KEY="";
 
 function pushB64(s){var pad='='.repeat((4-s.length%4)%4);var b=(s+pad).replace(/-/g,'+').replace(/_/g,'/');var raw=atob(b);var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
 function pushIsIos(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}

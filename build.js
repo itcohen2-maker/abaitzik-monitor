@@ -24019,8 +24019,41 @@ function kanabisSheet(showAll){
  document.body.appendChild(w);
 }
 // 7.12.2026, Itzik: Tom's wedding guest list, an Excel he opens and shares from the icon.
-window.TOMWED_ITEMS=[{r:'tom-wedding.xlsx',t:'הרשימה של טום לחתונה'}];
-var twIc=document.getElementById('icTomWed');if(twIc)twIc.onclick=function(){fileOpen('tom-wedding.xlsx');};
+// 8.12.2026, Itzik: the invitation is in the icon too, with a button that sends it in WhatsApp.
+window.TOMWED_ITEMS=[{r:'tom-wedding-invite.jpg',t:'ההזמנה לחתונה של נטע וטום'},{r:'tom-wedding.xlsx',t:'הרשימה של טום לחתונה'}];
+function tomWedSheet(){
+ var old=document.getElementById('twSheet');if(old)old.remove();
+ var inv='tom-wedding-invite.jpg',url='';
+ var w=document.createElement('div');w.id='twSheet';w.className='ysheet';
+ w.setAttribute('role','dialog');w.setAttribute('aria-label','חתונה של טום');
+ w.innerHTML='<div class="ycard"><b>💍 חתונה של טום</b>'
+  +'<img class="twImg" data-f="'+inv+'" alt="ההזמנה לחתונה של נטע וטום" style="display:block;height:42vh;max-width:100%;object-fit:contain;margin:8px auto;border-radius:12px;cursor:pointer">'
+  +'<button type="button" class="yb yb1" data-s="1">📲 שיתוף ההזמנה בוואטסאפ</button>'
+  +'<button type="button" class="yb" data-f="'+inv+'">🔍 ההזמנה בגדול</button>'
+  +'<button type="button" class="yb" data-f="tom-wedding.xlsx">📋 רשימת המוזמנים</button>'
+  +'<button type="button" class="yb yx" data-x="1">סגירה</button></div>';
+ var st=null;
+ function prep(){
+  if(!w.isConnected)return;
+  var e=GKEY&&D.files?fileEntry(inv):null;
+  if(!e){setTimeout(prep,1000);return;}
+  st=sheetAllPrep([{r:inv}]);
+  fileBlob(e).then(function(b){url=URL.createObjectURL(b);w.querySelector('.twImg').src=url;}).catch(function(){});
+ }
+ function close(){w.remove();if(url)setTimeout(function(){URL.revokeObjectURL(url);},1000);}
+ w.onclick=function(e){
+  var bt=e.target.closest?e.target.closest('button,img'):null;
+  if(e.target===w||(bt&&bt.getAttribute('data-x')))return close();
+  if(bt&&bt.getAttribute('data-s')){
+   // A browser with no share sheet opens the picture itself, with the save button.
+   if(!navigator.share){close();fileOpen(inv);return;}
+   sheetAllShare(st);return;
+  }
+  var f=bt&&bt.getAttribute('data-f');if(f){close();fileOpen(f);}
+ };
+ document.body.appendChild(w);prep();
+}
+var twIc=document.getElementById('icTomWed');if(twIc)twIc.onclick=tomWedSheet;
 var knIc=document.getElementById('icKanabis');if(knIc)knIc.onclick=kanabisSheet;
 // 22.11.2026, Itzik: "את כל מה שביררנו היום בנוגע למרצדס, תשמור, שים לי במסך אישי את כל הפרטים". From D.car (data/personal/car.json).
 function carSheet(){
