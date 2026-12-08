@@ -264,12 +264,17 @@ function unanswered(list) {
   return list.filter((m) => m.id && !got.has(m.id));
 }
 
+// 08.12: a voice note whose transcript is only "תודה" needs no reply: not missed, not re-queued.
+function thanksVoice(m) {
+  return /\.(webm|m4a|ogg|mp3|aac|wav)$/i.test(String((m.files || []).join(" "))) && /^תמלול:\s*תודה(?: רבה| גדולה| לך)?[\s.!?]*$/.test(String(m.note || ""));
+}
+
 // Exit 0 with no id to check keeps the old trust; anything else is judged by
 // whether an answer (a record of mine with re) exists for the message.
 function missedOf(list, code, got) {
   got = got || answeredIds();
   // 18.11: the signing page's "פתח את ... לחתימה" notice is information, not a request: never missed.
-  return list.filter((m) => !(/\.(webm|m4a|ogg|mp3|aac|wav)$/i.test(String((m.files || []).join(" "))) && /^תמלול:\s*תודה(?: רבה| גדולה| לך)?[\s.!?]*$/.test(String(m.note || ""))) && !(m.auto && /\sפתח את (?:.*לחתימה|דף ההקמה עכשיו)\.\s*$/.test(String(m.text || ""))) && (m.id ? !got.has(m.id) : code !== 0));
+  return list.filter((m) => !thanksVoice(m) && !(m.auto && /\sפתח את (?:.*לחתימה|דף ההקמה עכשיו)\.\s*$/.test(String(m.text || ""))) && (m.id ? !got.has(m.id) : code !== 0));
 }
 
 function markHandled(list) {
@@ -1030,6 +1035,7 @@ function reconcile(live) {
   const takenAt = (m) => Date.parse(seen[m.file] || m.at);
   all.filter((m) => m.from === 'itzik' && !(m.id && (got.has(m.id) || twins.has(m.id) || handed.has(m.id))) && !held.has(m.file))
     .filter((m) => (seen[m.file] && m.status !== 'done') || (m.status === 'done' && m.id && !autoFile(m)))
+    .filter((m) => !thanksVoice(m))
     .filter((m) => now - takenAt(m) > MAX_SESSION_MS + 2 * 60 * 1000)
     // Only today's notes: older done notes were answered in days when replies carried no re.
     .filter((m) => now - Date.parse(m.at) < 12 * 60 * 60 * 1000)
