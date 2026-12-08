@@ -1315,6 +1315,8 @@ function build() {
         ['g', 'o'].forEach((k) => Object.entries(o[k === 'g' ? 'guest' : 'owner'] || {}).forEach(([e, n]) => { if (T[e]) U[k][T[e]] = (U[k][T[e]] || 0) + n; })); });
       payload.chordsUsage = U; } catch (e) {} }
     if (inst.name === 'abaitzik') { try { payload.chordsUrl = 'https://wa.abaitzik.com/chords/' + fs.readFileSync('/home/monitor/.chords-token', 'utf8').trim() + '/'; if (gate.enabled()) payload.chordsUrl += '#k=' + fs.readFileSync('/home/monitor/.chords-owner-key', 'utf8').trim(); } catch (e) {} }   // 7.12.2026, Itzik: his button opens with no mail login (chords-door.js); only ever in the sealed file
+    // 8.12.2026, Itzik: Tonikey Studio opens from the same icon, through the same door and key.
+    if (inst.name === 'abaitzik' && payload.chordsUrl) { try { payload.studioUrl = payload.chordsUrl.replace(/chords\/[^/]+/, 'chords/' + fs.readFileSync('/home/monitor/.studio-token', 'utf8').trim()); } catch (e) {} }
     // 14.11.2026: where a customer's page asks for a signing link (lib/csign.js); kept out of the page code itself.
     if (inst.name !== 'abaitzik') payload.payApi = 'https://wa.abaitzik.com';
   } catch (e) { console.error('plan: ' + e.message); }
@@ -19332,6 +19334,7 @@ on('gVideos',function(){vidSheet();});
 // which hands the PC C:/Users/User/clip/trial/RECIPE.md.
 function chordsSheet(){
  var old=document.getElementById('chordsSheet');if(old)old.remove();
+ var su=(typeof D!=='undefined'&&D&&D.studioUrl)||'';
  var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
  var g=(typeof D!=='undefined'&&D&&D.chordsGuest)||'';   // 8.12.2026, Itzik: a guest entry link in the monitor. Mail and code, only for mails in full-access.json; never his own link, which carries the key
  var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
@@ -19346,6 +19349,9 @@ function chordsSheet(){
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח</a>':'')   // 7.12.2026, Itzik: tonikey.com is off, only his own address, with a mail login
   +(u?''
     :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
+  +(su?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>🎚️ טוניקי סטודיו, החדש</b>'
+   +'<small style="display:block;opacity:.8;margin:4px 0 0">מביאים הקלטה שלך, והכול מעובד במכשיר שלך. עדיין בבנייה, רק לך.</small>'
+   +'<a href="'+esc(su)+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">🎚️ לפתוח את הסטודיו</a></div>':'')
   +(g?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👤 כניסת אורח</b>'
    +'<small style="display:block;opacity:.8;margin:4px 0 0">את הקישור הזה אפשר לשלוח. הוא מבקש מייל וקוד, ונכנס רק מי שהמייל שלו ברשימה.</small>'
    +'<button type="button" data-a="copy" style="'+B+';background:#c9a55c;color:#1d1508">📋 להעתיק קישור אורח</button>'

@@ -3493,7 +3493,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-08T14:33:31.240Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-08T14:34:56.431Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6075,7 +6075,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='d0420a39cf';
+var CODE_ID='b47578db5c';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -15411,6 +15411,7 @@ function vidSheet(tab){
 on('gVideos',function(){vidSheet();});
 function chordsSheet(){
  var old=document.getElementById('chordsSheet');if(old)old.remove();
+ var su=(typeof D!=='undefined'&&D&&D.studioUrl)||'';
  var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
  var g=(typeof D!=='undefined'&&D&&D.chordsGuest)||'';   // 8.12.2026, Itzik: a guest entry link in the monitor. Mail and code, only for mails in full-access.json; never his own link, which carries the key
  var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
@@ -15422,6 +15423,9 @@ function chordsSheet(){
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח</a>':'')   // 7.12.2026, Itzik: tonikey.com is off, only his own address, with a mail login
   +(u?''
     :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
+  +(su?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>🎚️ טוניקי סטודיו, החדש</b>'
+   +'<small style="display:block;opacity:.8;margin:4px 0 0">מביאים הקלטה שלך, והכול מעובד במכשיר שלך. עדיין בבנייה, רק לך.</small>'
+   +'<a href="'+esc(su)+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">🎚️ לפתוח את הסטודיו</a></div>':'')
   +(g?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👤 כניסת אורח</b>'
    +'<small style="display:block;opacity:.8;margin:4px 0 0">את הקישור הזה אפשר לשלוח. הוא מבקש מייל וקוד, ונכנס רק מי שהמייל שלו ברשימה.</small>'
    +'<button type="button" data-a="copy" style="'+B+';background:#c9a55c;color:#1d1508">📋 להעתיק קישור אורח</button>'
