@@ -3493,7 +3493,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-08T17:30:02.679Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-08T17:39:12.463Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6075,7 +6075,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='562d710258';
+var CODE_ID='238d504bbe';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -19493,7 +19493,7 @@ function tomWedSheet(){
   +'<button type="button" data-s="1" style="display:block;width:100%;border:0;border-radius:12px;padding:15px;margin:8px 0;background:#128c4a;color:#fff;font:800 17px Heebo,sans-serif;cursor:pointer">📲 שיתוף ההזמנה בוואטסאפ</button>'
   +'<button type="button" data-l="1" style="display:block;width:100%;border:0;border-radius:12px;padding:15px;margin:8px 0;background:#1f3a5f;color:#fff;font:800 17px Heebo,sans-serif;cursor:pointer">📋 שליחת רשימת המוזמנים (אקסל)</button>'
   +'<button type="button" class="yb" data-f="'+inv+'">🔍 ההזמנה בגדול</button>'
-  +'<button type="button" class="yb" data-f="tom-wedding.xlsx">👀 צפייה ברשימת המוזמנים</button>'
+  +'<button type="button" class="yb" data-f="tom-wedding.xlsx">📋 רשימת המוזמנים</button>'
   +'<button type="button" class="yb yx" data-x="1">סגירה</button></div>';
  var st=null,sl=null;
  function prep(){

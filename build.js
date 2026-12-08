@@ -24037,7 +24037,7 @@ function tomWedSheet(){
   +'<button type="button" data-s="1" style="display:block;width:100%;border:0;border-radius:12px;padding:15px;margin:8px 0;background:#128c4a;color:#fff;font:800 17px Heebo,sans-serif;cursor:pointer">📲 שיתוף ההזמנה בוואטסאפ</button>'
   +'<button type="button" data-l="1" style="display:block;width:100%;border:0;border-radius:12px;padding:15px;margin:8px 0;background:#1f3a5f;color:#fff;font:800 17px Heebo,sans-serif;cursor:pointer">📋 שליחת רשימת המוזמנים (אקסל)</button>'
   +'<button type="button" class="yb" data-f="'+inv+'">🔍 ההזמנה בגדול</button>'
-  +'<button type="button" class="yb" data-f="tom-wedding.xlsx">👀 צפייה ברשימת המוזמנים</button>'
+  +'<button type="button" class="yb" data-f="tom-wedding.xlsx">📋 רשימת המוזמנים</button>'
   +'<button type="button" class="yb yx" data-x="1">סגירה</button></div>';
  var st=null,sl=null;
  function prep(){
