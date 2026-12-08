@@ -1424,9 +1424,17 @@
   "song": "",
   "song_tt": "",
   "approvedAt": "2026-12-07T23:26:15.000Z",
-  "posted": false,
-  "postedAt": null,
-  "first": true
+  "posted": true,
+  "postedAt": "2026-12-08T08:02:15.464Z",
+  "first": true,
+  "auto": {
+   "reel": "18163155031516548",
+   "story": "17997523338117784",
+   "storyError": null,
+   "page": "1484134053877655",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
  },
  {
   "id": "traffic-he",
