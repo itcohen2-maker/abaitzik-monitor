@@ -19334,7 +19334,6 @@ on('gVideos',function(){vidSheet();});
 // which hands the PC C:/Users/User/clip/trial/RECIPE.md.
 function chordsSheet(){
  var old=document.getElementById('chordsSheet');if(old)old.remove();
- var su=(typeof D!=='undefined'&&D&&D.studioUrl)||'';
  var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
  var g=(typeof D!=='undefined'&&D&&D.chordsGuest)||'';   // 8.12.2026, Itzik: a guest entry link in the monitor. Mail and code, only for mails in full-access.json; never his own link, which carries the key
  var B='display:block;width:100%;margin:8px 0 0;padding:13px;border:0;border-radius:14px;font:800 16px Heebo,sans-serif;text-align:center;text-decoration:none;box-sizing:border-box';
@@ -19343,15 +19342,12 @@ function chordsSheet(){
  var TKV='https://abaitzik.com/assets/tonikey-ad-v16.mp4';window.tkVidFile=null;if(0)try{fetch('tk/tonikey-ad-v16.mp4').then(function(r){return r.blob();}).then(function(x){window.tkVidFile=new File([x],'Tonikey.mp4',{type:'video/mp4'});}).catch(function(){});}catch(e){}
  window.tkShareVid=function(){var t=TKSHARE,f=window.tkVidFile;if(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:t}).catch(function(){});return;}window.open('https://wa.me/?text='+encodeURIComponent(t+String.fromCharCode(10)+TKV),'_blank');};
  var h='<div class="ycard"><b>🎹 Tonikey</b>'   /* 5.12.2026 evening, Itzik: put this ad in the monitor icon (v12, docs/tk; abaitzik.com blocks other sites with CORP same-origin) */
-  +'<small style="display:block;color:inherit;opacity:.8;margin:4px 0 10px">קישור מיוטיוב או קובץ, ומקבלים סולם, תיבות, בית ופזמון, והעברת טון. הכפתור נכנס ישר, בלי מייל ובלי קוד. את הכפתור הזה לא מעבירים לאף אחד.</small>'
+  +'<small style="display:block;color:inherit;opacity:.8;margin:4px 0 10px">קישור מיוטיוב או קובץ, ומקבלים סולם, תיבות, בית ופזמון, והעברת טון. גם המיקסר ואימון הקול בפנים. הכפתור נכנס ישר, בלי מייל ובלי קוד. את הכפתור הזה לא מעבירים לאף אחד.</small>'
   // 6.12.2026, Itzik: "הלינק יהיה ישר ל tonikey.com, כי אז נוכל לדעת אם יש בעיה באתר ... אני אתחבר משם". The main button opens the public
   // site as everyone sees it (?me=1 keeps his visits out of the count); his own link stays below, small, in case the sign in fails.
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח</a>':'')   // 7.12.2026, Itzik: tonikey.com is off, only his own address, with a mail login
   +(u?''
     :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
-  +(su?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>🎚️ טוניקי סטודיו, החדש</b>'
-   +'<small style="display:block;opacity:.8;margin:4px 0 0">מביאים הקלטה שלך, והכול מעובד במכשיר שלך. עדיין בבנייה, רק לך.</small>'
-   +'<a href="'+esc(su)+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">🎚️ לפתוח את הסטודיו</a></div>':'')
   +(g?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👤 כניסת אורח</b>'
    +'<small style="display:block;opacity:.8;margin:4px 0 0">את הקישור הזה אפשר לשלוח. הוא מבקש מייל וקוד, ונכנס רק מי שהמייל שלו ברשימה.</small>'
    +'<button type="button" data-a="copy" style="'+B+';background:#c9a55c;color:#1d1508">📋 להעתיק קישור אורח</button>'
