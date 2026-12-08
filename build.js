@@ -19700,7 +19700,9 @@ function bdReportHtml(){
  var R=B.prefs.report;
  if(!R.show)return B.mode==='mine'?'<div class="bbx"><b>📰 הדוח של הבוקר</b><small>רוצה דוח בוקר כאן? כתוב בפס למעלה מה תרצה שיהיה בו.</small></div>':'';
  var rep=(D.reports||[]).filter(function(r){return /דוח בוקר|דוח הבוקר/.test(String(r.title||''));}).sort(function(a,b){return Date.parse(b.at)-Date.parse(a.at);})[0];
- if(!rep)return '<div class="bbx"><b>📰 הדוח של הבוקר</b><small>עוד אין דוח בוקר. כשיהיה, הוא יופיע כאן.</small></div>';
+ // Say when it comes (monitor-brief.timer, 07:00 Israel) so a new owner knows to wait, not act.
+ if(!rep){var hIl=+new Date().toLocaleString('en-GB',{timeZone:'Asia/Jerusalem',hour:'2-digit',hour12:false});
+  return '<div class="bbx"><b>📰 הדוח של הבוקר</b><small>עוד אין דוח בוקר. הוא מגיע לבד כל בוקר בשבע, בלי שצריך לבקש. הראשון יגיע '+(hIl<7?'היום':'מחר')+' בשבע בבוקר.</small></div>';}
  var body=String(rep.body||''),NL=String.fromCharCode(10);
  if(R.includes&&R.includes.length){
   body=body.split(NL+NL).filter(function(bl){var f=String(bl).split(NL)[0];return R.includes.some(function(w){return f.indexOf(w)>=0;});}).join(NL+NL);
