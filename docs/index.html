@@ -3493,7 +3493,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-08T17:20:07.647Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-08T17:28:02.913Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6075,7 +6075,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='b0f3a01c87';
+var CODE_ID='562d710258';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -19491,15 +19491,16 @@ function tomWedSheet(){
  w.innerHTML='<div class="ycard"><b>💍 חתונה של טום</b>'
   +'<img class="twImg" data-f="'+inv+'" alt="ההזמנה לחתונה של נטע וטום" style="display:block;height:42vh;max-width:100%;object-fit:contain;margin:8px auto;border-radius:12px;cursor:pointer">'
   +'<button type="button" data-s="1" style="display:block;width:100%;border:0;border-radius:12px;padding:15px;margin:8px 0;background:#128c4a;color:#fff;font:800 17px Heebo,sans-serif;cursor:pointer">📲 שיתוף ההזמנה בוואטסאפ</button>'
+  +'<button type="button" data-l="1" style="display:block;width:100%;border:0;border-radius:12px;padding:15px;margin:8px 0;background:#1f3a5f;color:#fff;font:800 17px Heebo,sans-serif;cursor:pointer">📋 שליחת רשימת המוזמנים (אקסל)</button>'
   +'<button type="button" class="yb" data-f="'+inv+'">🔍 ההזמנה בגדול</button>'
-  +'<button type="button" class="yb" data-f="tom-wedding.xlsx">📋 רשימת המוזמנים</button>'
+  +'<button type="button" class="yb" data-f="tom-wedding.xlsx">👀 צפייה ברשימת המוזמנים</button>'
   +'<button type="button" class="yb yx" data-x="1">סגירה</button></div>';
- var st=null;
+ var st=null,sl=null;
  function prep(){
   if(!w.isConnected)return;
   var e=GKEY&&D.files?fileEntry(inv):null;
   if(!e){setTimeout(prep,1000);return;}
-  st=sheetAllPrep([{r:inv}]);
+  st=sheetAllPrep([{r:inv}]);sl=sheetAllPrep([{r:'tom-wedding.xlsx'}]);
   fileBlob(e).then(function(b){url=URL.createObjectURL(b);w.querySelector('.twImg').src=url;}).catch(function(){});
  }
  function close(){w.remove();if(url)setTimeout(function(){URL.revokeObjectURL(url);},1000);}
@@ -19509,6 +19510,10 @@ function tomWedSheet(){
   if(bt&&bt.getAttribute('data-s')){
    if(!navigator.share){close();fileOpen(inv);return;}
    sheetAllShare(st);return;
+  }
+  if(bt&&bt.getAttribute('data-l')){
+   if(!navigator.share){close();fileOpen('tom-wedding.xlsx');return;}
+   sheetAllShare(sl);return;
   }
   var f=bt&&bt.getAttribute('data-f');if(f){close();fileOpen(f);}
  };

@@ -24035,15 +24035,16 @@ function tomWedSheet(){
  w.innerHTML='<div class="ycard"><b>💍 חתונה של טום</b>'
   +'<img class="twImg" data-f="'+inv+'" alt="ההזמנה לחתונה של נטע וטום" style="display:block;height:42vh;max-width:100%;object-fit:contain;margin:8px auto;border-radius:12px;cursor:pointer">'
   +'<button type="button" data-s="1" style="display:block;width:100%;border:0;border-radius:12px;padding:15px;margin:8px 0;background:#128c4a;color:#fff;font:800 17px Heebo,sans-serif;cursor:pointer">📲 שיתוף ההזמנה בוואטסאפ</button>'
+  +'<button type="button" data-l="1" style="display:block;width:100%;border:0;border-radius:12px;padding:15px;margin:8px 0;background:#1f3a5f;color:#fff;font:800 17px Heebo,sans-serif;cursor:pointer">📋 שליחת רשימת המוזמנים (אקסל)</button>'
   +'<button type="button" class="yb" data-f="'+inv+'">🔍 ההזמנה בגדול</button>'
-  +'<button type="button" class="yb" data-f="tom-wedding.xlsx">📋 רשימת המוזמנים</button>'
+  +'<button type="button" class="yb" data-f="tom-wedding.xlsx">👀 צפייה ברשימת המוזמנים</button>'
   +'<button type="button" class="yb yx" data-x="1">סגירה</button></div>';
- var st=null;
+ var st=null,sl=null;
  function prep(){
   if(!w.isConnected)return;
   var e=GKEY&&D.files?fileEntry(inv):null;
   if(!e){setTimeout(prep,1000);return;}
-  st=sheetAllPrep([{r:inv}]);
+  st=sheetAllPrep([{r:inv}]);sl=sheetAllPrep([{r:'tom-wedding.xlsx'}]);
   fileBlob(e).then(function(b){url=URL.createObjectURL(b);w.querySelector('.twImg').src=url;}).catch(function(){});
  }
  function close(){w.remove();if(url)setTimeout(function(){URL.revokeObjectURL(url);},1000);}
@@ -24054,6 +24055,10 @@ function tomWedSheet(){
    // A browser with no share sheet opens the picture itself, with the save button.
    if(!navigator.share){close();fileOpen(inv);return;}
    sheetAllShare(st);return;
+  }
+  if(bt&&bt.getAttribute('data-l')){
+   if(!navigator.share){close();fileOpen('tom-wedding.xlsx');return;}
+   sheetAllShare(sl);return;
   }
   var f=bt&&bt.getAttribute('data-f');if(f){close();fileOpen(f);}
  };
