@@ -269,7 +269,7 @@ function unanswered(list) {
 function missedOf(list, code, got) {
   got = got || answeredIds();
   // 18.11: the signing page's "פתח את ... לחתימה" notice is information, not a request: never missed.
-  return list.filter((m) => !(m.auto && /\sפתח את (?:.*לחתימה|דף ההקמה עכשיו)\.\s*$/.test(String(m.text || ""))) && (m.id ? !got.has(m.id) : code !== 0));
+  return list.filter((m) => !(/\.(webm|m4a|ogg|mp3|aac|wav)$/i.test(String((m.files || []).join(" "))) && /^תמלול:\s*תודה(?: רבה| גדולה| לך)?[\s.!?]*$/.test(String(m.note || ""))) && !(m.auto && /\sפתח את (?:.*לחתימה|דף ההקמה עכשיו)\.\s*$/.test(String(m.text || ""))) && (m.id ? !got.has(m.id) : code !== 0));
 }
 
 function markHandled(list) {
