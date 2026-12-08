@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const src = fs.readFileSync(path.join(__dirname, '..', 'worker.js'), 'utf8');
-const body = src.match(/function thanksVoice[\s\S]*?\n\}/)[0] + '\n' + src.match(/function missedOf\(list, code, got\) \{[\s\S]*?\n\}/)[0];
+const body = src.match(/function missedOf\(list, code, got\) \{[\s\S]*?\n\}/)[0];
 const missedOf = new Function(body + '; return missedOf;')();
 
 const thanks = { id: 'v1', from: 'itzik', auto: true, files: ['voice-20261208134501.m4a'], note: 'תמלול: תודה.', text: 'הודעה קולית מהמוניטור' };
