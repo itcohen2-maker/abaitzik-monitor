@@ -24028,7 +24028,7 @@ function tomWedSheet(){
  w.setAttribute('role','dialog');w.setAttribute('aria-label','חתונה של טום');
  w.innerHTML='<div class="ycard"><b>💍 חתונה של טום</b>'
   +'<img class="twImg" data-f="'+inv+'" alt="ההזמנה לחתונה של נטע וטום" style="display:block;height:42vh;max-width:100%;object-fit:contain;margin:8px auto;border-radius:12px;cursor:pointer">'
-  +'<button type="button" class="yb yb1" data-s="1">📲 שיתוף ההזמנה בוואטסאפ</button>'
+  +'<button type="button" data-s="1" style="display:block;width:100%;border:0;border-radius:12px;padding:15px;margin:8px 0;background:#128c4a;color:#fff;font:800 17px Heebo,sans-serif;cursor:pointer">📲 שיתוף ההזמנה בוואטסאפ</button>'
   +'<button type="button" class="yb" data-f="'+inv+'">🔍 ההזמנה בגדול</button>'
   +'<button type="button" class="yb" data-f="tom-wedding.xlsx">📋 רשימת המוזמנים</button>'
   +'<button type="button" class="yb yx" data-x="1">סגירה</button></div>';
