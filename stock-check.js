@@ -45,6 +45,8 @@ for (const c of S) {
   // 11.11.2026: statuses and candles are filled by stock-fill.js on the PC (Sonnet, every morning 06:30).
   // A request here only reached a Haiku session that closed it without doing anything.
   if (c.id === 'st' || c.id === 'nr') continue;
+  // 9.12.2026, Itzik: English AI channel waits (only Hebrew for now, no WaveSpeed credit). Do not ask for ai-en stock.
+  if (c.id === 'ai-en') continue;
   const last = asked[c.id] ? Date.parse(asked[c.id]) : 0;
   // 11.11.2026, Itzik: statuses ran out and nobody filled them, because a channel was asked again only after 3 days.
   // Now it is asked again every morning while it is still short of a full week.
