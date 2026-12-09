@@ -1236,10 +1236,18 @@
   "song": "",
   "song_tt": "",
   "approvedAt": "2026-12-07T23:26:15.000Z",
-  "posted": false,
-  "postedAt": null,
+  "posted": true,
+  "postedAt": "2026-12-09T08:01:48.429Z",
   "first": true,
-  "keep": true
+  "keep": true,
+  "auto": {
+   "reel": "18118638296583328",
+   "story": "17965050375257151",
+   "storyError": null,
+   "page": "1470499395218556",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
  },
  {
   "lang": "he",
