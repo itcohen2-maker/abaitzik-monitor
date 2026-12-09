@@ -19125,7 +19125,7 @@ function upToday(){
    nn=sc&&String(sc.head||'').indexOf('ומחר:')===0?String(sc.head).slice(5).trim():'';
    L.push({n:'מה בצלחת',done:false,t:'🍽️ מה בצלחת · '+(nn?'הבא: '+nn+' · ':'')+'בהכנה, עוד לא מוכן להעלאה',u:'plate/plate.html',h:''});}}
  // 15.11.2026, Itzik: "הוא עלה אבל רציתי להעלות טיק טוק, אין לי את הסרטון. תהבהב לי אותו". An AI reel marked keep blinks here for 3 days, one tap saves it to the phone.
- (VQ.ai||[]).filter(function(x){return x.posted&&x.keep&&Date.now()-Date.parse(x.postedAt||0)<3*864e5;}).forEach(function(x){L.push({n:'טיקטוק',done:false,t:'🎵 טיקטוק · '+(x.lang==='en'?'🇺🇸 ':'🇮🇱 ')+x.name+' · לשמור לטלפון ולהעלות',u:'save.html?f='+encodeURIComponent('ai/'+String(x.file).split('?')[0])+'&n='+encodeURIComponent(x.name),h:''});});
+ (VQ.ai||[]).filter(function(x){return x.posted&&x.keep&&Date.now()-Date.parse(x.postedAt||0)<3*864e5;}).forEach(function(x){L.push({n:'טיקטוק',done:false,t:'🎵 טיקטוק · '+(x.lang==='en'?'🇺🇸 ':'🇮🇱 ')+x.name+' · לשמור לטלפון ולהעלות',u:'save.html?f='+encodeURIComponent('https://wa.abaitzik.com/ai/'+String(x.file).split('?')[0])+'&n='+encodeURIComponent(x.name),h:''});});
  CARON.forEach(function(c){L.push({n:'קרוסלה',done:false,car:c,t:'🎠 קרוסלה · '+c.t+' ('+c.n+' שקפים)'});});
  // 15.11.2026, Itzik: "תעשה לי סדר עכשיו, מה אני צריך לעלות עכשיו. שים את הכל באריח של הסרטונים". The campaign
  // stories he puts up by hand (📲 לרשתות in the 📣 קמפיין tab) join the list until he marks them (upDone, this phone).
