@@ -3496,7 +3496,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-09T14:45:04.990Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-09T14:49:15.537Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6079,7 +6079,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='8a8f30c5a0';
+var CODE_ID='5c5b98e385';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -23961,11 +23961,12 @@ function showList(){
   };
   var todo=list.filter(function(v){return !v.done;}),done=list.filter(function(v){return v.done;});
   var fix=todo.filter(function(v){return v.fix;}).sort(function(a,b){var x=a.pri<0?99:a.pri,y=b.pri<0?99:b.pri;return x-y;});todo=todo.filter(function(v){return !v.fix;});
+  var now=todo.filter(function(v){return v.section==='now';});todo=todo.filter(function(v){return v.section!=='now';});
   var law=todo.filter(function(v){return v.section==='law';});todo=todo.filter(function(v){return v.section!=='law';});
   var refs=todo.filter(function(v){return v.ref;});todo=todo.filter(function(v){return !v.ref;});
   var fun=todo.filter(function(v){return v.funnel;}),rest=todo.filter(function(v){return !v.funnel;});
   var grp=function(t,a){return a.length?'<h3 class="dubGrp">'+t+' ('+a.length+')</h3>'+a.map(card).join(''):'';};
-  box.innerHTML=grp('🔁 לתקן קודם, לפי הסדר',fix)+grp('⚖️ עובד על החוק',law)+grp('🎬 סיפורים באנימציה',refs)+grp('📩 מבקשים משפך לידים',fun)+grp('💬 פוסטים אחרים',rest)+grp('✓ הוקלטו',done);
+  box.innerHTML=grp('🔁 לתקן קודם, לפי הסדר',fix)+grp('🔁 להקליט מחדש',now)+grp('⚖️ עובד על החוק',law)+grp('🎬 סיפורים באנימציה',refs)+grp('📩 מבקשים משפך לידים',fun)+grp('💬 פוסטים אחרים',rest)+grp('✓ הוקלטו',done);
  },function(e){say(why(e));});
 }
 function showVideo(id){
