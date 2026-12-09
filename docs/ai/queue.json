@@ -1285,5 +1285,24 @@
   "first": true,
   "keep": true,
   "approvedAt": "2026-12-09T10:00:00.000Z"
+ },
+ {
+  "lang": "he",
+  "song": "",
+  "song_tt": "",
+  "id": "captcha-he",
+  "order": 48,
+  "name": "למה רובוט לא יכול ללחוץ על אני לא רובוט",
+  "file": "media/captcha-he.mp4",
+  "poster": "media/captcha-he.jpg",
+  "ig": "אולי הדבר הכי מוצלח במבחן הזה הוא שכבר כמעט לא שמים לב אליו. מתי בפעם האחרונה נתקעתם על תמונות של רמזורים?\nמקורות: Google Security Blog, 3.12.2014. The Next Web. SiliconANGLE. הנתון 99.8 אחוז הוא ממחקר של גוגל עצמה.\n\n#טכנולוגיה #בינה_מלאכותית #אינטרנט",
+  "tt": "התיבה הזאת בוחנת אותך. ואתם נכשלתם פעם במבחן הזה? כן או לא?\n#טכנולוגיה #בינה_מלאכותית #אינטרנט",
+  "yt": "למה רובוט לא יכול ללחוץ על אני לא רובוט #טכנולוגיה #בינה_מלאכותית",
+  "ytd": "איך התיבה של אני לא רובוט מחליטה מי עומד מולה. מקורות: Google Security Blog, 3.12.2014. The Next Web. SiliconANGLE.",
+  "posted": false,
+  "postedAt": null,
+  "first": true,
+  "keep": true,
+  "hold": true
  }
 ]
