@@ -3496,7 +3496,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-09T15:20:03.300Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-09T15:23:36.800Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6079,7 +6079,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='d75e715965';
+var CODE_ID='a2468fcf5f';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -23914,7 +23914,7 @@ SH.xBack=function(){
  close();
 };
 if(!SH)return;
-var cur=null,rec=null,recN=0,recBusy=false,recStream=null,recChunks=[],audioCache={},A=null;
+var cur=null,rec=null,recN=0,recBusy=false,recStream=null,recChunks=[],audioCache={},A=null,PC=null,PS=null,playSeq=0;
 var WHY={'bad-code':'הקוד לא מתאים לשרת. סגור את המוניטור ופתח שוב.','no-such-video':'הסרטון לא נמצא.','no-such-line':'המשפט לא נמצא בסרטון.','bad-type':'הפורמט של ההקלטה הזו לא נתמך בדפדפן הזה.','too-big':'ההקלטה ארוכה מדי.','empty':'ההקלטה ריקה, תנסה שוב.','no-take':'אין עדיין הקלטה למשפט הזה.','not-found':'אין חיבור לדיבוב במוניטור הזה.'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function base(){
@@ -24019,7 +24019,7 @@ function dropSfx(){try{if(typeof sfx!=='undefined'&&sfx){var c=sfx;sfx=null;c.cl
 function startRec(n,retried){
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){say('הדפדפן הזה לא תומך בהקלטה.');return;}
  recBusy=true;recN=n;say(retried?'רגע, פותח שוב את המיקרופון…':'פותח את המיקרופון. אם הדפדפן שואל, תאשר.');paintRec();
- try{if(A)A.pause();}catch(e){}
+ playSeq++;stopPlay();
  dropSfx();micMode('play-and-record');
  navigator.mediaDevices.getUserMedia({audio:retried?true:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(st){
   recBusy=false;
@@ -24068,7 +24068,7 @@ function upload(n,b,type){
   .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('http'+r.status));return j;});})
   .then(function(r){
    var key=id+'/'+n;
-   if(audioCache[key]){try{URL.revokeObjectURL(audioCache[key]);}catch(e){}delete audioCache[key];}
+   if(audioCache[key]){try{if(audioCache[key].url)URL.revokeObjectURL(audioCache[key].url);}catch(e){}delete audioCache[key];}
    if(!cur||cur.id!==id)return;
    return getJson(base()+'/'+enc(id)).then(function(v){
     renderVideo(v);
@@ -24087,19 +24087,75 @@ function goNext(v,n){
  el.classList.add('dubNext');
  try{el.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){el.scrollIntoView();}
 }
+function stopPlay(){
+ try{if(PS){PS.onended=null;PS.stop();}}catch(e){}
+ PS=null;
+ try{if(A){A.onended=null;A.pause();}}catch(e){}
+ var c=PC;PC=null;try{if(c)c.close();}catch(e){}
+}
+function endPlay(my,msg){
+ if(my!==playSeq)return;
+ stopPlay();
+ if(!rec&&!recBusy)micMode('auto');
+ if(msg!=null)say(msg);
+}
 function play(n){
  if(!cur)return;
  if(rec||recBusy){say('עצור קודם את המשפט שמוקלט עכשיו.');return;}
- var key=cur.id+'/'+n;
+ var key=cur.id+'/'+n,my=++playSeq,ctx=null;
+ stopPlay();
+ dropSfx();try{if(typeof sfxT!=='undefined')clearTimeout(sfxT);}catch(e){}
  micMode('playback');
+ var AC=window.AudioContext||window.webkitAudioContext;
+ var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(AC&&(!ios||navigator.audioSession)){
+  try{ctx=new AC();PC=ctx;if(ctx.resume)ctx.resume();var z=ctx.createBufferSource();z.buffer=ctx.createBuffer(1,1,22050);z.connect(ctx.destination);z.start(0);}catch(e){ctx=null;PC=null;}
+ }
  if(!A){A=new Audio();A.setAttribute('playsinline','');}
  A.volume=1;
- if(!audioCache[key]){try{A.src='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';var pp=A.play();if(pp&&pp.catch)pp.catch(function(){});}catch(e){}}
- if(audioCache[key]){try{A.pause();}catch(e){}A.src=audioCache[key];A.play().catch(function(){say('לא הצלחתי לנגן. תנסה שוב.');});return;}
+ try{A.src='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';var pp=A.play();if(pp&&pp.catch)pp.catch(function(){});}catch(e){}
+ var viaEl=function(bl,why){
+  if(my!==playSeq)return;
+  var c=PC;PC=null;PS=null;try{if(c)c.close();}catch(e){}
+  var it=audioCache[key];
+  if(it&&!it.url)it.url=URL.createObjectURL(bl);
+  try{A.pause();}catch(e){}
+  A.src=it?it.url:URL.createObjectURL(bl);
+  A.onended=function(){endPlay(my,'הושמע בנגן הרגיל'+(why?' ('+why+')':'')+'. לא שמעת? תגיד לי מה כתוב כאן.');};
+  return A.play().then(function(){if(my===playSeq)say('מנגן בנגן הרגיל'+(why?' ('+why+')':'')+'.');},
+   function(e){endPlay(my,'לא הצלחתי לנגן ('+((e&&e.name)||'?')+(A.error?', קוד '+A.error.code:'')+(why?', '+why:'')+'). תנסה שוב.');});
+ };
+ var viaCtx=function(bl){
+  return new Response(bl).arrayBuffer().then(function(ab){
+   return new Promise(function(ok,no){try{var p=ctx.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no);}catch(e){no(e);}});
+  }).then(function(buf){
+   if(!buf||!buf.duration)throw new Error('ריק');
+   return Promise.resolve(ctx.resume?ctx.resume():0).catch(function(){}).then(function(){
+    if(my!==playSeq)return;
+    if(ctx.state!=='running'){var er=new Error('הקשר '+ctx.state);throw er;}
+    var sec=(Math.round(buf.duration*10)/10)+' שניות';
+    var src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);
+    src.onended=function(){endPlay(my,'הושמע, '+sec+'. לא שמעת? תגיד לי מה כתוב כאן.');};
+    try{A.pause();}catch(e){}
+    PS=src;src.start(0);
+    say('מנגן, '+sec+'.');
+   });
+  });
+ };
+ var go=function(bl){
+  if(my!==playSeq)return;
+  if(!ctx)return viaEl(bl,'');
+  return viaCtx(bl).catch(function(e){return viaEl(bl,'פענוח: '+((e&&(e.name||e.message))||'נכשל'));});
+ };
+ if(audioCache[key]){go(audioCache[key].bl);return;}
  say('טוען את ההקלטה…');
- fetch(base()+'/'+enc(cur.id)+'/'+n,{headers:hdr(),cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http');return r.blob();})
-  .then(function(bl){audioCache[key]=URL.createObjectURL(bl);A.src=audioCache[key];return A.play();})
-  .then(function(){say('');},function(){say('לא הצלחתי לנגן. תנסה שוב.');});
+ fetch(base()+'/'+enc(cur.id)+'/'+n,{headers:hdr(),cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http'+r.status);return r.blob();})
+  .then(function(bl){
+   if(!bl.size)throw new Error('ריק');
+   audioCache[key]={bl:bl,url:''};
+   return go(bl);
+  })
+  .catch(function(e){endPlay(my,'ההקלטה לא נטענה ('+((e&&e.message)||'?')+'). תנסה שוב.');});
 }
 SH.addEventListener('click',function(e){
  var t=e.target&&e.target.closest?e.target:null;
