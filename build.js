@@ -2704,6 +2704,10 @@ section{margin-bottom:30px}
 #msgBtn{align-self:flex-start;background:var(--accent);color:var(--on-accent);border:0;
  border-radius:10px;padding:11px 26px;font:500 15px Heebo,sans-serif;cursor:pointer}
 #msgBtn[disabled]{opacity:.5;cursor:default}
+/* 9.12, idea 02:30 (review): a request marked urgent goes to the top of the queue. Amber while on, no blink. */
+#urgTgl{align-self:flex-start;background:transparent;color:var(--ink);border:1px solid var(--line);
+ border-radius:10px;padding:10px 14px;font:500 14px Heebo,sans-serif;cursor:pointer}
+#urgTgl.on{background:#f5b041;border-color:#f5b041;color:#1a1a1a}
 .msgsaid{color:var(--accent);font-size:14px;min-height:20px;margin-top:9px}
 #fileForm{display:flex;flex-direction:column;gap:10px;margin-top:22px;
  border-top:1px solid var(--line);padding-top:18px}
@@ -6580,6 +6584,7 @@ __RIVSHARE__
    placeholder="כתוב כאן. בקשה, תשובה, או כל דבר שבא לך שאדע"></textarea>
   <div class="sendrow">
    <button type="button" id="plusBtn" class="plusbtn" aria-label="צירוף תמונה או קובץ" title="צירוף תמונה או קובץ">📎 צרף</button>
+   <button type="button" id="urgTgl" aria-pressed="false" title="בקשה דחופה: נכנסת לראש התור">🚨 דחוף</button>
    <button type="submit" id="msgBtn">שליחה</button>
   </div>
  </form>
@@ -24168,14 +24173,18 @@ document.getElementById('msgForm').addEventListener('submit',function(e){
  }
  if(!text)return;
  said.textContent='';
+ // 9.12, idea 02:30: the 🚨 דחוף switch marks the request; the worker takes marked ones first.
+ var urg=document.getElementById('urgTgl');
+ var sent=urg&&urg.classList.contains('on')?'🚨 דחוף: '+text:text;
  undoSend(text,box,function(){
  btn.disabled=true;
  said.textContent='שולח.';
- sendOrHold('הודעה מהמוניטור',text,'הודעה').then(function(how){
+ sendOrHold('הודעה מהמוניטור',sent,'הודעה').then(function(how){
+  if(urg){urg.classList.remove('on');urg.setAttribute('aria-pressed','false');}
   if(!box.value.trim()){try{localStorage.removeItem(DRAFT);}catch(err){}}
   if(how==='held'){said.textContent=HELD_SAY;return;}
   var p=pending();
-  p.push({at:new Date().toISOString(),text:text});
+  p.push({at:new Date().toISOString(),text:sent});
   savePending(p);
   said.textContent=how==='backup'?'נשלח.':'נשלח.';
   markSent('text');renderSent();
