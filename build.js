@@ -1420,7 +1420,11 @@ function build() {
     }
   }
   // 3.11, IT Solution customers: the help, the quota and the admin request texts say "איציק"; a business customer sees adminName instead.
-  const adminOut = (inst.adminName && inst.name !== 'abaitzik') ? html.replace(/(^|[^א-ת])([לשמו]?)איציק/g, (m, p, pre) => p + pre + inst.adminName) : html;
+  // 9.12.2026, security (setup/security-check.py pagepii): a mail that is not ours never goes into the page as text.
+  // A third person's address (a bank clerk named in a task text) is shown as a label; the data itself stays where it is.
+  const PUBLIC_MAIL = /@(candletimes\.com|abaitzik\.com|it-solution\.co\.il|mac\.org\.il|example\.com)$/i;
+  const htmlNoMail = html.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/g, (m) => PUBLIC_MAIL.test(m) ? m : '[מייל פרטי]');
+  const adminOut = (inst.adminName && inst.name !== 'abaitzik') ? htmlNoMail.replace(/(^|[^א-ת])([לשמו]?)איציק/g, (m, p, pre) => p + pre + inst.adminName) : htmlNoMail;
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(path.join(OUT_DIR, 'index.html'), adminOut, 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, '.nojekyll'), '', 'utf8');
