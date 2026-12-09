@@ -40,6 +40,22 @@ async function permalink(it) {
   const r = await social.call(ch, reel, { fields: 'permalink' }, 'GET');
   return r.permalink || null;
 }
+// 9.12.2026: the reel saved for a day can be one Instagram does not have (the saved id was not on the channel, the
+// story link failed at 21:00 and the mail came). That is not a retry case: such an item is skipped, the next one of
+// today is used, and only a day with no live reel at all is reported.
+function gone(e) { return /does not exist|Unsupported get request/.test(String((e && e.message) || e)); }
+function order(items, lastLang) {
+  const first = pick(items, lastLang);
+  return first ? [first].concat(items.filter((x) => x !== first)) : [];
+}
+async function liveToday(items, lastLang) {
+  for (const c of order(items, lastLang)) {
+    if (POST) return c;
+    try { if (await permalink(c)) return c; }
+    catch (e) { if (!gone(e)) throw e; console.log('skipped', c.id, 'not on Instagram'); }
+  }
+  return null;
+}
 const STORY_HOUR = '21:00';
 const DRY = process.argv.includes('--dry');
 const NOW = process.argv.includes('--now');
@@ -71,7 +87,12 @@ async function main() {
   if (process.argv.includes('--status')) return console.log(JSON.stringify(st));
   if (!DRY && !NOW && now.hm < STORY_HOUR) return;
   if (!DRY && st.date === date) return;
-  const it = pick(todays(readJson(QUEUE, []), date), st.lastLang);
+  const all = todays(readJson(QUEUE, []), date);
+  const it = await liveToday(all, st.lastLang);
+  if (!it && all.length && !DRY) {
+    fs.writeFileSync(STATE, JSON.stringify(Object.assign(st, { date, failed: 'no live reel today', failedAt: new Date().toISOString() }), null, 1));
+    return notify('קישור לסטורי ב abaitzik נכשל', 'אף ריל של היום לא נמצא בערוץ');
+  }
   if (!it) { if (DRY) console.log('nothing went up on the channels on', date); return; }
   const url = BASE + it.file;
   if (DRY) return console.log(POST ? 'would post a story in abaitzik:' : 'would send the share link of:', it.id, '(' + it.lang + ')', POST ? url : await permalink(it));
@@ -107,4 +128,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => notify('ai-story-abaitzik נפל', String(e.message || e).slice(0, 200)));
-module.exports = { pick, todays, israelParts };
+module.exports = { pick, todays, israelParts, order, gone };
