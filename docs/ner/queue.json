@@ -250,5 +250,53 @@
   "caption": "Candle lighting times for every city in the world, by your exact location.\nFree for every Jew, a gift from me for all your support.\nLink in bio: candletimes.com\n\n#candlelighting #shabbat #jewish #candletimes\n\nPhotos: Wikimedia Commons, public domain. Music: \"Parisian\" by Kevin MacLeod (incompetech.com), CC BY 3.0.",
   "approved": true,
   "approvedBy": "itzik-08.12-auto"
+ },
+ {
+  "name": "story-he-tue-1512",
+  "date": "2026-12-15",
+  "time": "20:00",
+  "kind": "story",
+  "lang": "he",
+  "city": "גדנסק",
+  "file": "media/story-he-tue-1512.mp4",
+  "caption": "",
+  "approved": true,
+  "approvedBy": "itzik-09.12-auto"
+ },
+ {
+  "name": "story-en-tue-1512",
+  "date": "2026-12-15",
+  "time": "20:00",
+  "kind": "story",
+  "lang": "en",
+  "city": "Riga",
+  "file": "media/story-en-tue-1512.mp4",
+  "caption": "",
+  "approved": true,
+  "approvedBy": "itzik-09.12-auto"
+ },
+ {
+  "name": "post-he-tue-1512",
+  "date": "2026-12-15",
+  "time": "20:00",
+  "kind": "post",
+  "lang": "he",
+  "city": "ורוצלב",
+  "file": "media/post-he-tue-1512.mp4",
+  "caption": "ברכות ההדלקה בנוסח אשכנז וספרד, וזמני הדלקה לכל עיר בעולם.\nבחינם, מתנה ממני על כל התמיכה.\nהלינק בביו: candletimes.com\n\n#הדלקתנרות #זמניהדלקתנרות #שבת #candletimes\n\nתמונות: ויקישיתוף, נחלת הכלל. מוזיקה: נחלת הכלל.",
+  "approved": true,
+  "approvedBy": "itzik-09.12-auto"
+ },
+ {
+  "name": "post-en-tue-1512",
+  "date": "2026-12-15",
+  "time": "20:00",
+  "kind": "post",
+  "lang": "en",
+  "city": "Vilnius",
+  "file": "media/post-en-tue-1512.mp4",
+  "caption": "Ashkenaz and Sephard blessings, and candle lighting times for every city in the world.\nFree for every Jew.\nLink in bio: candletimes.com\n\n#candlelighting #shabbat #jewish #candletimes\n\nPhotos: Wikimedia Commons, public domain. Music: \"Clean Soul\" by Kevin MacLeod (incompetech.com), CC BY 3.0.",
+  "approved": true,
+  "approvedBy": "itzik-09.12-auto"
  }
 ]
