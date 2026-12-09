@@ -24196,6 +24196,15 @@ document.getElementById('msgForm').addEventListener('submit',function(e){
  });
 });
 
+// 9.12, idea 02:30: the 🚨 דחוף switch next to the send button. Pressing it again turns it off.
+(function(){
+ var t=document.getElementById('urgTgl');if(!t)return;
+ t.addEventListener('click',function(){
+  var on=!t.classList.contains('on');
+  t.classList.toggle('on',on);t.setAttribute('aria-pressed',on?'true':'false');
+ });
+})();
+
 // The ceiling used to be 10MB, which was FormSubmit's. Files stopped going
 // through FormSubmit a while ago: the bytes go to ntfy and only a line of text
 // goes to the mailbox. So the gate was measuring a channel that no longer

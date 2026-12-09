@@ -196,7 +196,8 @@ function waiting() {
     .filter((m) => !done[m.file] || (m.reopenAt && m.reopenAt > done[m.file]))
     .filter((m) => now - Date.parse(m.at) > SETTLE_MS)
     .filter((m) => heard(m, now))
-    .sort((a, b) => (a.at < b.at ? -1 : 1));
+    // 9.12, idea 02:30: a request marked 🚨 דחוף (the switch by the send button) goes first; the rest keep their order.
+    .sort((a, b) => (/^🚨 דחוף/.test(b.text || '') ? 1 : 0) - (/^🚨 דחוף/.test(a.text || '') ? 1 : 0) || (a.at < b.at ? -1 : 1));
 }
 
 /*
