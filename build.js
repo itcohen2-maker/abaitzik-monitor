@@ -25834,6 +25834,8 @@ function tileAddSheet(){
 // The − on every tile of the grid while it jiggles.
 function iconLabel(id){var el=document.getElementById(id);if(!el)return id;var c=el.cloneNode(true);Array.prototype.forEach.call(c.querySelectorAll('.tx'),function(x){x.remove();});return (c.textContent||'').trim()||el.getAttribute('aria-label')||id;}
 function applyIconsHidden(){
+ // 9.12.2026, Itzik: "the dub icon vanished". Once per phone, bring it back if it was hidden by mistake.
+ try{if(!localStorage.getItem('dubBack1209')){localStorage.setItem('dubBack1209','1');tileSave('iconsHidden',tileStore('iconsHidden',[]).filter(function(v){return v!=='icDub';}));}}catch(e){}
  var hid=tileStore('iconsHidden',[]);
  Array.prototype.forEach.call(document.querySelectorAll('#blkIcons>.ic'),function(el){el.classList.toggle('icHid',hid.indexOf(el.id)>=0);});
 }

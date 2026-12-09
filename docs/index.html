@@ -3496,7 +3496,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-09T14:20:02.994Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-09T14:25:24.329Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6079,7 +6079,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='59a9c6f0b9';
+var CODE_ID='8a8f30c5a0';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -20829,6 +20829,7 @@ function tileAddSheet(){
 }
 function iconLabel(id){var el=document.getElementById(id);if(!el)return id;var c=el.cloneNode(true);Array.prototype.forEach.call(c.querySelectorAll('.tx'),function(x){x.remove();});return (c.textContent||'').trim()||el.getAttribute('aria-label')||id;}
 function applyIconsHidden(){
+ try{if(!localStorage.getItem('dubBack1209')){localStorage.setItem('dubBack1209','1');tileSave('iconsHidden',tileStore('iconsHidden',[]).filter(function(v){return v!=='icDub';}));}}catch(e){}
  var hid=tileStore('iconsHidden',[]);
  Array.prototype.forEach.call(document.querySelectorAll('#blkIcons>.ic'),function(el){el.classList.toggle('icHid',hid.indexOf(el.id)>=0);});
 }
