@@ -744,6 +744,8 @@ function waPushSweep() {
       const full = path.join(WT.chatDir(t), f); let d = null;
       try { if (Date.now() - fs.statSync(full).mtimeMs > 24 * 3600e3) { st.pushed[k] = 1; ch = true; return; } d = JSON.parse(fs.readFileSync(full, 'utf8')); } catch (e) { return; }
       if (!d || !d.waPush || d.from !== 'claude' || !d.text) return;
+      // 9.12.2026 quiet mode (data/status/wa-quiet.json): only his own reminders and what he asked for.
+      if (!d.alarm && !d.asked && (function(){try{return !!JSON.parse(require('fs').readFileSync('/home/monitor/abaitzik-monitor/data/status/wa-quiet.json','utf8')).on;}catch(e){return false;}})()) { st.pushed[k] = 'quiet'; ch = true; return; }
       st.pushed[k] = Date.now(); ch = true;
       const open = st.lastIn && st.lastIn[phone] && Date.now() - st.lastIn[phone] < 23.5 * 3600e3;
       (d.alarm && d.alarmId ? alarmSend(phone, t.tenant, d.alarmId, d.text, open) : open ? tenantSend(phone, String(d.waText || d.text)) : waTemplate(phone, d.waText || d.text)).then(function (ok) { log('wa push ' + t.tenant + ' ' + f + (open ? ' text' : ' template') + (ok === false ? ' (not delivered)' : '')); })
