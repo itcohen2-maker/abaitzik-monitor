@@ -100,7 +100,8 @@
   "📤 נשלח",
   "📤 נשלח:",
   "🗑 מחיקת ליד",
-  "🗑 ניקוי בתפריט \""
+  "🗑 ניקוי בתפריט \"",
+  "🚨 דחוף"
  ],
  "prefixSources": {
   "אישור תור לקוחה": "listen.js regex",
@@ -202,7 +203,8 @@
   "📤 נשלח": "lib/sendlist.js regex",
   "📤 נשלח:": "lib/demo-acts.js regex",
   "🗑 מחיקת ליד": "lib/demo-acts.js regex",
-  "🗑 ניקוי בתפריט \"": "lib/demo-acts.js regex"
+  "🗑 ניקוי בתפריט \"": "lib/demo-acts.js regex",
+  "🚨 דחוף": "worker.js regex"
  },
  "sendFns": [
   "apvBind",
