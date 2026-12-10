@@ -1311,5 +1311,24 @@
   "first": true,
   "keep": true,
   "hold": true
+ },
+ {
+  "lang": "he",
+  "song": "",
+  "song_tt": "",
+  "id": "parachute-he",
+  "order": 46,
+  "name": "המסר הסודי על המצנח במאדים",
+  "file": "media/parachute-he.mp4",
+  "poster": "media/parachute-he.jpg",
+  "ig": "הסוד הכי טוב נבנה מתוך דרישה משעממת. הצוות היה צריך דוגמה על הבד כדי לראות את כיוון המצנח, ואיאן קלארק הפך אותה להודעה.\nהמסר ישב מול העיניים של כולם עד שהגיע הרמז.\n\nמקורות: NASA/JPL, PBS NewsHour, CBS News, Space.com, The Planetary Society. \"כשישה אנשים\" הם דברי איאן קלארק עצמו.\n\n#מאדים #חלל #חידות",
+  "tt": "במצנח הזה הסתתר סוד. ואתם אוהבים לפתור חידות כאלה? כן או לא? #מאדים #חלל #חידות",
+  "yt": "המסר הסודי על המצנח במאדים #מאדים #חלל",
+  "ytd": "במצנח של הרובר פרסברנס היה מסר בינארי בפסים, וחובבי חלל פיצחו אותו תוך שעות. מקורות: NASA/JPL, PBS NewsHour, CBS News, Space.com, The Planetary Society.",
+  "posted": false,
+  "postedAt": null,
+  "first": true,
+  "keep": true,
+  "hold": true
  }
 ]
