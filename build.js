@@ -1119,7 +1119,7 @@ function build() {
       try { payload.leadScan = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'lead-scan.json'), 'utf8')); } catch (e) { payload.leadScan = null; }
       const rows = recs.map(bizRow).sort((a, b) => String(b.updatedAt || b.at || '').localeCompare(String(a.updatedAt || a.at || '')));
       // 2.12.2026, Itzik: "ב CRM של הלידים, תמונה קטנה מאיזה פרסומת זה הגיע". ad-thumbs.js keeps a small picture per ref.
-      try { const T = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'ad-thumbs.json'), 'utf8')); rows.forEach((r) => { const t = r && r.kind === 'lead' && r.ref && T[String(r.ref).toLowerCase()]; if (t) { r.adImg = t.img; r.adName = String(t.name || '').replace(/[‎‏]/g, '').trim(); } }); } catch (e) { /* no pictures yet */ }
+      try { const T = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'ad-thumbs.json'), 'utf8')); rows.forEach((r) => { const t = r && r.kind === 'lead' && r.ref && T[String(r.ref).toLowerCase()]; if (t) { r.adImg = t.img; r.adName = String(t.name || '').replace(/[‎‏]/g, '').trim(); r.adUrl = t.url || ''; } }); } catch (e) { /* no pictures yet */ }
       // 18.11.2026: leadsOff, the score, the urgent line and ⏰ צריך לחזור leave the leads out (they stay in the records).
       const sum = biz.summary(leadsHiddenHere() ? recs.filter((r) => r.kind !== 'lead') : recs, Date.now());
       // Both or neither: records without the summary would reach the head unsealed.
@@ -21543,7 +21543,22 @@ function bizSheet(t0){
     first, instead of one block.
   */
   // 2.12.2026: the small picture of the ad the lead came from (adImg/adName from ad-thumbs.js), with its name.
-  function ldAdHtml(r){return r&&r.adImg?'<div class="ldAd" style="display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px"><img src="'+esc(r.adImg)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none"><small>📣 הגיע מהמודעה:<br><b><bdi>'+esc(r.adName||r.ref||'')+'</bdi></b></small></div>':'';}
+  function ldAdHtml(r){return r&&r.adImg?'<div class="ldAd" style="display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px"><img src="'+esc(r.adImg)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none"><small>📣 הגיע מהמודעה:<br><b><bdi>'+esc(r.adName||r.ref||'')+'</bdi></b>'+(r.adUrl?'<br>🔗 הדף: <a href="'+esc(r.adUrl)+'" target="_blank" rel="noopener"><bdi>'+esc(ldPage(r.adUrl))+'</bdi></a>':'')+'</small></div>':'';}
+  // 10.12.2026: the page an ad sends to, short (it-solution.co.il/start?ref=x)
+  if(!window.__ldFwdHook){window.__ldFwdHook=1;document.addEventListener('click',function(e){
+   var a=e.target&&e.target.closest?e.target.closest('.ldFwd[data-fwd]'):null;if(!a||!navigator.share||!navigator.canShare)return;
+   var box=a.closest('.ldBody')||a.parentNode,im=box&&box.querySelector('.ldAd img');if(!im)return;
+   var m=/^data:(image[/][a-z]+);base64,(.*)$/.exec(im.getAttribute('src')||'');if(!m)return;
+   try{var b=atob(m[2]),u=new Uint8Array(b.length);for(var j=0;j<b.length;j++)u[j]=b.charCodeAt(j);
+    var f=new File([u],'ad.'+(m[1].split('/')[1]==='png'?'png':'jpg'),{type:m[1]});if(!navigator.canShare({files:[f]}))return;
+    var t=a.getAttribute('data-fwd');e.preventDefault();e.stopPropagation();
+    try{navigator.clipboard.writeText(t);}catch(x){}
+    navigator.share({files:[f],text:t}).catch(function(){});
+   }catch(x){}
+  },true);}
+  function ldPage(u){return String(u||'').replace(/^https?:[/][/](www[.])?/,'').replace(/[/]$/,'');}
+  // 10.12.2026, Itzik: "במסך הלידים ... שזה יראה לי את הפרסומת שממנה הוא הגיע". A small line in the row itself.
+  function ldAdMini(r){return r&&r.adImg?'<span class="lbAdMini" style="flex:1 0 100%;display:flex;gap:8px;align-items:center;font-size:12px;opacity:.9"><img src="'+esc(r.adImg)+'" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:6px;flex:none"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📣 <bdi>'+esc(r.adName||r.ref||'')+'</bdi>'+(r.adUrl?' · 🔗 <bdi>'+esc(ldPage(r.adUrl))+'</bdi>':'')+'</span></span>':'';}
   function ldBodyHtml(r,hist,cur,noNote){
    var i=ldInfo(r),dd=i.dd,hm=i.hm,em=i.em,src=i.src,meta=/comment|messenger|dm|leadform/.test(r.source||'');
    var rep='';
@@ -21552,12 +21567,12 @@ function bizSheet(t0){
    if(em)rep+='<a class="yb" href="mailto:'+esc(em)+'">✉️ מייל</a>';
    if(meta&&(r.link||LD_INBOX))rep+='<a class="yb yb2" href="'+esc(r.link||LD_INBOX)+'" target="_blank" rel="noopener">💬 לענות במטא</a>';
    // 11.11: copy the phone, or all the details at once (name, phone, mail, where from, when, what he wrote, notes)
-   var NL=String.fromCharCode(10),all=[r.name||'בלי שם',r.phone?'טלפון: '+r.phone:'',em?'מייל: '+em:'','מאיפה: '+src.replace(/^[^ ]+ /,'')+(r.ref?' ('+r.ref+')':''),dd?'תאריך: '+dd+' '+hm:'','סטטוס: '+(r.status||''),r.last?'כתב: '+r.last:'',r.note?ldNote(r.note):''].filter(Boolean).join(NL);
+   var NL=String.fromCharCode(10),all=[r.name||'בלי שם',r.phone?'טלפון: '+r.phone:'',em?'מייל: '+em:'','מאיפה: '+src.replace(/^[^ ]+ /,'')+(r.ref?' ('+r.ref+')':''),r.adName?'מהמודעה: '+r.adName:'',r.adUrl?'הדף: '+r.adUrl:'',dd?'תאריך: '+dd+' '+hm:'','סטטוס: '+(r.status||''),r.last?'כתב: '+r.last:'',r.note?ldNote(r.note):''].filter(Boolean).join(NL);
    if(r.phone)rep+='<button type="button" class="yb" data-bz="ldcopy" data-w="הטלפון" data-u="'+esc(r.phone)+'">📋 להעתיק טלפון</button>';
    rep+='<button type="button" class="yb" data-bz="ldcopy" data-w="כל הפרטים" data-u="'+esc(all)+'">📋 להעתיק את כל הפרטים</button>';
    // 13.11.2026, Itzik: "להעביר את הליד לטום ... אני אחליט למי אני שולח". WhatsApp opens with every detail
    // already written and no recipient, so he picks who gets it (טום or anyone).
-   var fwd='<a class="yb yb1 ldFwd" href="https://wa.me/?text='+encodeURIComponent('ליד להעברה'+NL+all)+'" target="_blank" rel="noopener">'+LD_FWD+'</a>';
+   var fwd='<a class="yb yb1 ldFwd"'+(r.adImg?' data-fwd="'+esc('ליד להעברה'+NL+all)+'"':'')+' href="https://wa.me/?text='+encodeURIComponent('ליד להעברה'+NL+all)+'" target="_blank" rel="noopener">'+LD_FWD+'</a>';
    if(noNote){
     // 20.11.2026, Itzik: "לפני להעביר בוואטסאפ, להתקשר, להעתיק ... תן לי לרשום תגובה לידו. ושזה לא ייפתח פעמיים במסך".
     // On the board: the note box with the forward and contact buttons right under it, then the row's tools, and the
@@ -21691,7 +21706,7 @@ function bizSheet(t0){
     var hist=r.note?ldNote(r.note).split(String.fromCharCode(10)).filter(Boolean).reverse():[];
     var tel=String(r.phone||'').replace(/[^0-9]/g,'');
     return '<details class="lbRow ldRow'+(r.test?' ldTest':(st==='חדש'?' ldNew':''))+(hasSg&&r.source==='signup'?' lbHide':'')+'" data-id="'+esc(r.id)+'" data-n="'+esc(r.name||'')+'" data-at="'+esc(r.at||'')+'" data-s="'+esc(st)+'" data-src="'+(r.source==='signup'?'signup':'other')+'" data-q="'+esc((String(r.name||'')+' '+String(r.email||'')).toLowerCase()+' '+tel)+'"><summary><button type="button" class="yb lbBack" data-tdy="1" data-bz="lbback" aria-label="חזרה לכל הלידים">→ חזרה ללידים</button>'
-     +'<span class="lbName"><b>'+esc(r.name||'בלי שם')+(r.test?'<span class="ldTestTag">בדיקה שלך</span>':'')+'</b><small><bdi>'+esc(r.phone||i.em||'אין טלפון')+'</bdi></small>'+LB_TAGS+'</span>'
+     +'<span class="lbName"><b>'+esc(r.name||'בלי שם')+(r.test?'<span class="ldTestTag">בדיקה שלך</span>':'')+'</b><small><bdi>'+esc(r.phone||i.em||'אין טלפון')+'</bdi></small>'+LB_TAGS+'</span>'+ldAdMini(r)
      +'<span data-bz="lbed" data-k="st"'+mk('st')+' class="lbSt ldSt" data-s="'+esc(st)+'">'+esc(lbStTxt(st,hist[0]||''))+'</span>'
      +'<span class="lbWhen">'+esc(lbWhenTxt(r.at,todayK))+'</span>'
      +'<span data-bz="lbed" data-k="next"'+mk('next')+' class="lbNext'+(r.next?'':' lbNone')+'" data-v="'+esc(r.next||'')+'">'+esc(r.next||(lbSign(r)?'לחזור אחרי שבוע':'צעד הבא'))+'</span>'

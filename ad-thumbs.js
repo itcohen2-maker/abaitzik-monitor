@@ -19,6 +19,12 @@ async function graph(p, tk) {
   const r = await fetch(G + p + (p.includes('?') ? '&' : '?') + 'access_token=' + encodeURIComponent(tk));
   const j = await r.json(); if (j.error) throw new Error(j.error.message); return j;
 }
+// 10.12.2026, Itzik: "שזה יראה לי את הפרסומת שממנה הוא הגיע, איזה דף". The page the ad sends to: the link
+// with ?ref= first, else the first link to one of his sites, else the first link at all.
+function pageOf(ad) {
+  const us = (JSON.stringify(ad.creative || {}).match(/https?:\/\/[^"\s\\]+/g) || []).filter((u) => !/fbcdn|facebook\.com|fbsbx|instagram\.com/.test(u));
+  return us.find((u) => /[?&]ref=/.test(u)) || us.find((u) => /it-solution|abaitzik/.test(u)) || us[0] || '';
+}
 function refOf(ad) {
   const s = JSON.stringify(ad.creative || {});
   const m = s.match(/[?&]ref=([a-z0-9-]{2,40})/i);
@@ -32,7 +38,7 @@ async function main() {
   let old = {}; try { old = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
   const since = Math.floor((Date.now() - DAYS * 864e5) / 1000);
   const f = encodeURIComponent(JSON.stringify([{ field: 'created_time', operator: 'GREATER_THAN', value: since }]));
-  let p = ACT + '/ads?fields=id,name,effective_status,created_time,creative{thumbnail_url,image_url,object_story_spec,asset_feed_spec{link_urls}}&thumbnail_width=160&thumbnail_height=160&limit=100&filtering=' + f;
+  let p = ACT + '/ads?fields=id,name,effective_status,created_time,creative{thumbnail_url,image_url,object_story_spec,asset_feed_spec{link_urls}}&thumbnail_width=320&thumbnail_height=320&limit=100&filtering=' + f;
   const ads = [];
   while (p) { const j = await graph(p, tk); ads.push(...(j.data || [])); p = j.paging && j.paging.next ? j.paging.next.replace(G, '').replace(/&?access_token=[^&]*/, '') : null; }
   // newest ad wins a shared ref; a running one wins over a paused one
@@ -41,11 +47,11 @@ async function main() {
   for (const ad of ads) {
     const ref = refOf(ad); const u = ad.creative && ad.creative.thumbnail_url;
     if (!ref || !u) continue;
-    let img = old[ref] && old[ref].ad === ad.id ? old[ref].img : '';
+    let img = old[ref] && old[ref].ad === ad.id && old[ref].w === 320 ? old[ref].img : '';
     if (!img) {
-      try { const r = await fetch(u); if (r.ok) { const b = Buffer.from(await r.arrayBuffer()); if (b.length < 60000) img = 'data:' + (r.headers.get('content-type') || 'image/jpeg').split(';')[0] + ';base64,' + b.toString('base64'); } } catch (e) {}
+      try { const r = await fetch(u); if (r.ok) { const b = Buffer.from(await r.arrayBuffer()); if (b.length < 90000) img = 'data:' + (r.headers.get('content-type') || 'image/jpeg').split(';')[0] + ';base64,' + b.toString('base64'); } } catch (e) {}
     }
-    if (img) out[ref] = { ad: ad.id, name: ad.name, status: ad.effective_status, img };
+    if (img) out[ref] = { ad: ad.id, name: ad.name, status: ad.effective_status, img, w: 320, url: pageOf(ad) };
   }
   // 3.12.2026: a sharp strip per ref for the WhatsApp lead alert (ad-banner.py), data/status/ad-wa/<ref>-<ad>.jpg. Made once per ad.
   const WAD = path.join(__dirname, 'data', 'status', 'ad-wa'); fs.mkdirSync(WAD, { recursive: true });
