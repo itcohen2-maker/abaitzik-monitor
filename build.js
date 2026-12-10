@@ -1306,6 +1306,8 @@ function build() {
     }
     // 30.11.2026: Itzik's chord app link, sealed with the rest (the page code is public).
     if (inst.name === 'abaitzik') { try { payload.chordsGuest = 'https://wa.abaitzik.com/chords/' + fs.readFileSync('/home/monitor/.chords-guest-token', 'utf8').trim() + '/'; } catch (e) {} }
+    // 10.12.2026 (Itzik: "שהקישור של הטוניקי במוניטור של אלון יהיה פתוח עם היוטיוב, כמוני"): data/chords-key, sealed; the icon adds it as #k= when tapped (chords-door.js keyMail)
+    if (gate.enabled() && (inst.circles || []).some((c) => c && c.kind === 'chords')) { try { const k = fs.readFileSync(path.join(inst.dataPath, 'chords-key'), 'utf8').trim(); if (/^[a-f0-9]{64}$/.test(k)) payload.chordsKey = k; } catch (e) {} }
     // 5.12.2026: Tonikey anonymous counts for the QA tile (last 7 days, no cookies, counts only)
     if (inst.name === 'abaitzik') { try { const AD = '/home/monitor/chords-data/analytics', T = { analyze: 'שירים שנותחו', song_open: 'פתיחת שיר', tuner_start: 'כוונון', speed: 'מהירות', stem: 'הפרדת קול', dict: 'מילון', record: 'הקלטה', loop: 'חזרה על תיבות', transpose: 'שינוי טון', print: 'הדפסה', prep: 'הכנה לשיר', easy: 'גרסה קלה', live_sync: 'סנכרון חי' };
       const days = []; for (let i = 0; i < 7; i++) { const d = new Date(Date.now() + 2 * 3600e3 - i * 864e5); days.push(d.toISOString().slice(0, 10)); }
@@ -19342,6 +19344,7 @@ on('gVideos',function(){vidSheet();});
 // 29.11.2026, Itzik: "תפתח במוניטור אריח של trial שאני יסמן לך איזה סרטון לעשות". The ready trial reels
 // (REEL_ITEMS named טריאל N), and a box to mark the next one: the link goes to listen.js (Title trial-req),
 // which hands the PC C:/Users/User/clip/trial/RECIPE.md.
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[id^="icCircle"]');if(!a||!a.querySelector('.c-chd'))return;var k=(typeof D!=='undefined'&&D&&D.chordsKey)||'';if(/^[a-f0-9]{64}$/.test(k))a.href=a.href.split('#')[0]+'#k='+k;},true);   // 10.12.2026: Alon's Tonikey icon opens as him, like Itzik's (D.chordsKey, sealed)
 function chordsSheet(){
  var old=document.getElementById('chordsSheet');if(old)old.remove();
  var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
@@ -19363,16 +19366,13 @@ function chordsSheet(){
    +'<small style="display:block;opacity:.8;margin:4px 0 0">פותח את טוניקי שלך במסך של אורח. החשבון שלך לא משתנה.</small>'
    +'<a href="'+esc(u.split('#')[0]+'?asguest=1#'+u.split('#')[1])+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">👀 לראות כמו אורח</a>'
    // 10.12.2026, Itzik: "איך אני יכול לשתף את הקישור?": the guest link to send stays here too
-   +(g?'<button type="button" data-a="copy" style="'+B+';background:transparent;color:inherit;border:1px solid currentColor">📋 להעתיק קישור לשליחה</button><small style="display:block;opacity:.8;margin:6px 0 0">מי שמקבל אותו נכנס עם מייל וקוד, ורק אם המייל שלו ברשימה.</small><small id="chCopied" role="status" style="display:block;margin:8px 0 0"></small>':'')+'</div>':'')
+   +(g?'<button type="button" data-a="copy" style="'+B+';background:transparent;color:inherit;border:1px solid currentColor">📋 להעתיק קישור למשתמשים חדשים</button><small style="display:block;opacity:.8;margin:6px 0 0">נכנסים עם מייל וקוד, ומקבלים שבוע ניסיון מהכניסה הראשונה. בלי יוטיוב וספוטיפיי.</small><small id="chCopied" role="status" style="display:block;margin:8px 0 0"></small>':'')+'</div>':'')
   +(0&&g?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👤 כניסת אורח</b>'
    +'<small style="display:block;opacity:.8;margin:4px 0 0">את הקישור הזה אפשר לשלוח. הוא מבקש מייל וקוד, ונכנס רק מי שהמייל שלו ברשימה.</small>'
    +'<button type="button" data-a="copy" style="'+B+';background:#c9a55c;color:#1d1508">📋 להעתיק קישור אורח</button>'
    +'<a href="'+esc(g)+'" target="_blank" rel="noopener" style="'+B+';background:transparent;color:inherit;border:1px solid currentColor">לפתוח את כניסת האורח</a>'
    +'<small id="chCopied" role="status" style="display:block;margin:8px 0 0"></small></div>':'')
-  // 10.12.2026 (Itzik: "תכניס אותו ישר מהמוניטור בלי מייל"): enter.html on his own link makes Alon a one time link (24 hours), sent by WhatsApp (chords-door.js door/once)
-  +(u.indexOf('#k=')>0?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>🔑 כניסה לאלון בלי מייל</b>'
-   +'<small style="display:block;opacity:.8;margin:4px 0 0">מכין קישור שנכנס בלחיצה. עובד פעם אחת, 24 שעות. שולחים לו בוואטסאפ.</small>'
-   +'<a href="'+esc(u.split('#k=')[0]+'enter.html#k='+u.split('#k=')[1])+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#04240f">🔑 להכין קישור לאלון</a></div>':'')
+  // 10.12.2026 (Itzik: "אין צורך להכין קישור לאלון ולשים לי אותו במוניטור שלי"): the one time link button is gone; Alon's own icon carries his key (D.chordsKey)
   +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
  var w=document.createElement('div');w.id='chordsSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','אקורדים');
  w.innerHTML=h;document.body.appendChild(w);
