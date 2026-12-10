@@ -8,7 +8,7 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 const { execFileSync } = require('child_process');
 
-const KEY = 'C:/Users/User/.ssh/monitor_server';
+const KEY = path.join(os.homedir(), '.ssh', 'monitor_server').replace(/\\/g, '/');   // 10.12.2026: runs on both computers (User and itcoh)
 const HOST = 'root@178.105.63.97';
 const Q = '/home/monitor/chords-data/ytq';
 const IN = '/home/monitor/chords-data/ytin';
@@ -17,6 +17,10 @@ const YTDLP = [
   path.join(process.env.LOCALAPPDATA || '', 'Microsoft/WinGet/Packages/yt-dlp.yt-dlp_Microsoft.Winget.Source_8wekyb3d8bbwe/yt-dlp.exe'),
   'yt-dlp',
 ].find((p) => p === 'yt-dlp' || fs.existsSync(p));
+const FFDIR = (() => { try { const b = path.join(process.env.LOCALAPPDATA || '', 'Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe');
+  const d = fs.readdirSync(b).find((x) => /^ffmpeg-/.test(x)); return d ? path.join(b, d, 'bin') : null; } catch (e) { return null; } })();
+// 10.12.2026: each run says "this computer can download from YouTube" (chords-server.js pcOn reads yt-seen-*.json)
+const SEEN = '/home/monitor/abaitzik-monitor/data/status/yt-seen-' + os.hostname().toLowerCase().replace(/[^a-z0-9-]/g, '') + '.json';
 
 function ssh(cmd, timeout) {
   return execFileSync('ssh', ['-i', KEY, '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', HOST, cmd],
@@ -28,7 +32,7 @@ function main() {
   try {
     if (fs.existsSync(LOCK) && Date.now() - fs.statSync(LOCK).mtimeMs < 10 * 60 * 1000) return;
   } catch (e) {}
-  const list = ssh('ls ' + Q + ' 2>/dev/null | grep "\\.json$" | head -3').trim().split('\n').filter(Boolean);
+  const list = ssh('echo \'{"at":"' + new Date().toISOString() + '"}\' > ' + SEEN + '; ls ' + Q + ' 2>/dev/null | grep "\\.json$" | head -3').trim().split('\n').filter(Boolean);
   if (!list.length) return;
   fs.writeFileSync(LOCK, String(process.pid));
   try {
@@ -36,11 +40,12 @@ function main() {
       const id = f.replace(/\.json$/, '');
       if (!/^[a-z0-9]{4,40}$/.test(id)) continue;
       let req;
-      try { req = JSON.parse(ssh('cat ' + Q + '/' + f + ' && mv ' + Q + '/' + f + ' ' + Q + '/' + id + '.taken')); } catch (e) { continue; }
+      try { req = JSON.parse(ssh('mv ' + Q + '/' + f + ' ' + Q + '/' + id + '.taken && cat ' + Q + '/' + id + '.taken')); } catch (e) { continue; }   // move first: with two computers only one gets it
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chords-yt-'));
       try {
         if (!/^https:\/\/(www\.|m\.|music\.)?(youtube\.com|youtu\.be)\//.test(req.url || '')) throw new Error('bad url');
         const a = ['--no-update', '--no-playlist', '-q', '-f', 'bestaudio', '-x', '--audio-format', 'm4a', '-o', path.join(dir, 'src.%(ext)s')];
+        if (FFDIR) a.push('--ffmpeg-location', FFDIR);
         if (req.from != null || req.to != null) a.push('--download-sections', '*' + (req.from || 0) + '-' + (req.to != null ? req.to : 'inf'));
         a.push(req.url);
         execFileSync(YTDLP, a, { timeout: 240000, windowsHide: true, stdio: 'ignore' });
