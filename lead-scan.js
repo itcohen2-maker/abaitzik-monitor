@@ -92,9 +92,17 @@ async function scan(tk) {
       if (!who) return;
       // 14.11.2026: Hidi sent her phone and Meta added its own line right after it ("נוסף תיוג אוטומטי"), so the newest
       // message was the page's and her answer was missed. Now: the newest message written by the person.
-      const m = ((cv.messages && cv.messages.data) || []).find((x) => x.from && x.from.id === who.id) || {};
+      const ms = (cv.messages && cv.messages.data) || [];
+      const isMark = (x) => /created this chat because|יצרה את הצ['׳]אט הזה/i.test(String(x.message || ''));
+      const m = ms.find((x) => x.from && x.from.id === who.id && !isMark(x)) || {};
       const ph = (String(m.message || '').match(/(?:\+?972[- ]?|0)5\d[- ]?\d{3}[- ]?\d{4}/) || [])[0] || '';
-      found.push({ src, key: 'm:' + who.id, name: who.name || who.username, text: m.message || '', phone: ph.replace(/[^0-9+]/g, ''), at: cv.updated_time, link: INBOX.replace('/all?', '/' + plat + '?') });
+      // 10.12.2026, Itzik ("איך זה מתערבב בתוך הלידים?"): four people commented on the traffic light story posts and
+      // Facebook opened a chat for each by itself ("Facebook created this chat because ... commented on your post").
+      // Such a chat with one line, no phone and no answer from the page is a comment, not a lead: it is kept apart
+      // (post-comment, no call back, no alert). A second line or a phone turns it into a lead (lib/leads.js addFound).
+      const cmt = plat === 'messenger' && ms.some(isMark) && !ph && !ms.some((x) => x.from && x.from.id === PAGE)
+        && ms.filter((x) => x.from && x.from.id === who.id && !isMark(x)).length <= 1;
+      found.push({ src: cmt ? 'post-comment' : src, key: 'm:' + who.id, name: who.name || who.username, text: m.message || '', phone: ph.replace(/[^0-9+]/g, ''), at: cv.updated_time, link: INBOX.replace('/all?', '/' + plat + '?') });
     });
   }
   // Instant Form leads.
@@ -142,7 +150,7 @@ async function pageToken(tk) {
   fs.writeFileSync(STATUS, JSON.stringify(st, null, 1), 'utf8');
 
   if (!first) {
-    added.filter((n) => !n.test).forEach((n) => { // 12.11.2026: his own phone or mail is a test, no item and no alert
+    added.filter((n) => !n.test && n.source !== 'post-comment').forEach((n) => { // 12.11.2026: his own phone or mail is a test, no item and no alert
       const where = leads.SOURCES[n.source] || n.source;
       try { require('./lib/handle.js').add(inst.dataPath, { key: 'lead:' + n.id, kind: 'lead', who: n.name, title: 'ליד חדש (' + where + '), לחזור אליו', link: 'biz', at: n.at, bizId: n.id }); }
       catch (e) { console.log('!! handle: ' + e.message); }
@@ -150,7 +158,7 @@ async function pageToken(tk) {
       catch (e) { console.log('!! notify: ' + e.message); }
     });
   }
-  if (!first) replied.filter((x) => !x.lead.test).forEach(({ lead, line }) => {
+  if (!first) replied.filter((x) => !x.lead.test && x.lead.source !== 'post-comment').forEach(({ lead, line }) => {
     const where = leads.SOURCES[lead.source] || lead.source;
     try { require('./lib/handle.js').add(inst.dataPath, { key: 'lead-msg:' + lead.id + ':' + Date.now(), kind: 'lead', who: lead.name, title: 'הודעה חדשה (' + where + '): "' + line.slice(0, 160) + '"', link: 'biz', at: new Date().toISOString(), bizId: lead.id }); }
     catch (e) { console.log('!! handle: ' + e.message); }

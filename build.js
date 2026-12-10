@@ -227,7 +227,7 @@ function leadsHiddenHere() { try { return require('./lib/features.js').leadsOff(
 function leadsTile() {
   if (leadsHiddenHere()) return '';
   let all = [];
-  try { all = require('./lib/leads.js').readAll(inst.dataPath).filter((r) => r.kind === 'lead' && !r.test); } catch (e) { all = []; }
+  try { all = require('./lib/leads.js').readAll(inst.dataPath).filter((r) => r.kind === 'lead' && !r.test && r.source !== 'post-comment'); } catch (e) { all = []; }
   const fresh = all.filter((r) => r.status === 'חדש');
   // 19.11.2026, Itzik: "ברגע שזה נכנס ללידים, האריח היה צריך להבהב והוא לא הבהב". Two holes: the home is folded
   // (bareHome), so this tile blinked where he could not see it, and the key came only from status חדש, so a note
@@ -21642,6 +21642,9 @@ function bizSheet(t0){
   var LB_SG='נרשמו';
   var lbCallTxt=function(n){return n?(n===1?'📞 אחד לחזור אליו':'📞 '+n+' לחזור אליהם'):'';};
   var lbSign=function(r){return r.source==='signup'&&lbStage(r)==='חדש';};
+  // 10.12.2026: a comment on a post that Facebook made a chat of (lib/leads.js post-comment) is not a lead: its own group, never counted
+  var LB_PC='תגובות על פוסטים';
+  var lbPost=function(r){return r.source==='post-comment'&&lbStage(r)==='חדש';};
   var lbWeek=function(r){if(!lbSign(r)||String(r.nextAt||'').trim())return '';var t=ldT(r.at);if(!t)return '';var k=lbKey(t),y=+k.slice(0,4),m=+k.slice(5,7),d=+k.slice(8,10);return new Date(Date.UTC(y,m-1,d+7)).toISOString().slice(0,10)+' 09:00';};
   var lbRemOf=function(r){return lbRemKey(r.nextAt)||lbWeek(r);};
   // 25.11.2026: the phone's flat list, "היום 14:32" / "אתמול 09:10" / "21.11 18:05", in Israel time.
@@ -21677,8 +21680,8 @@ function bizSheet(t0){
    var nowK=lbKey(Date.now()),todayK=nowK.slice(0,10);
    var A=recs.filter(function(r){return r.kind==='lead'||r.kind==='customer';}).slice().sort(function(a,b){return ldT(b.at)-ldT(a.at);});
    var hasSg=A.some(function(r){return r.source==='signup';}); // 25.11: with signups the board has two tabs, פניות opens first and signups stay out of it
-   var LC=A.filter(function(r){return !r.test;}),nNew=LC.filter(function(r){return lbStage(r)==='חדש'&&!lbSign(r);}).length;
-   var h='<div class="lbBoard"><div class="bzSec"><span class="lbAllN">📋 כל הלידים ('+LC.length+')</span><b class="lbCallPill">'+lbCallTxt(nNew)+'</b></div>'+ldScanHtml();
+   var LC=A.filter(function(r){return !r.test;}),nNew=LC.filter(function(r){return lbStage(r)==='חדש'&&!lbSign(r)&&!lbPost(r);}).length;
+   var h='<div class="lbBoard"><div class="bzSec"><span class="lbAllN">📋 כל הלידים ('+LC.filter(function(r){return !lbPost(r);}).length+')</span><b class="lbCallPill">'+lbCallTxt(nNew)+'</b></div>'+ldScanHtml();
    if(!LC.length)h+=LB_HI;
    if(!A.length)return h+LB_ASK+'</div>';
    function row(r){
@@ -21727,7 +21730,7 @@ function bizSheet(t0){
     +'<small class="lbHint">💡 לחיצה ארוכה על ליד: לשנות לו סטטוס וצבע</small>';
    var N=A.filter(function(r){return lbKey(ldT(r.at)).slice(0,10)===todayK;});
    if(N.length){
-    var rk=function(r){return r.source==='signup'?2:(lbStage(r)==='חדש'?0:1);};
+    var rk=function(r){return (r.source==='signup'||lbPost(r))?2:(lbStage(r)==='חדש'?0:1);};
     var nC=N.filter(function(r){return !r.test&&rk(r)===0;}).length,nS=N.filter(function(r){return !r.test&&r.source==='signup';}).length;
     h+='<div class="lbNow'+(hasSg&&N.every(function(r){return r.source==='signup';})?' lbHide':'')+'"><div class="lbTh">🆕 נכנסו היום ('+N.filter(function(r){return !r.test;}).length+')</div><small class="lbNs">'+lbNowSub(nC,nS)+'</small>'
      +N.slice().sort(function(a,b){return rk(a)-rk(b)||ldT(b.at)-ldT(a.at);}).map(row).join('')+'</div>';
@@ -21737,10 +21740,12 @@ function bizSheet(t0){
    h+='<div class="lbToday'+(T.length?'':' lbNone')+(hasSg&&T.length&&T.every(function(r){return r.source==='signup';})?' lbHide':'')+'"><div class="lbTh">⏰ היום'+(nT?' ('+nT+')':'')+'</div>'+(T.length?T.map(row).join(''):'<small class="lbTNo">אין תזכורות להיום.</small>')+'</div>';
    var GS=BZ_ORDER.slice();
    if(A.some(function(r){return r.source==='signup';})){var gi=GS.indexOf('נסגר');GS.splice(gi<0?GS.length:gi,0,LB_SG);}
+   if(A.some(lbPost)){var pi=GS.indexOf('נסגר');GS.splice(pi<0?GS.length:pi,0,LB_PC);}
    GS.forEach(function(g){
-    var sg=g===LB_SG,rs=A.filter(function(r){return sg?lbSign(r):(lbStage(r)===g&&!lbSign(r));}),n=rs.filter(function(r){return !r.test;}).length;
-    h+='<details class="lbGrp'+(hasSg&&sg?' lbHide':'')+(lbShut(g)?' lbShut"':'"')+' data-g="'+g+'"'+(lbShut(g)?'':' open')+'><summary class="lbGh"><b>'+(sg?'✅ נרשמו למוניטור':g)+'</b><small>('+n+')</small></summary>'
+    var sg=g===LB_SG,pc=g===LB_PC,rs=A.filter(function(r){return pc?lbPost(r):sg?lbSign(r):(lbStage(r)===g&&!lbSign(r)&&!lbPost(r));}),n=rs.filter(function(r){return !r.test;}).length;
+    h+='<details class="lbGrp'+(hasSg&&sg?' lbHide':'')+(lbShut(g)?' lbShut"':'"')+' data-g="'+g+'"'+(lbShut(g)||pc?'':' open')+'><summary class="lbGh"><b>'+(sg?'✅ נרשמו למוניטור':pc?'💬 תגובות על פוסטים':g)+'</b><small>('+n+')</small></summary>'
      +(sg?'<small class="lbSgHint">לא צריך לחזור אליהם מיד. שבוע אחרי ההרשמה כל אחד עולה לבד ל ⏰ היום.</small>':'')
+     +(pc?'<small class="lbSgHint">הגיבו על פוסט, ופייסבוק פתחה מזה צ׳אט לבד. זה לא ליד. מי שישאל שאלה או ישאיר טלפון יעבור לבד ללידים.</small>':'')
      +(rs.length?LB_HD+rs.map(row).join(''):'<small class="lbEmpty">אין כאן לידים.</small>')+'</details>';
    });
    // after the groups in the page, so every "first row of this lead" is still the group's; on a phone it is all that shows
@@ -21826,7 +21831,7 @@ function bizSheet(t0){
   function lbCount(el){
    var B=el.querySelector('.lbBoard');if(!B)return;
    var real=function(p){return lbKids(p).filter(function(r){return !r.classList.contains('ldTest');}).length;},tot=0,nw=0;
-   lbAll(B,'.lbGrp').forEach(function(g){var n=real(g),c=g.querySelector('.lbGh small');tot+=n;if(g.getAttribute('data-g')==='חדש')nw=n;if(c)c.textContent='('+n+')';});
+   lbAll(B,'.lbGrp').forEach(function(g){var n=real(g),c=g.querySelector('.lbGh small');if(g.getAttribute('data-g')!==LB_PC)tot+=n;if(g.getAttribute('data-g')==='חדש')nw=n;if(c)c.textContent='('+n+')';});
    var an=B.querySelector('.lbAllN'),cp=B.querySelector('.lbCallPill');if(an)an.textContent='📋 כל הלידים ('+tot+')';if(cp)cp.textContent=lbCallTxt(nw);
    var gr=[];lbAll(B,'.lbGrp').forEach(function(g){gr=gr.concat(lbKids(g).filter(function(r){return !r.classList.contains('ldTest');}));});
    lbAll(B,'.lbFlt [data-f]').forEach(function(b){var f=b.getAttribute('data-f'),i=b.querySelector('i');if(i)i.textContent=gr.filter(function(r){return f==='all'||r.getAttribute('data-src')===f;}).length;});
@@ -22033,15 +22038,16 @@ function bizSheet(t0){
   function lbxInit(el){
    if(!window.MutationObserver||!window.matchMedia)return;
    var mq=matchMedia('(min-width:1000px)'),tm=0;
-   var FL=[['sum','📋 סיכום הלידים'],['due','⏰ תזכורות להיום'],['new','🆕 נכנסו היום'],['all','📋 כל הלידים'],['sep'],['חדש','🔴 חדש, לחזור אליו'],['בשיחה','🟠 בשיחה'],['הצעה','🟣 הצעה'],['נסגר','🟢 נסגר'],['אבד','⚪ אבד'],[LB_SG,'✅ נרשמו למוניטור']];
+   var FL=[['sum','📋 סיכום הלידים'],['due','⏰ תזכורות להיום'],['new','🆕 נכנסו היום'],['all','📋 כל הלידים'],['sep'],['חדש','🔴 חדש, לחזור אליו'],['בשיחה','🟠 בשיחה'],['הצעה','🟣 הצעה'],['נסגר','🟢 נסגר'],['אבד','⚪ אבד'],[LB_SG,'✅ נרשמו למוניטור'],[LB_PC,'💬 תגובות על פוסטים']];
    function rcOf(id){var o=null;recs.forEach(function(r){if(r.id===id)o=r;});return o;}
    function test(f,rc,todayK){
     var st=lbStage(rc),k=lbRemOf(rc);
-    if(f==='all')return true;
+    if(f==='all')return !lbPost(rc);
     if(f==='due')return !!k&&k.slice(0,10)<=todayK&&!lbShut(st);
     if(f==='new')return lbKey(ldT(rc.at)).slice(0,10)===todayK;
     if(f===LB_SG)return lbSign(rc);
-    return st===f&&!lbSign(rc);
+    if(f===LB_PC)return lbPost(rc);
+    return st===f&&!lbSign(rc)&&!lbPost(rc);
    }
    function draw(B){
     var todayK=lbKey(Date.now()).slice(0,10),rows=lbAll(B,'.lbFlat .lbRow'),L=[];
@@ -22051,6 +22057,7 @@ function bizSheet(t0){
     B.querySelector('.lbxF').innerHTML=FL.map(function(it){
      if(it[0]==='sep')return '<div class="lbxSep"></div>';
      if(it[0]===LB_SG&&!hasSg)return '';
+     if(it[0]===LB_PC&&!L.some(function(x){return lbPost(x.rc);}))return '';
      var n=cnt(it[0]);return '<button type="button" data-lx="f" data-f="'+esc(it[0])+'"'+(LBX.f===it[0]?' class="on"':'')+'><span>'+it[1]+'</span>'+(n?'<i>'+n+'</i>':'')+'</button>';
     }).join('');
     var q=String(LBX.q||'').trim().toLowerCase(),qd=q.replace(/[^0-9]/g,'');

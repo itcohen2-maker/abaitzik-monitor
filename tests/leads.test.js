@@ -279,3 +279,16 @@ test('a meet invite adds Tom from meet-guests.json and a morning reminder at 08:
     assert.ok(r2.ok && !/08:00/.test(r2.reply));
   } finally { fs.rmSync(d, { recursive: true, force: true }); }
 });
+
+// 10.12.2026: a comment on a post that Facebook made a chat of is kept apart, and becomes a lead when it writes again
+test("post-comment: no call back, and a second line makes it a lead", () => {
+  const d = tmp(); const seen = [];
+  const r = L.addFound(d, { src: "post-comment", key: "m:77", name: "ניסים", text: "קונה עכשיו" });
+  assert.strictEqual(r.source, "post-comment"); assert.strictEqual(r.next, ""); assert.strictEqual(r.nextAt, "");
+  assert.strictEqual(L.addFound(d, { src: "post-comment", key: "m:77", name: "ניסים", text: "קונה עכשיו" }), null);
+  assert.strictEqual(L.readAll(d)[0].source, "post-comment");
+  L.addFound(d, { src: "messenger", key: "m:77", name: "ניסים", text: "כמה זה עולה?", phone: "0501112233" }, (lead, line) => seen.push(line));
+  const x = L.readAll(d)[0];
+  assert.strictEqual(x.source, "messenger"); assert.strictEqual(x.next, "לחזור מחר"); assert.ok(x.nextAt); assert.strictEqual(x.phone, "0501112233");
+  assert.deepStrictEqual(seen, ["כמה זה עולה?"]);
+});
