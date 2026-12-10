@@ -19363,6 +19363,10 @@ function chordsSheet(){
    +'<button type="button" data-a="copy" style="'+B+';background:#c9a55c;color:#1d1508">📋 להעתיק קישור אורח</button>'
    +'<a href="'+esc(g)+'" target="_blank" rel="noopener" style="'+B+';background:transparent;color:inherit;border:1px solid currentColor">לפתוח את כניסת האורח</a>'
    +'<small id="chCopied" role="status" style="display:block;margin:8px 0 0"></small></div>':'')
+  // 10.12.2026 (Itzik: "תכניס אותו ישר מהמוניטור בלי מייל"): enter.html on his own link makes Alon a one time link (24 hours), sent by WhatsApp (chords-door.js door/once)
+  +(u.indexOf('#k=')>0?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>🔑 כניסה לאלון בלי מייל</b>'
+   +'<small style="display:block;opacity:.8;margin:4px 0 0">מכין קישור שנכנס בלחיצה. עובד פעם אחת, 24 שעות. שולחים לו בוואטסאפ.</small>'
+   +'<a href="'+esc(u.split('#k=')[0]+'enter.html#k='+u.split('#k=')[1])+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#04240f">🔑 להכין קישור לאלון</a></div>':'')
   +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
  var w=document.createElement('div');w.id='chordsSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','אקורדים');
  w.innerHTML=h;document.body.appendChild(w);
