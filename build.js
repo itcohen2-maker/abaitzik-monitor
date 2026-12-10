@@ -19361,7 +19361,9 @@ function chordsSheet(){
   // 10.12.2026, Itzik: "תחליף אותו": instead of the guest link, a button that opens his own link with the screen of a guest (?asguest=1, the bar on top leads out)
   +(u.indexOf('#k=')>0?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👀 לראות כמו אורח</b>'
    +'<small style="display:block;opacity:.8;margin:4px 0 0">פותח את טוניקי שלך במסך של אורח. החשבון שלך לא משתנה.</small>'
-   +'<a href="'+esc(u.split('#')[0]+'?asguest=1#'+u.split('#')[1])+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">👀 לראות כמו אורח</a></div>':'')
+   +'<a href="'+esc(u.split('#')[0]+'?asguest=1#'+u.split('#')[1])+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">👀 לראות כמו אורח</a>'
+   // 10.12.2026, Itzik: "איך אני יכול לשתף את הקישור?": the guest link to send stays here too
+   +(g?'<button type="button" data-a="copy" style="'+B+';background:transparent;color:inherit;border:1px solid currentColor">📋 להעתיק קישור לשליחה</button><small style="display:block;opacity:.8;margin:6px 0 0">מי שמקבל אותו נכנס עם מייל וקוד, ורק אם המייל שלו ברשימה.</small><small id="chCopied" role="status" style="display:block;margin:8px 0 0"></small>':'')+'</div>':'')
   +(0&&g?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👤 כניסת אורח</b>'
    +'<small style="display:block;opacity:.8;margin:4px 0 0">את הקישור הזה אפשר לשלוח. הוא מבקש מייל וקוד, ונכנס רק מי שהמייל שלו ברשימה.</small>'
    +'<button type="button" data-a="copy" style="'+B+';background:#c9a55c;color:#1d1508">📋 להעתיק קישור אורח</button>'

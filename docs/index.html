@@ -3496,7 +3496,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-10T17:34:04.784Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-10T17:39:13.450Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6079,7 +6079,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='ebe2d3e13a';
+var CODE_ID='5517ee5858';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -15428,7 +15428,8 @@ function chordsSheet(){
     :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
   +(u.indexOf('#k=')>0?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👀 לראות כמו אורח</b>'
    +'<small style="display:block;opacity:.8;margin:4px 0 0">פותח את טוניקי שלך במסך של אורח. החשבון שלך לא משתנה.</small>'
-   +'<a href="'+esc(u.split('#')[0]+'?asguest=1#'+u.split('#')[1])+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">👀 לראות כמו אורח</a></div>':'')
+   +'<a href="'+esc(u.split('#')[0]+'?asguest=1#'+u.split('#')[1])+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">👀 לראות כמו אורח</a>'
+   +(g?'<button type="button" data-a="copy" style="'+B+';background:transparent;color:inherit;border:1px solid currentColor">📋 להעתיק קישור לשליחה</button><small style="display:block;opacity:.8;margin:6px 0 0">מי שמקבל אותו נכנס עם מייל וקוד, ורק אם המייל שלו ברשימה.</small><small id="chCopied" role="status" style="display:block;margin:8px 0 0"></small>':'')+'</div>':'')
   +(0&&g?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👤 כניסת אורח</b>'
    +'<small style="display:block;opacity:.8;margin:4px 0 0">את הקישור הזה אפשר לשלוח. הוא מבקש מייל וקוד, ונכנס רק מי שהמייל שלו ברשימה.</small>'
    +'<button type="button" data-a="copy" style="'+B+';background:#c9a55c;color:#1d1508">📋 להעתיק קישור אורח</button>'
