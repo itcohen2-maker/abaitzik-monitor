@@ -1741,8 +1741,9 @@ function tenantTiles(inst) {
   // 24.10, Itzik: a new monitor starts with two sample tiles that say what they are for.
   // instance.json samples: true, written by setup/new-tenant.sh only; existing customers have none.
   // 30.10, Itzik: each sample has its own id, so the edit-mode ✕ hides it like any tile ("להחזיר" brings it back).
-  const sample = (n) => '\n  <button type="button" class="gt g11" id="gSample' + n + '" data-new="1" data-sample="1"><b>📌 לדוגמה, אתה יכול לשים פה מה שאתה רוצה</b></button>';
-  const samples = inst.samples ? sample(1) + sample(2).replace('g11', 'g4') : '';
+  // 10.12: each sample says something else, two identical captions looked like a duplicate or a fault.
+  const sample = (n, t) => '\n  <button type="button" class="gt g11" id="gSample' + n + '" data-new="1" data-sample="1"><b>📌 ' + t + '</b></button>';
+  const samples = inst.samples ? sample(1, 'לדוגמה: לשים פה את הקישור שלך') + sample(2, 'לדוגמה: לשים פה רשימה').replace('g11', 'g4') : '';
   const top = ids.filter((id) => TENANT_TOP.indexOf(id) >= 0), rest = ids.filter((id) => TENANT_TOP.indexOf(id) < 0);
   const draw = (list) => list.filter((id) => TENANT_TILES[id]).map((id) => {
     if (id === 'gLeads') return String.fromCharCode(10) + '  ' + (typeof leadsTile === 'function' ? leadsTile() : '<button type="button" class="gt g16" id="gLeads"><b>🔔 לידים</b><small>כל הלידים במקום אחד</small></button>');
