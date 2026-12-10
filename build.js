@@ -19358,7 +19358,11 @@ function chordsSheet(){
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח</a>':'')   // 7.12.2026, Itzik: tonikey.com is off, only his own address, with a mail login
   +(u?''
     :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
-  +(g?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👤 כניסת אורח</b>'
+  // 10.12.2026, Itzik: "תחליף אותו": instead of the guest link, a button that opens his own link with the screen of a guest (?asguest=1, the bar on top leads out)
+  +(u.indexOf('#k=')>0?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👀 לראות כמו אורח</b>'
+   +'<small style="display:block;opacity:.8;margin:4px 0 0">פותח את טוניקי שלך במסך של אורח. החשבון שלך לא משתנה.</small>'
+   +'<a href="'+esc(u.split('#')[0]+'?asguest=1#'+u.split('#')[1])+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">👀 לראות כמו אורח</a></div>':'')
+  +(0&&g?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👤 כניסת אורח</b>'
    +'<small style="display:block;opacity:.8;margin:4px 0 0">את הקישור הזה אפשר לשלוח. הוא מבקש מייל וקוד, ונכנס רק מי שהמייל שלו ברשימה.</small>'
    +'<button type="button" data-a="copy" style="'+B+';background:#c9a55c;color:#1d1508">📋 להעתיק קישור אורח</button>'
    +'<a href="'+esc(g)+'" target="_blank" rel="noopener" style="'+B+';background:transparent;color:inherit;border:1px solid currentColor">לפתוח את כניסת האורח</a>'
