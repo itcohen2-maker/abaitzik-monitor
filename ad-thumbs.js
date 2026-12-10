@@ -38,9 +38,9 @@ async function main() {
   let old = {}; try { old = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
   const since = Math.floor((Date.now() - DAYS * 864e5) / 1000);
   const f = encodeURIComponent(JSON.stringify([{ field: 'created_time', operator: 'GREATER_THAN', value: since }]));
-  let p = ACT + '/ads?fields=id,name,effective_status,created_time,creative{thumbnail_url,image_url,object_story_spec,asset_feed_spec{link_urls}}&thumbnail_width=320&thumbnail_height=320&limit=100&filtering=' + f;
+  let p = ACT + '/ads?fields=id,name,effective_status,created_time,creative.thumbnail_width(320).thumbnail_height(320){thumbnail_url,image_url,object_story_spec,asset_feed_spec{link_urls}}&limit=100&filtering=' + f;
   const ads = [];
-  while (p) { const j = await graph(p, tk); ads.push(...(j.data || [])); p = j.paging && j.paging.next ? j.paging.next.replace(G, '').replace(/&?access_token=[^&]*/, '') : null; }
+  while (p) { const j = await graph(p, tk); ads.push(...(j.data || [])); p = j.paging && j.paging.next ? j.paging.next.replace(/^https:\/\/graph\.facebook\.com\/v[0-9.]+\//, '') /* 10.12: Meta answers next in a newer version (v27), so G alone did not match */.replace(/&?access_token=[^&]*/, '') : null; }
   // newest ad wins a shared ref; a running one wins over a paused one
   ads.sort((a, b) => (a.effective_status === 'ACTIVE') - (b.effective_status === 'ACTIVE') || String(a.created_time).localeCompare(String(b.created_time)));
   const out = {};
