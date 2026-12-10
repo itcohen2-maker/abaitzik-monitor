@@ -3496,7 +3496,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-10T19:50:06.142Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-10T19:59:55.118Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6079,7 +6079,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='92bf23e308';
+var CODE_ID='dae255bbb9';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -15413,7 +15413,6 @@ function vidSheet(tab){
  if(cur.upd)vidMark('tab:'+cur.id,cur.upd);
 }
 on('gVideos',function(){vidSheet();});
-document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[id^="icCircle"]');if(!a||!a.querySelector('.c-chd'))return;var k=(typeof D!=='undefined'&&D&&D.chordsKey)||'';if(/^[a-f0-9]{64}$/.test(k))a.href=a.href.split('#')[0]+'#k='+k;},true);   // 10.12.2026: Alon's Tonikey icon opens as him, like Itzik's (D.chordsKey, sealed)
 function chordsSheet(){
  var old=document.getElementById('chordsSheet');if(old)old.remove();
  var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';

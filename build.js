@@ -1663,7 +1663,9 @@ function tenantCircleLinks(inst) {
     const theatre = c.kind === 'theatre';
     // 30.11.2026: kind "chords", the walnut chords icon (Alon's clean guest page)
     const face = c.kind === 'chords' ? '<span class="c c-chd" aria-hidden="true"><img src="icons/chords.png?v=strings1" alt=""></span>' : theatre ? '<span class="c c-th" aria-hidden="true">🎭</span>' : '<span class="c c-nr" aria-hidden="true">' + candle + '</span>';
-    return '\n   <a class="ic icNew" id="icCircle' + i + '" href="' + esc(c.url) + '" target="_blank" rel="noopener" data-new="1">' + face + esc(c.title) + '</a>';
+    // 10.12.2026 (Itzik): the Tonikey icon adds the person's key (D.chordsKey, sealed in head.json) when tapped, so Alon enters like Itzik, with YouTube
+    const tk = c.kind === 'chords' ? ' onclick="var k=(typeof D!==\'undefined\'&&D&&D.chordsKey)||\'\';if(/^[a-f0-9]{64}$/.test(k))this.href=this.href.split(\'#\')[0]+\'#k=\'+k;"' : '';
+    return '\n   <a class="ic icNew" id="icCircle' + i + '" href="' + esc(c.url) + '" target="_blank" rel="noopener" data-new="1"' + tk + '>' + face + esc(c.title) + '</a>';
   };
   return '\n  <div class="row" id="blkCircles" role="group" aria-label="קיצורים לאתרים">' + list.map(one).join('') + '\n  </div>';
 }
@@ -19344,7 +19346,6 @@ on('gVideos',function(){vidSheet();});
 // 29.11.2026, Itzik: "תפתח במוניטור אריח של trial שאני יסמן לך איזה סרטון לעשות". The ready trial reels
 // (REEL_ITEMS named טריאל N), and a box to mark the next one: the link goes to listen.js (Title trial-req),
 // which hands the PC C:/Users/User/clip/trial/RECIPE.md.
-document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[id^="icCircle"]');if(!a||!a.querySelector('.c-chd'))return;var k=(typeof D!=='undefined'&&D&&D.chordsKey)||'';if(/^[a-f0-9]{64}$/.test(k))a.href=a.href.split('#')[0]+'#k='+k;},true);   // 10.12.2026: Alon's Tonikey icon opens as him, like Itzik's (D.chordsKey, sealed)
 function chordsSheet(){
  var old=document.getElementById('chordsSheet');if(old)old.remove();
  var u=(typeof D!=='undefined'&&D&&D.chordsUrl)||'';
