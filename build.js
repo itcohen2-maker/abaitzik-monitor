@@ -1305,7 +1305,7 @@ function build() {
       }
     }
     // 30.11.2026: Itzik's chord app link, sealed with the rest (the page code is public).
-    if (inst.name === 'abaitzik') { try { payload.chordsGuest = 'https://wa.abaitzik.com/chords/' + fs.readFileSync('/home/monitor/.chords-guest-token', 'utf8').trim() + '/'; } catch (e) {} }
+    if (inst.name === 'abaitzik') { try { payload.chordsGuest = 'https://tonikey.com/'; /* 10.12.2026 (Itzik): the link for new users is tonikey.com (Caddy serves only the guest link there) */ } catch (e) {} }
     // 10.12.2026 (Itzik: "שהקישור של הטוניקי במוניטור של אלון יהיה פתוח עם היוטיוב, כמוני"): data/chords-key, sealed; the icon adds it as #k= when tapped (chords-door.js keyMail)
     if (gate.enabled() && (inst.circles || []).some((c) => c && c.kind === 'chords')) { try { const k = fs.readFileSync(path.join(inst.dataPath, 'chords-key'), 'utf8').trim(); if (/^[a-f0-9]{64}$/.test(k)) payload.chordsKey = k; } catch (e) {} }
     // 5.12.2026: Tonikey anonymous counts for the QA tile (last 7 days, no cookies, counts only)
