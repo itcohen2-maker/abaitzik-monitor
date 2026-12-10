@@ -1330,5 +1330,24 @@
   "first": true,
   "keep": true,
   "hold": true
+ },
+ {
+  "lang": "he",
+  "song": "",
+  "song_tt": "",
+  "id": "traffic-short-he",
+  "order": 48,
+  "name": "האיש ששלט ברמזורים",
+  "file": "media/traffic-short-he.mp4",
+  "poster": "media/traffic-short-he.jpg",
+  "ig": "מכשיר של כמה עשרות דולרים יכול לשנות את הרמזורים בעיר. מה הייתם עושים עם רמזור ירוק ביום שאתם מאחרים?\n\nמקורות: Engadget, 18.4.2006, על קנס של 50 דולר לנהג בקולורדו. Boing Boing, 18.4.2006, על אותו מקרה.\n\n#מוזר #בטיחותבדרכים #טכנולוגיה",
+  "tt": "הייתם מתפתים? כן או לא? #בטיחותבדרכים #מוזר #טכנולוגיה",
+  "yt": "האיש ששלט ברמזורים #מוזר #טכנולוגיה",
+  "ytd": "נהג בקולורדו קנה מכשיר שמשנה רמזורים באיביי ב 2006, ונתפס. מקורות: Engadget ו Boing Boing, 18.4.2006.",
+  "posted": false,
+  "postedAt": null,
+  "first": true,
+  "keep": true,
+  "hold": true
  }
 ]
