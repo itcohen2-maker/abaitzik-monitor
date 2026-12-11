@@ -3221,7 +3221,7 @@ section#talkCard.talk{border:2px solid var(--accent);box-shadow:0 8px 24px color
 #psSheet .psBack{flex:none;border:0;border-radius:99px;padding:10px 16px;font:800 14px Heebo,sans-serif;background:#1f3a5f;color:#fff;cursor:pointer}
 #psSheet.psFull .psGrid{gap:10px}
 #psSheet.psFull .psT{padding:14px;font-size:15px;min-height:64px}
-@media(min-width:720px){#psSheet.psFull .ycard{padding:0 max(16px,calc(50% - 360px))}#psSheet.psFull .psGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:720px){#psSheet.psFull .ycard{padding:0 16px}#psSheet.psFull .ycard>*{width:100%;max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box}#psSheet.psFull .psGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #psSheet .psReq{background:#fffdf8;border-radius:12px;padding:8px 10px;margin:6px 0;font:600 13px Heebo,sans-serif;text-align:right}
 .c-board{background:linear-gradient(160deg,#0e7490,#164e63);font-size:22px}
 .c-kn{background:linear-gradient(160deg,#4d7c0f,#365314);font-size:22px}
@@ -17064,7 +17064,7 @@ function personalSheet(){
 var PS_GO={doctor:'appts',shop:'https://docs.google.com/document/d/1A2tvet0ucYNDoDclswaVDybuL8bir3OAerRzXtDUEPU/edit',pills:'kn'};
 /*ITZIK:END*/
  function tileHtml(t){var its=t.items||[],go=PS_GO[t.k]||'',tg=go?'button':'div';return '<'+tg+(go?' type="button" data-go="'+esc(go)+'"':'')+' id="ps-'+esc(t.k||t.t)+'" class="psT'+(its.length||(t.reqs||[]).length?' psWide':'')+'" style="--c:'+esc(t.c||'#efe2c6')+'"><i>'+esc(t.i)+'</i><div>'+esc(t.t)+(t.note?'<small>'+esc(t.note)+'</small>':'')
-  +its.map(function(x){return '<small class="psIt">'+(x.src==='mail'?'📧 ':'')+esc(x.line)+(x.when?' · <b>'+esc(whenTxt(x.when))+'</b>':'')+(x.id&&x.src&&x.src!=='mail'?' <span role="button" tabindex="0" class="psDel" data-psdel="'+esc(x.id)+'" style="display:inline-block;margin-top:4px;padding:2px 10px;border-radius:10px;background:rgba(59,47,37,.1);font-weight:700;cursor:pointer">🗑️ למחוק</span>':'')+'</small>';}).join('')
+  +its.map(function(x){return '<small class="psIt">'+(x.src==='mail'?'📧 ':'')+esc(x.line)+(x.when?' · <b>'+esc(whenTxt(x.when))+'</b>':'')+(x.id&&(x.src==='request'||x.src==='manual')?' <span role="button" tabindex="0" class="psDel" data-psdel="'+esc(x.id)+'" style="display:inline-block;margin-top:4px;padding:2px 10px;border-radius:10px;background:rgba(59,47,37,.1);font-weight:700;cursor:pointer">🗑️ למחוק</span>':'')+'</small>';}).join('')
   +(t.reqs||[]).map(function(r){return '<small class="psIt">'+(r.state==='done'?'✓ ':'⏳ ')+esc(r.text)+'</small>';}).join('')+(go?'<small>'+(go==='kn'?'לפתוח את המרשמים':'לפתוח')+' ›</small>':'')+'</div></'+tg+'>';}
   // 11.12.2026, Itzik: "כפתור אופציה של מחיקת ההודעה הזאת". Two taps: the first asks, the second sends "מצב אישי מחיקה: <id>".
  if(!window.__psDelOn){window.__psDelOn=1;document.addEventListener('click',function(e){var d=e.target&&e.target.closest&&e.target.closest('[data-psdel]');if(!d)return;e.preventDefault();e.stopPropagation();
