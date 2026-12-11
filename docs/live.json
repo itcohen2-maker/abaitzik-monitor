@@ -1,6 +1,6 @@
 {
- "at": "2026-12-11T18:56:37.472Z",
- "up": 118800,
+ "at": "2026-12-11T19:56:37.473Z",
+ "up": 122400,
  "since": "2026-12-10T09:56:37.794Z",
  "last": "",
  "n": 0,
@@ -33,7 +33,7 @@
    "cap": 150,
    "left": 128,
    "paid": false,
-   "blockedUntil": "",
+   "blockedUntil": "2026-12-11T20:32:02.386Z",
    "daily": false
   },
   "mail": {
@@ -47,15 +47,15 @@
   },
   "beat": {
    "label": "פעימה",
-   "used": 18,
+   "used": 19,
    "cap": 30,
-   "left": 12,
+   "left": 11,
    "paid": false,
    "blockedUntil": "",
    "daily": false
   }
  },
- "queued": 0,
+ "queued": 13,
  "pc": {
   "on": false,
   "seen": "2026-12-10T10:56:49.579Z"
