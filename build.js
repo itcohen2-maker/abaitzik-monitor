@@ -17064,8 +17064,13 @@ function personalSheet(){
 var PS_GO={doctor:'appts',shop:'https://docs.google.com/document/d/1A2tvet0ucYNDoDclswaVDybuL8bir3OAerRzXtDUEPU/edit',pills:'kn'};
 /*ITZIK:END*/
  function tileHtml(t){var its=t.items||[],go=PS_GO[t.k]||'',tg=go?'button':'div';return '<'+tg+(go?' type="button" data-go="'+esc(go)+'"':'')+' id="ps-'+esc(t.k||t.t)+'" class="psT'+(its.length||(t.reqs||[]).length?' psWide':'')+'" style="--c:'+esc(t.c||'#efe2c6')+'"><i>'+esc(t.i)+'</i><div>'+esc(t.t)+(t.note?'<small>'+esc(t.note)+'</small>':'')
-  +its.map(function(x){return '<small class="psIt">'+(x.src==='mail'?'📧 ':'')+esc(x.line)+(x.when?' · <b>'+esc(whenTxt(x.when))+'</b>':'')+'</small>';}).join('')
+  +its.map(function(x){return '<small class="psIt">'+(x.src==='mail'?'📧 ':'')+esc(x.line)+(x.when?' · <b>'+esc(whenTxt(x.when))+'</b>':'')+(x.id&&x.src&&x.src!=='mail'?' <span role="button" tabindex="0" class="psDel" data-psdel="'+esc(x.id)+'" style="display:inline-block;margin-top:4px;padding:2px 10px;border-radius:10px;background:rgba(59,47,37,.1);font-weight:700;cursor:pointer">🗑️ למחוק</span>':'')+'</small>';}).join('')
   +(t.reqs||[]).map(function(r){return '<small class="psIt">'+(r.state==='done'?'✓ ':'⏳ ')+esc(r.text)+'</small>';}).join('')+(go?'<small>'+(go==='kn'?'לפתוח את המרשמים':'לפתוח')+' ›</small>':'')+'</div></'+tg+'>';}
+  // 11.12.2026, Itzik: "כפתור אופציה של מחיקת ההודעה הזאת". Two taps: the first asks, the second sends "מצב אישי מחיקה: <id>".
+ if(!window.__psDelOn){window.__psDelOn=1;document.addEventListener('click',function(e){var d=e.target&&e.target.closest&&e.target.closest('[data-psdel]');if(!d)return;e.preventDefault();e.stopPropagation();
+  if(!d.getAttribute('data-ask')){d.setAttribute('data-ask','1');d.textContent='לחץ שוב כדי למחוק';setTimeout(function(){if(d.isConnected){d.removeAttribute('data-ask');d.textContent='🗑️ למחוק';}},5000);return;}
+  var id=d.getAttribute('data-psdel'),it=d.closest('.psIt'),note='מצב אישי מחיקה: '+id;d.textContent='מוחק...';
+  sendText('מצב אישי',note,'משימה').then(function(){try{markSent('text',note);}catch(x){}(D.personal&&D.personal.tiles||[]).forEach(function(t){t.items=(t.items||[]).filter(function(y){return y.id!==id;});});if(it)it.remove();toast('נמחק');}).catch(function(){d.removeAttribute('data-ask');d.textContent='🗑️ למחוק';toast('לא נשלח. תבדוק חיבור ותנסה שוב.');});},true);}
  function pickHtml(){
   return '<b class="psHead">🏡 המצב האישי שלך</b>'
    +'<small>'+(P.chosen?'מה להראות כאן?':'ברוך הבא למצב האישי: הצד של הבית, מחוץ לעבודה. בחר מה חשוב לך שיופיע כאן.')+' <b>תמיד אפשר לשנות.</b></small>'

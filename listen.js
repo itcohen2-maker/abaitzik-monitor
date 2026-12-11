@@ -1187,13 +1187,21 @@ function recordIncoming(m) {
       model and silently. A free request is saved and stays a normal message, rewritten as "מצב אישי: <text> [id]", so the
       monitor's manager (the worker session) applies it and answers.
     */
-    const psM = codeOk && /^\s*(?:משימה)?\s*מצב אישי\s+(בחירה|בקשה|איפוס)\s*[:：]\s*([\s\S]*?)\s*$/.exec(text.replace(/\n\s*קוד[^\n]*$/, ''));
+    const psM = codeOk && /^\s*(?:משימה)?\s*מצב אישי\s+(בחירה|בקשה|איפוס|מחיקה)\s*[:：]\s*([\s\S]*?)\s*$/.exec(text.replace(/\n\s*קוד[^\n]*$/, ''));
     if (psM) {
       const P = require('./lib/personal.js');
       try {
         if (psM[1] === 'איפוס') {
           P.reset(inst.dataPath);
           say('מצב אישי: איפוס');
+          fs.unlinkSync(path.join(CHAT, name));
+          try { require('./lib/handle.js').publishSoon(); } catch (e) { /* the next build carries it */ }
+          return true;
+        }
+        // 11.12.2026: the 🗑️ on one personal item (build.js psDel). Silent, no model.
+        if (psM[1] === 'מחיקה') {
+          const n = P.dropItems(inst.dataPath, String(psM[2]).split(/[\s,]+/).filter((x) => /^i[a-z0-9]{4,20}$/.test(x)));
+          say('מצב אישי: מחיקה ' + n);
           fs.unlinkSync(path.join(CHAT, name));
           try { require('./lib/handle.js').publishSoon(); } catch (e) { /* the next build carries it */ }
           return true;
