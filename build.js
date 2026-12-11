@@ -1120,6 +1120,8 @@ function build() {
       const rows = recs.map(bizRow).sort((a, b) => String(b.updatedAt || b.at || '').localeCompare(String(a.updatedAt || a.at || '')));
       // 2.12.2026, Itzik: "ב CRM של הלידים, תמונה קטנה מאיזה פרסומת זה הגיע". ad-thumbs.js keeps a small picture per ref.
       try { const T = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'ad-thumbs.json'), 'utf8')); rows.forEach((r) => { const t = r && r.kind === 'lead' && r.ref && T[String(r.ref).toLowerCase()]; if (t) { r.adImg = t.img; r.adName = String(t.name || '').replace(/[‎‏]/g, '').trim(); r.adUrl = t.url || ''; } }); } catch (e) { /* no pictures yet */ }
+      // 11.12.2026, Itzik: "כן" to marking a lead who contacted before, by phone, also against archived leads (lib/lead-repeat.js).
+      try { const LR = require('./lib/lead-repeat.js'), pool = LR.all(inst.dataPath); rows.forEach((r) => { if (r && r.kind === 'lead') { const t = LR.text(LR.previous(inst.dataPath, r, pool)); if (t) r.prev = t; } }); } catch (e) { /* the card shows without it */ }
       // 18.11.2026: leadsOff, the score, the urgent line and ⏰ צריך לחזור leave the leads out (they stay in the records).
       const sum = biz.summary(leadsHiddenHere() ? recs.filter((r) => r.kind !== 'lead') : recs, Date.now());
       // Both or neither: records without the summary would reach the head unsealed.
@@ -21571,6 +21573,7 @@ function bizSheet(t0){
   },true);}
   function ldPage(u){return String(u||'').replace(/^https?:[/][/](www[.])?/,'').replace(/[/]$/,'');}
   // 10.12.2026, Itzik: "במסך הלידים ... שזה יראה לי את הפרסומת שממנה הוא הגיע". A small line in the row itself.
+  function ldPrev(r){return r&&r.prev?'<div class="ldPrev" style="grid-column:1/-1;flex:1 0 100%;margin:6px 0;padding:6px 10px;border-radius:10px;background:rgba(255,152,0,.16);border:1px solid rgba(255,152,0,.5);font-size:13px;line-height:1.5">'+esc(r.prev)+'</div>':'';}
   function ldAdMini(r){return r&&r.adImg?'<span class="lbAdMini" style="grid-column:1/-1;flex:1 0 100%;display:flex;gap:8px;align-items:center;font-size:12px;opacity:.9"><img src="'+esc(r.adImg)+'" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:6px;flex:none"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📣 <bdi>'+esc(r.adName||r.ref||'')+'</bdi>'+(r.adUrl?' · 🔗 <bdi>'+esc(ldPage(r.adUrl))+'</bdi>':'')+'</span></span>':'';}
   function ldBodyHtml(r,hist,cur,noNote){
    var i=ldInfo(r),dd=i.dd,hm=i.hm,em=i.em,src=i.src,meta=/comment|messenger|dm|leadform/.test(r.source||'');
@@ -21592,7 +21595,7 @@ function bizSheet(t0){
     // details only once (name and phone are already in the row's summary, so they are not repeated here).
     return '<div class="ldBody lbBody">'+LD_NOTE_BOX.replace(/<[/]div>$/,LB_OUTS+'</div>')+LB_TOOLS+fwd
      +'<div class="ldAct">'+(rep||'<small>אין טלפון או מייל. מחכים שיחזור.</small>')+'</div>'
-     +ldAdHtml(r)
+     +ldPrev(r)+ldAdHtml(r)
      +'<div class="ldTop lbInfo">'
      +(dd?'<small>🕐 הגיע ב '+esc(dd)+(hm?' בשעה '+esc(hm):'')+' · 📍 '+esc(src.replace(/^[^ ]+ /,''))+(r.ref?' · '+esc(r.ref):'')+'</small>':'<small>📍 '+esc(src.replace(/^[^ ]+ /,''))+'</small>')
      +(em?'<small>✉️ <bdi>'+esc(em)+'</bdi></small>':'')
@@ -21618,7 +21621,7 @@ function bizSheet(t0){
     +(noNote?'':LD_NOTE_BOX)
     +fwd
     +'<div class="ldAct">'+(rep||'<small>אין טלפון או מייל. מחכים שיחזור.</small>')+'</div>'
-    +ldAdHtml(r)
+    +ldPrev(r)+ldAdHtml(r)
     +'<div class="ldSrc"><small>📍 מאיפה: '+esc(src.replace(/^[^ ]+ /,''))+(r.ref?' · '+esc(r.ref):'')+'</small>'+(dd?'<small>🕒 נכנס: '+esc(dd+' '+hm)+'</small>':'')+'</div>'
     +'<div class="ldAct">'+BZ_ORDER.filter(function(st){return st!==(cur||r.status);}).map(function(st){return '<button type="button" class="yb" data-bz="ldst" data-s="'+st+'">'+st+'</button>';}).join('')+'</div>'
     +'<div class="ldAct"><button type="button" class="yb ldDel" data-bz="lddel">🗑 מחיקה</button></div>'
@@ -21719,7 +21722,7 @@ function bizSheet(t0){
     var hist=r.note?ldNote(r.note).split(String.fromCharCode(10)).filter(Boolean).reverse():[];
     var tel=String(r.phone||'').replace(/[^0-9]/g,'');
     return '<details class="lbRow ldRow'+(r.test?' ldTest':(st==='חדש'?' ldNew':''))+(hasSg&&r.source==='signup'?' lbHide':'')+'" data-id="'+esc(r.id)+'" data-n="'+esc(r.name||'')+'" data-at="'+esc(r.at||'')+'" data-s="'+esc(st)+'" data-src="'+(r.source==='signup'?'signup':'other')+'" data-q="'+esc((String(r.name||'')+' '+String(r.email||'')).toLowerCase()+' '+tel)+'"><summary><button type="button" class="yb lbBack" data-tdy="1" data-bz="lbback" aria-label="חזרה לכל הלידים">→ חזרה ללידים</button>'
-     +'<span class="lbName"><b>'+esc(r.name||'בלי שם')+(r.test?'<span class="ldTestTag">בדיקה שלך</span>':'')+'</b><small><bdi>'+esc(r.phone||i.em||'אין טלפון')+'</bdi></small>'+LB_TAGS+'</span>'+ldAdMini(r)
+     +'<span class="lbName"><b>'+esc(r.name||'בלי שם')+(r.test?'<span class="ldTestTag">בדיקה שלך</span>':'')+'</b><small><bdi>'+esc(r.phone||i.em||'אין טלפון')+'</bdi></small>'+LB_TAGS+'</span>'+ldPrev(r)+ldAdMini(r)
      +'<span data-bz="lbed" data-k="st"'+mk('st')+' class="lbSt ldSt" data-s="'+esc(st)+'">'+esc(lbStTxt(st,hist[0]||''))+'</span>'
      +'<span class="lbWhen">'+esc(lbWhenTxt(r.at,todayK))+'</span>'
      +'<span data-bz="lbed" data-k="next"'+mk('next')+' class="lbNext'+(r.next?'':' lbNone')+'" data-v="'+esc(r.next||'')+'">'+esc(r.next||(lbSign(r)?'לחזור אחרי שבוע':'צעד הבא'))+'</span>'
