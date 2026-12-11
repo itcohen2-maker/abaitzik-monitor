@@ -77,7 +77,7 @@ async function times(id, day) {
   const head = '📢 תזכורת: הודעת שישי לערוץ "זמני שבת | candletimes"\nההודעה הבאה מוכנה, מעבירים או מעתיקים אותה לערוץ.';
   if (dry) { console.log(head + '\n\n----\n' + msg); return; }
   const env = { ...process.env, HOME: '/home/monitor' };
-  const wa = t => execFileSync('node', ['/home/monitor/wa-up.js', t], { stdio: 'inherit', env });
+  const wa = t => execFileSync('node', ['/home/monitor/wa-up.js', '--asked', t], { stdio: 'inherit', env });
   wa(head);
   wa(msg);
   console.log('channel-friday: sent to WhatsApp for', day);
