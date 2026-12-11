@@ -1739,8 +1739,9 @@ function tenantTiles(inst) {
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const guides = tenantGuides(inst).map((g, i) => '\n  <button type="button" class="gt g11" id="gGuide' + i + '"><b>'
     + esc((g.icon ? g.icon + ' ' : '') + g.title) + '</b><small>' + esc(g.sub || 'הסבר קצר, פעם אחת') + '</small></button>').join('');
+  // A link with no line of its own says where it opens in plain words; "לשונית" is not a word every customer knows.
   const links = tenantLinks(inst).map((l, i) => '\n  <button type="button" class="gt g4" id="gLink' + i + '" data-new="1"><b>'
-    + esc((l.icon ? l.icon + ' ' : '') + l.title) + '</b><small>' + esc(l.sub || 'פתיחה בלשונית חדשה') + '</small></button>').join('');
+    + esc((l.icon ? l.icon + ' ' : '') + l.title) + '</b><small>' + esc(l.sub || 'נפתח באתר חדש') + '</small></button>').join('');
   // 4.11.2026, Itzik: the bank is connected only in his own monitor, never in a customer's. The tile left this list.
   // 24.10, Itzik: a new monitor starts with two sample tiles that say what they are for.
   // instance.json samples: true, written by setup/new-tenant.sh only; existing customers have none.
@@ -21556,7 +21557,8 @@ function bizSheet(t0){
   // 2.12.2026: the small picture of the ad the lead came from (adImg/adName from ad-thumbs.js), with its name.
   function ldAdHtml(r){return r&&r.adImg?'<div class="ldAd" style="display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px"><img src="'+esc(r.adImg)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none"><small>📣 הגיע מהמודעה:<br><b><bdi>'+esc(r.adName||r.ref||'')+'</bdi></b>'+(r.adUrl?'<br>🔗 הדף: <a href="'+esc(r.adUrl)+'" target="_blank" rel="noopener"><bdi>'+esc(ldPage(r.adUrl))+'</bdi></a>':'')+'</small></div>':'';}
   // 10.12.2026: the page an ad sends to, short (it-solution.co.il/start?ref=x)
-  if(!window.__ldFwdHook){window.__ldFwdHook=1;document.addEventListener('click',function(e){
+  // typeof: the leads tests run this part with no page, where document does not exist.
+  if(!window.__ldFwdHook&&typeof document!=='undefined'){window.__ldFwdHook=1;document.addEventListener('click',function(e){
    var a=e.target&&e.target.closest?e.target.closest('.ldFwd[data-fwd]'):null;if(!a||!navigator.share||!navigator.canShare)return;
    var box=a.closest('.ldBody')||a.parentNode,im=box&&box.querySelector('.ldAd img');if(!im)return;
    var m=/^data:(image[/][a-z]+);base64,(.*)$/.exec(im.getAttribute('src')||'');if(!m)return;
