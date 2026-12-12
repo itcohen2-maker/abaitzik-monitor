@@ -2725,7 +2725,7 @@ section{margin-bottom:30px}
 .pb-img{background:linear-gradient(150deg,#5aa9fb,var(--blue))}
 .pb-doc{background:linear-gradient(150deg,#7d8ba1,#3f4a5c)}
 .pickbtn[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
-#fCap{background:var(--surface);color:var(--ink);border:1px solid var(--line);
+#fCap{width:100%;box-sizing:border-box;min-height:92px;resize:vertical;background:var(--surface);color:var(--ink);border:1px solid var(--line);
  border-radius:11px;padding:11px 14px;font:400 16px Heebo,sans-serif;box-shadow:var(--shadow)}
 #fBtn{align-self:flex-start;background:var(--accent);color:var(--on-accent);border:0;
  border-radius:10px;padding:11px 26px;font:500 15px Heebo,sans-serif;cursor:pointer}
@@ -2744,7 +2744,7 @@ section{margin-bottom:30px}
 .pthumbs .pthx{position:absolute;top:3px;left:3px;width:24px;height:24px;padding:0;margin:0;
  border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font:600 14px/24px Heebo,sans-serif;
  text-align:center;cursor:pointer;align-self:auto}
-#recWrap{display:flex;align-items:center;gap:12px;margin-top:6px}
+#recWrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:6px 0 12px}
 #recBtn{width:54px;height:54px;flex:0 0 54px;border-radius:50%;border:0;cursor:pointer;
  background:var(--accent);color:var(--on-accent);font-size:22px;line-height:1;box-shadow:var(--shadow)}
 #recBtn.on{background:#e5484d;animation:pulse 1.4s infinite}
@@ -2753,7 +2753,7 @@ section{margin-bottom:30px}
 #recqBtn[disabled]{opacity:.5;cursor:default}
 #micReBtn{border:1px solid var(--accent);border-radius:18px;padding:8px 12px;background:transparent;color:var(--accent);font:600 13px Heebo,sans-serif;cursor:pointer;white-space:nowrap}
 #micReBtn[disabled]{opacity:.5;cursor:default}
-#recSaid{font-size:14px;color:var(--dim);font-weight:300}
+#recSaid{flex:1 1 220px;min-width:0;font-size:14px;color:var(--dim);font-weight:300}
 @media(prefers-reduced-motion:reduce){#recBtn.on{animation:none}}
 .note{font-size:13px;color:var(--dim);font-weight:300;border-top:1px solid var(--line);
  padding-top:14px;margin-top:30px}
@@ -6614,7 +6614,7 @@ __RIVSHARE__
    <button type="button" id="scanDone" class="cpall">סיום: קובץ PDF אחד</button>
    <button type="button" id="scanCancel" class="cpall">ביטול</button>
   </div>
-  <input type="text" id="fCap" placeholder="כיתוב, לא חובה">
+  <textarea id="fCap" rows="3" aria-label="מה לעשות עם הקובץ" placeholder="כתוב כאן מה לעשות עם הקובץ"></textarea>
   <div class="fmeta" id="fMeta">אפשר לבחור כל קובץ, גם כמה יחד, לכתוב שורה, ואז להקליט. הכל יוצא בהודעה אחת.</div>
   <div class="pthumbs" id="fThumbs" hidden></div>
   <button type="submit" id="fBtn">שליחה</button>
