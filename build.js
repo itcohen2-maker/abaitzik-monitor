@@ -14047,7 +14047,7 @@ function renderAppts(){
   var d=a.when,x=new Date(a.when);
   try{d=x.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric',year:'numeric',timeZone:'Asia/Jerusalem'});}catch(e){}
   return '<div class="ap" style="opacity:.75"><div class="d">'+esc(d)+'</div><b>'+esc(a.what)+'</b>'
-   +(a.where?'<div class="w">📍 '+esc(a.where)+'</div>':'')
+   +(a.where?'<div class="w"><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.where)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 '+esc(a.where)+'</a></div>':'')
    +(a.note?'<div class="n">'+esc(a.note)+'</div>':'')+'</div>';
  }).join('')+'</details>';
  // 20.10, idea he took: "אי אפשר למחוק תור שנכנס בטעות". The button sends "מחיקת תור: <id>" and the server deletes the file.
