@@ -241,11 +241,11 @@ function leadsTile() {
   if (require('./lib/trade-cards.js').leadsQuiet(inst, open.length)) return ''; // a trade without a leads screen: no empty tile
   const SRC = { whatsapp: 'מוואטסאפ', messenger: 'ממסנג׳ר', signup: 'מהרשמה עצמית', site: 'מהאתר', instagram: 'מאינסטגרם', facebook: 'מפייסבוק', tiktok: 'מטיקטוק' };
   const who = top ? (String(top.name || '').slice(0, 40) + ' ' + (SRC[top.source] || '')).trim() : '';
-  const small = (fresh.length ? (fresh.length === 1 ? 'ליד חדש אחד' : fresh.length + ' לידים חדשים') + ' · ' : '') + all.length + ' בסך הכל';
+  const small = fresh.length ? (fresh.length === 1 ? 'ליד חדש אחד' : fresh.length + ' לידים חדשים') : '';
   return '<button type="button" class="gt g16" id="gLeads" data-lnew="' + newest.replace(/[^0-9TZ:.-]/g, '') + '" data-lwho="' + who.replace(/[&<>"']/g, '') + '"><b>🔔 לידים</b><small>' + small + '</small></button>'
     + '<script>(function(){var t=document.getElementById("gLeads");if(!t)return;var k=t.getAttribute("data-lnew"),s="";try{s=localStorage.getItem("leadsTileSeen")||"";}catch(e){}'
     + 'var sm=t.querySelector("small"),all=sm?sm.textContent:"";'
-    + 'if(k&&s!==k){t.classList.add("leadNew");var w=t.getAttribute("data-lwho")||"";if(sm)sm.textContent="ליד חדש"+(w?": "+w:"")+" · "+all;}'
+    + 'if(k&&s!==k){t.classList.add("leadNew");var w=t.getAttribute("data-lwho")||"";if(sm)sm.textContent="ליד חדש"+(w?": "+w:"");}'
     + 'var al=document.createElement("div");al.id="leadAlert";var place=function(){var h=document.getElementById("pH");if(!h)return;if(t.parentNode!==al)al.appendChild(t);if(al.parentNode!==h)h.insertBefore(al,h.firstChild);};place();document.addEventListener("DOMContentLoaded",place);setTimeout(place,1500);'
     + 't.addEventListener("click",function(){try{if(k)localStorage.setItem("leadsTileSeen",k);}catch(e){}t.classList.remove("leadNew");if(sm)sm.textContent=all;if(typeof bizSheet==="function"){bizSheet("leads");if(typeof bzOpenDrawer==="function")bzOpenDrawer("leads");}});})();</script>';
 }
