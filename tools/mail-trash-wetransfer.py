@@ -54,6 +54,18 @@ STRANGERS = ('to:it-solution.co.il ' + ' '.join('-to:%s@it-solution.co.il' % a f
              + ' -from:it-solution.co.il' + (' -from:' + OWNER if OWNER else '') + ' -in:spam -in:trash')
 
 
+# 12.12 Itzik approved: newsletters of these senders go to the trash, read or not, old and new.
+# Exact addresses only. A message from a person on LinkedIn comes from another address and stays.
+# Inbox only; anything starred or labelled stays. A new sender is added only after he approves it.
+PROMO_FROM = (
+    'messages-noreply@linkedin.com', 'updates-noreply@linkedin.com',
+    'notifications-noreply@linkedin.com', 'games-discovery-noreply@linkedin.com',
+    'cnbc@response.cnbc.com', 'cnbcpro@response.cnbc.com', 'cnbcinvestingclub@response.cnbc.com',
+    'hello@cultgaia.com',
+)
+PROMO = '{' + ' '.join('from:' + a for a in PROMO_FROM) + '} in:inbox -is:starred -has:userlabels'
+
+
 def mutf7(name):
     # IMAP folder names are modified UTF-7 (RFC 3501), quoted.
     import base64
@@ -102,12 +114,17 @@ def main():
         ids = b','.join(ship).decode()
         m.uid('STORE', ids, '+X-GM-LABELS', '(' + box + ')')
         m.uid('STORE', ids, '-X-GM-LABELS', '(\\Inbox)')
+    m.literal = PROMO.encode('utf8')
+    _, data = m.uid('SEARCH', 'CHARSET', 'UTF-8', 'X-GM-RAW')
+    promo = data[0].split()
+    if promo:
+        m.uid('STORE', b','.join(promo).decode(), '+X-GM-LABELS', '(\\Trash)')
     m.literal = STRANGERS.encode('utf8')
     _, data = m.uid('SEARCH', 'CHARSET', 'UTF-8', 'X-GM-RAW')
     odd = data[0].split()
     if odd:
         m.uid('MOVE', b','.join(odd).decode(), '"[Gmail]/Spam"')
-    print(f'moved to trash: {len(uids)}, shipments labelled: {len(ship)}, out of trash: {len(back)}, strangers to spam: {len(odd)}')
+    print(f'moved to trash: {len(uids)}, shipments labelled: {len(ship)}, out of trash: {len(back)}, strangers to spam: {len(odd)}, promo to trash: {len(promo)}')
     m.logout()
 
 
