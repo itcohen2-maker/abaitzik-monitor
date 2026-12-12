@@ -21579,7 +21579,7 @@ function bizSheet(t0){
    if(em)rep+='<a class="yb" href="mailto:'+esc(em)+'">✉️ מייל</a>';
    if(meta&&(r.link||LD_INBOX))rep+='<a class="yb yb2" href="'+esc(r.link||LD_INBOX)+'" target="_blank" rel="noopener">💬 לענות במטא</a>';
    // 11.11: copy the phone, or all the details at once (name, phone, mail, where from, when, what he wrote, notes)
-   var NL=String.fromCharCode(10),all=[r.name||'בלי שם',r.phone?'טלפון: '+r.phone:'',em?'מייל: '+em:'','מאיפה: '+src.replace(/^[^ ]+ /,'')+(r.ref?' ('+r.ref+')':''),r.adName?'מהמודעה: '+r.adName:'',r.adUrl?'הדף: '+r.adUrl:'',dd?'תאריך: '+dd+' '+hm:'','סטטוס: '+(r.status||''),r.last?'כתב: '+r.last:'',r.note?ldNote(r.note):''].filter(Boolean).join(NL);
+   var NL=String.fromCharCode(10),all=[r.name||'בלי שם',r.lastIn&&r.at&&r.lastIn.slice(0,10)!==r.at.slice(0,10)?'⚡ פנה יותר מפעם אחת':'',r.phone?'טלפון: '+r.phone:'',em?'מייל: '+em:'','מאיפה: '+src.replace(/^[^ ]+ /,'')+(r.ref?' ('+r.ref+')':''),r.adName?'מהמודעה: '+r.adName:'',r.adUrl?'הדף: '+r.adUrl:'',dd?'תאריך: '+dd+' '+hm:'',r.lastIn?'פנייה אחרונה: '+r.lastIn.slice(0,10).split('-').reverse().join('.'):'','סטטוס: '+(r.status||''),r.last?'כתב: '+r.last:'',r.note?ldNote(r.note):''].filter(Boolean).join(NL);
    if(r.phone)rep+='<button type="button" class="yb" data-bz="ldcopy" data-w="הטלפון" data-u="'+esc(r.phone)+'">📋 להעתיק טלפון</button>';
    rep+='<button type="button" class="yb" data-bz="ldcopy" data-w="כל הפרטים" data-u="'+esc(all)+'">📋 להעתיק את כל הפרטים</button>';
    // 13.11.2026, Itzik: "להעביר את הליד לטום ... אני אחליט למי אני שולח". WhatsApp opens with every detail
