@@ -3504,7 +3504,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-12T17:00:07.388Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-12T17:00:57.548Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4198,7 +4198,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
 
 
  <div id="askBox"></div>
-<div class="grid" id="blkBiz"><button type="button" class="gt g16" id="gSend" hidden data-new="1"><b>📤 הודעות לשליחה</b><small>מוכנות לך אחת אחת</small></button><button type="button" class="gt g16" id="gReq" hidden data-new="1"><b>📨 בקשה מהמנהלה</b><small>בקשה מלקוח</small></button><button type="button" class="gt g16" id="gVisits" hidden data-new="1"><b>👀 כניסות לקוחות</b><small>מתי נכנסו ולכמה זמן</small></button><button type="button" class="gt g16" id="gDemoSt" data-new="1"><b>📊 מוניטור ההדגמה</b><small>כניסות, שאלות ווואטסאפ</small></button><button type="button" class="gt g16" id="gAffs" hidden data-new="1"><b>🤝 שותפים</b><small>מי הגיע דרך שי</small></button><button type="button" class="gt g16" id="gLeads" data-lnew="" data-lwho=""><b>🔔 לידים</b><small></small></button><script>(function(){var t=document.getElementById("gLeads");if(!t)return;var k=t.getAttribute("data-lnew"),s="";try{s=localStorage.getItem("leadsTileSeen")||"";}catch(e){}var sm=t.querySelector("small"),all=sm?sm.textContent:"";if(k&&s!==k){t.classList.add("leadNew");var w=t.getAttribute("data-lwho")||"";if(sm)sm.textContent="ליד חדש"+(w?": "+w:"");}var al=document.createElement("div");al.id="leadAlert";var place=function(){var h=document.getElementById("pH");if(!h)return;if(t.parentNode!==al)al.appendChild(t);if(al.parentNode!==h)h.insertBefore(al,h.firstChild);};place();document.addEventListener("DOMContentLoaded",place);setTimeout(place,1500);t.addEventListener("click",function(){try{if(k)localStorage.setItem("leadsTileSeen",k);}catch(e){}t.classList.remove("leadNew");if(sm)sm.textContent=all;if(typeof bizSheet==="function"){bizSheet("leads");if(typeof bzOpenDrawer==="function")bzOpenDrawer("leads");}});})();</script><button type="button" class="gt g16" data-grp="work" id="gBiz" data-new="1" data-upd="20261126-paycard-li-queue-20261109-cb1115"><b>💼 העסק שלי</b><small>לידים, לקוחות, כסף, ומה לחזור אליו</small></button><button type="button" class="gt g13" data-grp="work" id="gBhQuote" data-new="1"><b>🧾 הצעות מחיר</b><small>הצעה עם הלוגו שלך, לפני מע״מ, ב PDF</small></button></div><script>
+<div class="grid" id="blkBiz"><button type="button" class="gt g16" id="gSend" hidden data-new="1"><b>📤 הודעות לשליחה</b><small>מוכנות לך אחת אחת</small></button><button type="button" class="gt g16" id="gReq" hidden data-new="1"><b>📨 בקשה מהמנהלה</b><small>בקשה מלקוח</small></button><button type="button" class="gt g16" id="gVisits" hidden data-new="1"><b>👀 כניסות לקוחות</b><small>מתי נכנסו ולכמה זמן</small></button><button type="button" class="gt g16" id="gDemoSt" data-new="1"><b>📊 מוניטור ההדגמה</b><small>כניסות, שאלות ווואטסאפ</small></button><button type="button" class="gt g16" id="gAffs" hidden data-new="1"><b>🤝 שותפים</b><small>מי הגיע דרך שי</small></button><button type="button" class="gt g16" id="gLeads" data-lnew="2026-12-11T18:37:43.888Z" data-lwho="הדי הופמן מוואטסאפ"><b>🔔 לידים</b><small>ליד חדש אחד</small></button><script>(function(){var t=document.getElementById("gLeads");if(!t)return;var k=t.getAttribute("data-lnew"),s="";try{s=localStorage.getItem("leadsTileSeen")||"";}catch(e){}var sm=t.querySelector("small"),all=sm?sm.textContent:"";if(k&&s!==k){t.classList.add("leadNew");var w=t.getAttribute("data-lwho")||"";if(sm)sm.textContent="ליד חדש"+(w?": "+w:"");}var al=document.createElement("div");al.id="leadAlert";var place=function(){var h=document.getElementById("pH");if(!h)return;if(t.parentNode!==al)al.appendChild(t);if(al.parentNode!==h)h.insertBefore(al,h.firstChild);};place();document.addEventListener("DOMContentLoaded",place);setTimeout(place,1500);t.addEventListener("click",function(){try{if(k)localStorage.setItem("leadsTileSeen",k);}catch(e){}t.classList.remove("leadNew");if(sm)sm.textContent=all;if(typeof bizSheet==="function"){bizSheet("leads");if(typeof bzOpenDrawer==="function")bzOpenDrawer("leads");}});})();</script><button type="button" class="gt g16" data-grp="work" id="gBiz" data-new="1" data-upd="20261126-paycard-agr-202611281111-li-queue-20261109-cb1115"><b>💼 העסק שלי</b><small>לידים, לקוחות, כסף, ומה לחזור אליו</small></button><button type="button" class="gt g13" data-grp="work" id="gBhQuote" data-new="1"><b>🧾 הצעות מחיר</b><small>הצעה עם הלוגו שלך, לפני מע״מ, ב PDF</small></button></div><script>
 (function(){
  var K='leadSeen';
  function seen(){try{return JSON.parse(localStorage.getItem(K)||'[]');}catch(e){return [];}}
@@ -4293,10 +4293,10 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
 
  <div class="grid" id="blkTiles">
   <button type="button" class="gt g16 leadNew" id="gRemTop" hidden><b>⏰ תזכורת</b><small></small></button>
-  <button type="button" class="gt gNer" data-grp="net" id="gShachar" data-new="1" data-upd="sh-none"><b><img src="icons/shachar.png" alt="" style="height:1.1em;vertical-align:-0.2em;border-radius:4px"> שחר</b><small>פתוח עכשיו, הכניסה אוטומטית</small></button>
+  <button type="button" class="gt gNer" data-grp="net" id="gShachar" data-new="1" data-upd="sh-14-8-2-4"><b><img src="icons/shachar.png" alt="" style="height:1.1em;vertical-align:-0.2em;border-radius:4px"> שחר</b><small>פתוח עכשיו · הצטרפו 14 · נכנסו 2 · משובים 4</small></button>
   <button type="button" class="gt gStory" data-grp="proj" id="gPegasus" data-new="1" data-upd="20261031-peg-status"><b>🐎 פגסוס</b><small>רק ההודעה האחרונה והשאלה שמחכה לך, הישנות נעלמות</small></button>
   <button type="button" class="gt gStory" data-grp="proj" id="gRain" data-new="1" data-upd="20261124-raindrop"><b>🌧️ ריינדרופ</b><small>הדמו של פעימה 1: קישורים וקודים</small></button>
-  <button type="button" class="gt gLec" data-grp="proj" id="gLec" data-upd="lec-0"><b>🎤 הרצאה</b><small>03 לאימון, עודכן </small></button>
+  <button type="button" class="gt gLec" data-grp="proj" id="gLec" data-upd="lec-1796428627748"><b>🎤 הרצאה</b><small>עודכן 5.12 01:57: פתיחה חדשה, תודה רבה לכולכם, בלי שקף התינוק</small></button>
   <button type="button" class="gt g8" data-grp="money" id="gLolos" data-upd="20261104-piraon-yoel"><b>🧾 הנהלת חשבונות</b><small>מי חייב כסף ומאיזה חודש</small></button>
   <button type="button" class="gt g8" data-grp="home" id="gVaad"><b>🏠 ועד הבית</b><small>מי שילם ומה פתוח</small></button>
   <button type="button" class="gt g15" data-grp="money" id="gSale" data-upd="lawyer-isra-1106"><b>⚖️ עו״ד ויואל</b><small>התיק לעורך הדין והכרטיסים של יואל</small></button>
@@ -4304,7 +4304,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
   <button type="button" class="gt g16" data-grp="money" id="gIsra" hidden><b>💳 ישראכרט יואל</b><small>הכרטיסים, מה לבקש, ומה ענו</small></button>
   <button type="button" class="gt g10" data-grp="home" id="gFiles" data-new="1" data-upd="20261122-fivol"><b>📁 הקבצים שלי</b><small>מה ששלחת ומה שנשלח לך, עם הורדה</small></button>
   <button type="button" class="gt g8" data-grp="work" id="gHomestyle" data-new="1" data-upd="20261023-hs-quote3"><b>🏠 הום סטייל</b><small>חדש: הצעת מחיר ובקשה לאיש המחשבים</small></button>
-  <button type="button" class="gt g10" data-grp="home" id="gCams" data-new="1" data-upd="20261022-privacy" data-files="cameras-tenants.png,cameras-tenants.pdf,cameras-erocam.txt"><b>📹 מצלמות</b><small>דף לדיירים: הברקוד, הסיסמה ושמונה שלבים</small></button>
+  <button type="button" class="gt g10" data-grp="home" id="gCams" data-new="1" data-upd="20261022-privacy-f1796746522" data-files="cameras-tenants.png,cameras-tenants.pdf,cameras-erocam.txt"><b>📹 מצלמות</b><small>דף לדיירים: הברקוד, הסיסמה ושמונה שלבים</small></button>
   <button type="button" class="gt gMyDay" data-grp="day" id="gMyDay" data-new="1" data-upd="20261024-tdel"><b>📅 מה יש לי היום</b><small>תורים, תזכורות ומשימות של היום</small></button>
   <button type="button" class="gt g16" data-grp="day" id="gRemind" data-upd="20261115-remsnooze"><b>⏰ תזכורות</b><small>מה קבענו, ומתי זה יקפוץ לך</small></button>
   <button type="button" class="gt g10 roundTile roundCap" id="gNotes" title="פתקים" aria-label="פתקים" data-upd="notes-caption-20261112"><span>📝</span><small>פתקים</small></button>
@@ -4325,7 +4325,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
  <div class="gres" id="gResults"></div>
 
  <div class="row" id="blkIcons" role="group" aria-label="קיצורים">
-  <a class="ic icNew" data-grp="day" id="icGcal" href="https://calendar.google.com/calendar/u/0/r/day" target="_blank" rel="noopener" data-new="1" data-upd="20261107-month"><span class="c c-gcal">
+  <a class="ic icNew" data-grp="day" id="icGcal" data-calcopy="1" href="#cal" role="button" data-new="1" data-upd="20261107-month"><span class="c c-gcal">
    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9.5 13.5h1.5v4M14 13.5h2l-1.5 4"/></svg></span>יומן</a>
   <button type="button" class="ic icNew" data-grp="day" id="icPersonal" data-new="1"><span class="c c-ps">🏡</span>מצב אישי</button>
   <button type="button" class="ic icNew" data-grp="work" id="icDub" data-new="1" data-upd="20261201-dub"><span class="c c-dub">🎙️</span>דיבוב</button>
@@ -4334,10 +4334,10 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
   <button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1" data-upd="20261204-pick"><span class="c c-chd"><img src="icons/chords.png?v=strings1" alt=""></span>Tonikey</button>
   <button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>
   <button type="button" class="ic icNew" data-grp="work" id="icPrices" data-new="1"><span class="c c-its">💰</span>מחירון</button>
-  
+  <button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>
   <button type="button" class="ic icNew" data-grp="work" id="icWalk" data-new="1"><span class="c c-wk"><img src="icons/walk.png?v=1" alt=""></span>סרטוני הליכה</button>
-  <button type="button" class="ic icNew" data-grp="proj" id="icSites" data-new="1" data-upd="20261124-monitor-ru"><span class="c c-its"><em class="icN">0</em>🌐</span>האתרים שלי</button>
+  <button type="button" class="ic icNew" data-grp="proj" id="icSites" data-new="1" data-upd="20261124-monitor-ru"><span class="c c-its"><em class="icN">2</em>🌐</span>האתרים שלי</button>
   <button type="button" class="ic icNew" data-grp="day" id="icFcSales" data-new="1" style="display:none"><span class="c c-fcs">🎯</span>אימון מכירות</button>
   <button type="button" class="ic icNew" data-grp="day" id="icFcCoach" data-new="1" style="display:none"><span class="c c-fcc">🧭</span>אימון עסקי</button>
   <button type="button" class="ic icNew" data-grp="day" id="icFcPersonal" data-new="1" style="display:none"><span class="c c-fcp">🌿</span>אימון אישי</button>
@@ -4360,7 +4360,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
    </svg></span>נרות</a>
   <a class="ic icNew" data-grp="proj" id="icSite" href="https://it-solution.co.il" target="_blank" rel="noopener" data-new="1" data-upd="dom1028"><span class="c c-its">
    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span>האתר שלי</a>
-  <a class="ic icNew" data-grp="proj" id="icSiteChat" href="https://it-solution.co.il/#chat" target="_blank" rel="noopener" data-new="1" data-upd="dom1028" title="לידים מהצ׳אט באתר: 0 בסך הכל, 0 היום"><span class="c c-its"><em class="icN">0</em>
+  <a class="ic icNew" data-grp="proj" id="icSiteChat" href="https://it-solution.co.il/#chat" target="_blank" rel="noopener" data-new="1" data-upd="dom1028" title="לידים מהצ׳אט באתר: 2 בסך הכל, 0 היום"><span class="c c-its"><em class="icN">2</em>
    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>צ׳אט באתר</a>
   <a class="ic" data-grp="work" href="#" id="icAl" data-new="1"><span class="c c-al" id="icAlC">
    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-2 9a6 6 0 0 1-12 0z"/><circle cx="9" cy="9.5" r="1"/><circle cx="15" cy="9.5" r="1"/><path d="M9.5 13c1.5 1.3 3.5 1.3 5 0"/></svg></span>מוניטורים</a>
@@ -4935,7 +4935,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
   <h3 class="rivh">דף לשיתוף</h3>
   <div class="hint">כל החשבונות הפתוחים, לקוח לקוח עם החשבוניות. לחיצה פותחת, ומשם שליחה בוואטסאפ.</div>
   <div id="rivShare">
-
+   <button type="button" class="yb yb1" data-r="lolos-open-accounts-2026-12-10-69ee.pdf">📤 חשבונות פתוחים עד 10.12 (PDF)</button>
   </div>
  </div>
 </section>
@@ -5560,8 +5560,8 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
 });
 </script>
 <script>
-var D = {"files":[],"now":null,"openCmds":[],"builtAt":"2026-12-12T16:58:03.676Z","buildId":"pxz4r","resetSeenAt":"2026-09-27T22:32:59","resetMarksAt":"2026-09-28T15:20:00","archiveBefore":"2026-09-28T15:40:00","counts":{"pending":0,"replied":0,"today":0,"leads":0},"choices":[],"food":[],"features":{"bank":true,"morning":false,"money":false,"wa":false,"waOwn":false,"leadsOff":false,"fastChat":true,"conn":true},"drains":[],"blocklist":[],"pending":[],"replied":[],"contacts":[],"reports":[],"brief":null,"sendlist":[],"handle":[],"routines":[],"agents":[],"personal":{"chosen":false,"picked":[],"tiles":[],"catalog":[{"k":"doctor","i":"🩺","t":"תורים עתידיים"},{"k":"tickets","i":"🎟️","t":"כרטיסים והופעות"},{"k":"shop","i":"🛒","t":"רשימת קניות"},{"k":"pills","i":"💊","t":"תרופות ומרשמים"},{"k":"docs","i":"🛂","t":"דרכון, רישיון ורכב"},{"k":"bills","i":"🏠","t":"חשבונות הבית"},{"k":"growth","i":"📚","t":"וובינרים, סדנאות וקורסים"},{"k":"dates","i":"🎂","t":"ימי הולדת ואירועים"},{"k":"kidsSchool","i":"🎒","t":"ילדים: גן ובית ספר"},{"k":"kidsTrips","i":"🚌","t":"ילדים: טיולים"},{"k":"kidsHealth","i":"🧸","t":"ילדים: בריאות"},{"k":"kidsSport","i":"⚽","t":"ילדים: ספורט"}],"requests":[]},"manager":null,"pegasus":[],"improve":[],"special":[],"modelswitch":[],"occ":[],"reminders":[],"tasks":[],"tenants":[],"cal":null,"ready":[],"board":{"li":[],"plan":{"at":"","rows":{"st":{"days":["08:30","08:30","08:30","08:30","08:30","08:30",""]},"ai-he":{"days":["20:00","20:00","20:00","20:00","20:00","20:00",""]},"ai-en":{"days":["20:00","20:00","20:00","20:00","20:00","20:00",""]},"pl":{"days":["","","","","","",""]},"car":{"days":["","","","","","",""]},"me":{"days":["","","","","","",""]},"it":{"days":["","","","","","",""]}}},"rows":[{"id":"st","ic":"📲","n":"סטטוס וואטסאפ","sub":"","kind":"remind","tab":"st"},{"id":"ai-he","ic":"📸","n":"AI עברית","sub":"itsolution.ai","kind":"auto","tab":"ai"},{"id":"ai-en","ic":"📸","n":"AI אנגלית","sub":"itsolution.global","kind":"auto","tab":"ai"},{"id":"nr","ic":"🕯️","n":"candle.times","sub":"נרות","kind":"items","tab":"nr"},{"id":"li","ic":"💼","n":"לינקדין","sub":"","kind":"items","tab":""},{"id":"ads","ic":"📣","n":"ממומן מטא","sub":"","kind":"always","tab":"ads"},{"id":"pl","ic":"🍽️","n":"מה בצלחת","sub":"סטורי","kind":"remind","tab":"pl"},{"id":"car","ic":"🎠","n":"קרוסלות","sub":"","kind":"remind","tab":"car"},{"id":"me","ic":"🎬","n":"הרילים שלי","sub":"","kind":"remind","tab":"me"}],"stDone":{},"auto":[{"id":"ai","ic":"🤖","n":"ערוץ AI לאינסטגרם","when":"כל יום 10:00, לא בשבת","at":"","last":"","bad":false},{"id":"nr","ic":"🕯️","n":"נרות candle.times","when":"כל 10 דקות, בשעה של כל פריט מאושר","at":"","last":"","bad":false},{"id":"li","ic":"💼","n":"לינקדין","when":"בשעה שנקבעה, אחרי אישור, 08:00 עד 21:00","at":"","last":"","bad":false},{"id":"st","ic":"📲","n":"תזכורת סטטוס וואטסאפ","when":"א׳ עד ו׳ 08:30","at":"","last":"","bad":false},{"id":"camp","ic":"📣","n":"בדיקת הקמפיין הממומן","when":"כל בוקר 07:40","at":"","last":"","bad":false},{"id":"stock","ic":"📦","n":"בדיקת מלאי","when":"א׳ עד ו׳ 07:10","at":"","last":"","bad":false},{"id":"social","ic":"👥","n":"פרסום ללקוחות","when":"כל 10 דקות, מהשעה של כל לקוח","at":"","last":"","bad":false},{"id":"ads","ic":"📊","n":"קמפיינים של לקוחות (מטא)","when":"כל 30 דקות","at":"","last":"","bad":false}]},"bb":{"mode":"itzik","prefs":{"hideRows":[],"doneHide":[],"updates":{"google":true,"manager":true,"max":8},"report":{"show":true,"includes":[]},"rows":[],"plan":[]},"updates":[],"mailNote":"","mail":{"now":[],"look":[],"special":[],"sweep":null,"at":"","err":""},"done":[],"users":[]},"ads":null,"clinic":null,"visitKey":"","calKey":"","affs":null,"demoStats":{"today":{"visits":0,"questions":0,"wa":0},"body":"מוניטור ההדגמה (it-solution.co.il/demo), מתעדכן פעמיים ביום.\n\nהיום: 0 כניסות, 0 שאלות, 0 לחצו על וואטסאפ\nאתמול: 0 כניסות, 0 שאלות, 0 לחצו על וואטסאפ\n7 ימים: 0 כניסות, 0 שאלות, 0 לחצו על וואטסאפ\n\nעוד לא נשאלו שאלות."},"visits":{},"fcKey":"","demoFcKey":"","conn":null,"yt":null,"health":null,"ideas":[],"better":[],"stkNews":[],"plan":[],"appts":[],"replies":[],"chat":[],"codex":[],"rivhit":[],"money":null,"sale":[],"isra":[],"notesSync":null,"car":null,"leadScan":null,"biz":[],"bizSum":{"score":null,"urgent":"","open":0,"staleLeads":[],"stuckOffers":[],"due":[],"tomorrow":[],"callbacks":[],"monthIncome":0,"monthExpense":0,"counts":{"lead":0,"customer":0}},"liPosts":[],"shWait":[],"nda":null,"agr":null,"bizHome":{"biz":{},"logo":"","meet":[],"client":[],"today":[],"soon":[],"mail":[],"quote":[],"on":{"fireflies":false,"calendar":false,"mail":false}},"lazy":{"chat":{"n":0},"reports":{"n":0},"codex":{"n":0},"special":{"n":0},"replies":{"n":0},"improve":{"n":0},"food":{"n":0},"pegasus":{"n":0},"replied":{"n":0},"rivhit":{"n":0},"sale":{"n":0},"isra":{"n":0},"drains":{"n":0},"blocklist":{"n":0},"biz":{"n":0}},"activity":{"hasCost":false,"today":null,"month":null,"answered":0,"avg":null,"rows":[]},"ansKeys":[],"keys":{},"planBoard":[],"chordsUsage":{"days":[],"g":{},"o":{}}}, NET = {"facebook":"פייסבוק","instagram":"אינסטגרם","tiktok":"טיקטוק","youtube":"יוטיוב"}, CAT = {"blessing":"ברכה","encouragement":"עידוד","personal":"אישי","pain":"שיתוף כאב","medical_advice":"המלצה רפואית","offer_help":"הצעת עזרה","donation":"שאלת תרומות"}, tab = 'pending';
-var GATE = null, GKEY = null;
+var D = {}, NET = {"facebook":"פייסבוק","instagram":"אינסטגרם","tiktok":"טיקטוק","youtube":"יוטיוב"}, CAT = {"blessing":"ברכה","encouragement":"עידוד","personal":"אישי","pain":"שיתוף כאב","medical_advice":"המלצה רפואית","offer_help":"הצעת עזרה","donation":"שאלת תרומות"}, tab = 'pending';
+var GATE = {"salt":"+AZi/mGEiEa70k3cq+H2cw==","rounds":600000,"words":1}, GKEY = null;
 try { if (/[?&]me=1(&|$)/.test(location.search || '')) localStorage.setItem('visOwner', '1'); } catch (e) {}
 var GATE_LINK = (function(){ try { var m = /^#k=(.+)$/.exec(location.hash || ''); return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } })();
 function gbytes(b64){var x=atob(b64),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a;}
@@ -6087,7 +6087,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='2b8de2ca6f';
+var CODE_ID='f37d006993';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -14711,10 +14711,10 @@ boot('today',todayTile);
 var LEC_ITEMS=[
  {t:'00 📄 תקציר ההרצאה, PDF להורדה ולצירוף למייל',r:'lecture-abstract.pdf'},
  {t:'00ב תקציר ההרצאה, הדף',u:'lecture/?m=1',same:1},
- {t:'01 המלל המלא (עודכן )',r:'lecture-full-text.pdf',u:'https://drive.google.com/file/d/1ZjRua0t3UA8SDRPmA4HIV-W1WJ1PTx51/view'},
+ {t:'01 המלל המלא (עודכן 5.12 01:57)',r:'lecture-full-text.pdf',u:'https://drive.google.com/file/d/1ZjRua0t3UA8SDRPmA4HIV-W1WJ1PTx51/view'},
  {t:'01ב המלל המלא לעריכה (Google Docs)',u:'https://docs.google.com/document/d/1gyj8Wt-3g8QhmOecP2MmmbZW69RepTzDNZKOsjf-3Vk/edit'},
- {t:'02 המצגת, עודכן ',u:'https://docs.google.com/presentation/d/13lOa3wpgkhMpcZallab84mkLkzy9vc1o_nPHIvQFsUQ/present'},
- {t:'03 לאימון: המלל עם ממוספרים (עודכן )',r:'lecture-practice-small-slides.pdf',u:'https://drive.google.com/file/d/1h-ja7UYp2wBL4aAa3iDKvEbQf4_QEPZ_/view'}
+ {t:'02 המצגת, 64 שקפים, עודכן 5.12 01:57',u:'https://docs.google.com/presentation/d/13lOa3wpgkhMpcZallab84mkLkzy9vc1o_nPHIvQFsUQ/present'},
+ {t:'03 לאימון: המלל עם 64 שקפים, ממוספרים (עודכן 5.12 01:57)',r:'lecture-practice-small-slides.pdf',u:'https://drive.google.com/file/d/1h-ja7UYp2wBL4aAa3iDKvEbQf4_QEPZ_/view'}
 ];
 var LEC_WA='איליי, ההרצאה שלי, כנגד כל הסיכויים.'+String.fromCharCode(10)
  +'המלל המלא: '+LEC_ITEMS[2].u+String.fromCharCode(10)
@@ -16216,8 +16216,8 @@ function boardMore(){
 }
 on('icSignup',function(){signupShare();});
 on('icPrices',function(){window.open('https://form.it-solution.co.il/p/e9e946f35a0bea1868a5.html','_blank','noopener');});
-
-window.CK_URL="";
+on('icCallKit',function(){window.open('https://form.it-solution.co.il/k/64c9d962067dddf298d5','_blank','noopener');});
+window.CK_URL="https://form.it-solution.co.il/k/64c9d962067dddf298d5";
 window.ckBtn=function(r,st){if(!window.CK_URL||!r||!r.id)return '';return '<a class="yb yb2"'+(st?' style="'+st+'"':'')+' href="'+esc(window.CK_URL+'#lead='+encodeURIComponent(r.id)+'&name='+encodeURIComponent(r.name||'')+'&phone='+encodeURIComponent(r.phone||''))+'" target="_blank" rel="noopener">📋 שאלון שיחה</a>';};
 var CAMP_URL='https://form.it-solution.co.il/p/c851a7a3231353fa6107.html';
 function campShare(){
