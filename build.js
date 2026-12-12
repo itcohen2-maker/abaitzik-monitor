@@ -21589,7 +21589,7 @@ function bizSheet(t0){
     // 12.12.2026: 3-layer lead detail — primary call buttons, status+note+reminder, "more" for the rest.
     var pri='';
     if(r.phone){pri='<div class="ldPri"><a class="yb yb1" href="'+ldWa(r.phone)+'" target="_blank" rel="noopener">💬 וואטסאפ</a><a class="yb yb1" href="tel:'+esc(String(r.phone).replace(/[^0-9+]/g,''))+'">📞 להתקשר</a></div>';}
-    var more=fwd;
+    var more='';
     more+='<button type="button" class="yb lbMeetB" data-tdy="1" data-bz="lbed" data-k="meet">📹 זימון לגוגל מיט</button>';
     more+='<button type="button" class="yb" data-tdy="1" data-bz="lbcal">📅 היומן שלי</button>';
     more+='<button type="button" class="yb" data-tdy="1" data-bz="lbed" data-k="next">✏️ הצעד הבא</button>';
@@ -21603,6 +21603,7 @@ function bizSheet(t0){
      +pri
      +LD_NOTE_BOX.replace(/<[/]div>$/,LB_OUTS+'</div>')
      +'<button type="button" class="yb ldRemBtn" data-tdy="1" data-bz="lbed" data-k="rem">⏰ תזכורת</button>'
+     +fwd
      +'<details class="ldMore"><summary class="ldMoreS">⋯ עוד</summary><div class="ldMoreIn">'+more+'</div></details>'
      +ldAdHtml(r)
      +'<div class="ldTop lbInfo">'
