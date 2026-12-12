@@ -5396,7 +5396,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
     recipes from the Lolos drive (מתכונים תקינים למהדרין 2024). The PDF is a
     private file, opened sealed like every other one.
   -->
-  <button type="button" class="gt gRec" data-grp="home" id="gRecipes" data-upd="kubbe-20261114b"><b><img class="gi" src="icons/lolos-giraffe.png" alt=""> מתכונים</b><small>חוברת לולוס וספר המתכונים של איציק</small></button>
+  <button type="button" class="gt gRec" data-grp="home" id="gRecipes" data-upd="apple-20261213"><b><img class="gi" src="icons/lolos-giraffe.png" alt=""> מתכונים</b><small>חוברת לולוס וספר המתכונים של איציק</small></button>
   <button type="button" class="gt g16" data-grp="money" id="gIsra" hidden><b>💳 ישראכרט יואל</b><small>הכרטיסים, מה לבקש, ומה ענו</small></button>
   <!-- איציק, 11.10: "כפתור להחליף מודל תמחק אותו". הכפתור gModel ירד ממסך הבית; הקוד שלו בודק שהוא קיים. -->
   <button type="button" class="gt g10" data-grp="home" id="gFiles" data-new="1" data-upd="20261122-fivol"><b>📁 הקבצים שלי</b><small>מה ששלחת ומה שנשלח לך, עם הורדה</small></button>
@@ -14328,6 +14328,8 @@ function recipesSheet(){
   +'<small>איזה ספר לפתוח</small>'
   +'<button type="button" class="yb yb1" data-r="lolos-recipes-2026.pdf">חוברת מתכונים לולוס 2026</button>'
   +'<button type="button" class="yb yb2" data-r="itzik-recipes.pdf">ספר המתכונים של איציק</button>'
+  // Itzik, 13.12: the apple cake from his Gemini page, also inside his book (page 4).
+  +'<button type="button" class="yb ybwa" data-r="apple-cake-1.pdf">עוגת תפוחים עם קראמבל, לראות ולשלוח בוואטסאפ</button>'
   // Itzik, 2.10: a WhatsApp button for the basbousa, and then: see the PDF
   // first, then send it. So it opens the PDF with its pages on screen, and the
   // send button there carries the file itself to WhatsApp.
