@@ -1605,7 +1605,7 @@ section#talkCard.talk{border:2px solid var(--accent);box-shadow:0 8px 24px color
 #psSheet .psBack{flex:none;border:0;border-radius:99px;padding:10px 16px;font:800 14px Heebo,sans-serif;background:#1f3a5f;color:#fff;cursor:pointer}
 #psSheet.psFull .psGrid{gap:10px}
 #psSheet.psFull .psT{padding:14px;font-size:15px;min-height:64px}
-@media(min-width:720px){#psSheet.psFull .ycard{padding:0 16px}#psSheet.psFull .ycard>*{width:100%;max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box}#psSheet.psFull .psGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:720px){#psSheet.psFull .ycard{padding:0 max(16px,calc(50% - 360px))}#psSheet.psFull .psGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #psSheet .psReq{background:#fffdf8;border-radius:12px;padding:8px 10px;margin:6px 0;font:600 13px Heebo,sans-serif;text-align:right}
 .c-board{background:linear-gradient(160deg,#0e7490,#164e63);font-size:22px}
 .c-kn{background:linear-gradient(160deg,#4d7c0f,#365314);font-size:22px}
@@ -2165,6 +2165,14 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .ldTop .ldLast{font-style:normal;opacity:1;font:500 15px/1.45 Heebo,sans-serif}
 .ldNo{opacity:.6}
 .yb.ldFwd{display:block;text-align:center;text-decoration:none;margin:2px 0}
+.ldPri{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.ldPri .yb{min-height:48px;font:700 16px Heebo,sans-serif;text-align:center;text-decoration:none;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ldRemBtn{width:100%;text-align:center;margin:2px 0;min-height:40px}
+.ldMore{margin:4px 0}
+.ldMoreS{cursor:pointer;font:600 14px Heebo,sans-serif;padding:8px 0;opacity:.7;list-style:none;text-align:center}
+.ldMoreS::marker,.ldMoreS::-webkit-details-marker{display:none}
+.ldMoreIn{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
+.ldMoreIn .yb,.ldMoreIn a.yb{flex:1 1 calc(50% - 3px);min-width:0;justify-content:center;text-align:center;text-decoration:none}
 .ldSrc{border-top:1px dashed rgba(127,127,127,.35);padding-top:6px;opacity:.85;display:flex;flex-direction:column;gap:2px}
 .ldAct{display:flex;flex-wrap:wrap;gap:6px}
 .ldAct .yb{text-decoration:none;flex:0 1 auto;width:auto;margin:0}
@@ -3496,7 +3504,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-12T07:10:08.005Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-12T07:14:52.517Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4418,14 +4426,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
 
 <details class="setmore" id="moreSet">
 <summary>עוד הגדרות</summary>
-<div class="alerts" id="pushBox" hidden>
- <div>
-  <b>התראות לטלפון</b>
-  <small id="pushSaid">כל תשובה קופצת בטלפון, גם כשהמוניטור סגור.</small>
- </div>
- <div class="pushGuide" id="pushGuide" hidden>כדי לקבל התראות באייפון: שיתוף ← הוספה למסך הבית, ואז לפתוח מהאייקון</div>
- <button type="button" class="abtn" id="pushBtn" hidden>להפעיל התראות</button>
-</div>
+
 <div class="alerts" id="quietBox">
  <div>
   <b>שעות שקטות</b>
@@ -6086,7 +6087,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='6d197360bd';
+var CODE_ID='cf57845c7b';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -10909,7 +10910,7 @@ function renderAppts(){
   var d=a.when,x=new Date(a.when);
   try{d=x.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric',year:'numeric',timeZone:'Asia/Jerusalem'});}catch(e){}
   return '<div class="ap" style="opacity:.75"><div class="d">'+esc(d)+'</div><b>'+esc(a.what)+'</b>'
-   +(a.where?'<div class="w"><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.where)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 '+esc(a.where)+'</a></div>':'')
+   +(a.where?'<div class="w">📍 '+esc(a.where)+'</div>':'')
    +(a.note?'<div class="n">'+esc(a.note)+'</div>':'')+'</div>';
  }).join('')+'</details>';
  host.onclick=async function(e){
@@ -13350,12 +13351,8 @@ function personalSheet(){
 var PS_GO={doctor:'appts',shop:'https://docs.google.com/document/d/1A2tvet0ucYNDoDclswaVDybuL8bir3OAerRzXtDUEPU/edit',pills:'kn'};
 
  function tileHtml(t){var its=t.items||[],go=PS_GO[t.k]||'',tg=go?'button':'div';return '<'+tg+(go?' type="button" data-go="'+esc(go)+'"':'')+' id="ps-'+esc(t.k||t.t)+'" class="psT'+(its.length||(t.reqs||[]).length?' psWide':'')+'" style="--c:'+esc(t.c||'#efe2c6')+'"><i>'+esc(t.i)+'</i><div>'+esc(t.t)+(t.note?'<small>'+esc(t.note)+'</small>':'')
-  +its.map(function(x){return '<small class="psIt">'+(x.src==='mail'?'📧 ':'')+esc(x.line)+(x.when?' · <b>'+esc(whenTxt(x.when))+'</b>':'')+(x.id&&(x.src==='request'||x.src==='manual')?' <span role="button" tabindex="0" class="psDel" data-psdel="'+esc(x.id)+'" style="display:inline-block;margin-top:4px;padding:2px 10px;border-radius:10px;background:rgba(59,47,37,.1);font-weight:700;cursor:pointer">🗑️ למחוק</span>':'')+'</small>';}).join('')
+  +its.map(function(x){return '<small class="psIt">'+(x.src==='mail'?'📧 ':'')+esc(x.line)+(x.when?' · <b>'+esc(whenTxt(x.when))+'</b>':'')+'</small>';}).join('')
   +(t.reqs||[]).map(function(r){return '<small class="psIt">'+(r.state==='done'?'✓ ':'⏳ ')+esc(r.text)+'</small>';}).join('')+(go?'<small>'+(go==='kn'?'לפתוח את המרשמים':'לפתוח')+' ›</small>':'')+'</div></'+tg+'>';}
- if(!window.__psDelOn){window.__psDelOn=1;document.addEventListener('click',function(e){var d=e.target&&e.target.closest&&e.target.closest('[data-psdel]');if(!d)return;e.preventDefault();e.stopPropagation();
-  if(!d.getAttribute('data-ask')){d.setAttribute('data-ask','1');d.textContent='לחץ שוב כדי למחוק';setTimeout(function(){if(d.isConnected){d.removeAttribute('data-ask');d.textContent='🗑️ למחוק';}},5000);return;}
-  var id=d.getAttribute('data-psdel'),it=d.closest('.psIt'),note='מצב אישי מחיקה: '+id;d.textContent='מוחק...';
-  sendText('מצב אישי',note,'משימה').then(function(){try{markSent('text',note);}catch(x){}(D.personal&&D.personal.tiles||[]).forEach(function(t){t.items=(t.items||[]).filter(function(y){return y.id!==id;});});if(it)it.remove();toast('נמחק');}).catch(function(){d.removeAttribute('data-ask');d.textContent='🗑️ למחוק';toast('לא נשלח. תבדוק חיבור ותנסה שוב.');});},true);}
  function pickHtml(){
   return '<b class="psHead">🏡 המצב האישי שלך</b>'
    +'<small>'+(P.chosen?'מה להראות כאן?':'ברוך הבא למצב האישי: הצד של הבית, מחוץ לעבודה. בחר מה חשוב לך שיופיע כאן.')+' <b>תמיד אפשר לשנות.</b></small>'
@@ -15437,15 +15434,14 @@ function chordsSheet(){
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח</a>':'')   // 7.12.2026, Itzik: tonikey.com is off, only his own address, with a mail login
   +(u?''
     :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
-  +(u.indexOf('#k=')>0?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👀 לראות כמו אורח</b>'
-   +'<small style="display:block;opacity:.8;margin:4px 0 0">פותח את טוניקי שלך במסך של אורח. החשבון שלך לא משתנה.</small>'
-   +'<a href="'+esc(u.split('#')[0]+'?asguest=1#'+u.split('#')[1])+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">👀 לראות כמו אורח</a>'
-   +(g?'<button type="button" data-a="copy" style="'+B+';background:transparent;color:inherit;border:1px solid currentColor">📋 להעתיק קישור למשתמשים חדשים</button><small style="display:block;opacity:.8;margin:6px 0 0">נכנסים עם מייל וקוד, ומקבלים שבוע ניסיון מהכניסה הראשונה. בלי יוטיוב וספוטיפיי.</small><small id="chCopied" role="status" style="display:block;margin:8px 0 0"></small>':'')+'</div>':'')
-  +(0&&g?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👤 כניסת אורח</b>'
+  +(g?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👤 כניסת אורח</b>'
    +'<small style="display:block;opacity:.8;margin:4px 0 0">את הקישור הזה אפשר לשלוח. הוא מבקש מייל וקוד, ונכנס רק מי שהמייל שלו ברשימה.</small>'
    +'<button type="button" data-a="copy" style="'+B+';background:#c9a55c;color:#1d1508">📋 להעתיק קישור אורח</button>'
    +'<a href="'+esc(g)+'" target="_blank" rel="noopener" style="'+B+';background:transparent;color:inherit;border:1px solid currentColor">לפתוח את כניסת האורח</a>'
    +'<small id="chCopied" role="status" style="display:block;margin:8px 0 0"></small></div>':'')
+  +(u.indexOf('#k=')>0?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>🔑 כניסה לאלון בלי מייל</b>'
+   +'<small style="display:block;opacity:.8;margin:4px 0 0">מכין קישור שנכנס בלחיצה. עובד פעם אחת, 24 שעות. שולחים לו בוואטסאפ.</small>'
+   +'<a href="'+esc(u.split('#k=')[0]+'enter.html#k='+u.split('#k=')[1])+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#04240f">🔑 להכין קישור לאלון</a></div>':'')
   +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
  var w=document.createElement('div');w.id='chordsSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','אקורדים');
  w.innerHTML=h;document.body.appendChild(w);
@@ -17380,7 +17376,7 @@ function bizSheet(t0){
   
   var LD_FWD='📤 להעביר בוואטסאפ למישהו אחר';LD_FWD='📤 להעביר בוואטסאפ למישהו אחר (טום, סוכן)';
   function ldAdHtml(r){return r&&r.adImg?'<div class="ldAd" style="display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px"><img src="'+esc(r.adImg)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none"><small>📣 הגיע מהמודעה:<br><b><bdi>'+esc(r.adName||r.ref||'')+'</bdi></b>'+(r.adUrl?'<br>🔗 הדף: <a href="'+esc(r.adUrl)+'" target="_blank" rel="noopener"><bdi>'+esc(ldPage(r.adUrl))+'</bdi></a>':'')+'</small></div>':'';}
-  if(!window.__ldFwdHook&&typeof document!=='undefined'){window.__ldFwdHook=1;document.addEventListener('click',function(e){
+  if(!window.__ldFwdHook){window.__ldFwdHook=1;document.addEventListener('click',function(e){
    var a=e.target&&e.target.closest?e.target.closest('.ldFwd[data-fwd]'):null;if(!a||!navigator.share||!navigator.canShare)return;
    var box=a.closest('.ldBody')||a.parentNode,im=box&&box.querySelector('.ldAd img');if(!im)return;
    var m=/^data:(image[/][a-z]+);base64,(.*)$/.exec(im.getAttribute('src')||'');if(!m)return;
@@ -17392,7 +17388,6 @@ function bizSheet(t0){
    }catch(x){}
   },true);}
   function ldPage(u){return String(u||'').replace(/^https?:[/][/](www[.])?/,'').replace(/[/]$/,'');}
-  function ldPrev(r){return r&&r.prev?'<div class="ldPrev" style="grid-column:1/-1;flex:1 0 100%;margin:6px 0;padding:6px 10px;border-radius:10px;background:rgba(255,152,0,.16);border:1px solid rgba(255,152,0,.5);font-size:13px;line-height:1.5">'+esc(r.prev)+'</div>':'';}
   function ldAdMini(r){return r&&r.adImg?'<span class="lbAdMini" style="grid-column:1/-1;flex:1 0 100%;display:flex;gap:8px;align-items:center;font-size:12px;opacity:.9"><img src="'+esc(r.adImg)+'" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:6px;flex:none"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📣 <bdi>'+esc(r.adName||r.ref||'')+'</bdi>'+(r.adUrl?' · 🔗 <bdi>'+esc(ldPage(r.adUrl))+'</bdi>':'')+'</span></span>':'';}
   function ldBodyHtml(r,hist,cur,noNote){
    var i=ldInfo(r),dd=i.dd,hm=i.hm,em=i.em,src=i.src,meta=/comment|messenger|dm|leadform/.test(r.source||'');
@@ -17406,9 +17401,24 @@ function bizSheet(t0){
    rep+='<button type="button" class="yb" data-bz="ldcopy" data-w="כל הפרטים" data-u="'+esc(all)+'">📋 להעתיק את כל הפרטים</button>';
    var fwd='<a class="yb yb1 ldFwd"'+(r.adImg?' data-fwd="'+esc('ליד להעברה'+NL+all)+'"':'')+' href="https://wa.me/?text='+encodeURIComponent('ליד להעברה'+NL+all)+'" target="_blank" rel="noopener">'+LD_FWD+'</a>';
    if(noNote){
-    return '<div class="ldBody lbBody">'+LD_NOTE_BOX.replace(/<[/]div>$/,LB_OUTS+'</div>')+LB_TOOLS+fwd
-     +'<div class="ldAct">'+(rep||'<small>אין טלפון או מייל. מחכים שיחזור.</small>')+'</div>'
-     +ldPrev(r)+ldAdHtml(r)
+    var pri='';
+    if(r.phone){pri='<div class="ldPri"><a class="yb yb1" href="'+ldWa(r.phone)+'" target="_blank" rel="noopener">💬 וואטסאפ</a><a class="yb yb1" href="tel:'+esc(String(r.phone).replace(/[^0-9+]/g,''))+'">📞 להתקשר</a></div>';}
+    var more=fwd;
+    more+='<button type="button" class="yb lbMeetB" data-tdy="1" data-bz="lbed" data-k="meet">📹 זימון לגוגל מיט</button>';
+    more+='<button type="button" class="yb" data-tdy="1" data-bz="lbcal">📅 היומן שלי</button>';
+    more+='<button type="button" class="yb" data-tdy="1" data-bz="lbed" data-k="next">✏️ הצעד הבא</button>';
+    more+='<button type="button" class="yb" data-tdy="1" data-bz="lbed" data-k="site">🌐 אתר</button>';
+    if(window.ckBtn)more+=window.ckBtn(r);
+    if(em)more+='<a class="yb" href="mailto:'+esc(em)+'">✉️ מייל</a>';
+    if(meta&&(r.link||LD_INBOX))more+='<a class="yb yb2" href="'+esc(r.link||LD_INBOX)+'" target="_blank" rel="noopener">💬 לענות במטא</a>';
+    if(r.phone)more+='<button type="button" class="yb" data-bz="ldcopy" data-w="הטלפון" data-u="'+esc(r.phone)+'">📋 להעתיק טלפון</button>';
+    more+='<button type="button" class="yb" data-bz="ldcopy" data-w="כל הפרטים" data-u="'+esc(all)+'">📋 להעתיק את כל הפרטים</button>';
+    return '<div class="ldBody lbBody">'
+     +pri
+     +LD_NOTE_BOX.replace(/<[/]div>$/,LB_OUTS+'</div>')
+     +'<button type="button" class="yb ldRemBtn" data-tdy="1" data-bz="lbed" data-k="rem">⏰ תזכורת</button>'
+     +'<details class="ldMore"><summary class="ldMoreS">⋯ עוד</summary><div class="ldMoreIn">'+more+'</div></details>'
+     +ldAdHtml(r)
      +'<div class="ldTop lbInfo">'
      +(dd?'<small>🕐 הגיע ב '+esc(dd)+(hm?' בשעה '+esc(hm):'')+' · 📍 '+esc(src.replace(/^[^ ]+ /,''))+(r.ref?' · '+esc(r.ref):'')+'</small>':'<small>📍 '+esc(src.replace(/^[^ ]+ /,''))+'</small>')
      +(em?'<small>✉️ <bdi>'+esc(em)+'</bdi></small>':'')
@@ -17430,7 +17440,7 @@ function bizSheet(t0){
     +(noNote?'':LD_NOTE_BOX)
     +fwd
     +'<div class="ldAct">'+(rep||'<small>אין טלפון או מייל. מחכים שיחזור.</small>')+'</div>'
-    +ldPrev(r)+ldAdHtml(r)
+    +ldAdHtml(r)
     +'<div class="ldSrc"><small>📍 מאיפה: '+esc(src.replace(/^[^ ]+ /,''))+(r.ref?' · '+esc(r.ref):'')+'</small>'+(dd?'<small>🕒 נכנס: '+esc(dd+' '+hm)+'</small>':'')+'</div>'
     +'<div class="ldAct">'+BZ_ORDER.filter(function(st){return st!==(cur||r.status);}).map(function(st){return '<button type="button" class="yb" data-bz="ldst" data-s="'+st+'">'+st+'</button>';}).join('')+'</div>'
     +'<div class="ldAct"><button type="button" class="yb ldDel" data-bz="lddel">🗑 מחיקה</button></div>'
@@ -17473,7 +17483,7 @@ function bizSheet(t0){
   LB_ASK='';
   function ldBoardHtml(){
    var nowK=lbKey(Date.now()),todayK=nowK.slice(0,10);
-   var A=recs.filter(function(r){return r.kind==='lead'||r.kind==='customer';}).slice().sort(function(a,b){return ldT(b.at)-ldT(a.at);});
+   var A=recs.filter(function(r){return (r.kind==='lead'||r.kind==='customer')&&r.source!=='post-comment';}).slice().sort(function(a,b){return ldT(b.at)-ldT(a.at);});
    var hasSg=A.some(function(r){return r.source==='signup';}); // 25.11: with signups the board has two tabs, פניות opens first and signups stay out of it
    var LC=A.filter(function(r){return !r.test;}),nNew=LC.filter(function(r){return lbStage(r)==='חדש'&&!lbSign(r)&&!lbPost(r);}).length;
    var h='<div class="lbBoard"><div class="bzSec"><span class="lbAllN">📋 כל הלידים ('+LC.filter(function(r){return !lbPost(r);}).length+')</span><b class="lbCallPill">'+lbCallTxt(nNew)+'</b></div>'+ldScanHtml();
@@ -17486,7 +17496,7 @@ function bizSheet(t0){
     var hist=r.note?ldNote(r.note).split(String.fromCharCode(10)).filter(Boolean).reverse():[];
     var tel=String(r.phone||'').replace(/[^0-9]/g,'');
     return '<details class="lbRow ldRow'+(r.test?' ldTest':(st==='חדש'?' ldNew':''))+(hasSg&&r.source==='signup'?' lbHide':'')+'" data-id="'+esc(r.id)+'" data-n="'+esc(r.name||'')+'" data-at="'+esc(r.at||'')+'" data-s="'+esc(st)+'" data-src="'+(r.source==='signup'?'signup':'other')+'" data-q="'+esc((String(r.name||'')+' '+String(r.email||'')).toLowerCase()+' '+tel)+'"><summary><button type="button" class="yb lbBack" data-tdy="1" data-bz="lbback" aria-label="חזרה לכל הלידים">→ חזרה ללידים</button>'
-     +'<span class="lbName"><b>'+esc(r.name||'בלי שם')+(r.test?'<span class="ldTestTag">בדיקה שלך</span>':'')+'</b><small><bdi>'+esc(r.phone||i.em||'אין טלפון')+'</bdi></small>'+LB_TAGS+'</span>'+ldPrev(r)+ldAdMini(r)
+     +'<span class="lbName"><b>'+esc(r.name||'בלי שם')+(r.test?'<span class="ldTestTag">בדיקה שלך</span>':'')+'</b><small><bdi>'+esc(r.phone||i.em||'אין טלפון')+'</bdi></small>'+LB_TAGS+'</span>'+ldAdMini(r)
      +'<span data-bz="lbed" data-k="st"'+mk('st')+' class="lbSt ldSt" data-s="'+esc(st)+'">'+esc(lbStTxt(st,hist[0]||''))+'</span>'
      +'<span class="lbWhen">'+esc(lbWhenTxt(r.at,todayK))+'</span>'
      +'<span data-bz="lbed" data-k="next"'+mk('next')+' class="lbNext'+(r.next?'':' lbNone')+'" data-v="'+esc(r.next||'')+'">'+esc(r.next||(lbSign(r)?'לחזור אחרי שבוע':'צעד הבא'))+'</span>'
@@ -17885,7 +17895,7 @@ function bizSheet(t0){
    var old=row.querySelector('.lbEd'),same=old&&old.getAttribute('data-k')===k;
    if(old)old.parentNode.removeChild(old);
    if(same)return;
-   var tl=row.querySelector('.lbTools');if(!tl)return;
+   var tl=row.querySelector('.lbTools')||row.querySelector('.ldRemBtn');if(!tl)return;
    tl.insertAdjacentHTML('afterend','<div class="lbEd bzEd" data-k="'+k+'">'+lbEdHtml(row,k)+'</div>');
    row.setAttribute('open','');
    var ne=row.querySelector('.lbEd');
@@ -17974,7 +17984,7 @@ function bizSheet(t0){
    if(a==='ldout'){
     var ob=t.closest('.bzEd'),oi=ob?ob.querySelector('input'):null,ox=oi?String(oi.value||'').trim():'',ov=t.getAttribute('data-o')+(ox?'. '+ox:'');
     if(oi)oi.value='';lbNote(el,id,ov);lbNoteSend(el,id,'ליד ['+id+']: הערה '+ov);
-    if(/שיחת המשך/.test(ov)){var rb=row.querySelector('.lbTools [data-k="rem"]');if(rb&&rb.click)rb.click();toast('🔁 רשמתי. מתי שיחת ההמשך? בוחרים יום ושעה בתזכורת.');}
+    if(/שיחת המשך/.test(ov)){var rb=row.querySelector('.lbTools [data-k="rem"]')||row.querySelector('.ldRemBtn[data-k="rem"]');if(rb&&rb.click)rb.click();toast('🔁 רשמתי. מתי שיחת ההמשך? בוחרים יום ושעה בתזכורת.');}
     return true;
    }
    if(a==='ldsend'){
@@ -23783,7 +23793,7 @@ function bhQuoteShow(q,w){
 function dzBoot(){try{localStorage.removeItem('designSkin');}catch(e){}document.documentElement.removeAttribute('data-skin');}
 
 boot('design',dzBoot);
-var PUSH_KEY="BAJSdIafAtGxgHzJr3tOJLTViE1Gkn6rNyAReKPb5ZiMM-6xXp2c1PD7V5VKOXkQRWLI9-Wdq7-Q4hyMCcYp2iQ";
+var PUSH_KEY="";
 
 function pushB64(s){var pad='='.repeat((4-s.length%4)%4);var b=(s+pad).replace(/-/g,'+').replace(/_/g,'/');var raw=atob(b);var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
 function pushIsIos(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}

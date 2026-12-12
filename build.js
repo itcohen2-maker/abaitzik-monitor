@@ -1120,8 +1120,6 @@ function build() {
       const rows = recs.map(bizRow).sort((a, b) => String(b.updatedAt || b.at || '').localeCompare(String(a.updatedAt || a.at || '')));
       // 2.12.2026, Itzik: "ב CRM של הלידים, תמונה קטנה מאיזה פרסומת זה הגיע". ad-thumbs.js keeps a small picture per ref.
       try { const T = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'ad-thumbs.json'), 'utf8')); rows.forEach((r) => { const t = r && r.kind === 'lead' && r.ref && T[String(r.ref).toLowerCase()]; if (t) { r.adImg = t.img; r.adName = String(t.name || '').replace(/[‎‏]/g, '').trim(); r.adUrl = t.url || ''; } }); } catch (e) { /* no pictures yet */ }
-      // 11.12.2026, Itzik: "כן" to marking a lead who contacted before, by phone, also against archived leads (lib/lead-repeat.js).
-      try { const LR = require('./lib/lead-repeat.js'), pool = LR.all(inst.dataPath); rows.forEach((r) => { if (r && r.kind === 'lead') { const t = LR.text(LR.previous(inst.dataPath, r, pool)); if (t) r.prev = t; } }); } catch (e) { /* the card shows without it */ }
       // 18.11.2026: leadsOff, the score, the urgent line and ⏰ צריך לחזור leave the leads out (they stay in the records).
       const sum = biz.summary(leadsHiddenHere() ? recs.filter((r) => r.kind !== 'lead') : recs, Date.now());
       // Both or neither: records without the summary would reach the head unsealed.
@@ -1307,9 +1305,7 @@ function build() {
       }
     }
     // 30.11.2026: Itzik's chord app link, sealed with the rest (the page code is public).
-    if (inst.name === 'abaitzik') { try { payload.chordsGuest = 'https://tonikey.com/'; /* 10.12.2026 (Itzik): the link for new users is tonikey.com (Caddy serves only the guest link there) */ } catch (e) {} }
-    // 10.12.2026 (Itzik: "שהקישור של הטוניקי במוניטור של אלון יהיה פתוח עם היוטיוב, כמוני"): data/chords-key, sealed; the icon adds it as #k= when tapped (chords-door.js keyMail)
-    if (gate.enabled() && (inst.circles || []).some((c) => c && c.kind === 'chords')) { try { const k = fs.readFileSync(path.join(inst.dataPath, 'chords-key'), 'utf8').trim(); if (/^[a-f0-9]{64}$/.test(k)) payload.chordsKey = k; } catch (e) {} }
+    if (inst.name === 'abaitzik') { try { payload.chordsGuest = 'https://wa.abaitzik.com/chords/' + fs.readFileSync('/home/monitor/.chords-guest-token', 'utf8').trim() + '/'; } catch (e) {} }
     // 5.12.2026: Tonikey anonymous counts for the QA tile (last 7 days, no cookies, counts only)
     if (inst.name === 'abaitzik') { try { const AD = '/home/monitor/chords-data/analytics', T = { analyze: 'שירים שנותחו', song_open: 'פתיחת שיר', tuner_start: 'כוונון', speed: 'מהירות', stem: 'הפרדת קול', dict: 'מילון', record: 'הקלטה', loop: 'חזרה על תיבות', transpose: 'שינוי טון', print: 'הדפסה', prep: 'הכנה לשיר', easy: 'גרסה קלה', live_sync: 'סנכרון חי' };
       const days = []; for (let i = 0; i < 7; i++) { const d = new Date(Date.now() + 2 * 3600e3 - i * 864e5); days.push(d.toISOString().slice(0, 10)); }
@@ -1665,9 +1661,7 @@ function tenantCircleLinks(inst) {
     const theatre = c.kind === 'theatre';
     // 30.11.2026: kind "chords", the walnut chords icon (Alon's clean guest page)
     const face = c.kind === 'chords' ? '<span class="c c-chd" aria-hidden="true"><img src="icons/chords.png?v=strings1" alt=""></span>' : theatre ? '<span class="c c-th" aria-hidden="true">🎭</span>' : '<span class="c c-nr" aria-hidden="true">' + candle + '</span>';
-    // 10.12.2026 (Itzik): the Tonikey icon adds the person's key (D.chordsKey, sealed in head.json) when tapped, so Alon enters like Itzik, with YouTube
-    const tk = c.kind === 'chords' ? ' onclick="var k=(typeof D!==\'undefined\'&&D&&D.chordsKey)||\'\';if(/^[a-f0-9]{64}$/.test(k))this.href=this.href.split(\'#\')[0]+\'#k=\'+k;"' : '';
-    return '\n   <a class="ic icNew" id="icCircle' + i + '" href="' + esc(c.url) + '" target="_blank" rel="noopener" data-new="1"' + tk + '>' + face + esc(c.title) + '</a>';
+    return '\n   <a class="ic icNew" id="icCircle' + i + '" href="' + esc(c.url) + '" target="_blank" rel="noopener" data-new="1">' + face + esc(c.title) + '</a>';
   };
   return '\n  <div class="row" id="blkCircles" role="group" aria-label="קיצורים לאתרים">' + list.map(one).join('') + '\n  </div>';
 }
@@ -1741,9 +1735,8 @@ function tenantTiles(inst) {
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const guides = tenantGuides(inst).map((g, i) => '\n  <button type="button" class="gt g11" id="gGuide' + i + '"><b>'
     + esc((g.icon ? g.icon + ' ' : '') + g.title) + '</b><small>' + esc(g.sub || 'הסבר קצר, פעם אחת') + '</small></button>').join('');
-  // A link with no line of its own says where it opens in plain words; "לשונית" is not a word every customer knows.
   const links = tenantLinks(inst).map((l, i) => '\n  <button type="button" class="gt g4" id="gLink' + i + '" data-new="1"><b>'
-    + esc((l.icon ? l.icon + ' ' : '') + l.title) + '</b><small>' + esc(l.sub || 'נפתח באתר חדש') + '</small></button>').join('');
+    + esc((l.icon ? l.icon + ' ' : '') + l.title) + '</b><small>' + esc(l.sub || 'פתיחה בלשונית חדשה') + '</small></button>').join('');
   // 4.11.2026, Itzik: the bank is connected only in his own monitor, never in a customer's. The tile left this list.
   // 24.10, Itzik: a new monitor starts with two sample tiles that say what they are for.
   // instance.json samples: true, written by setup/new-tenant.sh only; existing customers have none.
@@ -3221,7 +3214,7 @@ section#talkCard.talk{border:2px solid var(--accent);box-shadow:0 8px 24px color
 #psSheet .psBack{flex:none;border:0;border-radius:99px;padding:10px 16px;font:800 14px Heebo,sans-serif;background:#1f3a5f;color:#fff;cursor:pointer}
 #psSheet.psFull .psGrid{gap:10px}
 #psSheet.psFull .psT{padding:14px;font-size:15px;min-height:64px}
-@media(min-width:720px){#psSheet.psFull .ycard{padding:0 16px}#psSheet.psFull .ycard>*{width:100%;max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box}#psSheet.psFull .psGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:720px){#psSheet.psFull .ycard{padding:0 max(16px,calc(50% - 360px))}#psSheet.psFull .psGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #psSheet .psReq{background:#fffdf8;border-radius:12px;padding:8px 10px;margin:6px 0;font:600 13px Heebo,sans-serif;text-align:right}
 .c-board{background:linear-gradient(160deg,#0e7490,#164e63);font-size:22px}
 .c-kn{background:linear-gradient(160deg,#4d7c0f,#365314);font-size:22px}
@@ -3818,6 +3811,14 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .ldTop .ldLast{font-style:normal;opacity:1;font:500 15px/1.45 Heebo,sans-serif}
 .ldNo{opacity:.6}
 .yb.ldFwd{display:block;text-align:center;text-decoration:none;margin:2px 0}
+.ldPri{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.ldPri .yb{min-height:48px;font:700 16px Heebo,sans-serif;text-align:center;text-decoration:none;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ldRemBtn{width:100%;text-align:center;margin:2px 0;min-height:40px}
+.ldMore{margin:4px 0}
+.ldMoreS{cursor:pointer;font:600 14px Heebo,sans-serif;padding:8px 0;opacity:.7;list-style:none;text-align:center}
+.ldMoreS::marker,.ldMoreS::-webkit-details-marker{display:none}
+.ldMoreIn{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
+.ldMoreIn .yb,.ldMoreIn a.yb{flex:1 1 calc(50% - 3px);min-width:0;justify-content:center;text-align:center;text-decoration:none}
 .ldSrc{border-top:1px dashed rgba(127,127,127,.35);padding-top:6px;opacity:.85;display:flex;flex-direction:column;gap:2px}
 .ldAct{display:flex;flex-wrap:wrap;gap:6px}
 .ldAct .yb{text-decoration:none;flex:0 1 auto;width:auto;margin:0}
@@ -14047,7 +14048,7 @@ function renderAppts(){
   var d=a.when,x=new Date(a.when);
   try{d=x.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric',year:'numeric',timeZone:'Asia/Jerusalem'});}catch(e){}
   return '<div class="ap" style="opacity:.75"><div class="d">'+esc(d)+'</div><b>'+esc(a.what)+'</b>'
-   +(a.where?'<div class="w"><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.where)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 '+esc(a.where)+'</a></div>':'')
+   +(a.where?'<div class="w">📍 '+esc(a.where)+'</div>':'')
    +(a.note?'<div class="n">'+esc(a.note)+'</div>':'')+'</div>';
  }).join('')+'</details>';
  // 20.10, idea he took: "אי אפשר למחוק תור שנכנס בטעות". The button sends "מחיקת תור: <id>" and the server deletes the file.
@@ -17064,13 +17065,8 @@ function personalSheet(){
 var PS_GO={doctor:'appts',shop:'https://docs.google.com/document/d/1A2tvet0ucYNDoDclswaVDybuL8bir3OAerRzXtDUEPU/edit',pills:'kn'};
 /*ITZIK:END*/
  function tileHtml(t){var its=t.items||[],go=PS_GO[t.k]||'',tg=go?'button':'div';return '<'+tg+(go?' type="button" data-go="'+esc(go)+'"':'')+' id="ps-'+esc(t.k||t.t)+'" class="psT'+(its.length||(t.reqs||[]).length?' psWide':'')+'" style="--c:'+esc(t.c||'#efe2c6')+'"><i>'+esc(t.i)+'</i><div>'+esc(t.t)+(t.note?'<small>'+esc(t.note)+'</small>':'')
-  +its.map(function(x){return '<small class="psIt">'+(x.src==='mail'?'📧 ':'')+esc(x.line)+(x.when?' · <b>'+esc(whenTxt(x.when))+'</b>':'')+(x.id&&(x.src==='request'||x.src==='manual')?' <span role="button" tabindex="0" class="psDel" data-psdel="'+esc(x.id)+'" style="display:inline-block;margin-top:4px;padding:2px 10px;border-radius:10px;background:rgba(59,47,37,.1);font-weight:700;cursor:pointer">🗑️ למחוק</span>':'')+'</small>';}).join('')
+  +its.map(function(x){return '<small class="psIt">'+(x.src==='mail'?'📧 ':'')+esc(x.line)+(x.when?' · <b>'+esc(whenTxt(x.when))+'</b>':'')+'</small>';}).join('')
   +(t.reqs||[]).map(function(r){return '<small class="psIt">'+(r.state==='done'?'✓ ':'⏳ ')+esc(r.text)+'</small>';}).join('')+(go?'<small>'+(go==='kn'?'לפתוח את המרשמים':'לפתוח')+' ›</small>':'')+'</div></'+tg+'>';}
-  // 11.12.2026, Itzik: "כפתור אופציה של מחיקת ההודעה הזאת". Two taps: the first asks, the second sends "מצב אישי מחיקה: <id>".
- if(!window.__psDelOn){window.__psDelOn=1;document.addEventListener('click',function(e){var d=e.target&&e.target.closest&&e.target.closest('[data-psdel]');if(!d)return;e.preventDefault();e.stopPropagation();
-  if(!d.getAttribute('data-ask')){d.setAttribute('data-ask','1');d.textContent='לחץ שוב כדי למחוק';setTimeout(function(){if(d.isConnected){d.removeAttribute('data-ask');d.textContent='🗑️ למחוק';}},5000);return;}
-  var id=d.getAttribute('data-psdel'),it=d.closest('.psIt'),note='מצב אישי מחיקה: '+id;d.textContent='מוחק...';
-  sendText('מצב אישי',note,'משימה').then(function(){try{markSent('text',note);}catch(x){}(D.personal&&D.personal.tiles||[]).forEach(function(t){t.items=(t.items||[]).filter(function(y){return y.id!==id;});});if(it)it.remove();toast('נמחק');}).catch(function(){d.removeAttribute('data-ask');d.textContent='🗑️ למחוק';toast('לא נשלח. תבדוק חיבור ותנסה שוב.');});},true);}
  function pickHtml(){
   return '<b class="psHead">🏡 המצב האישי שלך</b>'
    +'<small>'+(P.chosen?'מה להראות כאן?':'ברוך הבא למצב האישי: הצד של הבית, מחוץ לעבודה. בחר מה חשוב לך שיופיע כאן.')+' <b>תמיד אפשר לשנות.</b></small>'
@@ -19370,18 +19366,15 @@ function chordsSheet(){
   +(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="'+B+';background:#06b6d4;color:#04242b">🎹 לפתוח</a>':'')   // 7.12.2026, Itzik: tonikey.com is off, only his own address, with a mail login
   +(u?''
     :'<small style="display:block;color:#8a5a00">הקישור עוד לא נטען. כדאי לסגור ולפתוח שוב.</small>')
-  // 10.12.2026, Itzik: "תחליף אותו": instead of the guest link, a button that opens his own link with the screen of a guest (?asguest=1, the bar on top leads out)
-  +(u.indexOf('#k=')>0?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👀 לראות כמו אורח</b>'
-   +'<small style="display:block;opacity:.8;margin:4px 0 0">פותח את טוניקי שלך במסך של אורח. החשבון שלך לא משתנה.</small>'
-   +'<a href="'+esc(u.split('#')[0]+'?asguest=1#'+u.split('#')[1])+'" target="_blank" rel="noopener" style="'+B+';background:#c9a55c;color:#1d1508">👀 לראות כמו אורח</a>'
-   // 10.12.2026, Itzik: "איך אני יכול לשתף את הקישור?": the guest link to send stays here too
-   +(g?'<button type="button" data-a="copy" style="'+B+';background:transparent;color:inherit;border:1px solid currentColor">📋 להעתיק קישור למשתמשים חדשים</button><small style="display:block;opacity:.8;margin:6px 0 0">נכנסים עם מייל וקוד, ומקבלים שבוע ניסיון מהכניסה הראשונה. בלי יוטיוב וספוטיפיי.</small><small id="chCopied" role="status" style="display:block;margin:8px 0 0"></small>':'')+'</div>':'')
-  +(0&&g?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👤 כניסת אורח</b>'
+  +(g?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>👤 כניסת אורח</b>'
    +'<small style="display:block;opacity:.8;margin:4px 0 0">את הקישור הזה אפשר לשלוח. הוא מבקש מייל וקוד, ונכנס רק מי שהמייל שלו ברשימה.</small>'
    +'<button type="button" data-a="copy" style="'+B+';background:#c9a55c;color:#1d1508">📋 להעתיק קישור אורח</button>'
    +'<a href="'+esc(g)+'" target="_blank" rel="noopener" style="'+B+';background:transparent;color:inherit;border:1px solid currentColor">לפתוח את כניסת האורח</a>'
    +'<small id="chCopied" role="status" style="display:block;margin:8px 0 0"></small></div>':'')
-  // 10.12.2026 (Itzik: "אין צורך להכין קישור לאלון ולשים לי אותו במוניטור שלי"): the one time link button is gone; Alon's own icon carries his key (D.chordsKey)
+  // 10.12.2026 (Itzik: "תכניס אותו ישר מהמוניטור בלי מייל"): enter.html on his own link makes Alon a one time link (24 hours), sent by WhatsApp (chords-door.js door/once)
+  +(u.indexOf('#k=')>0?'<div style="margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.4)"><b>🔑 כניסה לאלון בלי מייל</b>'
+   +'<small style="display:block;opacity:.8;margin:4px 0 0">מכין קישור שנכנס בלחיצה. עובד פעם אחת, 24 שעות. שולחים לו בוואטסאפ.</small>'
+   +'<a href="'+esc(u.split('#k=')[0]+'enter.html#k='+u.split('#k=')[1])+'" target="_blank" rel="noopener" style="'+B+';background:#25d366;color:#04240f">🔑 להכין קישור לאלון</a></div>':'')
   +'<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
  var w=document.createElement('div');w.id='chordsSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','אקורדים');
  w.innerHTML=h;document.body.appendChild(w);
@@ -21564,8 +21557,7 @@ function bizSheet(t0){
   // 2.12.2026: the small picture of the ad the lead came from (adImg/adName from ad-thumbs.js), with its name.
   function ldAdHtml(r){return r&&r.adImg?'<div class="ldAd" style="display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px"><img src="'+esc(r.adImg)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none"><small>📣 הגיע מהמודעה:<br><b><bdi>'+esc(r.adName||r.ref||'')+'</bdi></b>'+(r.adUrl?'<br>🔗 הדף: <a href="'+esc(r.adUrl)+'" target="_blank" rel="noopener"><bdi>'+esc(ldPage(r.adUrl))+'</bdi></a>':'')+'</small></div>':'';}
   // 10.12.2026: the page an ad sends to, short (it-solution.co.il/start?ref=x)
-  // typeof: the leads tests run this part with no page, where document does not exist.
-  if(!window.__ldFwdHook&&typeof document!=='undefined'){window.__ldFwdHook=1;document.addEventListener('click',function(e){
+  if(!window.__ldFwdHook){window.__ldFwdHook=1;document.addEventListener('click',function(e){
    var a=e.target&&e.target.closest?e.target.closest('.ldFwd[data-fwd]'):null;if(!a||!navigator.share||!navigator.canShare)return;
    var box=a.closest('.ldBody')||a.parentNode,im=box&&box.querySelector('.ldAd img');if(!im)return;
    var m=/^data:(image[/][a-z]+);base64,(.*)$/.exec(im.getAttribute('src')||'');if(!m)return;
@@ -21578,7 +21570,6 @@ function bizSheet(t0){
   },true);}
   function ldPage(u){return String(u||'').replace(/^https?:[/][/](www[.])?/,'').replace(/[/]$/,'');}
   // 10.12.2026, Itzik: "במסך הלידים ... שזה יראה לי את הפרסומת שממנה הוא הגיע". A small line in the row itself.
-  function ldPrev(r){return r&&r.prev?'<div class="ldPrev" style="grid-column:1/-1;flex:1 0 100%;margin:6px 0;padding:6px 10px;border-radius:10px;background:rgba(255,152,0,.16);border:1px solid rgba(255,152,0,.5);font-size:13px;line-height:1.5">'+esc(r.prev)+'</div>':'';}
   function ldAdMini(r){return r&&r.adImg?'<span class="lbAdMini" style="grid-column:1/-1;flex:1 0 100%;display:flex;gap:8px;align-items:center;font-size:12px;opacity:.9"><img src="'+esc(r.adImg)+'" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:6px;flex:none"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📣 <bdi>'+esc(r.adName||r.ref||'')+'</bdi>'+(r.adUrl?' · 🔗 <bdi>'+esc(ldPage(r.adUrl))+'</bdi>':'')+'</span></span>':'';}
   function ldBodyHtml(r,hist,cur,noNote){
    var i=ldInfo(r),dd=i.dd,hm=i.hm,em=i.em,src=i.src,meta=/comment|messenger|dm|leadform/.test(r.source||'');
@@ -21595,12 +21586,25 @@ function bizSheet(t0){
    // already written and no recipient, so he picks who gets it (טום or anyone).
    var fwd='<a class="yb yb1 ldFwd"'+(r.adImg?' data-fwd="'+esc('ליד להעברה'+NL+all)+'"':'')+' href="https://wa.me/?text='+encodeURIComponent('ליד להעברה'+NL+all)+'" target="_blank" rel="noopener">'+LD_FWD+'</a>';
    if(noNote){
-    // 20.11.2026, Itzik: "לפני להעביר בוואטסאפ, להתקשר, להעתיק ... תן לי לרשום תגובה לידו. ושזה לא ייפתח פעמיים במסך".
-    // On the board: the note box with the forward and contact buttons right under it, then the row's tools, and the
-    // details only once (name and phone are already in the row's summary, so they are not repeated here).
-    return '<div class="ldBody lbBody">'+LD_NOTE_BOX.replace(/<[/]div>$/,LB_OUTS+'</div>')+LB_TOOLS+fwd
-     +'<div class="ldAct">'+(rep||'<small>אין טלפון או מייל. מחכים שיחזור.</small>')+'</div>'
-     +ldPrev(r)+ldAdHtml(r)
+    // 12.12.2026: 3-layer lead detail — primary call buttons, status+note+reminder, "more" for the rest.
+    var pri='';
+    if(r.phone){pri='<div class="ldPri"><a class="yb yb1" href="'+ldWa(r.phone)+'" target="_blank" rel="noopener">💬 וואטסאפ</a><a class="yb yb1" href="tel:'+esc(String(r.phone).replace(/[^0-9+]/g,''))+'">📞 להתקשר</a></div>';}
+    var more=fwd;
+    more+='<button type="button" class="yb lbMeetB" data-tdy="1" data-bz="lbed" data-k="meet">📹 זימון לגוגל מיט</button>';
+    more+='<button type="button" class="yb" data-tdy="1" data-bz="lbcal">📅 היומן שלי</button>';
+    more+='<button type="button" class="yb" data-tdy="1" data-bz="lbed" data-k="next">✏️ הצעד הבא</button>';
+    more+='<button type="button" class="yb" data-tdy="1" data-bz="lbed" data-k="site">🌐 אתר</button>';
+    if(window.ckBtn)more+=window.ckBtn(r);
+    if(em)more+='<a class="yb" href="mailto:'+esc(em)+'">✉️ מייל</a>';
+    if(meta&&(r.link||LD_INBOX))more+='<a class="yb yb2" href="'+esc(r.link||LD_INBOX)+'" target="_blank" rel="noopener">💬 לענות במטא</a>';
+    if(r.phone)more+='<button type="button" class="yb" data-bz="ldcopy" data-w="הטלפון" data-u="'+esc(r.phone)+'">📋 להעתיק טלפון</button>';
+    more+='<button type="button" class="yb" data-bz="ldcopy" data-w="כל הפרטים" data-u="'+esc(all)+'">📋 להעתיק את כל הפרטים</button>';
+    return '<div class="ldBody lbBody">'
+     +pri
+     +LD_NOTE_BOX.replace(/<[/]div>$/,LB_OUTS+'</div>')
+     +'<button type="button" class="yb ldRemBtn" data-tdy="1" data-bz="lbed" data-k="rem">⏰ תזכורת</button>'
+     +'<details class="ldMore"><summary class="ldMoreS">⋯ עוד</summary><div class="ldMoreIn">'+more+'</div></details>'
+     +ldAdHtml(r)
      +'<div class="ldTop lbInfo">'
      +(dd?'<small>🕐 הגיע ב '+esc(dd)+(hm?' בשעה '+esc(hm):'')+' · 📍 '+esc(src.replace(/^[^ ]+ /,''))+(r.ref?' · '+esc(r.ref):'')+'</small>':'<small>📍 '+esc(src.replace(/^[^ ]+ /,''))+'</small>')
      +(em?'<small>✉️ <bdi>'+esc(em)+'</bdi></small>':'')
@@ -21626,7 +21630,7 @@ function bizSheet(t0){
     +(noNote?'':LD_NOTE_BOX)
     +fwd
     +'<div class="ldAct">'+(rep||'<small>אין טלפון או מייל. מחכים שיחזור.</small>')+'</div>'
-    +ldPrev(r)+ldAdHtml(r)
+    +ldAdHtml(r)
     +'<div class="ldSrc"><small>📍 מאיפה: '+esc(src.replace(/^[^ ]+ /,''))+(r.ref?' · '+esc(r.ref):'')+'</small>'+(dd?'<small>🕒 נכנס: '+esc(dd+' '+hm)+'</small>':'')+'</div>'
     +'<div class="ldAct">'+BZ_ORDER.filter(function(st){return st!==(cur||r.status);}).map(function(st){return '<button type="button" class="yb" data-bz="ldst" data-s="'+st+'">'+st+'</button>';}).join('')+'</div>'
     +'<div class="ldAct"><button type="button" class="yb ldDel" data-bz="lddel">🗑 מחיקה</button></div>'
@@ -21714,7 +21718,7 @@ function bizSheet(t0){
   /*ITZIK:BEGIN*/LB_ASK='';/*ITZIK:END*/
   function ldBoardHtml(){
    var nowK=lbKey(Date.now()),todayK=nowK.slice(0,10);
-   var A=recs.filter(function(r){return r.kind==='lead'||r.kind==='customer';}).slice().sort(function(a,b){return ldT(b.at)-ldT(a.at);});
+   var A=recs.filter(function(r){return (r.kind==='lead'||r.kind==='customer')&&r.source!=='post-comment';}).slice().sort(function(a,b){return ldT(b.at)-ldT(a.at);});
    var hasSg=A.some(function(r){return r.source==='signup';}); // 25.11: with signups the board has two tabs, פניות opens first and signups stay out of it
    var LC=A.filter(function(r){return !r.test;}),nNew=LC.filter(function(r){return lbStage(r)==='חדש'&&!lbSign(r)&&!lbPost(r);}).length;
    var h='<div class="lbBoard"><div class="bzSec"><span class="lbAllN">📋 כל הלידים ('+LC.filter(function(r){return !lbPost(r);}).length+')</span><b class="lbCallPill">'+lbCallTxt(nNew)+'</b></div>'+ldScanHtml();
@@ -21727,7 +21731,7 @@ function bizSheet(t0){
     var hist=r.note?ldNote(r.note).split(String.fromCharCode(10)).filter(Boolean).reverse():[];
     var tel=String(r.phone||'').replace(/[^0-9]/g,'');
     return '<details class="lbRow ldRow'+(r.test?' ldTest':(st==='חדש'?' ldNew':''))+(hasSg&&r.source==='signup'?' lbHide':'')+'" data-id="'+esc(r.id)+'" data-n="'+esc(r.name||'')+'" data-at="'+esc(r.at||'')+'" data-s="'+esc(st)+'" data-src="'+(r.source==='signup'?'signup':'other')+'" data-q="'+esc((String(r.name||'')+' '+String(r.email||'')).toLowerCase()+' '+tel)+'"><summary><button type="button" class="yb lbBack" data-tdy="1" data-bz="lbback" aria-label="חזרה לכל הלידים">→ חזרה ללידים</button>'
-     +'<span class="lbName"><b>'+esc(r.name||'בלי שם')+(r.test?'<span class="ldTestTag">בדיקה שלך</span>':'')+'</b><small><bdi>'+esc(r.phone||i.em||'אין טלפון')+'</bdi></small>'+LB_TAGS+'</span>'+ldPrev(r)+ldAdMini(r)
+     +'<span class="lbName"><b>'+esc(r.name||'בלי שם')+(r.test?'<span class="ldTestTag">בדיקה שלך</span>':'')+'</b><small><bdi>'+esc(r.phone||i.em||'אין טלפון')+'</bdi></small>'+LB_TAGS+'</span>'+ldAdMini(r)
      +'<span data-bz="lbed" data-k="st"'+mk('st')+' class="lbSt ldSt" data-s="'+esc(st)+'">'+esc(lbStTxt(st,hist[0]||''))+'</span>'
      +'<span class="lbWhen">'+esc(lbWhenTxt(r.at,todayK))+'</span>'
      +'<span data-bz="lbed" data-k="next"'+mk('next')+' class="lbNext'+(r.next?'':' lbNone')+'" data-v="'+esc(r.next||'')+'">'+esc(r.next||(lbSign(r)?'לחזור אחרי שבוע':'צעד הבא'))+'</span>'
@@ -22170,7 +22174,7 @@ function bizSheet(t0){
    var old=row.querySelector('.lbEd'),same=old&&old.getAttribute('data-k')===k;
    if(old)old.parentNode.removeChild(old);
    if(same)return;
-   var tl=row.querySelector('.lbTools');if(!tl)return;
+   var tl=row.querySelector('.lbTools')||row.querySelector('.ldRemBtn');if(!tl)return;
    tl.insertAdjacentHTML('afterend','<div class="lbEd bzEd" data-k="'+k+'">'+lbEdHtml(row,k)+'</div>');
    row.setAttribute('open','');
    var ne=row.querySelector('.lbEd');
@@ -22261,7 +22265,7 @@ function bizSheet(t0){
    if(a==='ldout'){
     var ob=t.closest('.bzEd'),oi=ob?ob.querySelector('input'):null,ox=oi?String(oi.value||'').trim():'',ov=t.getAttribute('data-o')+(ox?'. '+ox:'');
     if(oi)oi.value='';lbNote(el,id,ov);lbNoteSend(el,id,'ליד ['+id+']: הערה '+ov);
-    if(/שיחת המשך/.test(ov)){var rb=row.querySelector('.lbTools [data-k="rem"]');if(rb&&rb.click)rb.click();toast('🔁 רשמתי. מתי שיחת ההמשך? בוחרים יום ושעה בתזכורת.');}
+    if(/שיחת המשך/.test(ov)){var rb=row.querySelector('.lbTools [data-k="rem"]')||row.querySelector('.ldRemBtn[data-k="rem"]');if(rb&&rb.click)rb.click();toast('🔁 רשמתי. מתי שיחת ההמשך? בוחרים יום ושעה בתזכורת.');}
     return true;
    }
    if(a==='ldsend'){
