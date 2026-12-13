@@ -3504,7 +3504,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-13T09:25:07.757Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-13T09:32:20.705Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4330,10 +4330,8 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
   <button type="button" class="ic icNew" data-grp="day" id="icPersonal" data-new="1"><span class="c c-ps">🏡</span>מצב אישי</button>
   <button type="button" class="ic icNew" data-grp="work" id="icDub" data-new="1" data-upd="20261201-dub"><span class="c c-dub">🎙️</span>דיבוב</button>
   <button type="button" class="ic icNew" data-grp="work" id="icBoard" data-new="1"><span class="c c-board">🎛️</span>לוח בקרה</button><button type="button" class="ic icNew" data-grp="work" id="icLeadBoard" data-new="1"><span class="c c-lboard">🔔</span>לוח לידים</button>
-  <button type="button" class="ic icNew" data-grp="work" id="icSignup" data-new="1"><span class="c c-its">🚀</span>דף הרשמה</button>
   <button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1" data-upd="20261204-pick"><span class="c c-chd"><img src="icons/chords.png?v=strings1" alt=""></span>Tonikey</button>
   <button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>
-  <button type="button" class="ic icNew" data-grp="work" id="icPrices" data-new="1"><span class="c c-its">💰</span>מחירון</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>
   <button type="button" class="ic icNew" data-grp="work" id="icWalk" data-new="1"><span class="c c-wk"><img src="icons/walk.png?v=1" alt=""></span>סרטוני הליכה</button>
@@ -4426,14 +4424,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
 
 <details class="setmore" id="moreSet">
 <summary>עוד הגדרות</summary>
-<div class="alerts" id="pushBox" hidden>
- <div>
-  <b>התראות לטלפון</b>
-  <small id="pushSaid">כל תשובה קופצת בטלפון, גם כשהמוניטור סגור.</small>
- </div>
- <div class="pushGuide" id="pushGuide" hidden>כדי לקבל התראות באייפון: שיתוף ← הוספה למסך הבית, ואז לפתוח מהאייקון</div>
- <button type="button" class="abtn" id="pushBtn" hidden>להפעיל התראות</button>
-</div>
+
 <div class="alerts" id="quietBox">
  <div>
   <b>שעות שקטות</b>
@@ -5990,20 +5981,6 @@ function waFiles(m){
  st.p.catch(function(){});
  waPrep[k]=st;return st;
 }
-var SIGNUP_URL='https://it-solution.co.il/day/?k=ottpdpckxey9zt5k';
-function signupShare(){
- var NL=String.fromCharCode(10),txt=['שלום,','אם אתה מנהל עסק לבד ונופל עליך הכל, יש דרך פשוטה יותר.','','המוניטור העסקי מרכז את כל העסק במקום אחד. את הכל מבקשים ממנו בהודעת וואטסאפ, כמו שכותבים לעובד:','• מייל: קורא, מסכם ומכין טיוטת תשובה','• הצעות מחיר: מוכנות לשליחה, והלקוח חותם מהטלפון','• חשבוניות: מחובר לתוכנת החשבוניות שלך','• יומן ותזכורות: פגישות, ותזכורת בדיוק בשעה שביקשת','• לידים: כל פנייה נרשמת ואף אחת לא נשכחת','','שבוע ניסיון בחינם עם 60 פעולות, בלי כרטיס אשראי. נרשמים עם שם ומייל:',SIGNUP_URL].join(NL); // 17.11.2026, Itzik: why it is worth it, not only how to sign up
- var w=document.createElement('div');w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','דף הרשמה');
- w.innerHTML='<div class="ycard"><b>🚀 דף ההרשמה למוניטור</b><small>שבוע ניסיון, שם ומייל, והמוניטור נפתח לבד</small>'
-  +'<a class="yb yb1" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">💬 לשלוח בוואטסאפ</a>'
-  +'<a class="yb" style="display:block;text-align:center;text-decoration:none" href="mailto:?subject='+encodeURIComponent('מנהל עסק לבד? הכל ממקום אחד, דרך הוואטסאפ')+'&body='+encodeURIComponent(txt)+'">✉️ לשלוח במייל</a>'
-  +'<button type="button" class="yb" data-k="copy">📋 להעתיק את הקישור</button>'
-  +'<a class="yb" style="display:block;text-align:center;text-decoration:none" href="'+SIGNUP_URL+'" target="_blank" rel="noopener">👀 לפתוח את הדף</a>'
-  +'<button type="button" class="yb yx" data-k="x">סגירה</button></div>';
- w.onclick=function(e){var k=e.target.closest&&e.target.closest('[data-k]');if(e.target===w||(k&&k.getAttribute('data-k')==='x'))return w.remove();
-  if(k&&k.getAttribute('data-k')==='copy'){try{navigator.clipboard.writeText(SIGNUP_URL).then(function(){toast('הקישור הועתק');},function(){uiPrompt('הקישור:',SIGNUP_URL);});}catch(x){uiPrompt('הקישור:',SIGNUP_URL);}}};
- document.body.appendChild(w);
-}
 function waPick(names){
  var w=document.createElement('div');w.className='ysheet';w.setAttribute('role','dialog');
  w.innerHTML='<div class="ycard"><b>איזה קובץ לשלוח?</b><small>וואטסאפ מקבל קובץ אחד בכל פעם</small>'
@@ -6094,7 +6071,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='59e56d0b06';
+var CODE_ID='c5571e9701';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -16222,8 +16199,6 @@ function boardMore(){
  };
  document.body.appendChild(w);
 }
-on('icSignup',function(){signupShare();});
-on('icPrices',function(){window.open('https://form.it-solution.co.il/p/e9e946f35a0bea1868a5.html','_blank','noopener');});
 on('icCallKit',function(){window.open('https://form.it-solution.co.il/k/64c9d962067dddf298d5','_blank','noopener');});
 window.CK_URL="https://form.it-solution.co.il/k/64c9d962067dddf298d5";
 window.ckBtn=function(r,st){if(!window.CK_URL||!r||!r.id)return '';return '<a class="yb yb2"'+(st?' style="'+st+'"':'')+' href="'+esc(window.CK_URL+'#lead='+encodeURIComponent(r.id)+'&name='+encodeURIComponent(r.name||'')+'&phone='+encodeURIComponent(r.phone||''))+'" target="_blank" rel="noopener">📋 שאלון שיחה</a>';};
@@ -23802,7 +23777,7 @@ function bhQuoteShow(q,w){
 function dzBoot(){try{localStorage.removeItem('designSkin');}catch(e){}document.documentElement.removeAttribute('data-skin');}
 
 boot('design',dzBoot);
-var PUSH_KEY="BAJSdIafAtGxgHzJr3tOJLTViE1Gkn6rNyAReKPb5ZiMM-6xXp2c1PD7V5VKOXkQRWLI9-Wdq7-Q4hyMCcYp2iQ";
+var PUSH_KEY="";
 
 function pushB64(s){var pad='='.repeat((4-s.length%4)%4);var b=(s+pad).replace(/-/g,'+').replace(/_/g,'/');var raw=atob(b);var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
 function pushIsIos(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}

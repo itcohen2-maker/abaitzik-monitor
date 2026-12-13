@@ -5567,13 +5567,9 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   ${inst.dub === true ? '<button type="button" class="ic icNew" data-grp="work" id="icDub" data-new="1" data-upd="20261201-dub"><span class="c c-dub">🎙️</span>דיבוב</button>' : ''}
   <!-- 10.11.2026, Itzik: the control board (לוח הפרסומים) is a round icon, one entry point; the old square tile is gone. Opens boardSheet. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icBoard" data-new="1"><span class="c c-board">🎛️</span>לוח בקרה</button><button type="button" class="ic icNew" data-grp="work" id="icLeadBoard" data-new="1"><span class="c c-lboard">🔔</span>לוח לידים</button>' : ''}
-  <!-- 11.11.2026, Itzik: "שימו לי במוניטור אייקון של הטופס הזה, שאני אוכל לשלוח אותו לאנשים בוואטסאפ או במייל". The signup page (it-solution.co.il/start). -->
-  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icSignup" data-new="1"><span class="c c-its">🚀</span>דף הרשמה</button>' : ''}
-  <!-- 21.11.2026, Itzik: "שים לי אייקון במוניטור, מחירון". The price list of the two products, his eyes only. -->
   <!-- 30.11.2026, Itzik: "תעביר את אקורדים מאריח לאייקון עגול". One tap opens his own chords link (D.chordsUrl); the tile is gone. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1" data-upd="20261204-pick"><span class="c c-chd"><img src="icons/chords.png?v=strings1" alt=""></span>Tonikey</button>' : ''}
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>' : ''}
-  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icPrices" data-new="1"><span class="c c-its">💰</span>מחירון</button>' : ''}
   ${inst.name === 'abaitzik' && CALLKIT_URL ? '<button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>' : ''}
   <!-- 19.11.2026, Itzik: "תעשה לי אייקון במוניטור, תרשום עליו קמפיין ותיתן לי אופציה לשתף אותו" (round, not a tile). Opens campShare():
        the page of every active ad per campaign plus the videos waiting to replace them, built by /root/campaign-page.js. -->
@@ -7286,21 +7282,6 @@ function waFiles(m){
  })).then(function(fs){st.files=fs;return fs;},function(er){delete waPrep[k];throw er;});
  st.p.catch(function(){});
  waPrep[k]=st;return st;
-}
-// 11.11.2026: send the monitor's signup page (name, mail, a free week) to someone, by WhatsApp or mail, or open it.
-var SIGNUP_URL='https://it-solution.co.il/day/?k=ottpdpckxey9zt5k';
-function signupShare(){
- var NL=String.fromCharCode(10),txt=['שלום,','אם אתה מנהל עסק לבד ונופל עליך הכל, יש דרך פשוטה יותר.','','המוניטור העסקי מרכז את כל העסק במקום אחד. את הכל מבקשים ממנו בהודעת וואטסאפ, כמו שכותבים לעובד:','• מייל: קורא, מסכם ומכין טיוטת תשובה','• הצעות מחיר: מוכנות לשליחה, והלקוח חותם מהטלפון','• חשבוניות: מחובר לתוכנת החשבוניות שלך','• יומן ותזכורות: פגישות, ותזכורת בדיוק בשעה שביקשת','• לידים: כל פנייה נרשמת ואף אחת לא נשכחת','','שבוע ניסיון בחינם עם 60 פעולות, בלי כרטיס אשראי. נרשמים עם שם ומייל:',SIGNUP_URL].join(NL); // 17.11.2026, Itzik: why it is worth it, not only how to sign up
- var w=document.createElement('div');w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','דף הרשמה');
- w.innerHTML='<div class="ycard"><b>🚀 דף ההרשמה למוניטור</b><small>שבוע ניסיון, שם ומייל, והמוניטור נפתח לבד</small>'
-  +'<a class="yb yb1" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">💬 לשלוח בוואטסאפ</a>'
-  +'<a class="yb" style="display:block;text-align:center;text-decoration:none" href="mailto:?subject='+encodeURIComponent('מנהל עסק לבד? הכל ממקום אחד, דרך הוואטסאפ')+'&body='+encodeURIComponent(txt)+'">✉️ לשלוח במייל</a>'
-  +'<button type="button" class="yb" data-k="copy">📋 להעתיק את הקישור</button>'
-  +'<a class="yb" style="display:block;text-align:center;text-decoration:none" href="'+SIGNUP_URL+'" target="_blank" rel="noopener">👀 לפתוח את הדף</a>'
-  +'<button type="button" class="yb yx" data-k="x">סגירה</button></div>';
- w.onclick=function(e){var k=e.target.closest&&e.target.closest('[data-k]');if(e.target===w||(k&&k.getAttribute('data-k')==='x'))return w.remove();
-  if(k&&k.getAttribute('data-k')==='copy'){try{navigator.clipboard.writeText(SIGNUP_URL).then(function(){toast('הקישור הועתק');},function(){uiPrompt('הקישור:',SIGNUP_URL);});}catch(x){uiPrompt('הקישור:',SIGNUP_URL);}}};
- document.body.appendChild(w);
 }
 function waPick(names){
  var w=document.createElement('div');w.className='ysheet';w.setAttribute('role','dialog');
@@ -20214,8 +20195,6 @@ function boardMore(){
  };
  document.body.appendChild(w);
 }
-on('icSignup',function(){signupShare();});
-on('icPrices',function(){window.open('https://form.it-solution.co.il/p/e9e946f35a0bea1868a5.html','_blank','noopener');});
 ${CALLKIT_URL ? "on('icCallKit',function(){window.open('" + CALLKIT_URL + "','_blank','noopener');});" : ''}
 // 25.11.2026, Itzik: every lead opens the call sheet already filled with his name and phone (lib/call-kit.html reads the hash).
 window.CK_URL=${JSON.stringify(CALLKIT_URL)};
