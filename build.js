@@ -6405,7 +6405,7 @@ __RIVSHARE__
   <a class="ask" id="vaadExp" href="#" hidden>🧾 הוצאות הבניין 2026, לשליחה לדיירים</a>
   <a class="ask" id="vaadExpImg1" href="#" hidden>🧾 ההוצאות כתמונה, עמוד 1</a>
   <a class="ask" id="vaadExpImg2" href="#" hidden>🧾 ההוצאות כתמונה, עמוד 2</a>
-  <a class="ask" id="vaadReport" href="#" hidden>📊 דוח מי שילם, 7.10</a>
+  <a class="ask" id="vaadReport" href="#" hidden>📊 דוח מי שילם, 13.12</a>
   <a class="ask" id="vaadReportImg" href="#" hidden>📊 הדוח כתמונה, לשמירה בגלריה</a>
   <a class="ask" id="vaadLetter" href="#" hidden>המכתב לבניין: ביטוח המבנה</a>
   <a class="ask" id="vaadLetterImg" href="#" hidden>המכתב כתמונה, לשמירה בגלריה</a>
@@ -27185,6 +27185,8 @@ function pruneOldFiles(src) {
       try { named += fs.readFileSync(path.join(dir, f), 'utf8'); } catch (e) {}
     }
   }
+  // 13.12.2026: the ועד הבית reports are named only in keys.json, so they were deleted after three days and the buttons hid.
+  try { named += JSON.stringify((JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'keys.json'), 'utf8')).vaad) || {}); } catch (e) {}
   // 29.11.2026: a file a chat message or an appointment names is kept too. The referral photo of 25.11 (chat and
   // appointment 16.12) was deleted on 29.11 by this three day cut, since no screen names it. Chat of the last 30 days, all appointments.
   const talkOf = (dir, since) => { let t = ""; for (const x of fs.existsSync(dir) ? fs.readdirSync(dir) : []) { try { const p = path.join(dir, x); if (fs.statSync(p).mtimeMs >= since) t += fs.readFileSync(p, "utf8"); } catch (e) {} } return t; };
