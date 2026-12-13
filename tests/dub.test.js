@@ -75,7 +75,7 @@ test('a take keeps the newest as <n>.<ext> and older ones as <n>.take-N.<ext>; c
   const take = dub.takeFile(d.data, 'v', 1);
   assert.strictEqual(take.type, 'audio/mp4');
   assert.strictEqual(dub.takeFile(d.data, 'v', 5), null);
-  assert.deepStrictEqual(dub.listVideos(d.data), [{ id: 'v', title: 'וידאו', total: 2, recorded: 2, done: true, funnel: false }]);
+  assert.deepStrictEqual(dub.listVideos(d.data), [{ id: 'v', title: 'וידאו', total: 2, recorded: 2, done: true, closed: true, funnel: false }]);
   fs.rmSync(d.base, { recursive: true, force: true });
 });
 
@@ -158,4 +158,67 @@ test("a reference strip is listed and served from data/dub-ref, never from the t
   assert.strictEqual(dub.refFile(d.data, "r", 2), null);
   assert.strictEqual(dub.refFile(d.data, "../r", 1), null);
   fs.rmSync(d.base, { recursive: true, force: true });
+});
+
+test('13.12.2026: the text can be corrected before recording, and the hints follow their sentence', () => {
+  const d = dataDir();
+  fs.writeFileSync(path.join(d.scripts, 'e-record.txt'), '# ישן\nא\nב\nג\n');
+  const ref = path.join(d.data, 'dub-ref', 'e'); fs.mkdirSync(ref, { recursive: true });
+  fs.writeFileSync(path.join(ref, 'meta.json'), JSON.stringify({ section: 'law', lines: [{ sec: 1, shot: 'א' }, { sec: 2, shot: 'ב' }, { sec: 3, shot: 'ג' }] }));
+  const v = dub.saveScript(d.data, 'e', { title: 'חדש', lines: ['א', 'ג  מתוקן', '', 'ד'], from: [1, 3, 2, 0] });
+  assert.strictEqual(v.title, 'חדש');
+  assert.deepStrictEqual(v.lines.map((l) => l.text), ['א', 'ג מתוקן', 'ד']);
+  assert.deepStrictEqual(v.lines.map((l) => l.ref && l.ref.shot), ['א', 'ג', undefined]);
+  assert.strictEqual(dub.listVideos(d.data)[0].section, 'law');
+  assert.strictEqual(fs.readdirSync(path.join(d.scripts, '_bak')).length, 2, 'the old text and the old hints are kept');
+  assert.throws(() => dub.saveScript(d.data, 'e', { lines: ['', ' '] }), (e) => e.status === 400);
+  assert.throws(() => dub.saveScript(d.data, '../e', { lines: ['x'] }), (e) => e.status === 404);
+  fs.rmSync(d.base, { recursive: true, force: true });
+});
+
+test('13.12.2026: a half recorded video needs reset, its takes move aside; a finished or built one is closed', () => {
+  const d = dataDir();
+  fs.writeFileSync(path.join(d.scripts, 'h.json'), JSON.stringify({ title: 'חצי', lines: ['א', 'ב'] }));
+  dub.saveTake(d.data, 'h', 1, 'audio/mp4', WAV);
+  assert.throws(() => dub.saveScript(d.data, 'h', { lines: ['א', 'ב2'], from: [1, 2] }), (e) => e.status === 409 && e.reason === 'has-takes');
+  assert.strictEqual(dub.saveScript(d.data, 'h', { title: 'רק שם', lines: ['א', 'ב'], from: [1, 2] }).recorded, 1, 'a new title alone keeps the takes');
+  const v = dub.saveScript(d.data, 'h', { lines: ['א', 'ב2'], from: [1, 2], reset: true });
+  assert.strictEqual(v.recorded, 0);
+  const old = fs.readdirSync(path.join(d.data, 'dub', '_old-edit'));
+  assert.ok(fs.existsSync(path.join(d.data, 'dub', '_old-edit', old[0], '1.m4a')), 'the take is kept aside');
+  dub.saveTake(d.data, 'h', 1, 'audio/mp4', WAV); dub.saveTake(d.data, 'h', 2, 'audio/mp4', WAV);
+  assert.throws(() => dub.saveScript(d.data, 'h', { lines: ['x'], reset: true }), (e) => e.reason === 'closed');
+  assert.throws(() => dub.deleteScript(d.data, 'h'), (e) => e.reason === 'closed');
+  fs.writeFileSync(path.join(d.scripts, 'b-record.txt'), '# נבנה\nא\n');
+  fs.writeFileSync(path.join(d.data, 'dub', 'built.json'), JSON.stringify({ b: 'עלה' }));
+  assert.throws(() => dub.deleteScript(d.data, 'b'), (e) => e.reason === 'closed');
+  assert.strictEqual(dub.listVideos(d.data).find((x) => x.id === 'b').built, 'עלה');
+  fs.rmSync(d.base, { recursive: true, force: true });
+});
+
+test('13.12.2026: the edit and delete routes, behind the code; a deleted script is kept and logged', async () => {
+  const d = dataDir();
+  fs.writeFileSync(path.join(d.scripts, 'x-record.txt'), '# הצעה\nשורה\n');
+  const up = createUploadServer({ root: path.join(d.base, 'stage'), tenants: { abaitzik: { dataPath: d.data, origins: [ORIGIN], code: () => CODE, dub: true } }, log: () => {}, freeBytes: () => 1e12, now: () => Date.now() });
+  await new Promise((r) => up.server.listen(0, '127.0.0.1', r));
+  const url = 'http://127.0.0.1:' + up.server.address().port + '/up/v1/abaitzik/dub/x/';
+  const go = (what, b, code) => fetch(url + what, { method: 'POST', headers: { 'X-Monitor-Code': code || CODE, 'Content-Type': 'application/json' }, body: typeof b === 'string' ? b : JSON.stringify(b) });
+  try {
+    assert.strictEqual((await go('delete', {}, '0000')).status, 401);
+    assert.strictEqual((await go('script', '{bad')).status, 400);
+    let r = await go('script', { title: 'הצעה', lines: ['שורה מתוקנת'], from: [1] });
+    assert.strictEqual(r.status, 200);
+    assert.strictEqual((await r.json()).lines[0].text, 'שורה מתוקנת');
+    r = await go('delete', { replace: true });
+    assert.strictEqual(r.status, 200);
+    assert.deepStrictEqual(dub.listVideos(d.data), []);
+    const del = path.join(d.scripts, '_deleted');
+    assert.strictEqual(fs.readdirSync(del).filter((f) => /x-record\.txt$/.test(f)).length, 1);
+    assert.strictEqual(JSON.parse(fs.readFileSync(path.join(del, 'log.json'), 'utf8'))[0].replace, true);
+    assert.strictEqual((await go('delete', {})).status, 404);
+  } finally {
+    up.server.closeAllConnections();
+    await new Promise((res) => up.server.close(res));
+    fs.rmSync(d.base, { recursive: true, force: true });
+  }
 });
