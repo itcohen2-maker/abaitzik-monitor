@@ -95,6 +95,8 @@ function locked(fn) {
   fs.mkdirSync(path.dirname(LOCK), { recursive: true });
   for (let i = 0; i < 50; i++) {
     try { fs.mkdirSync(LOCK); break; } catch (e) {
+      // 13.12.2026: only "already there" means another claimer. A full disk (ENOSPC) used to be read as busy for 20 minutes.
+      if (e.code !== "EEXIST") { console.error("lock: " + e.code + " " + e.message); process.exit(4); }
       try { if (Date.now() - fs.statSync(LOCK).mtimeMs > 60 * 1000) fs.rmdirSync(LOCK); } catch (e2) {}
       if (i === 49) { console.error('busy'); process.exit(3); }
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
