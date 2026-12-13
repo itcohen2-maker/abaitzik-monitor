@@ -86,9 +86,14 @@ function runClaude(text) {
 }
 
 function parse(out) {
-  const a = out.indexOf('['), b = out.lastIndexOf(']');
-  if (a < 0 || b < a) throw new Error('no JSON in the answer');
-  const arr = JSON.parse(out.slice(a, b + 1));
+  // 13.12: the answer can carry a "[" in prose before the list (e.g. "[בוצע]"), so the first one is not always the list.
+  // Try each "[" in turn and keep the first slice that parses as an array.
+  const b = out.lastIndexOf(']');
+  let arr = null, lastErr = null;
+  for (let a = out.indexOf('['); a >= 0 && a < b && !arr; a = out.indexOf('[', a + 1)) {
+    try { const v = JSON.parse(out.slice(a, b + 1)); if (Array.isArray(v)) arr = v; } catch (e) { lastErr = e; }
+  }
+  if (!arr) throw new Error('no JSON in the answer' + (lastErr ? ': ' + lastErr.message.slice(0, 80) : ''));
   return arr.filter(x => x && x.t && x.d).slice(0, MAX).map(x => ({
     t: String(x.t).replace(/[-–—]/g, ' ').trim(),
     d: String(x.d).replace(/[-–—]/g, ' ').trim(),
