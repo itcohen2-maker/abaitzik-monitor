@@ -17094,7 +17094,9 @@ var PS_GO={doctor:'appts',shop:'https://docs.google.com/document/d/1A2tvet0ucYND
   // 15.11.2026, Itzik: "גם על מצב אישי?" The 🏡 tiles move too: long press and drag, phone and mouse, the order kept on the device. draw() runs before w is in the page, so the order is applied inside g, not through getElementById.
   if(!picking&&typeof pressDrag==='function')Array.prototype.forEach.call(w.querySelectorAll('.psGrid[id]'),function(g){var key='psOrder-'+g.id;nameChildren(g,'ps');(readOrder(key)||[]).forEach(function(id){var el=g.querySelector('[id="'+id+'"]');if(el)g.appendChild(el);});pressDrag(g,'.psT',key);});
  }
- function close(){w.remove();}
+ // 13.12.2026, Itzik: "יציאה ממצב אישי למצב עסקי יש בה באג". The sheet click guard (data-replaced) put the closed screen back when another window was still in the page; and the phone's back gesture now leaves it too (data-xsheet, xBack: from the choice screen back to the home first).
+ function close(){w.setAttribute('data-replaced','1');w.remove();}
+ w.setAttribute('data-xsheet','1');w.xBack=function(){if(picking&&P.chosen){picking=false;draw();}else close();};
  w.onclick=function(e){
   if(e.target===w)return close();
   var b=e.target.closest?e.target.closest('button'):e.target;if(!b)return;
