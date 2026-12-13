@@ -4063,6 +4063,10 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .bzEd[hidden]{display:none}
 .bzEd input{flex:1 1 100%;min-width:0;border-radius:10px;border:1px solid #ccd;padding:9px;font:15px Heebo,sans-serif}
 .bzEd .yb{min-height:40px;padding:8px 12px}
+.ldNoteBox textarea{flex:1 1 100%;min-width:0;min-height:120px;border-radius:10px;border:1px solid #ccd;padding:10px;font:16px Heebo,sans-serif;color:#16202c;background:#fff;resize:vertical;box-sizing:border-box}
+.ldFuRow{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+.ldFuChip.on{outline:2px solid #2a7;background:#e6f7ee}
+.ldFuDate{min-height:40px;border-radius:10px;border:1px solid #ccd;padding:6px 8px;font:15px Heebo,sans-serif;flex:1 1 40%}
 .bzEmpty{font:500 14px/1.5 Heebo,sans-serif;opacity:.85;margin:6px 0}
 .micSteps{margin:2px 0 6px;padding-inline-start:20px;font:500 15px/1.5 Heebo,sans-serif}
 .micMore{display:block;margin:0 0 8px;font:500 14px/1.5 Heebo,sans-serif;opacity:.85}
@@ -21574,7 +21578,11 @@ function bizSheet(t0){
   var LB_OUTRX=[[/אין מענה|לא ענ[הותי]|לא עונ[הת]/,'📵 אין מענה'],[/מחכה לתשובה|שלחתי (לו |לה )?(הודעה|וואטסאפ|ווטסאפ)/,'💬 מחכה לתשובה'],[/שיחת המשך/,'🔁 שיחת המשך'],[/דיברנו|דיברתי/,'🗣️ דיברנו']];
   function lbStTxt(st,line){if(st!=='בשיחה')return st;line=String(line||'');for(var i=0;i<LB_OUTRX.length;i++){if(LB_OUTRX[i][0].test(line))return LB_OUTRX[i][1];}return st;}
   function lbLastLine(rc){var a=rc&&rc.note?ldNote(rc.note).split(String.fromCharCode(10)).filter(Boolean):[];return a.length?a[a.length-1]:'';}
-  var LD_NOTE_BOX='<div class="bzEd ldNoteBox"><input placeholder="📝 הערה על הליד" enterkeyhint="send"><button type="button" class="yb yb2" data-tdy="1" data-bz="ldsend">לרשום</button></div>';
+  var LD_FU_CHIPS=['פולואפ 1','פולואפ 2','פולואפ 3','לחזור אליו','נשלחה הצעה','מחכה לתשובה'];
+  var LD_NOTE_BOX='<div class="bzEd ldNoteBox"><textarea rows="5" dir="rtl" placeholder="📝 כתוב הערה על הליד (Enter יורד שורה)"></textarea>'
+   +'<div class="ldFuRow">'+LD_FU_CHIPS.map(function(c){return '<button type="button" class="yb ldFuChip" data-tdy="1" data-bz="ldfu" data-v="'+c+'">'+c+'</button>';}).join('')+'</div>'
+   +'<div class="ldFuRow"><input class="ldFuDate" type="date" aria-label="תאריך לפולואפ הבא"><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="0">היום</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="1">מחר</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="3">בעוד 3 ימים</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="7">בעוד שבוע</button></div>'
+   +'<button type="button" class="yb yb2" data-tdy="1" data-bz="ldsend">לרשום</button></div>';
   var LBS=window.ldBoardSt||(window.ldBoardSt={mk:{},msg:{},seq:{},nq:{},el:null});
   /*
     Top to bottom: the count, filter and search, "⏰ היום" (a reminder due today or passed), then the five stages as
@@ -22184,10 +22192,21 @@ function bizSheet(t0){
     if(/שיחת המשך/.test(ov)){var rb=row.querySelector('.lbTools [data-k="rem"]')||row.querySelector('.ldRemBtn[data-k="rem"]');if(rb&&rb.click)rb.click();toast('🔁 רשמתי. מתי שיחת ההמשך? בוחרים יום ושעה בתזכורת.');}
     return true;
    }
+   if(a==='ldfu'){
+    // 13.12: one follow up at a time; tapping the chosen one again clears it. Saved with the send button.
+    var fb=t.closest('.bzEd');lbAll(fb,'.ldFuChip').forEach(function(c){c.classList.toggle('on',c===t&&!c.classList.contains('on'));});return true;
+   }
+   if(a==='ldfuq'){
+    var qb=t.closest('.bzEd'),qd=qb.querySelector('.ldFuDate');
+    qd.value=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date(Date.now()+(+t.getAttribute('data-d'))*86400000));return true;
+   }
    if(a==='ldsend'){
-    var nb=t.closest('.bzEd'),ni=nb?lbAll(nb,'input').filter(function(q){return (q.type||q.getAttribute('type'))!=='checkbox';})[0]:null,nv=ni?String(ni.value||'').trim():'';
-    if(!nv){if(ni)ni.focus();return true;}
-    ni.value='';lbNote(el,id,nv);lbNoteSend(el,id,'ליד ['+id+']: הערה '+nv);return true;
+    // 13.12: the note and the follow up each go to the server as a plain line (lib/lead-note.js saves them, no model).
+    var nb=t.closest('.bzEd'),ni=nb.querySelector('textarea'),nv=String(ni.value||'').trim(),ch=nb.querySelector('.ldFuChip.on'),fd=nb.querySelector('.ldFuDate'),fv=fd&&fd.value?fd.value:'-';
+    if(!nv&&!ch){ni.focus();return true;}
+    if(nv){ni.value='';lbNote(el,id,nv);lbNoteSend(el,id,'ליד ['+id+']: הערה '+nv);}
+    if(ch){var lab=ch.getAttribute('data-v');lbNote(el,id,'צעד הבא: '+lab+(fv!=='-'?' ('+fv+')':''));lbNoteSend(el,id,'ליד ['+id+']: צעד הבא | '+lab+' | '+fv);lbAll(nb,'.ldFuChip').forEach(function(c){c.classList.remove('on');});}
+    return true;
    }
    if(a==='lddel'){leadDelAsk(row.getAttribute('data-n'),id,function(){lbGone(el,id);});return true;}
    return false;

@@ -1120,6 +1120,24 @@ function recordIncoming(m) {
       try { require('./lib/handle.js').publishSoon(); } catch (e) { /* the next build carries it */ }
       return true;
     }
+    // 13.12.2026: a note or a follow up on a lead's card, saved on the server (lib/lead-note.js), no model, silent.
+    const lnD = codeOk && require('./lib/lead-note.js').parse(text);
+    if (lnD) {
+      let res;
+      try { res = require('./lib/lead-note.js').apply(inst.dataPath, lnD); say('הערה לליד: ' + lnD.id + ' | ' + res.reply); }
+      catch (e) { res = { ok: false, reply: 'לא הצלחתי לשמור (' + e.message + ')', err: true }; say('!! הערה לליד: ' + e.message); }
+      rec.status = 'done';
+      try {
+        if (res.ok) fs.unlinkSync(path.join(CHAT, name));
+        else {
+          fs.writeFileSync(path.join(CHAT, name), JSON.stringify(rec, null, 1), 'utf8');
+          fs.writeFileSync(path.join(CHAT, name.replace(/-itzik-auto\.json$/, '-claude-lnote-ack.json')),
+            JSON.stringify({ at: new Date().toISOString(), from: 'claude', re: rec.id, text: res.reply, status: 'done' }, null, 1), 'utf8');
+        }
+      } catch (e) { /* the next build carries it */ }
+      try { publishChat(); } catch (e) { /* the next build carries it */ }
+      return true;
+    }
     // 25.11.2026: the old contacts screen's status buttons, saved on the server (lib/contact-status.js), no model, silent.
     const csD = codeOk && require('./lib/contact-status.js').parse(text);
     if (csD) {
