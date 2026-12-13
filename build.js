@@ -5483,8 +5483,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <button type="button" class="gt gWin" data-grp="net" id="gWin" data-upd="20261106-win03" hidden><b>🏆 משפטים מנצחים</b><small>מרימים את הראש ולא את הידיים</small></button>
   <!-- 5.11, Itzik: "את כל הסרטונים נעביר לאריח אחד, ובתוכו טאבים". One tile with a tab per kind; the old tiles (reels, future reels, campaign, plate, status, candle.times) were removed; their sheets stay in the code. -->
   <!-- 29.11, Itzik: "תפתח במוניטור אריח של trial שאני יסמן לך איזה סרטון לעשות". Old reels again as Instagram trial reels. -->
-  <button type="button" class="gt gReel" data-grp="net" id="gVideos" data-new="1" data-upd="20261117-ilay4"><b>🎬 הסרטונים</b><small>רילים, רילים עתידיים, סטטוס, נרות, מה בצלחת, שחר וקמפיין</small></button>
-  <button type="button" class="gt gReel" data-grp="net" id="gTrial" data-new="1" data-upd="20261202-trial67"><b>🧪 טריאל</b><small>3 גרסאות לכל סרטון, מוכנים להעלאה, והזוכה</small></button>
+  <button type="button" class="gt gReel" data-grp="net" id="gVideos" data-new="1" data-upd="20261117-ilay4"><b>🎬 הסרטונים</b><small>רילים, רילים עתידיים, נרות, שחר וקמפיין</small></button>
+  <button type="button" class="gt gReel" data-grp="net" id="gTrial"><b>🧪 טריאל</b><small>נקי, מחכה לריל הבא</small></button>
   <!--
     27.9. The content plan, shared with Ilay who runs the socials. Public on
     purpose (PUBLIC_FILES) so the link opens for him outside the monitor.
@@ -16150,62 +16150,9 @@ function captionSheet(it){
 // 20.10, Itzik: empty the list. The old 12 are in data/_archive/reel-items-20261020.json. From now on only new finished reels go in.
 // 24.10: 26 is part 2 of the brand post, coffee spilled on the same white shirt.
 // 3.11: shown in this order, Shachar first, then the newest number on top (החדש למעלה, so sheetNewFirst leaves it).
+// 13.12.2026, Itzik: "אני רוצה דף חדש ... תשאיר הכל נקי כולל האריח טריילים". Emptied; the old list is in
+// data/_archive/videos-20261213, the videos are in his Drive (גיבוי סרטונים מהשרת 13.12.2026).
 var REEL_ITEMS=[
-// 12.11, Itzik: "זה יהיה גם סרטון לסטורי, תשים לי אותו ברילים סטורי חדש". The monitor video, problem and solution five times,
-// with it-solution.co.il at the end (source ~/clip/monitor_ps_story). Shows in the 💻 IT Solution tab.
-// 3.11, Itzik: "אין יותר רשימת המתנה, הרשמה וישר נכנסים". All of Shachar in one group, shown first;
-// 'p' is the reel-posts.json key for a פרסום item whose name does not start with its number.
-// 5.11, Itzik: the monitor with WhatsApp and the control panel, for Instagram story and TikTok (IT Solution).
-// 9.11, Itzik: sardine sandwich, three things he stopped buying; caption copied from his reference post.
-// 18.11, Itzik: the drive with dual capture; only the text stays here ("אני רק צריך את המלל"), music like the reference (U2).
-// 26.11, Itzik: forward bend stretch edited like his Instagram reference (sticker of the goal pose on top, opening and closing tags, no music burned in).
-// 29.11, Itzik marked four old reels on his profile: again as Instagram trial reels (zoom 1.05, new hook, new caption). Tool: C:/Users/User/clip/trial.
-{n:'טריאל 2',t:'ריל ניסיון: הכפיפה קדימה, הגדלה והוק חדש: הידיים שלך מגיעות לרצפה?',r:'trial-bend.mp4',nw:'20261129'},
-{n:'טריאל 2 כריכה',t:'הכריכה עם ההוק',r:'trial-bend-cover.jpg'},
-{n:'טריאל 2 פרסום',p:'t2',t:'הכפיפה קדימה: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-bend-post.txt'},
-{n:'טריאל 3',t:'ריל ניסיון: הקפה על החולצה, הגדלה ומשפטים מתחלפים: נשפך הקפה על החולצה, ואני עדיין מחייך, אחרי סרטן...',r:'trial-coffee.mp4',nw:'20261129b'},
-{n:'טריאל 3 כריכה',t:'הכריכה עם ההוק',r:'trial-coffee-cover.jpg'},
-{n:'טריאל 3 פרסום',p:'t3',t:'הקפה על החולצה: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-coffee-post.txt'},
-{n:'טריאל 4',t:'ריל ניסיון: החולצה הלבנה, הגדלה והוק חדש: מחפשים פרזנטור שעבר סרטן ועושה שינוי בחיים שלו?',r:'trial-shirt.mp4',nw:'20261129b'},
-{n:'טריאל 4 כריכה',t:'הכריכה עם ההוק',r:'trial-shirt-cover.jpg'},
-{n:'טריאל 4 פרסום',p:'t4',t:'החולצה הלבנה: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-shirt-post.txt'},
-{n:'טריאל 5',t:'ריל ניסיון: הליכה בים, מציאות חדשה, הגדלה והוק חדש: הלכת הבוקר על הרגליים שלך?',r:'trial-beach2.mp4',nw:'20261130'},
-{n:'טריאל 5 כריכה',t:'הכריכה עם ההוק',r:'trial-beach2-cover.jpg'},
-{n:'טריאל 5 פרסום',p:'t5',t:'הליכה בים: כיתוב חדש, מוזיקה, ואיך מעלים כריל ניסיון',r:'trial-beach2-post.txt'},
-// 2.12, Itzik: "ככה כל הסרטונים יהיו מעכשיו". One shoot = 3 hooks = 3 trial versions (opening a few frames different, own close-ups).
-{n:'טריאל 6 גרסה 1',t:'איך אתה מרגיש, גרסה 1, הוק: יש מילה אחת שהפסקתי להגיד',r:'trial-feel-1.mp4',nw:'20261202'},
-{n:'טריאל 6 גרסה 1 פרסום',p:'t6a',t:'📝 הכיתוב לסרטון 1 של איך אתה מרגיש',r:'trial-feel-post.txt'},
-{n:'טריאל 6 גרסה 1 כריכה',t:'🖼️ הכריכה לסרטון 1',r:'trial-feel-1-cover.jpg'},
-{n:'טריאל 6 גרסה 2',t:'איך אתה מרגיש, גרסה 2, הוק: "בסדר" זה שקר קטן',r:'trial-feel-2.mp4'},
-{n:'טריאל 6 גרסה 2 פרסום',p:'t6b',t:'📝 הכיתוב לסרטון 2 של איך אתה מרגיש',r:'trial-feel-post.txt'},
-{n:'טריאל 6 גרסה 2 כריכה',t:'🖼️ הכריכה לסרטון 2',r:'trial-feel-2-cover.jpg'},
-{n:'טריאל 6 גרסה 3',t:'איך אתה מרגיש, גרסה 3, הוק: זו השאלה הכי נפוצה בחיים שלי',r:'trial-feel-3.mp4'},
-{n:'טריאל 6 גרסה 3 פרסום',p:'t6c',t:'📝 הכיתוב לסרטון 3 של איך אתה מרגיש',r:'trial-feel-post.txt'},
-{n:'טריאל 6 גרסה 3 כריכה',t:'🖼️ הכריכה לסרטון 3',r:'trial-feel-3-cover.jpg'},
-{n:'טריאל 6 הזוכה פרסום',p:'t6w',t:'🏆 הזוכה: נבחר מחר לפי הגרף. תיאור לעוקבים, לפייסבוק ולשורטס ביוטיוב',r:'trial-feel-winner-post.txt'},
-{n:'טריאל 7 גרסה 1',t:'רחמים או כבוד, גרסה 1, הוק: חבר של שנים אמר לי משפט אחד ברחוב',r:'trial-rachamim-1.mp4',nw:'20261202b'},
-{n:'טריאל 7 גרסה 1 פרסום',p:'t7a',t:'📝 הכיתוב לסרטון 1 של רחמים או כבוד',r:'trial-rachamim-post.txt'},
-{n:'טריאל 7 גרסה 1 כריכה',t:'🖼️ הכריכה לסרטון 1',r:'trial-rachamim-1-cover.jpg'},
-{n:'טריאל 7 גרסה 2',t:'רחמים או כבוד, גרסה 2, הוק: אני לא צריך רחמים',r:'trial-rachamim-2.mp4'},
-{n:'טריאל 7 גרסה 2 פרסום',p:'t7b',t:'📝 הכיתוב לסרטון 2 של רחמים או כבוד',r:'trial-rachamim-post.txt'},
-{n:'טריאל 7 גרסה 2 כריכה',t:'🖼️ הכריכה לסרטון 2',r:'trial-rachamim-2-cover.jpg'},
-{n:'טריאל 7 גרסה 3',t:'רחמים או כבוד, גרסה 3, הוק: אחרי הניתוח, כולם ריחמו עליי. כולם',r:'trial-rachamim-3.mp4'},
-{n:'טריאל 7 גרסה 3 פרסום',p:'t7c',t:'📝 הכיתוב לסרטון 3 של רחמים או כבוד',r:'trial-rachamim-post.txt'},
-{n:'טריאל 7 גרסה 3 כריכה',t:'🖼️ הכריכה לסרטון 3',r:'trial-rachamim-3-cover.jpg'},
-{n:'טריאל 7 הזוכה פרסום',p:'t7w',t:'🏆 הזוכה: נבחר אחרי הגרף. תיאור לעוקבים, לפייסבוק ולשורטס ביוטיוב',r:'trial-rachamim-winner-post.txt'},
-{n:'40',t:'ריל: מתיחה, מיושר לפלס, הכיתוב מתחת לרגליים · 4K הכי איכותי, לשמירה בגלריה',r:'reel-40e-stretch.mp4'},
-{n:'40 כריכה',t:'הכריכה · 4K',r:'reel-40-cover.jpg'},
-{n:'40 פרסום',t:'מתיחה: כיתוב עם השלבים, מוזיקה והאשטגים לכל רשת',r:'reel-40-post.txt'},
-{n:'42',t:'ריל: מה אופרה הבינה בגיל 72, אופרה בכרטיס כמו ברפרנס · 4K, לשמירה בגלריה',r:'reel-42-oprah.mp4'},
-{n:'42 כריכה',t:'הכריכה עם ההוק: מה אופרה הבינה בגיל 72',r:'reel-42-cover.jpg'},
-{n:'42 פרסום',t:'אופרה: כיתוב, מקור, מוזיקה והאשטגים לכל רשת',r:'reel-42-post.txt'},
-{n:'44',t:'ריל: מציאות חדשה, הליכה יחפה בים · 4K הכי איכותי, לשמירה בגלריה',r:'reel-44-new-reality.mp4'},
-{n:'44 כריכה',t:'הכריכה עם ההוק: קמת הבוקר בריא? שמת לב לזה?',r:'reel-44-cover.jpg'},
-{n:'44 פרסום',t:'מציאות חדשה: כיתוב, מוזיקה והאשטגים לכל רשת',r:'reel-44-post.txt'},
-// 29.11, Itzik: "שים לי ברילים שלי". Affirmations read slowly, text scrolling over him (source ~/tools/prompter/burn on the PC).
-// 29.11, Itzik: "שים לי לינק גם לעליה המקורית בלי הקירוב, אני רוצה לבחור". The wider version (light zoom, 4K).
-// 5.11, Itzik: post "the fire stopped here", his own text; music Sign of the Times.
-// 13.11, Itzik: stories from the monitor ads shoot, one now and one half an hour later. "תשים לי את זה ... כמו נגיד הרילים שלי".
 ];
 function reelSheet(){
  var old=document.getElementById('rlSheet');if(old)old.remove();
@@ -16219,7 +16166,7 @@ function reelSheet(){
  w.setAttribute('aria-label','הרילים שלי');
  w.innerHTML='<div class="ycard">'
   +'<b>הרילים שלי</b>'
-  +'<small>'+(RL.length?'החדש למעלה. רילי הניסיון באריח 🧪 טריאל':'אין כרגע רילים. כל מה שהיה כאן עלה')+'</small>'
+  +'<small>'+(RL.length?'החדש למעלה. רילי הניסיון באריח 🧪 טריאל':'אין כרגע רילים')+'</small>'
   +RL.map(function(it,i,a){
     return '<button type="button" '+ybAttr(a,i)+' data-k="'+i+'">'+it.n+' · '+esc(it.t)+'</button>';
    }).join('')
@@ -16361,7 +16308,6 @@ on('gStory',storySheet);
   later, so they do not get lost in the chat. Same numbered sheet as the reels.
 */
 var FUT_ITEMS=[
- {n:'27',t:'סרטוני הליכה 1: איך אתה מרגיש. ערוך, לצפייה. מצלמים מחדש עם 3 הוקים · 4K',r:'fut27-walk-margish.mp4'},
 {n:'26',t:'3 דברים שהפסקתי לעשות במטבח אחרי שגיליתי שיש לי סרטן',he:'כותרת:\\n3 דברים שהפסקתי לעשות במטבח אחרי שגיליתי שיש לי סרטן\\n\\nתיאור הפוסט:\\nכשעברתי טיפולים כימותרפיים מערכת החיסון שלי נחלשה, ושם התחלתי לשים לב לדברים הקטנים.\\nשלושה דברים קטנים שהפסקתי לעשות במטבח מאז שגילו שיש לי סרטן.\\nשום דבר דרמטי, רק הרגלים שכולנו עושים בלי לחשוב.\\n\\n1. לחמם אוכל בקופסת פלסטיק במיקרו. עכשיו אני מחמם רק בכלי זכוכית, כי בחום חומרים מהפלסטיק עוברים לאוכל.\\n2. לשטוף עוף חי בכיור. עכשיו העוף נכנס ישר לסיר או למחבת, כי השטיפה לא מנקה אותו, היא רק מפזרת חיידקים על הכיור והשיש.\\n3. להחזיק ספוג כלים הרבה זמן. עכשיו אני פעם בשבוע מחליף אותו, כי מחקר מצא בספוגים משומשים מאות סוגי חיידקים.\\n\\nמה מהשלושה אתם עדיין עושים? ספרו לי בתגובות.\\n\\n(לא תחליף להתייעצות עם רופא או דיאטנית)\\n\\n#אבאאיציק #מחלתהסרטן #בריאות'},
 {n:'ai1',t:'ערוץ AI 1: גוגל מכבה את הבינה המלאכותית לתלמידים (כ 40 שניות, אקטואלי)',he:'ערוץ AI 1: גוגל מכבה את הבינה המלאכותית לתלמידים (כ 40 שניות, אקטואלי)\\n\\nבתי ספר שלא ירצו בינה מלאכותית, יאבדו גם את החיפוש של גוגל.\\n\\nככה גוגל הודיעה ב 3 בנובמבר: בחשבונות של תלמידים בארצות הברית, ג׳מיני והבינה המלאכותית בחיפוש יהיו כבויים, עד שמנהל בית הספר יפעיל אותם.\\n\\nאז למה זה נוגע גם בחיפוש?\\n\\nכי גוגל אומרת שהבינה המלאכותית כבר חלק מהחיפוש עצמו. בית ספר שמשאיר אותה כבויה, מוותר גם על החיפוש לתלמידים.\\n\\nלפי הדיווחים זה יתחיל בתחילת 2027, ועדיין לא ברור מה יהיה עם חשבונות הבית.\\n\\nבקיצור, בית הספר מחליט, והמחיר הוא החיפוש.\\n\\nמה הייתם בוחרים לילדים שלכם, חיפוש בלי בינה מלאכותית, או הכל פתוח?\\n\\nמקור (לא להקריא): הודעת גוגל מ 3.11.2026 כפי שדווחה ב The Next Web. מועד ההפעלה לפי דיווחים.'},
 {n:'ai2',t:'ערוץ AI 2: איך וייז יודע שיש פקק (כ 45 שניות, בסגנון טום)',he:'ערוץ AI 2: איך וייז יודע שיש פקק (כ 45 שניות, בסגנון טום)\\n\\nוייז לא רואה את הפקק. הוא שומע אותו, מהטלפונים של כולם.\\n\\nאז איך זה עובד? כל טלפון עם וייז שולח את המיקום שלו כל כמה שניות. מהמסלולים האלה השרת מחשב מהירות ממוצעת, לכל קטע כביש קטן.\\n\\nאחרי זה הוא משווה לקצב הרגיל של אותו קטע, שהוא כבר מכיר מההיסטוריה של נהגים. אם עכשיו נוסעים הרבה יותר לאט מהרגיל, יש פקק.\\n\\nחמישים קמש בכביש אחד זה פקק, ובכביש אחר זה מהר.\\n\\nולמה הוא שולח את כולם לאותו רחוב צדדי? כי כל הנהגים מקבלים אותה המלצה בבת אחת, והרחוב הצדדי נהיה פקק חדש.\\n\\nבקיצור, וייז לא יודע איפה הפקק. הוא יודע איפה כולם נוסעים לאט.\\n\\nאתם סומכים עליו תמיד, או לפעמים בוחרים בעצמכם?\\n\\nמקור (לא להקריא): הסבר של וייז לשותפים ופורום התמיכה שלו (אין תיעוד טכני רשמי). המשפט על הרחוב הצדדי הוא הסבר, לא מחקר.'},
@@ -19104,18 +19050,6 @@ function upToday(){
  });
  var doneSr={};try{doneSr=JSON.parse(localStorage.getItem('storyDone')||'{}')||{};}catch(e){}
  (VQ.sr||[]).filter(function(x){return x.date===T;}).forEach(function(x){L.push({n:'סטורי',done:!!doneSr[x.name],t:'📱 סטורי · '+(x.topic||''),u:'story/index.html',h:x.name});});
- var P=(VQ.pl||[]).slice().sort(function(a,b){return (a.order||0)-(b.order||0);});
- var pT=P.filter(function(x){return x.posted&&day(x.postedAt)===T;});
- var nm=function(x){return String(x.name||x.id).split(' (גרסה ')[0].trim();};
- if(pT.length)pT.forEach(function(x){L.push({n:'מה בצלחת',done:true,t:'🍽️ מה בצלחת · '+nm(x),u:'plate/plate.html',h:x.id});});
- else{var nx=P.filter(function(x){return !x.posted;})[0];
-  if(nx)L.push({n:'מה בצלחת',done:false,t:'🍽️ מה בצלחת · '+nm(nx)+(nx.approved?' · מאושר, לשמור לטלפון ולהעלות':' · לאשר ואז להעלות'),
-   u:nx.approved?'save.html?f='+encodeURIComponent('plate/'+String(nx.file).split('?')[0])+'&n='+encodeURIComponent(nx.name):'plate/plate.html',h:nx.approved?'':nx.id});
-  // 11.11.2026, Itzik: "מה שלא עלה זה מה בצלחת". No ready story is still a plate day: say which one is next
-  // (the "ומחר: X" screen of the last one that went up) and that it is being made.
-  else{var lp=P.filter(function(x){return x.posted;}).pop(),sc=lp&&lp.screens&&lp.screens[lp.screens.length-1],
-   nn=sc&&String(sc.head||'').indexOf('ומחר:')===0?String(sc.head).slice(5).trim():'';
-   L.push({n:'מה בצלחת',done:false,t:'🍽️ מה בצלחת · '+(nn?'הבא: '+nn+' · ':'')+'בהכנה, עוד לא מוכן להעלאה',u:'plate/plate.html',h:''});}}
  // 15.11.2026, Itzik: "הוא עלה אבל רציתי להעלות טיק טוק, אין לי את הסרטון. תהבהב לי אותו". An AI reel marked keep blinks here for 3 days, one tap saves it to the phone.
  (VQ.ai||[]).filter(function(x){return x.posted&&x.keep&&Date.now()-Date.parse(x.postedAt||0)<3*864e5;}).forEach(function(x){L.push({n:'טיקטוק',done:false,t:'🎵 טיקטוק · '+(x.lang==='en'?'🇺🇸 ':'🇮🇱 ')+x.name+' · לשמור לטלפון ולהעלות',u:'save.html?f='+encodeURIComponent('https://wa.abaitzik.com/ai/'+String(x.file).split('?')[0])+'&n='+encodeURIComponent(x.name),h:''});});
  CARON.forEach(function(c){L.push({n:'קרוסלה',done:false,car:c,t:'🎠 קרוסלה · '+c.t+' ('+c.n+' שקפים)'});});
@@ -19232,7 +19166,7 @@ function vidTabs(){
   {id:'sr',l:'📱 סטורי'+(srN?' ('+srN+')':''),upd:'20261117-story',h:'סטורי לאינסטגרם ולפייסבוק: סרטון קצר, ובסוף מסגרת להדבקת מדבקת הקישור להרשמה',L:vqRows('sr').concat([{h:'📂 הדף המלא'},{k:'go',t:'📱 פתיחת כל הסטורי המוכן',u:'story/index.html'}])},
   {id:'ads',l:'📣 קמפיין',upd:'20261201-ai6',h:'הממומן, וסרטוני המוניטור לסטורי',L:TOM_ITEMS.map(function(it){return it.h?{h:it.h}:{k:'tom',it:it};})},
   {id:'sh',l:'🌅 שחר',h:'הרילים, הסטורי והפוסטים של שחר',L:[{h:'🎬 מוכן לרשתות'}].concat(R.filter(function(x){return isSh(x.it);}),[{h:'💡 רעיונות'}],F.filter(function(x){return isSh(x.it);}))},
-  {id:'pl',l:'🍽️ מה בצלחת'+(plN?' ('+plN+')':''),h:'הסטוריז לפי הסדר, אפשר לסדר ולמחוק',L:vqRows('pl').concat([{h:'📂 הדף המלא'},{h:'💡 רעיונות'}]).concat(F.filter(function(x){return plateN[x.it.n];}))},
+  // 13.12.2026, Itzik: he does not upload מה בצלחת for now, tab removed and the queue emptied.
   // 8.11, Itzik: the AI channel reels to upload, like the plate tab, split Hebrew and English, what went up and what did not.
   {id:'ai',l:'🤖 ערוץ AI'+(aiN?' ('+aiN+')':''),upd:'20261202-gold',h:'הרילים של ערוץ ה AI להעלאה, בעברית ובאנגלית: מה עדיין לא עלה. מה שעלה יורד מכאן לבד',L:vqRows('ai').concat([{h:'📂 הדף המלא'},{k:'go',t:'🤖 פתיחת הרילים של ערוץ ה AI',u:'ai/ai.html'}])},
   // 2.12.2026, Itzik: one list, old and new videos together (new gold videos go into the queue with hold, waiting for his approval), nothing that already went up.
@@ -20143,12 +20077,12 @@ function boardMore(){
  var PL={id:'pl',tab:'pl',ic:'🍽️',n:'מה בצלחת',cnt:plReady,how:'ידני, לפי הסדר'+(plLast?'. עלה לאחרונה ב '+(+plP[2])+'.'+(+plP[1]):''),o:empty()};
  PLQ.forEach(function(x){var d=upDay(x);if(x.posted&&PL.o[d])PL.o[d].push({c:'ok',t:'✅ '+String(x.name||'').split(':')[0]});});
  if(plReady)PL.o[T0].push({c:'man',t:'✋ '+plReady+' מוכנים'});
- var STOCKS=[PL,
+ var STOCKS=(PLQ.length?[PL]:[]).concat([
   {id:'car',tab:'car',ic:'🎠',n:'קרוסלות',cnt:rows('car'),how:'ידני, אחרי אישור'+CAR.filter(function(c){return c.up;}).map(function(c){return '. '+c.t+' עלתה ב '+c.up;}).join('')},
   {id:'it',tab:'it',ic:'💻',n:'IT Solution',cnt:rows('it'),how:'רילים מוכנים לרשתות'},
   {id:'me',tab:'me',ic:'🎬',n:'הרילים שלי',cnt:rows('me'),how:'רילים וסטוריז מוכנים'},
   {id:'sh',tab:'sh',ic:'🌅',n:'שחר',cnt:rows('sh'),how:'רילים, סטורי ופוסטים'},
-  {id:'fut',tab:'fut',ic:'💡',n:'רילים עתידיים',cnt:rows('fut'),how:'רעיונות ותסריטים'}];
+  {id:'fut',tab:'fut',ic:'💡',n:'רילים עתידיים',cnt:rows('fut'),how:'רעיונות ותסריטים'}]);
  var hide={};try{hide=JSON.parse(localStorage.getItem('bdHide')||'{}')||{};}catch(e){}
  var css='<style>#bdSheet .ycard{background:#05060b!important;color:#f4f5ff!important;border:1px solid rgba(120,130,255,.22);border-radius:28px;box-shadow:0 26px 90px rgba(70,80,255,.2);padding:18px 14px 20px}'
   +'#bdSheet .ycard>b{display:block;font:800 24px Heebo,sans-serif;color:#fff;text-shadow:0 0 24px rgba(91,108,255,.6)}#bdSheet .ycard small,#bdSheet .ycard small[style]{color:#9aa0b8!important}'
