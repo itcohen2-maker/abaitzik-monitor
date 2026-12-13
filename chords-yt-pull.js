@@ -27,6 +27,33 @@ function ssh(cmd, timeout) {
     { encoding: 'utf8', timeout: timeout || 30000, windowsHide: true });
 }
 
+// 13.12.2026: YouTube now needs a JavaScript runtime in yt-dlp; without it a part of a song fails (403, ffmpeg error) or hangs.
+// So node runs it. If the part still fails: the whole song, cut here; last, without the runtime flag (an older yt-dlp does not know it).
+function download(req, dir) {
+  const from = Number(req.from) || 0, to = req.to != null ? Number(req.to) : null;
+  const js = ['--js-runtimes', 'node:' + process.execPath];
+  const part = from || to != null ? ['--download-sections', '*' + from + '-' + (to != null ? to : 'inf')] : [];
+  const tries = [{ x: js.concat(part), whole: !part.length }, { x: js, whole: true }, { x: [], whole: true }];
+  const fails = [];
+  for (const t of tries) {
+    for (const x of fs.readdirSync(dir)) fs.rmSync(path.join(dir, x), { force: true });
+    const a = ['--no-update', '--no-playlist', '-q', '--no-warnings', '-f', 'bestaudio', '-x', '--audio-format', 'm4a', '-o', path.join(dir, 'src.%(ext)s')];
+    if (FFDIR) a.push('--ffmpeg-location', FFDIR);
+    try {
+      execFileSync(YTDLP, a.concat(t.x, [req.url]), { timeout: 95000, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
+      let out = path.join(dir, 'src.m4a');
+      if (!fs.existsSync(out)) throw new Error('no file');
+      if (t.whole && part.length) {
+        const cut = path.join(dir, 'cut.m4a');
+        execFileSync(FFDIR ? path.join(FFDIR, 'ffmpeg') : 'ffmpeg', ['-v', 'error', '-y', '-ss', String(from)].concat(to != null ? ['-t', String(to - from)] : [], ['-i', out, '-vn', '-c', 'copy', cut]), { timeout: 30000, windowsHide: true, stdio: 'ignore' });
+        out = cut;
+      }
+      return out;
+    } catch (e) { fails.push(String(e.code || '') + ' ' + (String(e.stderr || '').trim().split('\n').pop() || String(e.message || e).slice(-60))); }
+  }
+  throw new Error(fails.join(' / ').slice(0, 400));
+}
+
 function main() {
   // one at a time: a download can take longer than the minute between runs
   try {
@@ -44,17 +71,11 @@ function main() {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chords-yt-'));
       try {
         if (!/^https:\/\/(www\.|m\.|music\.)?(youtube\.com|youtu\.be)\//.test(req.url || '')) throw new Error('bad url');
-        const a = ['--no-update', '--no-playlist', '-q', '-f', 'bestaudio', '-x', '--audio-format', 'm4a', '-o', path.join(dir, 'src.%(ext)s')];
-        if (FFDIR) a.push('--ffmpeg-location', FFDIR);
-        if (req.from != null || req.to != null) a.push('--download-sections', '*' + (req.from || 0) + '-' + (req.to != null ? req.to : 'inf'));
-        a.push(req.url);
-        execFileSync(YTDLP, a, { timeout: 240000, windowsHide: true, stdio: 'ignore' });
-        const out = fs.readdirSync(dir).map((x) => path.join(dir, x)).find((x) => /src\.m4a$/.test(x));
-        if (!out) throw new Error('no file');
+        const out = download(req, dir);
         execFileSync('scp', ['-q', '-i', KEY, '-o', 'BatchMode=yes', out, HOST + ':' + IN + '/' + id + '.part'], { timeout: 120000, windowsHide: true });
         ssh('mv ' + IN + '/' + id + '.part ' + IN + '/' + id + '.m4a && chown monitor:monitor ' + IN + '/' + id + '.m4a && rm -f ' + Q + '/' + id + '.taken');
       } catch (e) {
-        try { ssh('echo ' + JSON.stringify(String(e.message || e).slice(0, 120).replace(/[^\w .:-]/g, ' ')) + ' > ' + IN + '/' + id + '.err && rm -f ' + Q + '/' + id + '.taken'); } catch (e2) {}
+        try { ssh('echo ' + JSON.stringify(String(e.message || e).slice(0, 400).replace(/[^\w .:-]/g, ' ')) + ' > ' + IN + '/' + id + '.err && rm -f ' + Q + '/' + id + '.taken'); } catch (e2) {}
       } finally {
         fs.rmSync(dir, { recursive: true, force: true });
       }
