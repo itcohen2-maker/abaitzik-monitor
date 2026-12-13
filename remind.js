@@ -33,7 +33,7 @@ function list() {
 
 function add(day, text, re, opt) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day || '') || !text) {
-    console.error('usage: node remind.js add YYYY-MM-DD "text" [re] [--daily] [--at HH:MM]');
+    console.error('usage: node remind.js add YYYY-MM-DD "text" [re] [--daily] [--at HH:MM] [--nag] [--wa]');
     process.exit(1);
   }
   const hm = /^\d{2}:\d{2}$/.test(opt.at || '') ? opt.at : '09:00';
@@ -50,6 +50,8 @@ function add(day, text, re, opt) {
   if (opt.daily) doc.every = 'day';
   // 3.11, Itzik: a reminder that must nag him, like a new lead, waves the top tile ⏰ until he marks it done.
   if (opt.nag) doc.nag = true;
+  // 13.12.2026, Itzik: a reminder he asked to get on WhatsApp too (--wa). asked:true passes the quiet mode.
+  if (opt.wa) doc.wa = true;
   if (re) doc.re = re;
   fs.writeFileSync(path.join(DIR, name), JSON.stringify(doc, null, 1) + '\n', 'utf8');
   console.log('נקבעה: ' + name + '  ' + due.toLocaleString('he-IL'));
@@ -69,6 +71,7 @@ function nextRepeat(r) {
   const doc = { at: new Date().toISOString(), due: d.toISOString(), text: r.doc.text, every: r.doc.every };
   if (r.doc.re) doc.re = r.doc.re;
   if (r.doc.nag) doc.nag = true;
+  if (r.doc.wa) doc.wa = true;
   fs.writeFileSync(file, JSON.stringify(doc, null, 1) + '\n', 'utf8');
   console.log('הבאה: ' + name);
 }
@@ -99,6 +102,13 @@ async function run() {
       console.log('!! לא יצאה, בתור של notify: ' + r.doc.text + '  ' + res.tried.join(' | '));
       process.exitCode = 2;
     }
+    if (r.doc.wa && !r.doc.waAt) {
+      try {
+        const w = await require('./lib/wa-out.js').sendOwner(path.join(HERE, 'data'), '⏰ תזכורת: ' + r.doc.text, { kind: 'alert', asked: true });
+        r.doc.waAt = new Date().toISOString();
+        console.log('וואטסאפ: ' + w.via);
+      } catch (e) { r.doc.waError = String(e.message).slice(0, 200); console.error('!! וואטסאפ לא יצא: ' + e.message); process.exitCode = 2; }
+    }
     fs.writeFileSync(r.file, JSON.stringify(r.doc, null, 1) + '\n', 'utf8');
     if (r.doc.every === 'month' || r.doc.every === 'day') nextRepeat(r);
     changed = true;
@@ -116,10 +126,10 @@ async function run() {
 }
 
 if (args[0] === 'add') {
-  const opt = { daily: args.includes('--daily'), nag: args.includes('--nag') };
+  const opt = { daily: args.includes('--daily'), nag: args.includes('--nag'), wa: args.includes('--wa') };
   const ai = args.indexOf('--at');
   if (ai >= 0) opt.at = args[ai + 1];
-  const pos = args.slice(1).filter((a, i) => a !== '--daily' && a !== '--nag' && a !== '--at' && args[i] !== '--at');
+  const pos = args.slice(1).filter((a, i) => a !== '--daily' && a !== '--nag' && a !== '--wa' && a !== '--at' && args[i] !== '--at');
   add(pos[0], pos[1], pos[2], opt);
 }
 else run().catch(e => { console.error(e); process.exit(1); });
