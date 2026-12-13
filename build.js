@@ -5590,8 +5590,6 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></span>אבא איציק</a>
   <!-- 4.11, Itzik (voice): "שים לי אייקון של שחר". A round circle that opens the Shachar page, same as the tile in the grid. -->
   <button type="button" class="ic icNew" data-grp="proj" id="icShachar" data-new="1"><span class="c c-sh"><img src="icons/shachar.png" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover"></span>שחר</button>
-  <button type="button" class="ic" data-grp="proj" id="icLand"><span class="c c-vd">
-   <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span>דפי נחיתה</button>
   <a class="ic" data-grp="proj" id="icSalinda" href="https://salinda-mobile.vercel.app/" target="_blank" rel="noopener"><span class="c c-sl">
    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>סלינדה</a>
   <!--
@@ -24000,7 +23998,6 @@ function visitDays(d,order,LABEL,cd){
 }
 document.getElementById('icVisits').onclick=function(){pane('X');loadVisits();};
 document.getElementById('visitsAgain').onclick=loadVisits;
-document.getElementById('icLand').onclick=function(){pane('g');};
 var nkIc=document.getElementById('icNache');if(nkIc)nkIc.onclick=function(){fileOpen('tav-nache-teuda.jpg');};
 /*
   15.11.2026, Itzik: "שים לי במוניטור שלי באייקון רק את המרשמים הרלוונטיים, מהתאריך היום והלאה, שכך אוכל להדפיס
