@@ -2591,6 +2591,7 @@ section{margin-bottom:30px}
 .badge{font-style:normal;font-weight:700;background:var(--red);color:#fff;
  padding:1px 8px;border-radius:999px;font-size:11px}
 .bub a{color:inherit;text-decoration:underline;word-break:break-all}
+.report .text a{color:var(--accent);text-decoration:underline;word-break:break-all}
 .bub.pend{opacity:.6}
 /* Answering one message and only that one. Every bubble carries its own row of
    three ways in, because he replies by voice, by writing or by sending a file
