@@ -3508,7 +3508,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-14T20:10:02.632Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-14T20:16:57.047Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6073,7 +6073,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='dc15794c81';
+var CODE_ID='1201538dff';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -6637,7 +6637,7 @@ function reportRow(r,n){
   +'<summary><span class="t">'+esc(r.title||'דוח')+'</span>'
   +'<span class="d">'+esc(stamp(r.at))+'</span></summary>'
   +(String(r.img||'').indexOf('https://form.it-solution.co.il/p/')===0?'<a href="'+esc(r.img)+'" target="_blank" rel="noopener"><img src="'+esc(r.img)+'" alt="המודעה" loading="lazy" style="display:block;width:96px;border-radius:8px;margin:8px 0 6px"></a>':'')
-  +'<div class="text">'+esc(r.body)+'</div>'
+  +'<div class="text">'+linkify(r.body||'')+'</div>'
   +'<div class="copyrow"><button type="button" data-copy="'+n+'">העתקת הדוח</button>'
   +'<button type="button" data-share="'+n+'">שיתוף הדוח</button>'
   +'<span class="msg" data-copied="'+n+'"></span></div>'
@@ -8040,7 +8040,7 @@ function renderNet(){
   return '<details class="report"'+(n===0?' open':'')+'>'
    +'<summary><span class="t">'+esc(r.title||'דוח')+'</span>'
    +'<span class="d">'+esc(stamp(r.at))+'</span></summary>'
-   +'<div class="text">'+esc(body)+'</div>'
+   +'<div class="text">'+linkify(body||'')+'</div>'
    +'<div class="repreply">'+replyBox('על הדוח "'+(r.title||'דוח')+'" מ'+stamp(r.at))+'</div>'
    +'</details>';
   }).join('');}

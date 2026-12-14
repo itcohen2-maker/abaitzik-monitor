@@ -8205,7 +8205,7 @@ function reportRow(r,n){
   +'<span class="d">'+esc(stamp(r.at))+'</span></summary>'
   // 3.12.2026, Itzik: a lead report shows the small picture of the ad it came from, and the lead under it.
   +(String(r.img||'').indexOf('https://form.it-solution.co.il/p/')===0?'<a href="'+esc(r.img)+'" target="_blank" rel="noopener"><img src="'+esc(r.img)+'" alt="המודעה" loading="lazy" style="display:block;width:96px;border-radius:8px;margin:8px 0 6px"></a>':'')
-  +'<div class="text">'+esc(r.body)+'</div>'
+  +'<div class="text">'+linkify(r.body||'')+'</div>'
   +'<div class="copyrow"><button type="button" data-copy="'+n+'">העתקת הדוח</button>'
   +'<button type="button" data-share="'+n+'">שיתוף הדוח</button>'
   +'<span class="msg" data-copied="'+n+'"></span></div>'
@@ -10045,7 +10045,7 @@ function renderNet(){
   return '<details class="report"'+(n===0?' open':'')+'>'
    +'<summary><span class="t">'+esc(r.title||'דוח')+'</span>'
    +'<span class="d">'+esc(stamp(r.at))+'</span></summary>'
-   +'<div class="text">'+esc(body)+'</div>'
+   +'<div class="text">'+linkify(body||'')+'</div>'
    +'<div class="repreply">'+replyBox('על הדוח "'+(r.title||'דוח')+'" מ'+stamp(r.at))+'</div>'
    +'</details>';
   }).join('');}
