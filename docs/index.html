@@ -3508,7 +3508,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-14T13:00:31.681Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-14T13:01:27.743Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6080,7 +6080,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='275d8f32ea';
+var CODE_ID='4e1dcb970d';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -19441,7 +19441,7 @@ var KANABIS=[
  {f:'kanabis-2026-09.pdf',m:'ספטמבר 2026',from:'2026-09-03',to:'2026-09-27',n:'9969997'},
  {f:'kanabis-2026-10.pdf',m:'אוקטובר 2026',from:'2026-10-03',to:'2026-10-27',n:'9969998'},
  {f:'kanabis-2026-11.pdf',m:'נובמבר 2026',from:'2026-11-02',to:'2026-11-26',n:'9969999'},
- {f:'kanabis-2026-12.pdf',m:'דצמבר 2026',from:'2026-12-02',to:'2026-12-26',n:'9970000'},
+ {f:'kanabis-2026-12.pdf',m:'דצמבר 2026',from:'2026-12-02',to:'2026-12-26',n:'9970000',note:'קניתי 30 גרם החודש, נשארו עוד 20 גרם עד סוף דצמבר'},
  {f:'kanabis-2027-01.pdf',m:'ינואר 2027',from:'2027-01-01',to:'2027-01-25',n:'9970001'},
  {f:'kanabis-2027-02.pdf',m:'פברואר 2027',from:'2027-01-31',to:'2027-02-24',n:'9970002'}
 ];
@@ -19458,7 +19458,8 @@ function kanabisSheet(showAll){
   :left<=45?'⚠️ המרשמים נגמרים בעוד '+left+' ימים, ב '+dm(last.to)+'. כדאי לבקש עכשיו מהרופא מרשמים חדשים.':'';
  function row(k,now,old){
   return '<button type="button" class="yb'+(old?'':' yb1')+'" data-f="'+k.f+'" style="text-align:right'+(now?';box-shadow:0 0 0 3px #4d7c0f':'')+'">'
-   +(now?'✅ ':old?'✔️ ':'🗓️ ')+esc(k.m)+' · '+dm(k.from)+' עד '+dm(k.to)+(now?' · עכשיו':'')+'</button>';
+   +(now?'✅ ':old?'✔️ ':'🗓️ ')+esc(k.m)+' · '+dm(k.from)+' עד '+dm(k.to)+(now?' · עכשיו':'')+'</button>'
+   +(k.note?'<div style="background:#fff7d6;color:#4a3b00;border-radius:10px;padding:8px 10px;margin:4px 0 8px;text-align:right;font:700 13px/1.5 Heebo,sans-serif">📝 '+esc(k.note)+'</div>':'');
  }
  var w=document.createElement('div');w.id='knSheet';w.className='ysheet';
  w.setAttribute('role','dialog');w.setAttribute('aria-label','מרשם קנביס');

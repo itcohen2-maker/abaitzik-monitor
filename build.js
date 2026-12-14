@@ -23970,7 +23970,7 @@ var KANABIS=[
  {f:'kanabis-2026-09.pdf',m:'ספטמבר 2026',from:'2026-09-03',to:'2026-09-27',n:'9969997'},
  {f:'kanabis-2026-10.pdf',m:'אוקטובר 2026',from:'2026-10-03',to:'2026-10-27',n:'9969998'},
  {f:'kanabis-2026-11.pdf',m:'נובמבר 2026',from:'2026-11-02',to:'2026-11-26',n:'9969999'},
- {f:'kanabis-2026-12.pdf',m:'דצמבר 2026',from:'2026-12-02',to:'2026-12-26',n:'9970000'},
+ {f:'kanabis-2026-12.pdf',m:'דצמבר 2026',from:'2026-12-02',to:'2026-12-26',n:'9970000',note:'קניתי 30 גרם החודש, נשארו עוד 20 גרם עד סוף דצמבר'},
  {f:'kanabis-2027-01.pdf',m:'ינואר 2027',from:'2027-01-01',to:'2027-01-25',n:'9970001'},
  {f:'kanabis-2027-02.pdf',m:'פברואר 2027',from:'2027-01-31',to:'2027-02-24',n:'9970002'}
 ];
@@ -23989,7 +23989,8 @@ function kanabisSheet(showAll){
  // 15.11.2026, Itzik: "תצמצם את הרשימה ותרשום ליד כל מוקאפ כחול תאריך, ורק כשלוחצים עליו נפתח". One button a month.
  function row(k,now,old){
   return '<button type="button" class="yb'+(old?'':' yb1')+'" data-f="'+k.f+'" style="text-align:right'+(now?';box-shadow:0 0 0 3px #4d7c0f':'')+'">'
-   +(now?'✅ ':old?'✔️ ':'🗓️ ')+esc(k.m)+' · '+dm(k.from)+' עד '+dm(k.to)+(now?' · עכשיו':'')+'</button>';
+   +(now?'✅ ':old?'✔️ ':'🗓️ ')+esc(k.m)+' · '+dm(k.from)+' עד '+dm(k.to)+(now?' · עכשיו':'')+'</button>'
+   +(k.note?'<div style="background:#fff7d6;color:#4a3b00;border-radius:10px;padding:8px 10px;margin:4px 0 8px;text-align:right;font:700 13px/1.5 Heebo,sans-serif">📝 '+esc(k.note)+'</div>':'');
  }
  var w=document.createElement('div');w.id='knSheet';w.className='ysheet';
  w.setAttribute('role','dialog');w.setAttribute('aria-label','מרשם קנביס');
