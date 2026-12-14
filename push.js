@@ -100,6 +100,13 @@ function take() {
 }
 function release() { try { const c = readLock(); if (c && c.pid === process.pid) fs.unlinkSync(LOCK); } catch (e) {} }
 
+function clearStaleIndexLock() {
+  const f = path.join(HERE, '.git', 'index.lock');
+  try {
+    const st = fs.statSync(f);
+    if (Date.now() - st.mtimeMs > 2 * 60 * 1000) { fs.unlinkSync(f); say('נעילת git ישנה (' + Math.round((Date.now() - st.mtimeMs) / 60000) + ' דקות) נמחקה, אין תהליך git שרץ.'); }
+  } catch (e) { /* no lock */ }
+}
 const git = (...a) => execFileSync('git', a, { cwd: HERE, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 /*
   14.11: a pull --rebase that hit a conflict (both sides rebuilt docs/) was left half done, and the
@@ -150,6 +157,10 @@ async function main() {
       committed, and the answer that session had written never reached the
       page. The same call succeeded a moment later by hand.
     */
+    // 14.12.2026: a git process that died while writing .git/index.lock left an empty lock at 18:10, and every
+    // later build failed on it (add retried, then push.js threw), so the live page stayed 40 minutes behind.
+    // Nothing else writes here while this holds the push lock, so a lock older than two minutes is dead.
+    clearStaleIndexLock();
     try { git('add', '-A'); }
     catch (e) {
       say('הוספה נכשלה, מנסה שוב: ' + String(e.message || e).slice(-120));
