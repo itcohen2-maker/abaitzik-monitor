@@ -116,7 +116,7 @@ async function main() {
     const new1 = wl.filter((x) => x.created_at && now - Date.parse(x.created_at) < 864e5).length;
     parts.push('🌅 שחר' + NL + '• בקשות כניסה: ' + wl.length + ' בסך הכל, ' + new1 + ' ב 24 השעות האחרונות' + NL
       + '• משתמשים: ' + (u.users || 0) + ', פעילים השבוע ' + (u.active7 || 0) + ', היום ' + (u.activeToday || 0) + ', הודעות ' + (u.messages || 0) + (u.minutes ? ', ' + Math.round(u.minutes) + ' דקות' : ''));
-    if (sh.usage && sh.usage.at && now - Date.parse(sh.usage.at) > 6 * 3600e3) alarms.push('נתוני השימוש של שחר לא התעדכנו מאז ' + ilShort(sh.usage.at) + '.');
+    if (sh.usage && sh.usage.at && !fs.existsSync(path.join(HERE,"data","shachar","paused")) && now - Date.parse(sh.usage.at) > 6 * 3600e3) alarms.push('נתוני השימוש של שחר לא התעדכנו מאז ' + ilShort(sh.usage.at) + '.');
   }
 
   // 5. Tonikey (4.12.2026): anonymous daily counts from /home/monitor/chords-data/analytics
