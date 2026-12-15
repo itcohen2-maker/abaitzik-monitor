@@ -3648,7 +3648,7 @@ body.tdrag{-webkit-user-select:none;user-select:none}
 .ycard small{font-size:12px;opacity:.7;margin-bottom:4px}
 .pcard{max-height:92%}
 .pcard h4{margin:10px 0 0;font:700 15px Heebo,sans-serif;color:#14675a}
-.pbox{white-space:pre-wrap;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;direction:rtl;text-align:right;background:#f3f5f8;border-radius:12px;padding:12px;font:400 17px/1.6 Heebo,sans-serif;max-height:38vh;overflow:auto}
+.pbox{white-space:pre-wrap;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;direction:rtl;text-align:right;background:#f3f5f8;color:#16202c;border-radius:12px;padding:12px;font:400 17px/1.6 Heebo,sans-serif;max-height:38vh;overflow:auto}
 .pcp{min-height:48px;border:0;border-radius:12px;background:#14675a;color:#fff;font:700 17px Heebo,sans-serif;padding:10px 14px}
 .pcp.psm{min-height:40px;font-size:14px;background:#4b5d6b}
 .pcp.pok{background:#1f9d55}
