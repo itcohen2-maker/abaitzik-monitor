@@ -18,7 +18,7 @@ HOST=$(cat "$SRC/setup/owner-dummy.host" 2>/dev/null || echo "")
 mkdir -p "$APP"
 NEW=$(mktemp -d /srv/.owner-dummy-new-XXXX)
 cd "$SRC"
-runuser -u monitor -- git -c safe.directory="$SRC" archive HEAD | tar -x -C "$NEW" --exclude=docs --exclude=promo --exclude=tests --exclude=instance.json --exclude=data
+runuser -u monitor -- git -c safe.directory="$SRC" archive HEAD | tar -x -C "$NEW" --exclude=docs --exclude=rules-owner --exclude=promo --exclude=tests --exclude=instance.json --exclude=data
 find "$APP" -mindepth 1 -maxdepth 1 ! -name docs ! -name data -exec rm -rf {} +
 cp -a "$NEW"/. "$APP"/
 rm -rf "$NEW"

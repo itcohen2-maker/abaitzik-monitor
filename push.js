@@ -134,6 +134,33 @@ const pullRebase = () => {
   catch (e) { try { git('rebase', '--abort'); } catch (e2) { /* no rebase running */ } throw e; }
 };
 
+/*
+  15.12.2026: what is about to be published is checked first (lib/push-guard.js): a secret in an added line, or a
+  page or a code file that does not compile. The bad file is held and everything else goes out, so one mistake
+  never stops the queue. The run that brought it gets exit code 4 and one push goes to the phone; the same held
+  file later only leaves a line in the log. Customers run code that was already checked, so only Itzik's copy.
+*/
+const HELD = path.join(HERE, 'data', 'status', 'push-guard.json');
+function guardHold() {
+  let held = [];
+  try {
+    if (JSON.parse(fs.readFileSync(path.join(HERE, 'instance.json'), 'utf8')).name !== 'abaitzik') return;
+    held = require('./lib/push-guard.js').hold(HERE);
+  } catch (e) { say('בדיקת הפרסום לא רצה, ממשיך בלעדיה: ' + String(e.message || e).slice(0, 160)); return; }
+  let old = []; try { old = JSON.parse(fs.readFileSync(HELD, 'utf8')).held || []; } catch (e) {}
+  if (!held.length && !old.length) return;
+  const key = (x) => x.file + ': ' + x.why;
+  const now = held.map(key), fresh = now.filter((x) => !old.includes(x));
+  try { fs.writeFileSync(HELD, JSON.stringify({ at: new Date().toISOString(), held: now }, null, 1), 'utf8'); } catch (e) {}
+  for (const x of now) say('!! לא פורסם, צריך לתקן: ' + x);
+  if (!fresh.length) return;
+  process.exitCode = 4;
+  try {
+    const c = require('child_process').spawn(process.execPath, [path.join(HERE, 'notify.js'), 'קובץ אחד לא פורסם', 'הבדיקה עצרה אותו והדף הקודם נשאר באוויר. ' + fresh[0].slice(0, 140)], { cwd: HERE, detached: true, stdio: 'ignore' });
+    c.unref();
+  } catch (e) {}
+}
+
 async function main() {
   const until = Date.now() + WAIT_MS;
   let waited = 0;
@@ -166,6 +193,7 @@ async function main() {
       say('הוספה נכשלה, מנסה שוב: ' + String(e.message || e).slice(-120));
       git('add', '-A');
     }
+    guardHold();
     let out = '';
     try { out = git('commit', '-m', msg); }
     catch (e) {

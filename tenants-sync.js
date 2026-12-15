@@ -103,11 +103,11 @@ function sync(t) {
   let drift = false;
   try {
     execFileSync('git', ['diff', '--quiet', '--diff-filter=MDT', 'code/main', '--', '.',
-      ':(exclude)docs', ':(exclude)instance.json', ':(exclude)CLAUDE.md'], { cwd });
+      ':(exclude)docs', ':(exclude)instance.json', ':(exclude)CLAUDE.md', ':(exclude)rules-owner'], { cwd });
   } catch (e) { drift = true; }
   if (!FORCE && !drift && t.syncedTo === head) return { changed: false, head };
   // Everything tracked upstream, minus what is the tenant's own.
-  git(cwd, ['checkout', 'code/main', '--', '.', ':(exclude)docs', ':(exclude)instance.json', ':(exclude)CLAUDE.md']);
+  git(cwd, ['checkout', 'code/main', '--', '.', ':(exclude)docs', ':(exclude)instance.json', ':(exclude)CLAUDE.md', ':(exclude)rules-owner']); // 15.12.2026: rules-owner/ is Itzik's own procedures
   execFileSync('node', ['build.js'], { cwd, stdio: 'ignore', timeout: 180000 });
   try { execFileSync('chmod', ['-R', 'o+rX', path.join(cwd, 'docs')]); } catch (e) {}
   // The tenant's own history records what it runs; nothing is pushed.

@@ -14,7 +14,7 @@ g remote set-url --push code no-push-allowed
 g config branch.main.remote origin
 g config branch.main.merge refs/heads/main
 g fetch -q code
-g checkout code/main -- . ':(exclude)docs' ':(exclude)instance.json' ':(exclude)CLAUDE.md'
+g checkout code/main -- . ':(exclude)docs' ':(exclude)instance.json' ':(exclude)CLAUDE.md' ':(exclude)rules-owner'
 sudo -H -u "$U" rm -rf docs
 sudo -H -u "$U" node build.js | tail -1
 chmod -R o+rX docs

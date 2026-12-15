@@ -1656,6 +1656,12 @@ function publishChat() {
       lose: the page is rebuilt from the file, not the other way round.
     */
     git(['add', '--', 'data/chat', 'data/drains', 'docs'], function () {
+      // 15.12.2026: the same check push.js runs, a broken page or a secret is held and the rest goes out.
+      try {
+        if (JSON.parse(fs.readFileSync(path.join(__dirname, 'instance.json'), 'utf8')).name === 'abaitzik') {
+          for (const x of require('./lib/push-guard.js').hold(__dirname)) say('!! לא פורסם, צריך לתקן: ' + x.file + ': ' + x.why);
+        }
+      } catch (e) { say('בדיקת הפרסום לא רצה: ' + String(e.message || e).slice(0, 120)); }
       git(['commit', '-m', 'listener: received, working on it'], function (err2, out2) {
         if (/nothing to commit/i.test(out2)) return finish();
         if (err2) { say('!! commit נכשל: ' + out2.trim().slice(0, 120)); return finish(); }
