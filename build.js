@@ -16157,6 +16157,9 @@ function captionSheet(it){
 // 13.12.2026, Itzik: "אני רוצה דף חדש ... תשאיר הכל נקי כולל האריח טריילים". Emptied; the old list is in
 // data/_archive/videos-20261213, the videos are in his Drive (גיבוי סרטונים מהשרת 13.12.2026).
 var REEL_ITEMS=[
+{n:'45',t:'20 אפקטים, קלוד בנה · הסרטון הראשון בסדרה של IT Solution',r:'reel-45-efektim.mp4'},
+{n:'45 כריכה',t:'הכריכה: 20 אפקטים בחצי דקה',r:'reel-45-cover.jpg'},
+{n:'45 פרסום',t:'20 אפקטים: הכיתוב לכל רשת',r:'reel-45-post.txt'},
 ];
 function reelSheet(){
  var old=document.getElementById('rlSheet');if(old)old.remove();
