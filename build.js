@@ -5580,7 +5580,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>' : ''}
   <!-- 1.12.2026, Itzik: "תכין לי במוניטור אייקון עגול עם הבחירה של כל הסרטונים האלה, ואז כל פעם אני אכנס, ילחץ, יצלם וישלח לך".
        Opens the walk prompter (form.it-solution.co.il /p/84e19c..., its scripts from tools/prompter/scripts.json on the PC) inside the monitor; walkOpen(). -->
-  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icWalk" data-new="1"><span class="c c-wk"><img src="icons/walk.png?v=1" alt=""></span>סרטוני הליכה</button>' : ''}
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icShoot" data-new="1" data-upd="20261215-shoot"><span class="c c-dub">🎥</span>סרטונים לצילום</button>' : ''}
   <!-- 21.11.2026, Itzik: "תשים בכפתור אחד אייקון את כל הכפתורים שהם אתרים שלי". One circle; sitesSheet() lists the six sites, the six circles are hidden on his page. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="proj" id="icSites" data-new="1" data-upd="20261124-monitor-ru"><span class="c c-its"><em class="icN' + (siteLeads().today ? ' hot' : '') + '">' + siteLeads().n + '</em>🌐</span>האתרים שלי</button>' : ''}
   <!-- 7.11.2026, Itzik: the trainings sit in round icons beside the calendar. Shown only when the chat is allowed (fcBoot). -->
@@ -20143,7 +20143,8 @@ function walkOpen(){
  document.getElementById('walkX').onclick=function(){w.remove();};
 }
 // 1.12.2026, Itzik: every take filmed inside the monitor came out silent (iPhone, mic in the frame). The circle opens the prompter in Safari instead; walkOpen stays unused.
-on('icWalk',function(){window.open(WALK_URL+'?v='+Date.now(),'_blank');});
+// 15.12.2026, Itzik removed the walk prompter tile (he films with another app). icShoot opens the plain scripts page instead.
+on('icShoot',function(){window.open('https://form.it-solution.co.il/p/e7a41c90d2b85f3361ca.html?v='+Date.now(),'_blank');});
 window.addEventListener('message',function(e){
  if(e.origin!==WALK_ORIGIN||!e.data||e.data.type!=='walkVideo')return;
  var fr=document.getElementById('walkFr');if(!fr||e.source!==fr.contentWindow)return;
