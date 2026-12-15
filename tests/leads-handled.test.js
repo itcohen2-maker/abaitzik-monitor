@@ -126,3 +126,32 @@ test('the manager does not say a new lead waits once it is in a conversation', (
   assert.strictEqual(M.leadsItem([], [], NOW, () => false, [lead]).st, 'done');
   assert.strictEqual(M.leadsItem([], [], NOW, () => false, [Object.assign({}, lead, { status: 'חדש' })]).st, 'warn');
 });
+
+test('a day that already passed in a note is no plan: no reminder a year ahead', () => {
+  const d = tmp();
+  try {
+    L.apply(d, 'ליד [biz-20261215101733-site]: הערה נפגשנו ב 10.12 ב 14:00', NOW);
+    assert.strictEqual(A.list(d).length, 0);
+    assert.strictEqual(rec(d).nextAt, '2026-12-15');
+  } finally { rm(d); }
+});
+
+test('a step and a coming reminder he set himself are not replaced by a note with an hour', () => {
+  const d = tmp({ next: 'לשלוח הצעת מחיר', nextAt: '2026-12-20T08:00:00.000Z', remText: 'הצעה לתמרה', status: 'בשיחה' });
+  try {
+    L.apply(d, 'ליד [biz-20261215101733-site]: הערה אמרה שתתקשר מחר ב 10:00', NOW);
+    const r = rec(d);
+    assert.strictEqual(r.next, 'לשלוח הצעת מחיר');
+    assert.strictEqual(r.nextAt, '2026-12-20T08:00:00.000Z');
+    assert.strictEqual(r.remText, 'הצעה לתמרה');
+    assert.strictEqual(A.list(d).length, 0);
+  } finally { rm(d); }
+});
+
+test('the manager counts a site lead once: its chat line never comes back when the record is already in a conversation', () => {
+  const M = require('../lib/manager.js');
+  const at = '2026-12-15T10:17:33.849Z';
+  const chat = [{ heldWhy: 'lead', at, text: 'ליד מהאתר' }];
+  assert.strictEqual(M.leadsItem(chat, [], NOW, () => false, [{ kind: 'lead', name: 'תמרה', at, status: 'בשיחה' }]).st, 'done');
+  assert.strictEqual(M.leadsItem(chat, [], NOW, () => false, []).st, 'warn', 'a chat line with no record still counts');
+});

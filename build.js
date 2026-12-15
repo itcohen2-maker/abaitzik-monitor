@@ -20208,7 +20208,7 @@ function leadBoard(wk){
  if(typeof ensure==='function'&&!(D.biz&&D.biz.length)&&LAZY.biz&&!lazyDone.biz&&!leadBoard._t){leadBoard._t=1;return ensure('biz',function(){leadBoard._t=0;leadBoard();});}
  leadBoard._t=0;
  var old=document.getElementById('bdGrid');if(old)old.remove();
- var L=(D.biz||[]).filter(function(r){return r&&r.kind==='lead'&&!r.test;});
+ var L=(D.biz||[]).filter(function(r){return r&&r.kind==='lead'&&!r.test&&r.source!=='post-comment';});
  var DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],DS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
  function add(d,n){var p=d.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n)).toISOString().slice(0,10);}
  function dw(d){var p=d.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay();}
