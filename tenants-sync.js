@@ -100,6 +100,10 @@ function sync(t) {
     edited or deleted in his checkout is put back on the next tick, not on the
     next release.
   */
+  // 15.12.2026: the first sync after the split still ran the old script and brought Itzik's own procedures; a customer never keeps them.
+  try {
+    if (JSON.parse(fs.readFileSync(path.join(cwd, 'instance.json'), 'utf8')).name !== 'abaitzik') fs.rmSync(path.join(cwd, 'rules-owner'), { recursive: true, force: true });
+  } catch (e) { /* next tick */ }
   let drift = false;
   try {
     execFileSync('git', ['diff', '--quiet', '--diff-filter=MDT', 'code/main', '--', '.',
