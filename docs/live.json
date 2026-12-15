@@ -1,22 +1,10 @@
 {
- "at": "2026-12-15T10:13:26.448Z",
- "up": 14400,
+ "at": "2026-12-15T10:34:51.639Z",
+ "up": 15685,
  "since": "2026-12-15T06:13:26.770Z",
- "last": "",
- "n": 0,
+ "last": "2026-12-15T10:34:49.762Z",
+ "n": 2,
  "recent": [
-  {
-   "at": "2026-12-13T19:17:36.052Z",
-   "kind": "text"
-  },
-  {
-   "at": "2026-12-14T12:59:53.268Z",
-   "kind": "text"
-  },
-  {
-   "at": "2026-12-14T12:59:53.554Z",
-   "kind": "file"
-  },
   {
    "at": "2026-12-14T12:59:53.554Z",
    "kind": "text"
@@ -24,32 +12,44 @@
   {
    "at": "2026-12-15T06:10:15.014Z",
    "kind": "text"
+  },
+  {
+   "at": "2026-12-15T10:17:33.843Z",
+   "kind": "text"
+  },
+  {
+   "at": "2026-12-15T10:34:51.630Z",
+   "kind": "file"
+  },
+  {
+   "at": "2026-12-15T10:34:51.630Z",
+   "kind": "text"
   }
  ],
  "budget": {
   "ntfy": {
    "label": "ntfy",
-   "used": 16,
+   "used": 17,
    "cap": 150,
-   "left": 134,
+   "left": 133,
    "paid": false,
    "blockedUntil": "",
    "daily": false
   },
   "mail": {
    "label": "מייל",
-   "used": 0,
+   "used": 1,
    "cap": 40,
-   "left": 40,
+   "left": 39,
    "paid": false,
    "blockedUntil": "",
    "daily": false
   },
   "beat": {
    "label": "פעימה",
-   "used": 11,
+   "used": 13,
    "cap": 30,
-   "left": 19,
+   "left": 17,
    "paid": false,
    "blockedUntil": "",
    "daily": false
