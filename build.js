@@ -21461,7 +21461,7 @@ function bizSheet(t0){
   // 2.12.2026: the small picture of the ad the lead came from (adImg/adName from ad-thumbs.js), with its name.
   function ldAdHtml(r){return r&&r.adImg?'<div class="ldAd" style="display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px"><img src="'+esc(r.adImg)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none"><small>📣 הגיע מהמודעה:<br><b><bdi>'+esc(r.adName||r.ref||'')+'</bdi></b>'+(r.adUrl?'<br>🔗 הדף: <a href="'+esc(r.adUrl)+'" target="_blank" rel="noopener"><bdi>'+esc(ldPage(r.adUrl))+'</bdi></a>':'')+'</small></div>':'';}
   // 10.12.2026: the page an ad sends to, short (it-solution.co.il/start?ref=x)
-  if(!window.__ldFwdHook){window.__ldFwdHook=1;document.addEventListener('click',function(e){
+  if(!window.__ldFwdHook&&typeof document!=="undefined"){window.__ldFwdHook=1;document.addEventListener('click',function(e){
    var a=e.target&&e.target.closest?e.target.closest('.ldFwd[data-fwd]'):null;if(!a||!navigator.share||!navigator.canShare)return;
    var box=a.closest('.ldBody')||a.parentNode,im=box&&box.querySelector('.ldAd img');if(!im)return;
    var m=/^data:(image[/][a-z]+);base64,(.*)$/.exec(im.getAttribute('src')||'');if(!m)return;
@@ -21590,6 +21590,8 @@ function bizSheet(t0){
   // reminder of its own, its reminder is a week after it signed up, 09:00 Israel time (days on the calendar).
   var LB_SG='נרשמו';
   var lbCallTxt=function(n){return n?(n===1?'📞 אחד לחזור אליו':'📞 '+n+' לחזור אליהם'):'';};
+  // 16.12.2026, Itzik: "יש מספרים שונים". The head said 6 with 3 lost leads inside: it now also says how many are open.
+  var lbAllTxt=function(t,o){return '📋 כל הלידים ('+t+')'+(o<t?' · '+(o===1?'אחד פתוח':o+' פתוחים'):'');};
   var lbSign=function(r){return r.source==='signup'&&lbStage(r)==='חדש';};
   // 10.12.2026: a comment on a post that Facebook made a chat of (lib/leads.js post-comment) is not a lead: its own group, never counted
   var LB_PC='תגובות על פוסטים';
@@ -21630,7 +21632,7 @@ function bizSheet(t0){
    var A=recs.filter(function(r){return (r.kind==='lead'||r.kind==='customer')&&r.source!=='post-comment';}).slice().sort(function(a,b){return ldT(b.at)-ldT(a.at);});
    var hasSg=A.some(function(r){return r.source==='signup';}); // 25.11: with signups the board has two tabs, פניות opens first and signups stay out of it
    var LC=A.filter(function(r){return !r.test;}),nNew=LC.filter(function(r){return lbStage(r)==='חדש'&&!lbSign(r)&&!lbPost(r);}).length;
-   var h='<div class="lbBoard"><div class="bzSec"><span class="lbAllN">📋 כל הלידים ('+LC.filter(function(r){return !lbPost(r);}).length+')</span><b class="lbCallPill">'+lbCallTxt(nNew)+'</b></div>'+ldScanHtml();
+   var h='<div class="lbBoard"><div class="bzSec"><span class="lbAllN">'+lbAllTxt(LC.filter(function(r){return !lbPost(r);}).length,LC.filter(function(r){return !lbPost(r)&&!lbShut(lbStage(r));}).length)+'</span><b class="lbCallPill">'+lbCallTxt(nNew)+'</b></div>'+ldScanHtml();
    if(!LC.length)h+=LB_HI;
    if(!A.length)return h+LB_ASK+'</div>';
    function row(r){
@@ -21779,9 +21781,9 @@ function bizSheet(t0){
   // Every counter from what is on the page: the groups, the main line and ⏰ היום (a test lead is shown, never counted).
   function lbCount(el){
    var B=el.querySelector('.lbBoard');if(!B)return;
-   var real=function(p){return lbKids(p).filter(function(r){return !r.classList.contains('ldTest');}).length;},tot=0,nw=0;
-   lbAll(B,'.lbGrp').forEach(function(g){var n=real(g),c=g.querySelector('.lbGh small');if(g.getAttribute('data-g')!==LB_PC)tot+=n;if(g.getAttribute('data-g')==='חדש')nw=n;if(c)c.textContent='('+n+')';});
-   var an=B.querySelector('.lbAllN'),cp=B.querySelector('.lbCallPill');if(an)an.textContent='📋 כל הלידים ('+tot+')';if(cp)cp.textContent=lbCallTxt(nw);
+   var real=function(p){return lbKids(p).filter(function(r){return !r.classList.contains('ldTest');}).length;},tot=0,nw=0,shutN=0;
+   lbAll(B,'.lbGrp').forEach(function(g){var n=real(g),c=g.querySelector('.lbGh small');if(g.getAttribute('data-g')!==LB_PC)tot+=n;if(lbShut(g.getAttribute('data-g')))shutN+=n;if(g.getAttribute('data-g')==='חדש')nw=n;if(c)c.textContent='('+n+')';});
+   var an=B.querySelector('.lbAllN'),cp=B.querySelector('.lbCallPill');if(an)an.textContent=lbAllTxt(tot,tot-shutN);if(cp)cp.textContent=lbCallTxt(nw);
    var gr=[];lbAll(B,'.lbGrp').forEach(function(g){gr=gr.concat(lbKids(g).filter(function(r){return !r.classList.contains('ldTest');}));});
    lbAll(B,'.lbFlt [data-f]').forEach(function(b){var f=b.getAttribute('data-f'),i=b.querySelector('i');if(i)i.textContent=gr.filter(function(r){return f==='all'||r.getAttribute('data-src')===f;}).length;});
    var W=B.querySelector('.lbNow');
@@ -22017,14 +22019,14 @@ function bizSheet(t0){
     B.querySelector('.lbxTitle').textContent=(t?t[1]:'')+' ('+V.length+')';
     B.querySelector('.lbxL').innerHTML=V.length?V.map(function(x){
      var rc=x.rc,st=lbStage(rc),k=lbRemOf(rc),due=!!k&&k.slice(0,10)<=todayK&&!lbShut(st);
-     var sub=[k?lbRemTxt(k):'',rc.next||'',rc.phone||''].filter(Boolean).join(' · ');
+     var sub=[k?lbRemTxt(k):'',lbShut(st)?'':(rc.next||''),rc.phone||''].filter(Boolean).join(' · ');
      return '<button type="button" class="lbxIt'+(rc.id===openId?' on':'')+(due?' due':'')+'" data-lx="pick" data-id="'+esc(rc.id)+'"><b>'+esc(rc.name||'בלי שם')+(rc.test?' (בדיקה)':'')+'</b><i class="lbxSt" data-s="'+esc(st)+'">'+esc(lbSign(rc)?'נרשם':lbStTxt(st,lbLastLine(rc)))+'</i><small>'+esc(sub||'אין צעד הבא')+'</small>'+(typeof ldAdMini==='function'?ldAdMini(rc):'')+'</button>';
     }).join(''):'<div class="lbxNo">אין כאן לידים.</div>';
     if(LBX.f==='sum'){var sm0=B.querySelector('.lbSum');B.querySelector('.lbxTitle').textContent='📋 סיכום הלידים';
      B.querySelector('.lbxL').innerHTML=sm0?'<div class="lbxSum">'+sm0.innerHTML.replace(/<summary>[^]*?<[/]summary>/,'')+'</div>':'<div class="lbxNo">אין לידים פתוחים.</div>';}
     var G=B.querySelector('.lbxGo');if(G&&el.__bizTabs&&!G.childNodes.length)G.innerHTML=el.__bizTabs.filter(function(t){return t[0]!=='leads';}).map(function(t){return '<button type="button" data-lx="go" data-t="'+esc(t[0])+'"><span>'+t[1]+' '+esc(t[2])+'</span></button>';}).join('')+'<button type="button" data-lx="go" data-t="vid"><span>🎬 הסרטונים</span></button>';
     var E=B.querySelector('.lbxEmpty');E.hidden=!!openId;
-    if(!openId)E.innerHTML='<span>👉 בוחרים ליד מהרשימה</span><small>⏰ '+cnt('due')+' תזכורות להיום · 🆕 '+cnt('new')+' נכנסו היום · 📋 '+cnt('all')+' לידים</small>';
+    if(!openId)E.innerHTML='<span>👉 בוחרים ליד מהרשימה</span><small>⏰ '+cnt('due')+' תזכורות להיום · 🆕 '+cnt('new')+' נכנסו היום · 📋 '+(function(){var a=cnt('all'),o=L.filter(function(x){return !x.rc.test&&!lbPost(x.rc)&&!lbShut(lbStage(x.rc));}).length;return o<a?o+' פתוחים מתוך '+a+' לידים':a+' לידים';})()+'</small>';
    }
    function apply(){
     var B=el.querySelector('.lbBoard');if(!B)return;

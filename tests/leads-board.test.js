@@ -119,7 +119,7 @@ test('board: the DOM hooks of Task 4 are there on every row', () => {
 
 test('board: a test lead is not counted, the history is newest first', () => {
   const h = itzik(L).board();
-  assert.ok(h.includes('כל הלידים (4)</span><b class="lbCallPill">📞 אחד לחזור אליו</b>'), 'the counter and the red pill: the signup is not one to call back');
+  assert.ok(h.includes('כל הלידים (4) · 3 פתוחים</span><b class="lbCallPill">📞 אחד לחזור אליו</b>'), 'the counter (16.12.2026: with how many are open) and the red pill: the signup is not one to call back');
   const g = groups(h);
   assert.ok(g['חדש'].slice(0, g['חדש'].indexOf('</summary>')).includes('(1)'), 'חדש counts 1 (biz-4, not the test, not the signup)');
   assert.ok(g['נרשמו'].slice(0, g['נרשמו'].indexOf('</summary>')).includes('(1)'), 'נרשמו counts biz-1');
@@ -441,7 +441,7 @@ test('board: a failed or silent send turns the field red, a tap sends it again, 
 
 test('board: a stage moves the row to its group and fixes every counter; נסגר also drops the reminder and ⏰ היום', async () => {
   const M = mount(fx());
-  assert.equal(M.root.querySelector('.bzSec').textContent, '📋 כל הלידים (4)📞 אחד לחזור אליו');
+  assert.equal(M.root.querySelector('.bzSec').textContent, '📋 כל הלידים (4) · 3 פתוחים📞 אחד לחזור אליו');
   // biz-4 (xyz, shown as חדש) is due, so it is in ⏰ היום too. The stage is picked in the ⏰ היום copy.
   const tr = M.rows('biz-4').find((r) => r.parentNode.classList.contains('lbToday'));
   M.tap(tr.querySelector('[data-bz="ldst"][data-s="הצעה"]'));
@@ -452,7 +452,7 @@ test('board: a stage moves the row to its group and fixes every counter; נסג�
   assert.ok(M.grp('הצעה').querySelector('.lbHd'), 'the moved row gets the column header');
   assert.equal(M.gcount('חדש'), '(0)');
   assert.equal(M.gcount('הצעה'), '(1)');
-  assert.equal(M.root.querySelector('.bzSec').textContent, '📋 כל הלידים (4)', 'no one to call back, no pill');
+  assert.equal(M.root.querySelector('.bzSec').textContent, '📋 כל הלידים (4) · 3 פתוחים', 'no one to call back, no pill');
   M.rows('biz-4').forEach((r) => {
     assert.equal(r.getAttribute('data-s'), 'הצעה');
     assert.equal(r.querySelector('.lbSt').getAttribute('data-s'), 'הצעה');
@@ -674,7 +674,7 @@ test('board: delete removes every row of the lead and fixes the counters', () =>
   assert.equal(M.rows('biz-1').length, 0);
   assert.equal(M.gcount('חדש'), '(1)');
   assert.equal(M.today().querySelector('.lbTh').textContent, '⏰ היום (1)');
-  assert.equal(M.root.querySelector('.bzSec').textContent, '📋 כל הלידים (3)📞 אחד לחזור אליו');
+  assert.equal(M.root.querySelector('.bzSec').textContent, '📋 כל הלידים (3) · 2 פתוחים📞 אחד לחזור אליו');
 });
 
 test('the board handlers are wired in every copy', () => {
