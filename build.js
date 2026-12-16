@@ -250,6 +250,23 @@ function leadsTile() {
     + 't.addEventListener("click",function(){try{if(k)localStorage.setItem("leadsTileSeen",k);}catch(e){}t.classList.remove("leadNew");if(sm)sm.textContent=all;if(typeof bizSheet==="function"){bizSheet("leads");if(typeof bzOpenDrawer==="function")bzOpenDrawer("leads");}});})();</script>';
 }
 
+// 16.12.2026, Itzik: "כמו שיש לידים גם צריך להיות כתוב, יש לך פגישה ב-12". A tile above the leads tile that shows today's
+// appointments (data/appts). No appointment today: no tile at all. The tap opens the appointments screen.
+function todayTile() {
+  const day = (d) => new Date(d).toLocaleDateString('sv-SE', { timeZone: 'Asia/Jerusalem' });
+  const hm = (d) => new Date(d).toLocaleTimeString('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit' });
+  const today = day(new Date());
+  let mine = [];
+  try { mine = loadDocs('appts').filter((x) => x.when && day(x.when) === today).sort((a, b) => (a.when < b.when ? -1 : 1)); } catch (e) { mine = []; }
+  if (!mine.length) return '';
+  const first = mine.find((x) => !x.noTime) || mine[0]; // the first one with a time; a day with only "no time" ones shows the first of them
+  const what = String(first.what || '').replace(/[&<>"']/g, '');
+  const at = first.noTime ? '' : ' ב ' + hm(first.when);
+  const small = mine.length === 1 ? 'יש לך פגישה' + at + ': ' + what : mine.length + ' פגישות היום' + (first.noTime ? '' : ', הראשונה' + at) + ': ' + what;
+  return '<button type="button" class="gt g16" id="gToday" data-new="1"><b>📅 היום</b><small>' + small + '</small></button>'
+    + '<script>(function(){var t=document.getElementById("gToday");if(t)t.addEventListener("click",function(){pane("Q");renderAppts();});})();</script>';
+}
+
 function newestLead() {
   try { const a = loadDocs('chat').filter(m => m.heldWhy === 'lead' && m.at).map(m => m.at).sort().pop(); return a ? '-' + a.replace(/\D/g, '').slice(0, 12) : ''; } catch (e) { return ''; }
 }
@@ -1541,6 +1558,7 @@ function build() {
   written from the customer's intake.
 */
 const TENANT_TILES = {
+  gToday: ['g16', '📅 היום', 'פגישות היום'], // 16.12.2026, drawn by todayTile(), only on a day with an appointment
   gLeads: ['g16', '🔔 לידים', 'כל הלידים במקום אחד'], // 13.11.2026, drawn by leadsTile()
   gCIdeas: ['g11', '💡 רעיונות לתוכן', 'מה שעלה לך, לפני שנשכח'],
   gPlan: ['g3', '🗓️ לוח תוכן', 'מה עולה מתי, ומה כבר עלה'],
@@ -1714,6 +1732,8 @@ function tenantTiles(inst) {
   try { if (inst.bizHome && ids.indexOf('gBhMail') < 0 && fs.existsSync(path.join(inst.dataPath || 'data', 'biz-home', 'mail.json'))) ids.unshift('gBhMail'); } catch (e) { /* none */ }
   // 13.11.2026, Itzik: "תעשה אריח אחד של לידים ... על כל המוניטורים". Here when the business grid (which has it) is not drawn.
   if (ids.indexOf('gLeads') < 0 && !(inst.biz && !(Array.isArray(inst.screens) && inst.screens.length))) ids.unshift('gLeads');
+  // 16.12.2026: 📅 היום sits just above 🔔 לידים (todayTile() draws nothing on a day without an appointment).
+  if (ids.indexOf('gToday') < 0 && !(inst.biz && !(Array.isArray(inst.screens) && inst.screens.length))) ids.unshift('gToday');
   // 18.11.2026, Itzik: "לא מעניין אותה לידים". leadsOff (lib/features.js) takes the 🔔 tile off this customer's home.
   try { if (require('./lib/features.js').leadsOff(inst.dataPath || 'data', inst.name)) { const k = ids.indexOf('gLeads'); if (k >= 0) ids.splice(k, 1); } } catch (e) { /* lifted alone by a test: as before */ }
   // 17.11.2026, the audit Itzik approved: a customer does not see what does not work for him yet.
@@ -1747,6 +1767,7 @@ function tenantTiles(inst) {
   const top = ids.filter((id) => TENANT_TOP.indexOf(id) >= 0), rest = ids.filter((id) => TENANT_TOP.indexOf(id) < 0);
   const draw = (list) => list.filter((id) => TENANT_TILES[id]).map((id) => {
     if (id === 'gLeads') return String.fromCharCode(10) + '  ' + (typeof leadsTile === 'function' ? leadsTile() : '<button type="button" class="gt g16" id="gLeads"><b>🔔 לידים</b><small>כל הלידים במקום אחד</small></button>');
+    if (id === 'gToday') { const t = todayTile(); return t ? String.fromCharCode(10) + '  ' + t : ''; }
     let [cls, title, sub] = TENANT_TILES[id];
     // 10.11.2026, Itzik: the manager tile is named after its owner, "המנהלת של ד״ר שולמן".
     if (id === 'gMyMgr' && inst.owner) title = '🧑‍💼 המנהלת של ' + esc(inst.owner);
@@ -5372,7 +5393,7 @@ ${require('./lib/home-ui.js').html}
 
  <div id="askBox"></div>
 <!-- 4.11, Itzik: "תעלה את האריח של העסק שלי למעלה ברשימה. למה שמת אותו אחרון?" The business grid opens the home screen. -->
-${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div class="grid" id="blkBiz">' + (inst.name === 'abaitzik' ? require('./lib/sendlist-ui.js').tile : '') + ((inst.name === 'abaitzik' || inst.handle === true) ? '<button type="button" class="gt g16" id="gReq" hidden data-new="1"><b>📨 בקשה מהמנהלה</b><small>בקשה מלקוח</small></button>' : '') + (inst.name === 'abaitzik' ? '<button type="button" class="gt g16" id="gVisits" hidden data-new="1"><b>👀 כניסות לקוחות</b><small>מתי נכנסו ולכמה זמן</small></button><button type="button" class="gt g16" id="gDemoSt" data-new="1"><b>📊 מוניטור ההדגמה</b><small>כניסות, שאלות ווואטסאפ</small></button><button type="button" class="gt g16" id="gAffs" hidden data-new="1"><b>🤝 שותפים</b><small>מי הגיע דרך שי</small></button>' : '') + leadsTile() + '<button type="button" class="gt g16" data-grp="work" id="gBiz" data-new="1" data-upd="20261126-paycard' + ndaStamp() + agrStamp() + newestLead() + shaiSignStamp() + '-li-queue-20261109-cb1115"><b>💼 העסק שלי</b><small>' + (leadsHiddenHere() ? 'לקוחות, כסף, ומה לחזור אליו' : 'לידים, לקוחות, כסף, ומה לחזור אליו') + '</small></button>' + (inst.name === 'abaitzik' ? '<button type="button" class="gt g13" data-grp="work" id="gBhQuote" data-new="1"><b>🧾 הצעות מחיר</b><small>הצעה עם הלוגו שלך, לפני מע״מ, ב PDF</small></button>' : '') + '</div>' + (inst.name === 'abaitzik' ? LEAD_NEW_JS + leadTexts() + LEAD_BOX_JS : '') : ''}
+${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div class="grid" id="blkBiz">' + (inst.name === 'abaitzik' ? require('./lib/sendlist-ui.js').tile : '') + ((inst.name === 'abaitzik' || inst.handle === true) ? '<button type="button" class="gt g16" id="gReq" hidden data-new="1"><b>📨 בקשה מהמנהלה</b><small>בקשה מלקוח</small></button>' : '') + (inst.name === 'abaitzik' ? '<button type="button" class="gt g16" id="gVisits" hidden data-new="1"><b>👀 כניסות לקוחות</b><small>מתי נכנסו ולכמה זמן</small></button><button type="button" class="gt g16" id="gDemoSt" data-new="1"><b>📊 מוניטור ההדגמה</b><small>כניסות, שאלות ווואטסאפ</small></button><button type="button" class="gt g16" id="gAffs" hidden data-new="1"><b>🤝 שותפים</b><small>מי הגיע דרך שי</small></button>' : '') + todayTile() + leadsTile() + '<button type="button" class="gt g16" data-grp="work" id="gBiz" data-new="1" data-upd="20261126-paycard' + ndaStamp() + agrStamp() + newestLead() + shaiSignStamp() + '-li-queue-20261109-cb1115"><b>💼 העסק שלי</b><small>' + (leadsHiddenHere() ? 'לקוחות, כסף, ומה לחזור אליו' : 'לידים, לקוחות, כסף, ומה לחזור אליו') + '</small></button>' + (inst.name === 'abaitzik' ? '<button type="button" class="gt g13" data-grp="work" id="gBhQuote" data-new="1"><b>🧾 הצעות מחיר</b><small>הצעה עם הלוגו שלך, לפני מע״מ, ב PDF</small></button>' : '') + '</div>' + (inst.name === 'abaitzik' ? LEAD_NEW_JS + leadTexts() + LEAD_BOX_JS : '') : ''}
 <!--ITZIK:BEGIN-->
  <div class="grid" id="blkTiles">
   <!-- 3.11, Itzik: "אני צריך אריח שממש יעבב לי, כמו ליד חדש". First on the grid; shows while a --nag reminder is open, hard blink once it is due, until "✅ עשיתי". -->
@@ -11142,7 +11163,7 @@ function fitEdit(){
 window.addEventListener('resize',function(){if(document.body.classList.contains('editing'))fitEdit();});
 
 // 21.11.2026: the name a row shows for its block while arranging on a phone.
-var ARR_NAMES={mgrTop:'🧑‍💼 המנהלת שלי',hmGreet:'ברכה',sinceBox:'מה קרה מאז',approvalsBox:'אישורים',tradeCards:'הטבעת והרשימה',
+var ARR_NAMES={gToday:'📅 פגישות היום',mgrTop:'🧑‍💼 המנהלת שלי',hmGreet:'ברכה',sinceBox:'מה קרה מאז',approvalsBox:'אישורים',tradeCards:'הטבעת והרשימה',
  homeBrief:'דוח הבוקר',homeKpis:'מספרים',homeMoney:'💰 הכסף שלי',bareBtn:'כפתור עוד כלים',installBar:'התקנה כאפליקציה',
  newBlock:'תשובות חדשות',blkTiles:'הריבועים',blkIcons:'העיגולים',leadAlert:'🔔 לידים חדשים',homeMgr:'המנהלת',sentCard:'מה נשלח',
  askBox:'שאלה',blkProj:'פרויקטים',waCard:'וואטסאפ',firstSteps:'צעדים ראשונים',blkTools:'כלים'};
