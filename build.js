@@ -16180,25 +16180,26 @@ function captionSheet(it){
 // 13.12.2026, Itzik: "אני רוצה דף חדש ... תשאיר הכל נקי כולל האריח טריילים". Emptied; the old list is in
 // data/_archive/videos-20261213, the videos are in his Drive (גיבוי סרטונים מהשרת 13.12.2026).
 var REEL_ITEMS=[
-{n:'47',t:'לאינסטגרם · 5 תוספים לקלוד, עם תגיבו קלוד',r:'reel-47-tosafim.mp4'},
-{n:'47ב',t:'לטיקטוק, לפייסבוק וליוטיוב · 5 תוספים לקלוד, חפשו בתגובות',r:'reel-47b-tosafim.mp4'},
-{n:'47 כריכה',t:'הכריכה: 5 תוספים לקלוד',r:'reel-47-cover.jpg'},
-{n:'47 פרסום',t:'5 תוספים, קלוד: הכיתוב לכל רשת',r:'reel-47-post.txt'},
-{n:'46',t:'לאינסטגרם · 5 תוספים לקלוד, עם תגיבו תוסף',r:'reel-46-tosafim.mp4'},
-{n:'46ב',t:'לטיקטוק, לפייסבוק וליוטיוב · 5 תוספים לקלוד, חפשו בתגובות',r:'reel-46b-tosafim.mp4'},
-{n:'46 כריכה',t:'הכריכה: 5 תוספים לקלוד',r:'reel-46-cover.jpg'},
-{n:'46 פרסום',t:'5 תוספים, תוסף: הכיתוב לכל רשת',r:'reel-46-post.txt'},
-{n:'45',t:'לאינסטגרם · 20 אפקטים, עם תגיבו אפקט',r:'reel-45-efektim.mp4'},
-{n:'45ב',t:'לטיקטוק, לפייסבוק וליוטיוב · 20 אפקטים, חפשו בתגובות',r:'reel-45b-efektim.mp4'},
-{n:'45 כריכה',t:'הכריכה: 20 אפקטים בחצי דקה',r:'reel-45-cover.jpg'},
-{n:'45 פרסום',t:'20 אפקטים: הכיתוב לכל רשת',r:'reel-45-post.txt'},
+// 16.12.2026, Itzik: two versions each, Instagram+Facebook and TikTok, in the order they go up (46, 45, 47). o = place in the list.
+{n:'46',o:47.3,t:'עולה ראשון · אינסטגרם ופייסבוק · 5 תוספים, תגיבו תוסף',r:'reel-46-tosafim.mp4'},
+{n:'46ב',o:47.3,t:'עולה ראשון · טיקטוק (וגם יוטיוב) · 5 תוספים, תוסף, חפשו בתגובות',r:'reel-46b-tosafim.mp4'},
+{n:'46 כריכה',o:47.3,t:'הכריכה לשתי הגרסאות',r:'reel-46-cover.jpg'},
+{n:'46 פרסום',o:47.3,t:'הכיתובים והתגובות, 5 תוספים, תוסף',r:'reel-46-post.txt'},
+{n:'45',o:47.2,t:'עולה שני · אינסטגרם ופייסבוק · 20 אפקטים, תגיבו אפקט',r:'reel-45-efektim.mp4'},
+{n:'45ב',o:47.2,t:'עולה שני · טיקטוק (וגם יוטיוב) · 20 אפקטים, חפשו בתגובות',r:'reel-45b-efektim.mp4'},
+{n:'45 כריכה',o:47.2,t:'הכריכה לשתי הגרסאות',r:'reel-45-cover.jpg'},
+{n:'45 פרסום',o:47.2,t:'הכיתובים והתגובות, 20 אפקטים',r:'reel-45-post.txt'},
+{n:'47',o:47.1,t:'עולה שלישי · אינסטגרם ופייסבוק · 5 תוספים, תגיבו קלוד',r:'reel-47-tosafim.mp4'},
+{n:'47ב',o:47.1,t:'עולה שלישי · טיקטוק (וגם יוטיוב) · 5 תוספים, קלוד, חפשו בתגובות',r:'reel-47b-tosafim.mp4'},
+{n:'47 כריכה',o:47.1,t:'הכריכה לשתי הגרסאות',r:'reel-47-cover.jpg'},
+{n:'47 פרסום',o:47.1,t:'הכיתובים והתגובות, 5 תוספים, קלוד',r:'reel-47-post.txt'},
 ];
 function reelSheet(){
  var old=document.getElementById('rlSheet');if(old)old.remove();
  // 29.11, Itzik: "ברילים שלי יש את הטריילים גם ... אני לא מוצא את הקובץ של המיליון". Trial reels live only in 🧪 טריאל,
  // and the newest number is on top (groups by the leading number, each group keeps its own order).
  var RL=REEL_ITEMS.filter(function(x){return !/^טריאל /.test(String(x.n));});
- RL=RL.map(function(x,i){return {x:x,i:i,g:parseInt(String(x.n),10)||0};}).sort(function(a,b){return (b.g-a.g)||(a.i-b.i);}).map(function(o){return o.x;});
+ RL=RL.map(function(x,i){return {x:x,i:i,g:x.o||parseInt(String(x.n),10)||0};}).sort(function(a,b){return (b.g-a.g)||(a.i-b.i);}).map(function(o){return o.x;});
  var w=document.createElement('div');
  w.id='rlSheet';w.className='ysheet';
  w.setAttribute('role','dialog');
@@ -16264,7 +16265,10 @@ function postSheet(it){
   var h='<b>'+esc(it.n)+'</b>';
   // 16.11, Itzik: the title he types on the screen in Instagram, kept apart so he can copy it alone
   if(d.screen)h+='<h4>🖥️ כותרת על המסך</h4>'+box(d.screen)+btn('📋 העתקת הכותרת',d.screen);
-  h+='<h4>אינסטגרם</h4>'+box(d.ig||'')+btn('📋 העתקה לאינסטגרם',d.ig||'')+song(d.song||'','שיר');
+  h+='<h4>'+(d.fbc?'אינסטגרם ופייסבוק':'אינסטגרם')+'</h4>'+box(d.ig||'')+btn(d.fbc?'📋 העתקת הכיתוב':'📋 העתקה לאינסטגרם',d.ig||'');
+  // 16.12.2026: one version for Instagram and Facebook; on Facebook the link goes in the first comment.
+  if(d.fbc)h+='<div class="psong">💬 תגובה ראשונה, רק בפייסבוק</div>'+box(d.fbc)+btn('📋 העתקת התגובה לפייסבוק',d.fbc);
+  h+=song(d.song||'','שיר');
   // 29.11.2026: a trial reel (only:'ig') has Instagram alone, and a note on how to upload it.
   if(d.note)h+='<div class="pnote">'+esc(d.note)+'</div>';
   if(d.only!=='ig'){
@@ -19171,7 +19175,7 @@ function vidTabs(){
   {id:'it',l:'💻 IT Solution',upd:'20261113-live',h:'הרילים של IT Solution: המוניטור, הקמפיינים והעסקים',L:[{h:'🎬 מוכן לרשתות'}].concat(R.filter(function(x){return isIt(x.it);}),[{h:'💡 רעיונות'}],F.filter(function(x){return isIt(x.it);}))},
   // 7.11, Itzik: the reels and the future reels too, each in its own tab of the one tile.
   // 29.11, Itzik: "ברילים שלי יש את הטריילים גם ... לא שמת את זה שם". Trial reels only in 🧪 טריאל; newest number on top.
-  {id:'me',l:'🎬 הרילים שלי',h:'הרילים שלי, החדש למעלה. רילי הניסיון באריח 🧪 טריאל',L:[{h:'🎬 מוכן לרשתות'}].concat(R.filter(function(x){return !isSh(x.it)&&!isIt(x.it)&&!/^טריאל /.test(String(x.it.n));}).map(function(x,i){return {x:x,i:i,g:parseInt(String(x.it.n),10)||0};}).sort(function(p,q){return (q.g-p.g)||(p.i-q.i);}).map(function(o){return o.x;}))},
+  {id:'me',l:'🎬 הרילים שלי',h:'הרילים שלי, החדש למעלה. רילי הניסיון באריח 🧪 טריאל',L:[{h:'🎬 מוכן לרשתות'}].concat(R.filter(function(x){return !isSh(x.it)&&!isIt(x.it)&&!/^טריאל /.test(String(x.it.n));}).map(function(x,i){return {x:x,i:i,g:x.it.o||parseInt(String(x.it.n),10)||0};}).sort(function(p,q){return (q.g-p.g)||(p.i-q.i);}).map(function(o){return o.x;}))},
   {id:'car',l:'🎠 קרוסלות'+(CARON.length?' ('+CARON.length+')':''),pulse:CARON.length,h:'קרוסלות לאבא איציק, כל הנושאים. מה שעוד לא עלה מהבהב חלש',L:carL},
   {id:'fut',l:'💡 רילים עתידיים',h:'רעיונות, רפרנסים ותסריטים לרילים הבאים',L:[{h:'💡 רעיונות לרילים הבאים'}].concat(F.filter(function(x){return !isSh(x.it)&&!isIt(x.it)&&!plateN[x.it.n]&&!candleN[x.it.n];}))}
  ].map(function(t){
