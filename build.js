@@ -5601,7 +5601,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>' : ''}
   <!-- 1.12.2026, Itzik: "תכין לי במוניטור אייקון עגול עם הבחירה של כל הסרטונים האלה, ואז כל פעם אני אכנס, ילחץ, יצלם וישלח לך".
        Opens the walk prompter (form.it-solution.co.il /p/84e19c..., its scripts from tools/prompter/scripts.json on the PC) inside the monitor; walkOpen(). -->
-  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icShoot" data-new="1" data-upd="20261215-shoot"><span class="c c-dub">🎥</span>סרטונים לצילום</button>' : ''}
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icShoot" data-new="1" data-upd="20261216-shoot"><span class="c c-dub">🎥</span>סרטונים לצילום</button>' : ''}
   <!-- 21.11.2026, Itzik: "תשים בכפתור אחד אייקון את כל הכפתורים שהם אתרים שלי". One circle; sitesSheet() lists the six sites, the six circles are hidden on his page. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="proj" id="icSites" data-new="1" data-upd="20261124-monitor-ru"><span class="c c-its"><em class="icN' + (siteLeads().today ? ' hot' : '') + '">' + siteLeads().n + '</em>🌐</span>האתרים שלי</button>' : ''}
   <!-- 7.11.2026, Itzik: the trainings sit in round icons beside the calendar. Shown only when the chat is allowed (fcBoot). -->
