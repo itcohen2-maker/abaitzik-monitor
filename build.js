@@ -20189,7 +20189,7 @@ window.addEventListener('message',function(e){
 // 23.11.2026, Itzik: "שים את האתר באייקון של האתרים שלי": the open monitor page for Google (it-solution.co.il/monitor/).
 // 24.11.2026, Itzik: "תעדכן גם באייקון במוניטור שלי באתרים שלי": the Russian version of the monitor page (?lang=ru) next to it.
 function sitesSheet(){
- var S=[['🌍','אבא איציק','https://abaitzik.com/'],['💻','האתר שלי, IT Solution','https://it-solution.co.il'],['🖥️','דף המוניטור (נמצא בגוגל)','https://it-solution.co.il/monitor/'],['🇷🇺','דף המוניטור ברוסית','https://it-solution.co.il/monitor/?lang=ru'],['💬','צ׳אט באתר','https://it-solution.co.il/#chat'],['🕯️','נרות','https://candletimes.com/?me=1'],['📱','סלינדה','https://salinda-mobile.vercel.app/'],['🐎','פגסוס','https://pegasusgame.vercel.app']];
+ var S=[['🌍','אבא איציק','https://abaitzik.com/'],['💻','האתר שלי, IT Solution','https://it-solution.co.il'],['🖥️','דף המוניטור (נמצא בגוגל)','https://it-solution.co.il/monitor/'],['🇷🇺','דף המוניטור ברוסית','https://it-solution.co.il/monitor/?lang=ru'],['💬','צ׳אט באתר','https://it-solution.co.il/#chat'],['🕯️','נרות','https://candletimes.com/?me=1'],['📱','סלינדה','https://salinda-mobile.vercel.app/'],['🤖','סלינדה לאנדרואיד','https://play.google.com/store/apps/details?id=com.salinda.game'],['🐎','פגסוס','https://pegasusgame.vercel.app']];
  var TK='';   // 7.12.2026: Tonikey is closed, no link to send
  var w=document.createElement('div');w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','האתרים שלי');
  w.innerHTML='<div class="ycard"><b>🌐 האתרים שלי</b><small>לחיצה פותחת את האתר</small>'
