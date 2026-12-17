@@ -1,6 +1,6 @@
 {
- "at": "2026-12-17T16:21:17.988Z",
- "up": 10800,
+ "at": "2026-12-17T17:21:17.989Z",
+ "up": 14400,
  "since": "2026-12-17T13:21:18.315Z",
  "last": "2026-12-17T14:41:57.092Z",
  "n": 1,
@@ -33,8 +33,8 @@
    "cap": 150,
    "left": 24,
    "paid": false,
-   "blockedUntil": "",
-   "daily": false
+   "blockedUntil": "2026-12-17T17:21:18.321Z",
+   "daily": true
   },
   "mail": {
    "label": "מייל",
@@ -51,11 +51,11 @@
    "cap": 30,
    "left": 12,
    "paid": false,
-   "blockedUntil": "",
-   "daily": false
+   "blockedUntil": "2026-12-17T17:21:18.320Z",
+   "daily": true
   }
  },
- "queued": 54,
+ "queued": 67,
  "pc": {
   "on": false,
   "seen": "2026-12-15T07:10:47.142Z"
