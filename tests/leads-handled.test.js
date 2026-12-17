@@ -155,3 +155,31 @@ test('the manager counts a site lead once: its chat line never comes back when t
   assert.strictEqual(M.leadsItem(chat, [], NOW, () => false, [{ kind: 'lead', name: 'תמרה', at, status: 'בשיחה' }]).st, 'done');
   assert.strictEqual(M.leadsItem(chat, [], NOW, () => false, []).st, 'warn', 'a chat line with no record still counts');
 });
+
+// 17.12.2026, Itzik: "הפולו-אפ לא ברור". Tal's card sent "צעד הבא | לחזור אליו | 2026-12-24" and the step became that whole
+// line while the date stayed 12.12. The follow up now sets the step, the day with a 09:00 reminder, and a history line.
+test('a follow up from the card sets the step, the day and a reminder, and writes a line in the history', () => {
+  const d = tmp({ status: 'בשיחה' });
+  try {
+    const res = L.apply(d, 'ליד [biz-20261215101733-site]: צעד הבא | פולואפ 1 | 2026-12-22', NOW);
+    assert.strictEqual(res.ok, true);
+    const r = rec(d);
+    assert.strictEqual(r.next, 'פולואפ 1');
+    assert.strictEqual(r.nextAt, '2026-12-22T07:00:00.000Z', '09:00 in Israel');
+    assert.match(r.note, /15\.12: 🔜 פולואפ 1 ב 22\.12$/);
+    const al = A.list(d).filter((a) => a.lead === r.id && !a.sentAt);
+    assert.strictEqual(al.length, 1);
+    assert.match(al[0].text, /פולואפ 1/);
+    assert.strictEqual(H.open(d).length, 0);
+  } finally { rm(d); }
+});
+
+test('a follow up with no day keeps the step only', () => {
+  const d = tmp({ status: 'בשיחה' });
+  try {
+    L.apply(d, 'ליד [biz-20261215101733-site]: צעד הבא | לשלוח הצעה | -', NOW);
+    const r = rec(d);
+    assert.strictEqual(r.next, 'לשלוח הצעה');
+    assert.match(r.note, /🔜 לשלוח הצעה$/);
+  } finally { rm(d); }
+});

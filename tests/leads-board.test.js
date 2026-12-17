@@ -233,7 +233,7 @@ test('one lead body (ldBodyHtml): the note box and the forward button are writte
   for (const who of ['abaitzik', 'ily']) {
     const part = leadsPart(cut({ name: who }, page(L)));
     assert.ok(/function ldBodyHtml\(/.test(part));
-    assert.equal(part.split('data-bz="ldsend"').length - 1, 1, 'the note box is written once: ' + who);
+    assert.equal(part.split('class="bzEd ldLog"').length - 1, 1, 'the log box is written once: ' + who); // 17.12.2026: the card's box is LD_LOG
     assert.equal(part.split('📤 להעביר בוואטסאפ').length - 1, who === 'ily' ? 1 : 2, 'the forward label: ' + who);
   }
 });
@@ -551,8 +551,8 @@ test('board: the reminder editor offers the coming days with no Saturday, and th
 test('board: a note goes to the top of the history in both rows, once, and a חדש lead moves to בשיחה like the server does', async () => {
   const M = mount(fx());
   const g = M.rows('biz-1').find((r) => r.parentNode.classList.contains('lbGrp'));
-  g.querySelector('.ldNoteBox input').value = 'שלחתי מחירון';
-  const ev = M.tap(g.querySelector('.ldNoteBox [data-bz="ldsend"]'));
+  g.querySelector('.ldLog textarea').value = 'שלחתי מחירון';
+  const ev = M.tap(g.querySelector('.ldLog [data-bz="ldsend"]'));
   assert.ok(ev.handled, 'the board handles it, the table handler does not send it again');
   assert.deepEqual(M.E.sent, ['ליד [biz-1]: הערה שלחתי מחירון']);
   M.rows('biz-1').forEach((r) => {
@@ -560,12 +560,12 @@ test('board: a note goes to the top of the history in both rows, once, and a ח�
     assert.ok(/^[0-9]+[.][0-9]+: שלחתי מחירון$/.test(first.textContent), 'newest first: ' + first.textContent);
     assert.ok(r.querySelector('.lbLast').textContent.endsWith(': שלחתי מחירון'));
   });
-  assert.equal(g.querySelector('.ldNoteBox input').value, '');
+  assert.equal(g.querySelector('.ldLog textarea').value, '');
   assert.equal(inGrp(M, 'biz-1'), 'בשיחה');
   // a lead with no history gets one
   const r2 = M.grp('בשיחה').querySelectorAll('.lbRow').find((r) => r.getAttribute('data-id') === 'biz-2');
-  r2.querySelector('.ldNoteBox input').value = 'לא מעוניין';
-  M.tap(r2.querySelector('.ldNoteBox [data-bz="ldsend"]'));
+  r2.querySelector('.ldLog textarea').value = 'לא מעוניין';
+  M.tap(r2.querySelector('.ldLog [data-bz="ldsend"]'));
   assert.ok(r2.querySelector('.lbHist').textContent.includes('לא מעוניין'));
   assert.equal(inGrp(M, 'biz-2'), 'אבד', '"לא מעוניין" closes it as lost, as the server does');
 });
@@ -574,7 +574,7 @@ test('board: notes add up: a failed note stays red after a later one goes, and a
   const sent = [];
   const M = mount(fx(), { sendText: (s, b) => { sent.push(b); return sent.length === 1 ? Promise.reject(new Error('down')) : Promise.resolve('ok'); } });
   const r = M.grp('בשיחה').querySelector('.lbRow');
-  const note = (v) => { r.querySelector('.ldNoteBox input').value = v; M.tap(r.querySelector('.ldNoteBox [data-bz="ldsend"]')); };
+  const note = (v) => { r.querySelector('.ldLog textarea').value = v; M.tap(r.querySelector('.ldLog [data-bz="ldsend"]')); };
   note('א'); await flush();
   const f = r.querySelector('.lbLast');
   assert.equal(f.getAttribute('data-mk'), 'bad');
@@ -592,8 +592,8 @@ test('board: a change that did not go stays red after the tab is drawn again (re
   const r = M.grp('בשיחה').querySelector('.lbRow');
   M.tap(r.querySelector('.lbTools [data-k="next"]')); r.querySelector('.lbEd input').value = 'לחזור אליו';
   M.tap(r.querySelector('[data-bz="lbnext"]'));
-  r.querySelector('.ldNoteBox input').value = 'דיברנו';
-  M.tap(r.querySelector('.ldNoteBox [data-bz="ldsend"]'));
+  r.querySelector('.ldLog textarea').value = 'דיברנו';
+  M.tap(r.querySelector('.ldLog [data-bz="ldsend"]'));
   M.tap(r.querySelector('[data-bz="ldst"][data-s="הצעה"]'));
   await flush();
   // bzRe: the pane is drawn again from recs, which already holds the new values
@@ -608,8 +608,8 @@ test('board: a note still on its way is not sent again by a tap', async () => {
   const sent = [], pend = [];
   const M = mount(fx(), { sendText: (s, b) => { sent.push(b); return new Promise((res, rej) => pend.push({ res, rej })); } });
   const r = M.grp('בשיחה').querySelector('.lbRow');
-  r.querySelector('.ldNoteBox input').value = 'א';
-  M.tap(r.querySelector('.ldNoteBox [data-bz="ldsend"]'));
+  r.querySelector('.ldLog textarea').value = 'א';
+  M.tap(r.querySelector('.ldLog [data-bz="ldsend"]'));
   M.E.tick(30000);
   const f = r.querySelector('.lbLast');
   assert.equal(f.getAttribute('data-mk'), 'bad', 'no answer in 30 seconds is red');
@@ -911,9 +911,28 @@ test("board: an outcome button writes the note, and the label shows the outcome 
   const M = mount(fx());
   const g = M.rows("biz-1").find((r) => r.parentNode.classList.contains("lbGrp"));
   assert.ok(g.querySelector("summary .lbBack"), "the back button is in the top line, not in the middle");
-  g.querySelector(".ldNoteBox input").value = "אחרי 18:00";
-  M.tap(g.querySelector(".ldNoteBox [data-bz=\"ldout\"]"));
+  g.querySelector(".ldLog textarea").value = "אחרי 18:00";
+  M.tap([...g.querySelectorAll("[data-bz=\"ldoc\"]")][1]);
+  M.tap(g.querySelector(".ldLog [data-bz=\"ldsend\"]")); // 17.12.2026: pick what happened, then one save
   assert.deepEqual(M.E.sent, ["ליד [biz-1]: הערה 📵 ניסינו להתקשר, אין מענה. אחרי 18:00"]);
   assert.equal(inGrp(M, "biz-1"), "בשיחה");
   M.rows("biz-1").forEach((r) => assert.equal(r.querySelector(".lbSt").textContent, "📵 אין מענה"));
+});
+
+// 17.12.2026, Itzik: "אני לא יכול לסמן שם מה דיברתי, מה המשכתי, הפולו-אפ לא ברור". One save: what happened, and the day to
+// come back as "פולואפ N" with the date the server reads (lib/leads.js), the step and ⏰ on the row at once.
+test('board 17.12: one save writes what happened and the next follow up with its day', async () => {
+  const M = mount(fx());
+  const g = M.rows('biz-1').find((r) => r.parentNode.classList.contains('lbGrp'));
+  M.tap([...g.querySelectorAll('[data-bz="ldoc"]')][0]);
+  M.tap([...g.querySelectorAll('.ldLog [data-bz="ldfuq"]')][2]);
+  const day = g.querySelector('.ldFuDate').value;
+  assert.match(day, /^\d{4}-\d{2}-\d{2}$/, 'a week from today is picked');
+  M.tap(g.querySelector('.ldLog [data-bz="ldsend"]'));
+  assert.deepEqual(M.E.sent, ['ליד [biz-1]: הערה 🗣️ דיברנו', 'ליד [biz-1]: צעד הבא | פולואפ 1 | ' + day]);
+  M.rows('biz-1').forEach((r) => {
+    assert.equal(r.querySelector('.lbNext').textContent, 'פולואפ 1');
+    assert.equal(r.querySelector('.lbRem').getAttribute('data-at'), day + ' 09:00');
+  });
+  assert.equal(g.querySelectorAll('.ldLog .on').length, 0, 'the picks clear after the save');
 });
