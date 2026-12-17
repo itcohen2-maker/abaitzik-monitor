@@ -27346,7 +27346,7 @@ document.getElementById('back').onclick=function(e){
 </html>`;
 
 // Which lead fields reach the page as D.biz. Every new lead field must be listed here.
-const BIZ_FIELDS = ['id', 'kind', 'name', 'phone', 'email', 'status', 'amount', 'note', 'next', 'nextAt', 'at', 'updatedAt', 'source', 'last', 'link', 'ref', 'site'];
+const BIZ_FIELDS = ['id', 'kind', 'name', 'phone', 'email', 'status', 'amount', 'note', 'next', 'nextAt', 'at', 'updatedAt', 'source', 'last', 'link', 'ref', 'site', 'first', 'adName', 'adHead'];
 function bizRow(r) {
   const o = {};
   BIZ_FIELDS.forEach((f) => { if (r && r[f] != null) o[f] = r[f]; });
