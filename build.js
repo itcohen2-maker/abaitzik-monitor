@@ -3910,7 +3910,10 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .lbBoard .lbRow.ldRow>summary>span{font-size:13px;min-width:0;max-width:100%;overflow-wrap:anywhere}
 .lbBoard .lbName{flex:1 0 100%;display:flex;flex-direction:column}
 .lbName b{font:700 15px Heebo,sans-serif}
-.lbName small{font:400 13px Heebo,sans-serif;color:#5a6478;direction:ltr;text-align:right}
+/* 17.12.2026, Itzik: "כשאני נכנס ללידים ולחפש את המספר טלפון אני לא רואה אותו בברור". The phone was a small grey line that
+   vanished on the dark screen; now it is bigger, bold and in the page's own text colour, and big and blue in an open lead. */
+.lbName small{font:600 15px Heebo,sans-serif;color:inherit;opacity:.92;direction:ltr;text-align:right;letter-spacing:.3px}
+#bizSheet .lbBoard .lbRow.ldRow[open]>summary>.lbName small{font-size:20px;font-weight:700;color:#0073ea;opacity:1}
 .lbBoard .lbSt{display:inline-block;background:var(--c);color:#fff;font:700 12px Heebo,sans-serif;border-radius:6px;padding:3px 10px;text-align:center}
 .lbBoard .lbSt[data-s="אבד"]{color:#323338}
 .lbNext,.lbRem,.lbSite{background:rgba(128,128,128,.1);border-radius:6px;padding:3px 8px}
