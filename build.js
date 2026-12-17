@@ -21499,7 +21499,18 @@ function bizSheet(t0){
   },true);}
   function ldPage(u){return String(u||'').replace(/^https?:[/][/](www[.])?/,'').replace(/[/]$/,'');}
   // 10.12.2026, Itzik: "במסך הלידים ... שזה יראה לי את הפרסומת שממנה הוא הגיע". A small line in the row itself.
-  function ldAdMini(r){return r&&r.adImg?'<span class="lbAdMini" style="grid-column:1/-1;flex:1 0 100%;display:flex;gap:8px;align-items:center;font-size:12px;opacity:.9"><img src="'+esc(r.adImg)+'" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:6px;flex:none"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📣 <bdi>'+esc(r.adName||r.ref||'')+'</bdi>'+(r.adUrl?' · 🔗 <bdi>'+esc(ldPage(r.adUrl))+'</bdi>':'')+'</span></span>':'';}
+  // 17.12.2026, Itzik: "לא מופיע לידי כל ליד מאיזה הודעה הוא הגיע". Every lead gets a line: picture + ad when there is one, else the ad name or ref, else where it came from.
+  function ldAdMini(r){
+   if(!r)return '';
+   var S='<span class="lbAdMini" style="grid-column:1/-1;flex:1 0 100%;display:flex;gap:8px;align-items:center;font-size:12px;opacity:.9">';
+   var T='<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">';
+   var PG=r.adUrl?' · 🔗 <bdi>'+esc(ldPage(r.adUrl))+'</bdi>':'';
+   if(r.adImg)return S+'<img src="'+esc(r.adImg)+'" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:6px;flex:none">'+T+'📣 <bdi>'+esc(r.adName||r.ref||'')+'</bdi>'+PG+'</span></span>';
+   if(r.adName||r.ref)return S+T+'📣 <bdi>'+esc(r.adName||r.ref)+'</bdi>'+PG+'</span></span>';
+   if(!r.source)return '';
+   var s=String(r.source),he=/messenger/.test(s)?'מסנג׳ר':/comment/.test(s)?'תגובה לפוסט':/leadform/.test(s)?'טופס לידים':/dm/.test(s)?'הודעה פרטית':/site|web/.test(s)?'האתר':s;
+   return S+T+'📥 <bdi>'+esc(he)+'</bdi></span></span>';
+  }
   function ldBodyHtml(r,hist,cur,noNote){
    var i=ldInfo(r),dd=i.dd,hm=i.hm,em=i.em,src=i.src,meta=/comment|messenger|dm|leadform/.test(r.source||'');
    var rep='';
