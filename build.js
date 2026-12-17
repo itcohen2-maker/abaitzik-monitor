@@ -4100,7 +4100,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 #bizSheet .ldChips>.yb.on{outline:3px solid #2a7;background:#1e8e4a!important;color:#fff!important}
 #bizSheet .ldDayL{display:flex;align-items:center;gap:4px;flex:1 1 140px;font-size:14px}
 #bizSheet .ldDayL input{flex:1;min-height:40px;border-radius:10px;font:600 14px Heebo,sans-serif}
-#bizSheet .ldLog textarea{min-height:64px}
+#bizSheet .ldLog textarea{min-height:64px;font:400 16px Heebo,sans-serif}
 #bizSheet .ldSave{width:100%!important;min-height:48px;font:800 16px Heebo,sans-serif;text-align:center}
 #bizSheet .ldHistW{margin:10px 0;padding:10px;border-radius:12px;background:rgba(128,128,128,.1)}
 #bizSheet .ldHistW .lbHist{gap:4px;margin-top:6px}

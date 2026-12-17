@@ -2401,7 +2401,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 #bizSheet .ldChips>.yb.on{outline:3px solid #2a7;background:#1e8e4a!important;color:#fff!important}
 #bizSheet .ldDayL{display:flex;align-items:center;gap:4px;flex:1 1 140px;font-size:14px}
 #bizSheet .ldDayL input{flex:1;min-height:40px;border-radius:10px;font:600 14px Heebo,sans-serif}
-#bizSheet .ldLog textarea{min-height:64px}
+#bizSheet .ldLog textarea{min-height:64px;font:400 16px Heebo,sans-serif}
 #bizSheet .ldSave{width:100%!important;min-height:48px;font:800 16px Heebo,sans-serif;text-align:center}
 #bizSheet .ldHistW{margin:10px 0;padding:10px;border-radius:12px;background:rgba(128,128,128,.1)}
 #bizSheet .ldHistW .lbHist{gap:4px;margin-top:6px}
@@ -3525,7 +3525,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-17T13:21:07.239Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-17T13:25:08.706Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6090,7 +6090,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='7615f93610';
+var CODE_ID='8991ef9aa0';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
