@@ -72,10 +72,11 @@ function page(f) {
       + '</div><script>var a=document.getElementById("again");if(a)a.onclick=function(){fetch("/api/docsign",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tok:"' + me.tok + '",undo:true})}).then(function(){location.reload()})}</script></div></body></html>';
     return h;
   }
-  h += '<button class="jump" id="jump">⬇️ ישר לחתימה</button>'
+  // SHORT_DOC (Itzik, 17.12.2026): a short form needs no jump button; only from 3 pages.
+  h += (def.pages.length > 2 ? '<button class="jump" id="jump">⬇️ ישר לחתימה</button>' : '')
     + '<div class="step"><i>1</i>קוראים את המסמך</div><p class="sub">המקום של החתימה שלך מסומן בתכלת, בעמוד ' + me.page + '.</p>';
   def.pages.forEach((p, i) => {
-    h += '<div class="pg"><img src="/d/' + me.tok + '/' + esc(p) + '" alt="עמוד ' + (i + 1) + '" loading="lazy">';
+    h += '<div class="pg"><img src="/d/' + me.tok + '/' + esc(p) + '?v=' + (function () { try { return Math.round(fs.statSync(path.join(f.dir, p)).mtimeMs); } catch (e) { return 0; } })() + '" alt="עמוד ' + (i + 1) + '" loading="lazy">';
     if (i + 1 === me.page) h += '<div class="hl" style="right:' + pct(def.w - (me.hl ? me.hl[1] : me.date[1]), def.w) + ';left:' + pct(me.hl ? me.hl[0] : me.sign[0], def.w) + ';top:' + pct(me.y0, def.h) + ';height:' + pct(me.y1 - me.y0, def.h) + '"></div>';
     h += '</div>';
   });
@@ -87,7 +88,7 @@ function page(f) {
     + '<button class="clr" id="clr">🔄 למחוק ולחתום מחדש</button>'
     + '<button class="go" id="go">✍️ חתימה ושליחה</button><div class="err" id="err"></div>'
     + '<script>(function(){var T="' + me.tok + '",inked=false;function $(i){return document.getElementById(i)}'
-    + 'function now(){var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jerusalem",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return{dt:p.day+"/"+p.month+"/"+p.year,tm:p.hour+":"+p.minute}}["dt","tm"].forEach(function(id){var el=$(id),fill=function(){if(!el.value.trim())el.value=now()[id]};el.addEventListener("pointerdown",fill);el.addEventListener("focus",fill)});$("jump").onclick=function(){$("sg").scrollIntoView({behavior:"smooth"})};'
+    + 'function now(){var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jerusalem",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return{dt:p.day+"/"+p.month+"/"+p.year,tm:p.hour+":"+p.minute}}["dt","tm"].forEach(function(id){var el=$(id),fill=function(){if(!el.value.trim())el.value=now()[id]};el.addEventListener("pointerdown",fill);el.addEventListener("focus",fill)});if($("jump"))$("jump").onclick=function(){$("sg").scrollIntoView({behavior:"smooth"})};'
     + 'var cv=$("cv"),cx=cv.getContext("2d"),dn=false;'
     + 'var fw=-1;function fit(force){var r=cv.getBoundingClientRect(),k=window.devicePixelRatio||1;if(!force&&Math.round(r.width)===fw)return;fw=Math.round(r.width);var img=inked?cv.toDataURL():null;cv.width=r.width*k;cv.height=r.height*k;cx.setTransform(k,0,0,k,0,0);cx.lineWidth=2.8;cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="#0f1b5a";if(img){var im=new Image();im.onload=function(){cx.drawImage(im,0,0,r.width,r.height)};im.src=img}}'
     + 'fit();window.addEventListener("resize",fit);'
@@ -146,7 +147,7 @@ function serve(tok, sub, s) {
     return fs.createReadStream(out).pipe(s);
   }
   if (f.def.pages.indexOf(sub) > -1) {
-    s.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'private, max-age=3600' });
+    s.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'no-cache' });
     return fs.createReadStream(path.join(f.dir, sub)).pipe(s);
   }
   s.writeHead(404); s.end();
