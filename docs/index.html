@@ -3509,7 +3509,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-17T06:38:39.504Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-17T06:40:04.419Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4427,14 +4427,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
 
 <details class="setmore" id="moreSet">
 <summary>עוד הגדרות</summary>
-<div class="alerts" id="pushBox" hidden>
- <div>
-  <b>התראות לטלפון</b>
-  <small id="pushSaid">כל תשובה קופצת בטלפון, גם כשהמוניטור סגור.</small>
- </div>
- <div class="pushGuide" id="pushGuide" hidden>כדי לקבל התראות באייפון: שיתוף ← הוספה למסך הבית, ואז לפתוח מהאייקון</div>
- <button type="button" class="abtn" id="pushBtn" hidden>להפעיל התראות</button>
-</div>
+
 <div class="alerts" id="quietBox">
  <div>
   <b>שעות שקטות</b>
@@ -6081,7 +6074,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='777750759f';
+var CODE_ID='a7d25a51bd';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -17380,7 +17373,7 @@ function bizSheet(t0){
   var LD_FU_CHIPS=['פולואפ 1','פולואפ 2','פולואפ 3','לחזור אליו','נשלחה הצעה','מחכה לתשובה'];
   var LD_NOTE_BOX='<div class="bzEd ldNoteBox"><textarea rows="5" dir="rtl" placeholder="📝 כתוב הערה על הליד (Enter יורד שורה)"></textarea>'
    +'<div class="ldFuRow">'+LD_FU_CHIPS.map(function(c){return '<button type="button" class="yb ldFuChip" data-tdy="1" data-bz="ldfu" data-v="'+c+'">'+c+'</button>';}).join('')+'</div>'
-   +'<div class="ldFuRow"><input class="ldFuDate" type="date" aria-label="תאריך לפולואפ הבא"><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="0">היום</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="1">מחר</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="3">בעוד 3 ימים</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="7">בעוד שבוע</button></div>'
+   +'<div class="ldFuRow"><input class="ldFuDate" type="date" aria-label="תאריך לפולואפ הבא"><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="0">היום</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="1">מחר</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="3">בעוד 3 ימים</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="7">בעוד שבוע</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="14">בעוד שבועיים</button></div>'
    +'<button type="button" class="yb yb2" data-tdy="1" data-bz="ldsend">לרשום</button></div>';
   var LBS=window.ldBoardSt||(window.ldBoardSt={mk:{},msg:{},seq:{},nq:{},el:null});
   var LB_IL=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -17927,9 +17920,9 @@ function bizSheet(t0){
    }
    if(a==='ldsend'){
     var nb=t.closest('.bzEd'),ni=nb.querySelector('textarea'),nv=String(ni.value||'').trim(),ch=nb.querySelector('.ldFuChip.on'),fd=nb.querySelector('.ldFuDate'),fv=fd&&fd.value?fd.value:'-';
-    if(!nv&&!ch){ni.focus();return true;}
+    if(!nv&&!ch&&fv==='-'){ni.focus();return true;}
     if(nv){ni.value='';lbNote(el,id,nv);lbNoteSend(el,id,'ליד ['+id+']: הערה '+nv);}
-    if(ch){var lab=ch.getAttribute('data-v');lbNote(el,id,'צעד הבא: '+lab+(fv!=='-'?' ('+fv+')':''));lbNoteSend(el,id,'ליד ['+id+']: צעד הבא | '+lab+' | '+fv);lbAll(nb,'.ldFuChip').forEach(function(c){c.classList.remove('on');});}
+    if(ch||fv!=='-'){var lab=ch?ch.getAttribute('data-v'):'לחזור אליו';lbNote(el,id,'צעד הבא: '+lab+(fv!=='-'?' ('+fv+')':''));lbNoteSend(el,id,'ליד ['+id+']: צעד הבא | '+lab+' | '+fv);lbAll(nb,'.ldFuChip').forEach(function(c){c.classList.remove('on');});if(fd)fd.value='';}
     return true;
    }
    if(a==='lddel'){leadDelAsk(row.getAttribute('data-n'),id,function(){lbGone(el,id);});return true;}
@@ -23733,7 +23726,7 @@ function bhQuoteShow(q,w){
 function dzBoot(){try{localStorage.removeItem('designSkin');}catch(e){}document.documentElement.removeAttribute('data-skin');}
 
 boot('design',dzBoot);
-var PUSH_KEY="BAJSdIafAtGxgHzJr3tOJLTViE1Gkn6rNyAReKPb5ZiMM-6xXp2c1PD7V5VKOXkQRWLI9-Wdq7-Q4hyMCcYp2iQ";
+var PUSH_KEY="";
 
 function pushB64(s){var pad='='.repeat((4-s.length%4)%4);var b=(s+pad).replace(/-/g,'+').replace(/_/g,'/');var raw=atob(b);var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
 function pushIsIos(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}

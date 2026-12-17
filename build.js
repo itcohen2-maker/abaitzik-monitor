@@ -21591,7 +21591,7 @@ function bizSheet(t0){
   var LD_FU_CHIPS=['פולואפ 1','פולואפ 2','פולואפ 3','לחזור אליו','נשלחה הצעה','מחכה לתשובה'];
   var LD_NOTE_BOX='<div class="bzEd ldNoteBox"><textarea rows="5" dir="rtl" placeholder="📝 כתוב הערה על הליד (Enter יורד שורה)"></textarea>'
    +'<div class="ldFuRow">'+LD_FU_CHIPS.map(function(c){return '<button type="button" class="yb ldFuChip" data-tdy="1" data-bz="ldfu" data-v="'+c+'">'+c+'</button>';}).join('')+'</div>'
-   +'<div class="ldFuRow"><input class="ldFuDate" type="date" aria-label="תאריך לפולואפ הבא"><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="0">היום</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="1">מחר</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="3">בעוד 3 ימים</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="7">בעוד שבוע</button></div>'
+   +'<div class="ldFuRow"><input class="ldFuDate" type="date" aria-label="תאריך לפולואפ הבא"><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="0">היום</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="1">מחר</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="3">בעוד 3 ימים</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="7">בעוד שבוע</button><button type="button" class="yb" data-tdy="1" data-bz="ldfuq" data-d="14">בעוד שבועיים</button></div>'
    +'<button type="button" class="yb yb2" data-tdy="1" data-bz="ldsend">לרשום</button></div>';
   var LBS=window.ldBoardSt||(window.ldBoardSt={mk:{},msg:{},seq:{},nq:{},el:null});
   /*
@@ -22215,9 +22215,10 @@ function bizSheet(t0){
    if(a==='ldsend'){
     // 13.12: the note and the follow up each go to the server as a plain line (lib/lead-note.js saves them, no model).
     var nb=t.closest('.bzEd'),ni=nb.querySelector('textarea'),nv=String(ni.value||'').trim(),ch=nb.querySelector('.ldFuChip.on'),fd=nb.querySelector('.ldFuDate'),fv=fd&&fd.value?fd.value:'-';
-    if(!nv&&!ch){ni.focus();return true;}
+    if(!nv&&!ch&&fv==='-'){ni.focus();return true;}
     if(nv){ni.value='';lbNote(el,id,nv);lbNoteSend(el,id,'ליד ['+id+']: הערה '+nv);}
-    if(ch){var lab=ch.getAttribute('data-v');lbNote(el,id,'צעד הבא: '+lab+(fv!=='-'?' ('+fv+')':''));lbNoteSend(el,id,'ליד ['+id+']: צעד הבא | '+lab+' | '+fv);lbAll(nb,'.ldFuChip').forEach(function(c){c.classList.remove('on');});}
+    // 17.12.2026, Itzik: the quick dates ("בעוד שבוע") did nothing without a chip. A date alone is a follow up now.
+    if(ch||fv!=='-'){var lab=ch?ch.getAttribute('data-v'):'לחזור אליו';lbNote(el,id,'צעד הבא: '+lab+(fv!=='-'?' ('+fv+')':''));lbNoteSend(el,id,'ליד ['+id+']: צעד הבא | '+lab+' | '+fv);lbAll(nb,'.ldFuChip').forEach(function(c){c.classList.remove('on');});if(fd)fd.value='';}
     return true;
    }
    if(a==='lddel'){leadDelAsk(row.getAttribute('data-n'),id,function(){lbGone(el,id);});return true;}
