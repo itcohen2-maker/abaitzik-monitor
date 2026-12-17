@@ -38,7 +38,7 @@ async function main() {
   let old = {}; try { old = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
   const since = Math.floor((Date.now() - DAYS * 864e5) / 1000);
   const f = encodeURIComponent(JSON.stringify([{ field: 'created_time', operator: 'GREATER_THAN', value: since }]));
-  let p = ACT + '/ads?fields=id,name,effective_status,created_time,creative.thumbnail_width(320).thumbnail_height(320){thumbnail_url,image_url,object_story_spec,asset_feed_spec{link_urls}}&limit=100&filtering=' + f;
+  let p = ACT + '/ads?fields=id,name,effective_status,created_time,creative.thumbnail_width(320).thumbnail_height(320){thumbnail_url,image_url,object_story_spec,asset_feed_spec{link_urls},title}&limit=100&filtering=' + f;
   const ads = [];
   while (p) { const j = await graph(p, tk); ads.push(...(j.data || [])); p = j.paging && j.paging.next ? j.paging.next.replace(/^https:\/\/graph\.facebook\.com\/v[0-9.]+\//, '') /* 10.12: Meta answers next in a newer version (v27), so G alone did not match */.replace(/&?access_token=[^&]*/, '') : null; }
   // newest ad wins a shared ref; a running one wins over a paused one
@@ -51,7 +51,7 @@ async function main() {
     if (!img) {
       try { const r = await fetch(u); if (r.ok) { const b = Buffer.from(await r.arrayBuffer()); if (b.length < 90000) img = 'data:' + (r.headers.get('content-type') || 'image/jpeg').split(';')[0] + ';base64,' + b.toString('base64'); } } catch (e) {}
     }
-    if (img) out[ref] = { ad: ad.id, name: ad.name, status: ad.effective_status, img, w: 320, url: pageOf(ad) };
+    if (img) out[ref] = { ad: ad.id, name: ad.name, status: ad.effective_status, img, w: 320, url: pageOf(ad), title: String((ad.creative && ad.creative.title) || '').trim().slice(0, 200) };
   }
   // 3.12.2026: a sharp strip per ref for the WhatsApp lead alert (ad-banner.py), data/status/ad-wa/<ref>-<ad>.jpg. Made once per ad.
   const WAD = path.join(__dirname, 'data', 'status', 'ad-wa'); fs.mkdirSync(WAD, { recursive: true });

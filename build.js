@@ -1136,7 +1136,8 @@ function build() {
       try { payload.leadScan = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'lead-scan.json'), 'utf8')); } catch (e) { payload.leadScan = null; }
       const rows = recs.map(bizRow).sort((a, b) => String(b.updatedAt || b.at || '').localeCompare(String(a.updatedAt || a.at || '')));
       // 2.12.2026, Itzik: "ב CRM של הלידים, תמונה קטנה מאיזה פרסומת זה הגיע". ad-thumbs.js keeps a small picture per ref.
-      try { const T = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'ad-thumbs.json'), 'utf8')); rows.forEach((r) => { const t = r && r.kind === 'lead' && r.ref && T[String(r.ref).toLowerCase()]; if (t) { r.adImg = t.img; r.adName = String(t.name || '').replace(/[‎‏]/g, '').trim(); r.adUrl = t.url || ''; } }); } catch (e) { /* no pictures yet */ }
+      try { const T = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'ad-thumbs.json'), 'utf8')); rows.forEach((r) => { const t = r && r.kind === 'lead' && r.ref && T[String(r.ref).toLowerCase()]; if (t) { r.adImg = t.img; r.adName = String(t.name || '').replace(/[‎‏]/g, '').trim(); r.adUrl = t.url || ''; r.adHead = String(t.title || '').trim(); } }); } catch (e) { /* no pictures yet */ }
+    rows.forEach((r) => { if (r && r.kind === 'lead' && !r.adName) r.adName = r.ref === 'site' ? 'מהאתר, בלי מודעה' : (r.ref && r.ref !== 'whatsapp' ? 'מודעה שלא נמצאה בפרסום (' + r.ref + ')' : 'מקור לא ידוע'); });
       // 18.11.2026: leadsOff, the score, the urgent line and ⏰ צריך לחזור leave the leads out (they stay in the records).
       const sum = biz.summary(leadsHiddenHere() ? recs.filter((r) => r.kind !== 'lead') : recs, Date.now());
       // Both or neither: records without the summary would reach the head unsealed.
@@ -21484,7 +21485,7 @@ function bizSheet(t0){
     first, instead of one block.
   */
   // 2.12.2026: the small picture of the ad the lead came from (adImg/adName from ad-thumbs.js), with its name.
-  function ldAdHtml(r){return r&&r.adImg?'<div class="ldAd" style="display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px"><img src="'+esc(r.adImg)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none"><small>📣 הגיע מהמודעה:<br><b><bdi>'+esc(r.adName||r.ref||'')+'</bdi></b>'+(r.adUrl?'<br>🔗 הדף: <a href="'+esc(r.adUrl)+'" target="_blank" rel="noopener"><bdi>'+esc(ldPage(r.adUrl))+'</bdi></a>':'')+'</small></div>':'';}
+  function ldAdHtml(r){if(!r||r.kind!=='lead')return '';var im=r.adImg?'<img src="'+esc(r.adImg)+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none">':'';return '<div class="ldAd" style="display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:1px solid rgba(127,127,127,.3);border-radius:12px">'+im+'<small>📣 הגיע מ: <b><bdi>'+esc(r.adName||'מקור לא ידוע')+'</bdi></b>'+(r.adHead?'<br>כותרת: <b><bdi>'+esc(r.adHead)+'</bdi></b>':'')+'<br>💬 הודעה ראשונה: <bdi>'+esc(r.first||'לא נשמרה במערכת')+'</bdi>'+(r.adUrl?'<br>🔗 הדף: <a href="'+esc(r.adUrl)+'" target="_blank" rel="noopener"><bdi>'+esc(ldPage(r.adUrl))+'</bdi></a>':'')+'</small></div>';}
   // 10.12.2026: the page an ad sends to, short (it-solution.co.il/start?ref=x)
   if(!window.__ldFwdHook&&typeof document!=="undefined"){window.__ldFwdHook=1;document.addEventListener('click',function(e){
    var a=e.target&&e.target.closest?e.target.closest('.ldFwd[data-fwd]'):null;if(!a||!navigator.share||!navigator.canShare)return;
@@ -21519,7 +21520,7 @@ function bizSheet(t0){
    if(em)rep+='<a class="yb" href="mailto:'+esc(em)+'">✉️ מייל</a>';
    if(meta&&(r.link||LD_INBOX))rep+='<a class="yb yb2" href="'+esc(r.link||LD_INBOX)+'" target="_blank" rel="noopener">💬 לענות במטא</a>';
    // 11.11: copy the phone, or all the details at once (name, phone, mail, where from, when, what he wrote, notes)
-   var NL=String.fromCharCode(10),all=[r.name||'בלי שם',r.lastIn&&r.at&&r.lastIn.slice(0,10)!==r.at.slice(0,10)?'⚡ פנה יותר מפעם אחת':'',r.phone?'טלפון: '+r.phone:'',em?'מייל: '+em:'','מאיפה: '+src.replace(/^[^ ]+ /,'')+(r.ref?' ('+r.ref+')':''),r.adName?'מהמודעה: '+r.adName:'',r.adUrl?'הדף: '+r.adUrl:'',dd?'תאריך: '+dd+' '+hm:'',r.lastIn?'פנייה אחרונה: '+r.lastIn.slice(0,10).split('-').reverse().join('.'):'','סטטוס: '+(r.status||''),r.last?'כתב: '+r.last:'',r.note?ldNote(r.note):''].filter(Boolean).join(NL);
+   var NL=String.fromCharCode(10),all=[r.name||'בלי שם',r.lastIn&&r.at&&r.lastIn.slice(0,10)!==r.at.slice(0,10)?'⚡ פנה יותר מפעם אחת':'',r.phone?'טלפון: '+r.phone:'',em?'מייל: '+em:'','מאיפה: '+src.replace(/^[^ ]+ /,'')+(r.ref?' ('+r.ref+')':''),'מהמודעה: '+(r.adName||'מקור לא ידוע'),r.adHead?'כותרת: '+r.adHead:'',r.adUrl?'הדף: '+r.adUrl:'','הודעה ראשונה: '+(r.first||'לא נשמרה במערכת'),dd?'תאריך: '+dd+' '+hm:'',r.lastIn?'פנייה אחרונה: '+r.lastIn.slice(0,10).split('-').reverse().join('.'):'','סטטוס: '+(r.status||''),r.last?'כתב: '+r.last:'',r.note?ldNote(r.note):''].filter(Boolean).join(NL);
    if(r.phone)rep+='<button type="button" class="yb" data-bz="ldcopy" data-w="הטלפון" data-u="'+esc(r.phone)+'">📋 להעתיק טלפון</button>';
    rep+='<button type="button" class="yb" data-bz="ldcopy" data-w="כל הפרטים" data-u="'+esc(all)+'">📋 להעתיק את כל הפרטים</button>';
    // 13.11.2026, Itzik: "להעביר את הליד לטום ... אני אחליט למי אני שולח". WhatsApp opens with every detail

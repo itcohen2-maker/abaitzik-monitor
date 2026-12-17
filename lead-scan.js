@@ -74,12 +74,13 @@ async function scan(tk) {
   // 14.11.2026, Itzik: "תבדוק את עיניין האינסטגרם". Comments on the Instagram side of the ads (page-backed account,
   // no username is returned, so the key is the comment id). One comment found this way had waited since 2.11.
   if (RAW) {
-    const ads = await get(G + 'act_191762840889782/ads?effective_status=' + encodeURIComponent('["ACTIVE"]') + '&fields=creative{effective_instagram_media_id}&limit=100&access_token=' + RAW);
-    const media = new Set(((ads && ads.data) || []).map((a) => a.creative && a.creative.effective_instagram_media_id).filter(Boolean));
+    const ads = await get(G + 'act_191762840889782/ads?effective_status=' + encodeURIComponent('["ACTIVE"]') + '&fields=name,creative{effective_instagram_media_id}&limit=100&access_token=' + RAW);
+    const adOf = new Map(); ((ads && ads.data) || []).forEach((a) => { const mid = a.creative && a.creative.effective_instagram_media_id; if (mid) adOf.set(mid, a.name || ''); });
+    const media = new Set(adOf.keys());
     for (const m of media) {
       const j = await get(G + m + '/comments?fields=id,text,timestamp,username,from&limit=50&access_token=' + RAW);
       if (j.error) { if (j.error.net) netErr = j.error.message; continue; }
-      (j.data || []).forEach((c) => found.push({ src: 'ig-comment', key: 'igc:' + c.id, name: (c.from && c.from.username) || c.username || 'מגיב באינסטגרם',
+      (j.data || []).forEach((c) => found.push({ src: 'ig-comment', ad: adOf.get(m) || '', key: 'igc:' + c.id, name: (c.from && c.from.username) || c.username || 'מגיב באינסטגרם',
         text: c.text, at: c.timestamp, link: INBOX.replace('/all?', '/instagram?') }));
     }
   }
@@ -110,7 +111,7 @@ async function scan(tk) {
   if (!seenErr(lf)) {
     (lf.data || []).forEach((form) => ((form.leads && form.leads.data) || []).forEach((l) => {
       const f = {}; (l.field_data || []).forEach((x) => { f[x.name] = (x.values || [])[0] || ''; });
-      found.push({ src: 'leadform', key: 'l:' + l.id, name: f.full_name || f.first_name || 'טופס מטא', phone: f.phone_number || '', email: f.email || '',
+      found.push({ src: 'leadform', ad: l.ad_name || '', key: 'l:' + l.id, name: f.full_name || f.first_name || 'טופס מטא', phone: f.phone_number || '', email: f.email || '',
         text: 'טופס "' + (form.name || '') + '"' + (l.ad_name ? ', מודעה: ' + l.ad_name : '') + Object.keys(f).filter((k) => !['full_name', 'first_name', 'last_name', 'phone_number', 'email'].includes(k)).map((k) => ', ' + f[k]).join(''), at: l.created_time, link: 'https://business.facebook.com/latest/leads_center?business_id=' + BUSINESS });
     }));
   }
