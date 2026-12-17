@@ -62,8 +62,9 @@ function page(f) {
   let h = '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<meta name="robots" content="noindex"><title>חתימה על מסמך</title>'
     + '<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet"><style>' + CSS + '</style></head><body><div class="wrap">'
-    + '<h1>' + esc(def.title) + '</h1><p class="sub">' + esc(def.sub || '') + '</p>'
-    + '<p class="sub">חותם: <b>' + esc(me.name) + '</b></p>';
+    // SHORT_TOP (Itzik, 17.12.2026): "זה מיותר"
+    + '<h1>' + esc(def.title) + '</h1>' + (def.pages.length > 2 && def.sub ? '<p class="sub">' + esc(def.sub) + '</p>' : '')
+    + (def.signers.length > 1 ? '<p class="sub">חותם: <b>' + esc(me.name) + '</b></p>' : '');
   if (mine) {
     h += '<div class="done"><div class="big">✅</div><h2>חתמת, תודה</h2><p>' + esc(mine.date) + ' בשעה ' + esc(mine.time) + '</p><img src="' + mine.sig + '" alt="">'
       + (all ? '<p>כל החתימות התקבלו, המסמך החתום מוכן.</p><a class="dl" href="/d/' + me.tok + '/signed">📄 המסמך החתום</a>'
@@ -74,13 +75,13 @@ function page(f) {
   }
   // SHORT_DOC (Itzik, 17.12.2026): a short form needs no jump button; only from 3 pages.
   h += (def.pages.length > 2 ? '<button class="jump" id="jump">⬇️ ישר לחתימה</button>' : '')
-    + '<div class="step"><i>1</i>קוראים את המסמך</div><p class="sub">המקום של החתימה שלך מסומן בתכלת, בעמוד ' + me.page + '.</p>';
+    + (def.pages.length > 2 ? '<div class="step"><i>1</i>קוראים את המסמך</div><p class="sub">המקום של החתימה שלך מסומן בתכלת, בעמוד ' + me.page + '.</p>' : '');
   def.pages.forEach((p, i) => {
     h += '<div class="pg"><img src="/d/' + me.tok + '/' + esc(p) + '?v=' + (function () { try { return Math.round(fs.statSync(path.join(f.dir, p)).mtimeMs); } catch (e) { return 0; } })() + '" alt="עמוד ' + (i + 1) + '" loading="lazy">';
     if (i + 1 === me.page) h += '<div class="hl" style="right:' + pct(def.w - (me.hl ? me.hl[1] : me.date[1]), def.w) + ';left:' + pct(me.hl ? me.hl[0] : me.sign[0], def.w) + ';top:' + pct(me.y0, def.h) + ';height:' + pct(me.y1 - me.y0, def.h) + '"></div>';
     h += '</div>';
   });
-  h += '<div class="step" id="sg"><i>2</i>' + (me.nameBox ? 'שם, ' : '') + 'תאריך, שעה וחתימה</div>'
+  h += '<div class="step" id="sg">' + (def.pages.length > 2 ? '<i>2</i>' : '') + (me.nameBox ? 'שם, ' : '') + 'תאריך, שעה וחתימה</div>'
     + (me.nameBox ? '<label for="nm">שם מלא</label><input type="text" id="nm" maxlength="60" autocomplete="name" style="direction:rtl;text-align:right">' : '')
     + '<div class="row"><div><label for="dt">תאריך</label><input type="text" id="dt" value="" placeholder="לגעת למילוי" inputmode="numeric"></div>'
     + '<div><label for="tm">שעה</label><input type="text" id="tm" value="" placeholder="לגעת למילוי" inputmode="numeric"></div></div>'
