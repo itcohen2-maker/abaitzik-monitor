@@ -38,9 +38,11 @@ test('nobody ordered a fix: sent', () => {
 
 test('whatsapp keep alive: once, at 23:55 after his last message', () => {
   const last = T0, h = 3600e3;
-  assert.ok(!K.due(last, null, last + 23 * h + min(54)));
+  assert.ok(!K.due(last, null, last + 22 * h + min(59)));
+  assert.ok(K.due(last, null, last + 23 * h));
   assert.ok(K.due(last, null, last + 23 * h + min(55)));
-  assert.ok(!K.due(last, last, last + 23 * h + min(56)));
+  assert.ok(!K.due(last, last, last + 23 * h + min(1)));
+  assert.ok(K.AT < require("../lib/wa-out.js").WINDOW_MS);   // before messages turn into templates
   assert.ok(!K.due(last, null, last + 24 * h));
   assert.ok(!K.due(null, null, last));
 });

@@ -16,7 +16,8 @@ const path = require('path');
 const inst = require('./lib/instance.js');
 const W = require('./lib/wa-out.js');
 
-const AT = (23 * 60 + 55) * 60e3;  // his words: 23 hours and 55 minutes
+const AT = 23 * 3600e3;  // 17.12.2026, Itzik: before the window closes (was 23:55, his words of 23.11). lib/wa-out.js sends a
+// template from 23:30 (WINDOW_MS), so at 23:55 the reminder came after messages had already gone out as templates
 const LAST = 24 * 3600e3 - 30e3;   // past this Meta refuses free messages, so nothing is tried
 const DRY = process.argv.includes('--dry');
 const rd = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
