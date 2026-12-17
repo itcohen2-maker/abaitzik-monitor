@@ -5694,7 +5694,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 1.11, Itzik: "אייקון עגול שעוברים למצב הדגמה". lib/demo-mode.js -->
   <button type="button" class="ic" id="icDemo" data-new="1" data-upd="20261101-demo"><span class="c c-demo">🎬</span>הדגמה</button>
   <!-- 15.12.2026, Itzik: "אייקון חדש במוניטור, משחק לדוגמא", the learning game link, to send to a customer -->
-  <button type="button" class="ic" id="icGame" data-new="1" data-upd="20261215-game"><span class="c c-demo">🎮</span>משחק לדוגמא</button>
+  <button type="button" class="ic" id="icGame" data-new="1" data-upd="20261217-game"><span class="c c-demo">🎮</span>משחק לדוגמא</button>
   <button type="button" class="ic" id="icAdd"><span class="c c-add">
    <svg viewBox="0 0 24 24" fill="none" stroke="var(--dim)" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>חדש</button>
  </div>
@@ -20462,9 +20462,9 @@ function paintDemoSt(){var t=document.getElementById('gDemoSt');if(!t)return;var
  var sm=t.querySelector('small');if(sm)sm.textContent='היום: '+S.today.visits+' כניסות · '+S.today.questions+' שאלות · '+S.today.wa+' וואטסאפ';}
 paintDemoSt();
 on('icGame',function(){
- var url='https://learning-islands-tau.vercel.app';
+ var url='https://tamara-island.vercel.app';
  var nl=String.fromCharCode(10);
- var txt='היי, הכנתי לך דוגמה למשחק לימודי בתלת ממד לילדים 🎮'+nl+'יש בו שני עולמות: בגשר לומדים חשבון, ובאי המילים לומדים לקרוא ולכתוב.'+nl+'נפתח בלחיצה, במחשב או בטלפון:'+nl+url;
+ var txt='היי, הכנתי לך דוגמה לעולם בתלת ממד לילדים 🎮'+nl+'אי שלם עם דמות שמטיילת בו בחופשיות.'+nl+'נפתח בלחיצה, בדפדפן:'+nl+url;
  shipOpen('gameSheet','🎮 משחק לדוגמא','<p style="white-space:pre-wrap;text-align:right;line-height:1.6;margin:8px 0">'+esc(txt)+'</p>'
   +'<a class="yb yb1" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">💬 לשלוח ללקוחה בוואטסאפ</a>'
   +'<button type="button" class="yb" data-g="copy">📋 להעתיק את הקישור</button>'
