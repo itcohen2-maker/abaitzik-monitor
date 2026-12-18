@@ -24,6 +24,7 @@ const { execFileSync } = require('child_process');
 
 const inst = require('./lib/instance.js');
 const leads = require('./lib/leads.js');
+const dmLead = require('./lib/dm-lead.js');
 
 const PAGE = '1341874565686928';
 const BUSINESS = '2131000707784066';
@@ -95,7 +96,9 @@ async function scan(tk) {
       // message was the page's and her answer was missed. Now: the newest message written by the person.
       const ms = (cv.messages && cv.messages.data) || [];
       const isMark = (x) => /created this chat because|יצרה את הצ['׳]אט הזה/i.test(String(x.message || ''));
-      const m = ms.find((x) => x.from && x.from.id === who.id && !isMark(x)) || {};
+      const mine = ms.filter((x) => x.from && x.from.id === who.id && !isMark(x));
+      // 18.12.2026: the newest message that is a lead (lib/dm-lead.js), so "כמה עולה?" followed by "חשוד" is not missed
+      const m = mine.find((x) => !dmLead.why({ src, text: x.message })) || mine[0] || {};
       const ph = (String(m.message || '').match(/(?:\+?972[- ]?|0)5\d[- ]?\d{3}[- ]?\d{4}/) || [])[0] || '';
       // 10.12.2026, Itzik ("איך זה מתערבב בתוך הלידים?"): four people commented on the traffic light story posts and
       // Facebook opened a chat for each by itself ("Facebook created this chat because ... commented on your post").
@@ -143,8 +146,22 @@ async function pageToken(tk) {
   // 14.11.2026, Itzik: "אני לא פותח את האפליקציה הזאת אז אני צריך שהמנהל יאתר את ההודעות האלו". A new message from a
   // lead we already have (an answer, a phone number) is caught too, not only the first one.
   const replied = [];
+  // 18.12.2026: the brake. Many new people without a phone in one scan are held and reported once, not put on the board.
+  // After a check, `node lead-scan.js --release` lets them in.
+  let braked = [];
+  if (!DRY && !process.argv.includes('--release')) {
+    const fresh = r.found.filter((f) => f.src !== 'post-comment' && leads.isNew(inst.dataPath, f));
+    if (dmLead.burst(fresh)) braked = fresh.filter((f) => !f.phone && f.src !== 'leadform');
+    const firstTime = braked.filter((f) => dmLead.hold(inst.dataPath, f, 'נכנסו הרבה יחד, מחכה לבדיקה'));
+    if (firstTime.length) {
+      console.log(at + ' !! brake: ' + braked.length + ' new at once, held');
+      try { execFileSync(process.execPath, ['notify.js', '⚠️ ' + braked.length + ' פניות נכנסו יחד', 'לא הכנסתי אותן ללידים עד שייבדקו. תכתוב לקלוד: תבדוק את הפניות שנעצרו.'], { cwd: __dirname, encoding: 'utf8', timeout: 60000 }); }
+      catch (e) { console.log('!! notify: ' + e.message); }
+    }
+    r.found = r.found.filter((f) => !braked.includes(f));
+  }
   if (!DRY) r.found.forEach((f) => { const n = leads.addFound(inst.dataPath, f, (lead, line) => replied.push({ lead, line })); if (n) added.push(n); });
-  const st = { at, ok: r.need.length === 0, need: r.need, token: tk.f.replace(/^\./, ''), seen: r.found.length, added: added.length };
+  const st = { at, ok: r.need.length === 0, need: r.need, token: tk.f.replace(/^\./, ''), seen: r.found.length + braked.length, added: added.length, braked: braked.length };
   console.log(at + ' seen ' + r.found.length + ', new ' + added.length + (r.need.length ? ', missing: ' + r.need.join(',') : ''));
   if (DRY) return;
   fs.mkdirSync(path.dirname(STATUS), { recursive: true });

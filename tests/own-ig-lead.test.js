@@ -7,7 +7,7 @@ const f = (o) => Object.assign({ src: 'ig-dm', key: 'm:1', name: 'candle.times',
 let updates = 0;
 assert.strictEqual(L.addFound(d, f()), null, 'his own account is not a lead');
 assert.strictEqual(L.addFound(d, f({ src: 'ig-comment', key: 'igc:1', name: '@AbaItzik' })), null, 'nor his comment');
-assert.ok(L.addFound(d, f({ key: 'm:2', name: 'candle.times2' })), 'a similar name is a real person');
+assert.ok(L.addFound(d, f({ key: 'm:2', name: 'candle.times2', text: 'כמה עולה אתר?' })), 'a similar name is a real person');
 assert.ok(L.addFound(d, f({ src: 'messenger', key: 'm:3' })), 'only the Instagram sources');
 assert.strictEqual(L.addFound(d, f({ key: 'm:3' }), () => updates++), null);
 assert.strictEqual(updates, 0, 'no alert for a further message of his');
