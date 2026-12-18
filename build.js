@@ -16200,6 +16200,15 @@ function captionSheet(it){
 // 13.12.2026, Itzik: "אני רוצה דף חדש ... תשאיר הכל נקי כולל האריח טריילים". Emptied; the old list is in
 // data/_archive/videos-20261213, the videos are in his Drive (גיבוי סרטונים מהשרת 13.12.2026).
 var REEL_ITEMS=[
+// 18.12.2026: the two reels of the 18.12 shoot, waiting for Itzik's approval.
+{n:'49',o:47.5,t:'לבדיקה שלך · אינסטגרם ופייסבוק · 10 כלים למשחקים, תגיבו משחק',r:'reel-49-mischak.mp4'},
+{n:'49ב',o:47.5,t:'לבדיקה שלך · טיקטוק (וגם יוטיוב) · 10 כלים למשחקים, חפשו בתגובות',r:'reel-49b-mischak.mp4'},
+{n:'49 כריכה',o:47.5,t:'הכריכה לשתי הגרסאות',r:'reel-49-cover.jpg'},
+{n:'49 פרסום',o:47.5,t:'הכיתובים והתגובות, 10 כלים למשחקים',r:'reel-49-post.txt'},
+{n:'48',o:47.4,t:'לבדיקה שלך · אינסטגרם ופייסבוק · המצלמה בחדר של הילד, תגיבו מצלמה',r:'reel-48-matslema.mp4'},
+{n:'48ב',o:47.4,t:'לבדיקה שלך · טיקטוק (וגם יוטיוב) · המצלמה, חפשו בתגובות',r:'reel-48b-matslema.mp4'},
+{n:'48 כריכה',o:47.4,t:'הכריכה לשתי הגרסאות',r:'reel-48-cover.jpg'},
+{n:'48 פרסום',o:47.4,t:'הכיתובים והתגובות, המצלמה',r:'reel-48-post.txt'},
 // 16.12.2026, Itzik: two versions each, Instagram+Facebook and TikTok, in the order they go up (46, 45, 47). o = place in the list.
 {n:'46',o:47.3,t:'עולה ראשון · אינסטגרם ופייסבוק · 5 תוספים, תגיבו תוסף',r:'reel-46-tosafim.mp4'},
 {n:'46ב',o:47.3,t:'עולה ראשון · טיקטוק (וגם יוטיוב) · 5 תוספים, תוסף, חפשו בתגובות',r:'reel-46b-tosafim.mp4'},
