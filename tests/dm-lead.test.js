@@ -24,3 +24,7 @@ assert.strictEqual(D.burst(many.map((x) => Object.assign({}, x, { phone: '050123
 assert.strictEqual(L.isNew(d, many[0]), true); assert.strictEqual(L.isNew(d, f('חשוד')), false); assert.ok(!L.readAll(d).some((x) => x.srcKey === many[0].key), 'isNew writes nothing');
 fs.rmSync(d, { recursive: true, force: true });
 console.log('ok dm-lead');
+// 18.12.2026: no call back falls on a Saturday
+assert.strictEqual(L.workDay(Date.parse('2026-12-18T14:25:00Z')), '2026-12-20', 'Friday goes to Sunday');
+assert.strictEqual(L.workDay(Date.parse('2026-12-17T14:25:00Z')), '2026-12-18'); assert.strictEqual(L.workDay(Date.parse('2026-12-19T10:00:00Z')), '2026-12-20');
+console.log('ok no-saturday');
