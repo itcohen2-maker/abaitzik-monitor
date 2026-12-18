@@ -17,6 +17,10 @@ assert.ok(L.addFound(d, f('טופס "נוסח"', { src: 'leadform' })), 'a Meta 
 // held once, written down, and a later question makes the lead
 const a = f('חשוד'); assert.strictEqual(L.addFound(d, a), null); assert.ok(D.read(d).held[a.key], 'held is written down');
 assert.ok(L.addFound(d, Object.assign({}, a, { text: 'כמה עולה אצלכם מערכת?' })), 'the next message is checked again');
+// the bot of another creator, also when its text speaks of business; a phone still wins
+assert.strictEqual(L.addFound(d, f('did you try it? Which background are you going for?', { bot: true })), null);
+assert.strictEqual(L.addFound(d, f('grow your business with my app', { bot: true })), null);
+assert.ok(L.addFound(d, f('call me', { bot: true, phone: '0501234569' })));
 // the burst brake
 const many = Array.from({ length: D.BURST }, () => f('יש לי משהו להגיד לכם'));
 assert.strictEqual(D.burst(many), true); assert.strictEqual(D.burst(many.slice(1)), false);

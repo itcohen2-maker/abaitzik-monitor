@@ -87,7 +87,7 @@ async function scan(tk) {
   }
   // Conversations: Messenger and Instagram.
   for (const [plat, src] of [['messenger', 'messenger'], ['instagram', 'ig-dm']]) {
-    const j = await q(PAGE + '/conversations?platform=' + plat + '&fields=participants,updated_time,messages.limit(8){message,from,created_time}&limit=50');
+    const j = await q(PAGE + '/conversations?platform=' + plat + '&fields=participants,updated_time,messages.limit(25){message,from,created_time,attachments}&limit=50');
     if (seenErr(j)) continue;
     (j.data || []).forEach((cv) => {
       const who = ((cv.participants && cv.participants.data) || []).find((p) => p.id !== PAGE && p.username !== 'itsolution.ai');
@@ -99,6 +99,8 @@ async function scan(tk) {
       const mine = ms.filter((x) => x.from && x.from.id === who.id && !isMark(x));
       // 18.12.2026: the newest message that is a lead (lib/dm-lead.js), so "כמה עולה?" followed by "חשוד" is not missed
       const m = mine.find((x) => !dmLead.why({ src, text: x.message })) || mine[0] || {};
+      // 18.12.2026: buttons from the other side = his bot (lib/dm-lead.js)
+      const bot = plat === 'instagram' && ms.some((x) => x.from && x.from.id === who.id && ((x.attachments && x.attachments.data) || []).some((a) => a.generic_template));
       const ph = (String(m.message || '').match(/(?:\+?972[- ]?|0)5\d[- ]?\d{3}[- ]?\d{4}/) || [])[0] || '';
       // 10.12.2026, Itzik ("איך זה מתערבב בתוך הלידים?"): four people commented on the traffic light story posts and
       // Facebook opened a chat for each by itself ("Facebook created this chat because ... commented on your post").
@@ -106,7 +108,7 @@ async function scan(tk) {
       // (post-comment, no call back, no alert). A second line or a phone turns it into a lead (lib/leads.js addFound).
       const cmt = plat === 'messenger' && ms.some(isMark) && !ph && !ms.some((x) => x.from && x.from.id === PAGE)
         && ms.filter((x) => x.from && x.from.id === who.id && !isMark(x)).length <= 1;
-      found.push({ src: cmt ? 'post-comment' : src, key: 'm:' + who.id, name: who.name || who.username, text: m.message || '', phone: ph.replace(/[^0-9+]/g, ''), at: cv.updated_time, link: INBOX.replace('/all?', '/' + plat + '?') });
+      found.push({ src: cmt ? 'post-comment' : src, key: 'm:' + who.id, name: who.name || who.username, text: m.message || '', bot, phone: ph.replace(/[^0-9+]/g, ''), at: cv.updated_time, link: INBOX.replace('/all?', '/' + plat + '?') });
     });
   }
   // Instant Form leads.
