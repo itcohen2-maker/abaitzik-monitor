@@ -1,6 +1,6 @@
 {
- "at": "2026-12-18T09:21:17.999Z",
- "up": 72000,
+ "at": "2026-12-18T10:21:17.998Z",
+ "up": 75600,
  "since": "2026-12-17T13:21:18.315Z",
  "last": "2026-12-18T06:18:18.335Z",
  "n": 2,
@@ -29,9 +29,9 @@
  "budget": {
   "ntfy": {
    "label": "ntfy",
-   "used": 59,
+   "used": 63,
    "cap": 150,
-   "left": 91,
+   "left": 87,
    "paid": false,
    "blockedUntil": "",
    "daily": false
@@ -47,9 +47,9 @@
   },
   "beat": {
    "label": "פעימה",
-   "used": 10,
+   "used": 11,
    "cap": 30,
-   "left": 20,
+   "left": 19,
    "paid": false,
    "blockedUntil": "",
    "daily": false
