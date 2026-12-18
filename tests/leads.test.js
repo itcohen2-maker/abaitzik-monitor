@@ -289,6 +289,6 @@ test("post-comment: no call back, and a second line makes it a lead", () => {
   assert.strictEqual(L.readAll(d)[0].source, "post-comment");
   L.addFound(d, { src: "messenger", key: "m:77", name: "ניסים", text: "כמה זה עולה?", phone: "0501112233" }, (lead, line) => seen.push(line));
   const x = L.readAll(d)[0];
-  assert.strictEqual(x.source, "messenger"); assert.strictEqual(x.next, "לחזור מחר"); assert.ok(x.nextAt); assert.strictEqual(x.phone, "0501112233");
+  assert.strictEqual(x.source, "messenger"); assert.match(x.next, /^לחזור (מחר|אליו)$/); assert.notStrictEqual(new Date(x.nextAt).getUTCDay(), 6); assert.strictEqual(x.phone, "0501112233");
   assert.deepStrictEqual(seen, ["כמה זה עולה?"]);
 });
