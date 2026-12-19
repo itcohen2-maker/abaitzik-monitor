@@ -116,6 +116,20 @@ async function collect() {
   const chat = chatCounts(events, new Set(rows.map((r) => r.ref).filter(Boolean)), Math.min(...rows.map((r) => r.from)));
   return { rows, chat };
 }
+// Straight from the server over SMTP. mailme.js goes through FormSubmit, which answered with a block page on 19.12 and still exited 0.
+async function mail(text) {
+  let to = "";
+  try { to = require("./data/private-ids.json").owner || ""; } catch (e) { /* reported below */ }
+  if (!to) { console.error("mail: no address"); return false; }
+  let r = {};
+  for (let i = 0; i < 3; i++) {
+    if (i) await new Promise((x) => setTimeout(x, 20000));
+    r = await require("./lib/mailer.js").send(path.join(HERE, "data"), { to, subject: "📣 הבדיקה היומית של הקמפיין", text });
+    if (r.ok) { console.log("mail sent"); return true; }
+  }
+  console.error("mail failed: " + r.error);
+  return false;
+}
 async function main() {
   const dry = process.argv.includes('--dry');
   let text, ok = true;
@@ -126,9 +140,9 @@ async function main() {
   const stamp = d.toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '-');
   fs.writeFileSync(path.join(HERE, 'data', 'chat', 'chat', stamp + '-claude-camp-daily.json'), JSON.stringify({ at: d.toISOString(), from: 'claude', re: 'campaign-daily', text }, null, 1), 'utf8');
   const run = (args, opt) => { try { console.log(String(execFileSync(process.execPath, args, Object.assign({ cwd: HERE, timeout: 300000 }, opt))).slice(-200)); } catch (e) { console.error(args[0] + ' failed: ' + e.message); ok = false; } };
-  run(['mailme.js', '📣 הבדיקה היומית של הקמפיין'], { input: text });
+  if (!(await mail(text))) ok = false;
   run(['push.js', 'campaign daily numbers']);
   process.exitCode = ok ? 0 : 1;
 }
 if (require.main === module) main();
-module.exports = { pixelLeads, nums, adRef, readLeads, chatCounts, report };
+module.exports = { mail, pixelLeads, nums, adRef, readLeads, chatCounts, report };
