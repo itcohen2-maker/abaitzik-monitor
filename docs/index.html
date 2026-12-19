@@ -3525,7 +3525,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-19T09:57:46.846Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-19T09:59:29.805Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4352,6 +4352,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
   <button type="button" class="ic icNew" data-grp="work" id="icBoard" data-new="1"><span class="c c-board">🎛️</span>לוח בקרה</button><button type="button" class="ic icNew" data-grp="work" id="icLeadBoard" data-new="1"><span class="c c-lboard">🔔</span>לוח לידים</button>
   <button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1" data-upd="20261204-pick"><span class="c c-chd"><img src="icons/chords.png?v=strings1" alt=""></span>Tonikey</button>
   <button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>
+  <button type="button" class="ic icNew" data-grp="work" id="icTomCalls" data-new="1" data-upd="20261219-tom"><span class="c c-its">👥</span>שיחות עם טום</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>
   <button type="button" class="ic icNew" data-grp="work" id="icShoot" data-new="1" data-upd="20261216-shoot"><span class="c c-dub">🎥</span>סרטונים לצילום</button>
@@ -6097,7 +6098,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='5a4a909b14';
+var CODE_ID='c0447249be';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -16150,6 +16151,7 @@ function boardMore(){
  };
  document.body.appendChild(w);
 }
+on('icTomCalls',function(){if(D.tomPage)window.open(D.tomPage,'_blank','noopener');else toast('הקישור עוד נטען, נסה שוב');});
 on('icCallKit',function(){if(window.CK_URL)window.open(window.CK_URL,'_blank','noopener');});
 Object.defineProperty(window,'CK_URL',{configurable:true,get:function(){try{return D.ckUrl||'';}catch(e){return '';}}});
 window.ckBtn=function(r,st){if(!window.CK_URL||!r||!r.id)return '';return '<a class="yb yb2"'+(st?' style="'+st+'"':'')+' href="'+esc(window.CK_URL+'#lead='+encodeURIComponent(r.id)+'&name='+encodeURIComponent(r.name||'')+'&phone='+encodeURIComponent(r.phone||''))+'" target="_blank" rel="noopener">📋 שאלון שיחה</a>';};

@@ -5618,6 +5618,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 30.11.2026, Itzik: "תעביר את אקורדים מאריח לאייקון עגול". One tap opens his own chords link (D.chordsUrl); the tile is gone. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1" data-upd="20261204-pick"><span class="c c-chd"><img src="icons/chords.png?v=strings1" alt=""></span>Tonikey</button>' : ''}
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>' : ''}
+  <!-- 19.12.2026, Itzik: "אני לא רואה את האייקון". The leads page he shares with Tom; its link is in the sealed payload (D.tomPage). -->
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icTomCalls" data-new="1" data-upd="20261219-tom"><span class="c c-its">👥</span>שיחות עם טום</button>' : ''}
   ${inst.name === 'abaitzik' && CALLKIT_URL ? '<button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>' : ''}
   <!-- 19.11.2026, Itzik: "תעשה לי אייקון במוניטור, תרשום עליו קמפיין ותיתן לי אופציה לשתף אותו" (round, not a tile). Opens campShare():
        the page of every active ad per campaign plus the videos waiting to replace them, built by /root/campaign-page.js. -->
@@ -20158,6 +20160,7 @@ function boardMore(){
  };
  document.body.appendChild(w);
 }
+${inst.name === 'abaitzik' ? "on('icTomCalls',function(){if(D.tomPage)window.open(D.tomPage,'_blank','noopener');else toast('הקישור עוד נטען, נסה שוב');});" : ''}
 ${CALLKIT_URL ? "on('icCallKit',function(){if(window.CK_URL)window.open(window.CK_URL,'_blank','noopener');});" : ''}
 // 25.11.2026, Itzik: every lead opens the call sheet already filled with his name and phone (lib/call-kit.html reads the hash).
 /* 19.12.2026: a private link never goes into the clear page (the repo is public). It comes in the sealed payload. */
