@@ -3464,7 +3464,7 @@ section#talkCard.talk{padding:8px 10px;gap:6px 10px;margin-bottom:8px}
 #calSheet .calmode button{flex:1;padding:9px 6px;border-radius:12px;border:2px solid #c9d3e3;background:#eef2f8;color:#1a2233;font:inherit;font-weight:800;font-size:14px}
 #calSheet .calmode button.on{background:#1d6fe0;border-color:#1d6fe0;color:#fff}
 #calSheet .calnav{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
-#calSheet .calnav b{font-size:17px;color:#111827}
+#calSheet .calnav b{font-size:17px;color:inherit}
 #calSheet .calnav button{width:44px;height:40px;border-radius:12px;border:2px solid #c9d3e3;background:#eef2f8;font-size:22px;font-weight:800;color:#1a2233}
 #calSheet .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;direction:rtl}
 #calSheet .calh{text-align:center;font-weight:800;font-size:12px;color:#6b7280;padding:4px 0}
