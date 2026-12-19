@@ -23019,8 +23019,13 @@ function notesSend(keep){
  // 10.11.2026: the notes are personal, so with sealing on they reach ntfy sealed like a message.
  var notesPlain=JSON.stringify(body);
  (SEALING()?gseal(notesPlain):Promise.resolve(notesPlain))
-  .then(function(nb){return fetch('https://ntfy.sh/'+NTFYIN()+'?filename=notes-sync.json',
-   {method:'PUT',headers:{Title:'notes-sync'},body:nb,keepalive:!!keep});})
+  .then(function(nb){
+   var put=function(){return fetch('https://ntfy.sh/'+NTFYIN()+'?filename=notes-sync.json',
+    {method:'PUT',headers:{Title:'notes-sync'},body:nb,keepalive:!!keep});};
+   if(!UPURL)return put();
+   return fetch(UPURL+'/text',{method:'POST',headers:{'Content-Type':'application/json','X-Monitor-Code':sendCode()||secret('upKey')},
+    body:JSON.stringify({title:'notes-sync',message:nb}),keepalive:!!keep&&nb.length<60000})
+    .then(function(r){return r.ok?r:put();},put);})
   .then(function(r){if(r.ok)try{localStorage.setItem('notesSyncSig',sig);}catch(e){}},function(){});
 }
 document.addEventListener('visibilitychange',function(){if(document.hidden&&nsTimer)notesSend(true);});

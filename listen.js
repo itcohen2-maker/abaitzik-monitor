@@ -1728,8 +1728,11 @@ function checkSources() {
 const NOTES = path.join(inst.dataPath, 'notes', 'notes');
 async function recordNotesSync(m) {
   let raw;
-  try { const res = await fetch(m.attachment.url); raw = res.ok ? await res.text() : ''; }
-  catch (e) { raw = ''; }
+  // 19.12.2026: the page now sends the notes through our own server (UPURL/text), as a plain message.
+  if (m.attachment) {
+    try { const res = await fetch(m.attachment.url); raw = res.ok ? await res.text() : ''; }
+    catch (e) { raw = ''; }
+  } else raw = String(m.message || '');
   let got;
   // 10.11.2026: a sealed copy ("enc1:") is opened first; a plain one passes as before.
   try { got = JSON.parse(gateSeal.openMessage(raw)); } catch (e) { got = null; }
@@ -2040,6 +2043,8 @@ async function handleOne(m) {
   if (!m) return;
   // 14.11.2026: 📌 on a file. Before anything logs the message, since its body carries the code.
   if (!m.attachment && m.title === 'file-pin') { recordFilePin(m); remember(m); return; }
+  // 19.12.2026: notes that came through our own server, not ntfy. Before the log line: it carries the code.
+  if (!m.attachment && m.title === 'notes-sync') { await recordNotesSync(m); remember(m); return; }
   if (ownToken(m)) { remember(m); return; }
   // 24.10.2026: a phone's push subscription is stored, never chatted or sent to Claude.
   const pushSub = m.attachment ? null : wp.fromMessage(m.message);
