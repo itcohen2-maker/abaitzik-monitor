@@ -83,7 +83,7 @@ test('the tile script: out of העסק שלי onto the home, blinks with the nam
   assert.equal(p.tile.parentNode.parentNode, p.home);
   assert.equal(p.biz.children.length, 0, 'no longer inside the business grid');
   assert.ok(p.tile.cls.has('leadNew'), 'blinks');
-  assert.match(p.tile.small.textContent, /^ליד חדש: דנה מוואטסאפ · /);
+  assert.match(p.tile.small.textContent, /^ליד חדש: דנה מוואטסאפ$/);
   p.tile.on.click();
   assert.ok(!p.tile.cls.has('leadNew'), 'a tap stops the blink');
   assert.equal(p.store.leadsTileSeen, WA.at);

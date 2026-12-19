@@ -420,7 +420,7 @@ test('board: a failed or silent send turns the field red, a tap sends it again, 
   const row = M.grp('בשיחה').querySelector('.lbRow');
   assert.equal(row.getAttribute('data-id'), 'biz-2');
   const f = row.querySelector('.lbNext');
-  const setNext = (v) => { M.tap(row.querySelector('.lbTools [data-k="next"]')); row.querySelector('.lbEd input').value = v; M.tap(row.querySelector('[data-bz="lbnext"]')); };
+  const setNext = (v) => { M.tap(row.querySelector('.ldMoreIn [data-k="next"]')); row.querySelector('.lbEd input').value = v; M.tap(row.querySelector('[data-bz="lbnext"]')); };
   setNext('א'); await flush();
   assert.equal(f.getAttribute('data-mk'), 'bad', 'a failed send is red');
   M.tap(f);
@@ -504,7 +504,7 @@ test('board: reminder chips set Israel time, join ⏰ היום when due today, o
   assert.equal(M.recs.find((r) => r.id === 'biz-2').nextAt, '2026-11-18 18:00');
   // off, from the ⏰ היום copy
   const t = M.rows('biz-2').find((r) => r.parentNode.classList.contains('lbToday'));
-  M.tap(t.querySelector('.lbTools [data-k="rem"]'));
+  M.tap(t.querySelector('.ldMoreIn [data-k="rem"]'));
   M.tap(t.querySelector('.lbEd [data-r="off"]'));
   assert.equal(M.E.sent[1], 'ליד [biz-2]: תזכורת ביטול');
   assert.ok(!inToday(M, 'biz-2'));
@@ -529,13 +529,13 @@ test('board: reminder chips set Israel time, join ⏰ היום when due today, o
 test('board: the reminder editor offers the coming days with no Saturday, and the meeting editor sends one line', async () => {
   const M = mount(fx(), { Date: at('2026-11-18T10:00:00Z') });
   const g = M.grp('בשיחה').querySelector('.lbRow');
-  M.tap(g.querySelector('.lbTools [data-k="rem"]'));
+  M.tap(g.querySelector('.ldMoreIn [data-k="rem"]'));
   const days = [...g.querySelectorAll('.lbEd [data-bz="lbpk"][data-d]')].map((b) => b.getAttribute('data-d'));
   assert.ok(days.includes('2026-11-22'), 'the coming Sunday is there');
   assert.ok(!days.includes('2026-11-21'), 'no Saturday');
   assert.ok(g.querySelector('.lbEd [data-bz="lbremfw"]'), 'forward the reminder');
   // the meeting
-  M.tap(g.querySelector('.lbTools [data-k="meet"]'));
+  M.tap(g.querySelector('.ldMoreIn [data-k="meet"]'));
   const ed = g.querySelector('.lbEd');
   assert.equal(ed.getAttribute('data-k'), 'meet');
   ed.querySelector('.lbMtM').value = 'not a mail';
@@ -590,7 +590,7 @@ test('board: notes add up: a failed note stays red after a later one goes, and a
 test('board: a change that did not go stays red after the tab is drawn again (review, 18.11)', async () => {
   const M = mount(fx(), { sendText: () => Promise.reject(new Error('down')) });
   const r = M.grp('בשיחה').querySelector('.lbRow');
-  M.tap(r.querySelector('.lbTools [data-k="next"]')); r.querySelector('.lbEd input').value = 'לחזור אליו';
+  M.tap(r.querySelector('.ldMoreIn [data-k="next"]')); r.querySelector('.lbEd input').value = 'לחזור אליו';
   M.tap(r.querySelector('[data-bz="lbnext"]'));
   r.querySelector('.ldLog textarea').value = 'דיברנו';
   M.tap(r.querySelector('.ldLog [data-bz="ldsend"]'));
@@ -623,7 +623,7 @@ test('board: a note still on its way is not sent again by a tap', async () => {
 test('board: the site is normalised as the server does, a bad one is not sent, and it can be removed', async () => {
   const M = mount(fx());
   const r = M.grp('בשיחה').querySelector('.lbRow');
-  M.tap(r.querySelector('.lbTools [data-k="site"]'));
+  M.tap(r.querySelector('.ldMoreIn [data-k="site"]'));
   assert.equal(r.querySelector('.lbEd input').value, 'javascript:alert(1)');
   r.querySelector('.lbEd input').value = 'javascript:alert(2)';
   M.tap(r.querySelector('.lbEd [data-bz="lbsite"]'));
@@ -636,7 +636,7 @@ test('board: the site is normalised as the server does, a bad one is not sent, a
   assert.ok(a && a.getAttribute('href') === 'https://www.eran.co.il/x' && a.getAttribute('rel') === 'noopener');
   const ev = M.tap(a);
   assert.ok(ev.handled && !ev.prevented, 'a tap on the link opens the site');
-  M.tap(r.querySelector('.lbTools [data-k="site"]'));
+  M.tap(r.querySelector('.ldMoreIn [data-k="site"]'));
   M.tap(r.querySelector('.lbEd [data-bz="lbsite"][data-x="1"]'));
   assert.equal(M.E.sent[1], 'ליד [biz-2]: אתר ביטול');
   assert.ok(r.querySelector('.lbSite').classList.contains('lbNone'));
@@ -875,7 +875,7 @@ test('board 6.12: the meeting form asks for the hour, offers the lead\'s 14:00, 
   ];
   const M = mount(recs, { Date: at('2026-12-06T10:00:00Z') });
   const g = M.grp('בשיחה').querySelector('.lbRow');
-  M.tap(g.querySelector('.lbTools [data-k="meet"]'));
+  M.tap(g.querySelector('.ldMoreIn [data-k="meet"]'));
   const ed = g.querySelector('.lbEd');
   assert.equal(ed.querySelector('.lbRemAt').value, '', 'no hour of the monitor\'s own');
   assert.equal(ed.querySelector('.lbRemAt').getAttribute('data-d'), '2026-12-07', 'the day from "ביום שני"');
@@ -896,7 +896,7 @@ test('board 6.12: with no hour on the lead there is no suggestion, and a day the
   const recs = [{ id: 'nohr', kind: 'lead', name: 'דנה', status: 'בשיחה', at: '2026-12-02T18:37:00Z', source: 'site', note: 'תקציב: 2,000 ₪' }];
   const M = mount(recs, { Date: at('2026-12-06T10:00:00Z') });
   const g = M.grp('בשיחה').querySelector('.lbRow');
-  M.tap(g.querySelector('.lbTools [data-k="meet"]'));
+  M.tap(g.querySelector('.ldMoreIn [data-k="meet"]'));
   const ed = g.querySelector('.lbEd');
   assert.equal(ed.querySelector('.lbRemAt').value, '');
   assert.ok(!ed.querySelector('.lbMtSum').querySelectorAll('[data-bz="lbpk"]').length, 'no suggested hour');
