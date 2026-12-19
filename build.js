@@ -1161,6 +1161,8 @@ function build() {
       } catch (e) { payload.shWait = []; }
       // 4.11, Itzik: Shai's two forms, red until sent, orange while waiting, green when filled (lib/shai-forms.js).
       // 5.11, Itzik: the NDA a new client signs on the phone (ndasign.js): the IT Solution signature, the link, every signed copy.
+      // 19.12.2026, Itzik ("כן"): the leads page he shares with Tom. Sealed payload only: the page has phone numbers and this repo is public.
+      if (inst.name === 'abaitzik') { try { payload.tomPage = fs.readFileSync(path.join(inst.dataPath, 'call-kit', 'tom-page.txt'), 'utf8').trim(); } catch (e) {} }
       if (inst.name === 'abaitzik') { try { payload.nda = require('./ndasign.js').state(); } catch (e) { console.error('nda: ' + e.message); } }
       // 8.11: clients who sign the agreement and the clinic NDA on one page (agrsign.js); each gets his own tab.
       if (inst.name === 'abaitzik') { try { payload.agr = require('./agrsign.js').state(); } catch (e) { console.error('agr: ' + e.message); } }
@@ -22426,7 +22428,7 @@ function bizSheet(t0){
   ((D.agr&&D.agr.clients)||[]).forEach(function(c,i){tabs.splice(1+i,0,['agr'+i,'🩺',c.tab||c.client]);});
   // 1.11.2026: the client demo starts from here (lib/demo-mode.js).
   // 16.11.2026, Itzik: "שים לינק בעסק שלי לסירטונים". Opens 🎬 הסרטונים (vidSheet) from here.
-  var html='<button type="button" class="yb bzBackTop" data-bz="back" data-tdy="1">→ חזרה</button>'+'<button type="button" class="yb bzBackTop" data-bz="vid">🎬 הסרטונים</button>'+'<div class="biz"><div class="bzMicRow"><button type="button" id="bizMic" class="bzMic" aria-label="דבר אליי">'
+  var html='<button type="button" class="yb bzBackTop" data-bz="back" data-tdy="1">→ חזרה</button>'+'<button type="button" class="yb bzBackTop" data-bz="vid">🎬 הסרטונים</button>'+(D.tomPage?'<a class="yb bzBackTop" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(D.tomPage)+'">📞 שיחות עם טום</a>':'')+'<div class="biz"><div class="bzMicRow"><button type="button" id="bizMic" class="bzMic" aria-label="דבר אליי">'
    +'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8.5 21h7"/></svg></button></div>'
    +'<div class="bzTop">'+scoreHtml()+'<p class="bzUrg"><b>'+esc((S&&S.urgent)||'אין עדיין נתונים.')+'</b></p></div>'
    // 4.11.2026, Itzik picked ד instead of the thick tab rail: coloured keys on top, a drawer per tab (lib/drawers-ui.js).
