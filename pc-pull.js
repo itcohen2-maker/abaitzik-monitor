@@ -20,7 +20,10 @@ if (process.platform !== 'win32') { console.log('pc-pull runs on the PC only.');
 
 const HERE = __dirname;
 const inst = require('./lib/instance.js');
-const KEY = 'C:/Users/User/.ssh/monitor_server';
+// 19.12.2026: also runs on his new computer (user itcoh), so the paths come from the account it runs in.
+const PROFILE = (process.env.USERPROFILE || 'C:/Users/User').split(path.sep).join('/');
+const OLD_PC = PROFILE === 'C:/Users/User';
+const KEY = PROFILE + '/.ssh/monitor_server';
 const HOST = 'root@178.105.63.97';
 const REMOTE = '/home/monitor/abaitzik-monitor';
 const STATUS = path.join(inst.dataPath, 'status');
@@ -31,7 +34,8 @@ const DRY = process.argv.includes('--dry');
 // (two tasks failed in one second with "'claude' is not recognized" and stayed claimed). Use the
 // full path of claude.cmd when it exists, so a missing PATH entry cannot stop a session.
 const NPM_BIN = path.join(process.env.APPDATA || path.join(process.env.USERPROFILE || 'C:/Users/User', 'AppData', 'Roaming'), 'npm');
-const CLAUDE_CMD = fs.existsSync(path.join(NPM_BIN, 'claude.cmd')) ? path.join(NPM_BIN, 'claude.cmd') : 'claude';
+const LOCAL_CLAUDE = path.join(PROFILE, '.local', 'bin', 'claude.exe');
+const CLAUDE_CMD = fs.existsSync(path.join(NPM_BIN, 'claude.cmd')) ? path.join(NPM_BIN, 'claude.cmd') : fs.existsSync(LOCAL_CLAUDE) ? LOCAL_CLAUDE : 'claude';
 // Two at once is plenty for one PC and one Chrome.
 const MAX_LIVE = 2;
 const MAX_SESSION_MS = 30 * 60 * 1000;
@@ -42,7 +46,8 @@ const MAX_SESSION_MS = 30 * 60 * 1000;
   is listed below. After Itzik's queue this PC asks theirs too, as their own user, and the
   answer, the usage and a failure go back to the same queue, so the reply lands in his thread.
 */
-const HELPED = ['alon'];
+// The theatre's code is only on the old computer (user User), so only it helps there.
+const HELPED = OLD_PC ? ['alon'] : [];
 const QUEUES = [{ name: '', dir: REMOTE, user: 'monitor' }]
   .concat(HELPED.map((n) => ({ name: n, dir: '/home/' + n + '/' + n + '-monitor', user: n })));
 function queueOf(name) { return QUEUES.find((q) => q.name === (name || '')) || QUEUES[0]; }
@@ -103,6 +108,8 @@ function prompt(t) {
     t.task,
     '',
     'חשוב:',
+    OLD_PC ? '' : '  - המחשב הזה הוא המחשב החדש. נתיב שכתוב במשימה C:/Users/User הוא כאן ' + PROFILE + '. כלי או תיקייה שלא קיימים כאן:'
+      + ' לא יוצרים תחליף ולא מנחשים, כותבים בתשובה מה חסר.',
     '  - אל תכתוב לצ׳אט של המוניטור ואל תריץ push.js או git. התשובה שלך חוזרת לשרת לבד.',
     '  - התשובה מדווחת רק על המשימה שלמעלה. את הרשימות של המוניטור (תורים עתידיים, משימות, תזכורות) השרת כבר מילא',
     '    לפני שהמשימה הגיעה לכאן. אל תכתוב שמשהו "לא נוסף למוניטור", שאין לך גישה אליו או שצריך להוסיף אותו שם:',
@@ -210,7 +217,8 @@ async function subSnapshot() {
 async function main() {
   if (!DRY) await subSnapshot();
   // 30.11.2026: YouTube blocks the server, so the chord app's downloads come from here (chords-yt-pull.js, no Claude).
-  if (!DRY && fs.existsSync(path.join(HERE, 'chords-yt-pull.js'))) {
+  // The new computer has its own scheduled task for it (AbaItzik Chords YouTube).
+  if (!DRY && OLD_PC && fs.existsSync(path.join(HERE, 'chords-yt-pull.js'))) {
     try { spawn(process.execPath, [path.join(HERE, 'chords-yt-pull.js')], { cwd: HERE, detached: true, stdio: 'ignore', windowsHide: true }).unref(); } catch (e) {}
   }
   const live = liveNow();
