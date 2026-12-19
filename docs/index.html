@@ -3525,7 +3525,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-19T09:40:12.313Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-19T09:44:32.773Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6097,7 +6097,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='6a598768d6';
+var CODE_ID='3d4dbacb28';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -17812,7 +17812,7 @@ function bizSheet(t0){
     var sm=!mq.matches;if(B.classList.contains('lbXm')!==sm)B.classList.toggle('lbXm',sm); // 3.12.2026, Itzik: "גם בנייד תפריט צד": on a phone the menu slides in from ☰
     if(!B.querySelector('.lbxNav')){
      B.insertAdjacentHTML('afterbegin','<nav class="lbxNav"><button type="button" class="lbxHome" data-lx="x"><span>🏠 חזרה למוניטור</span></button><b class="lbxH">🔔 לידים</b><div class="lbxF"></div><div class="lbxSep"></div>'
-      +'<button type="button" data-lx="cal"><span>📅 היומן שלי</span></button><button type="button" data-lx="add"><span>➕ ליד חדש</span></button>'
+      +''+(D.tomPage?'<button type="button" data-tom="1" onclick="window.open(D.tomPage,\'_blank\',\'noopener\')"><span>📞 שיחות עם טום</span></button>':'')+'<button type="button" data-lx="cal"><span>📅 היומן שלי</span></button><button type="button" data-lx="add"><span>➕ ליד חדש</span></button>'
       +'<div class="lbxSep"></div><b class="lbxH">🧭 לעבור למקום אחר</b><div class="lbxGo"></div>'
       +'<div class="lbxAdd" hidden><input class="lbxAn" placeholder="שם, טלפון ומה הוא רוצה"><input class="lbxAm" type="email" placeholder="מייל (לא חובה)"><button type="button" data-lx="addgo">להוסיף</button></div>'
       +'</nav>'
@@ -18102,7 +18102,7 @@ function bizSheet(t0){
   if(!bzOwner&&D.features&&D.features.leadsOff===true){tabs=tabs.filter(function(t){return t[0]!=='leads';});if(tab==='leads')tab=tabs.length?tabs[0][0]:'money';}
   if(INSTANCE&&INSTANCE.clalit)tabs.push(['docs','🏥','מסמכים']);
   ((D.agr&&D.agr.clients)||[]).forEach(function(c,i){tabs.splice(1+i,0,['agr'+i,'🩺',c.tab||c.client]);});
-  var html='<button type="button" class="yb bzBackTop" data-bz="back" data-tdy="1">→ חזרה</button>'+'<button type="button" class="yb bzBackTop" data-bz="vid">🎬 הסרטונים</button>'+(D.tomPage?'<a class="yb bzBackTop" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(D.tomPage)+'">📞 שיחות עם טום</a>':'')+'<div class="biz"><div class="bzMicRow"><button type="button" id="bizMic" class="bzMic" aria-label="דבר אליי">'
+  var html='<button type="button" class="yb bzBackTop" data-bz="back" data-tdy="1">→ חזרה</button>'+'<button type="button" class="yb bzBackTop" data-bz="vid">🎬 הסרטונים</button>'+(D.tomPage?'<a class="yb bzBackTop" style="text-decoration:none;display:flex;justify-content:center" target="_blank" rel="noopener" href="'+esc(D.tomPage)+'">📞 שיחות עם טום</a>':'')+'<div class="biz"><div class="bzMicRow"><button type="button" id="bizMic" class="bzMic" aria-label="דבר אליי">'
    +'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8.5 21h7"/></svg></button></div>'
    +'<div class="bzTop">'+scoreHtml()+'<p class="bzUrg"><b>'+esc((S&&S.urgent)||'אין עדיין נתונים.')+'</b></p></div>'
    +'<div id="bzDw">'+tabs.map(function(t){

@@ -22107,7 +22107,7 @@ function bizSheet(t0){
     var sm=!mq.matches;if(B.classList.contains('lbXm')!==sm)B.classList.toggle('lbXm',sm); // 3.12.2026, Itzik: "גם בנייד תפריט צד": on a phone the menu slides in from ☰
     if(!B.querySelector('.lbxNav')){
      B.insertAdjacentHTML('afterbegin','<nav class="lbxNav"><button type="button" class="lbxHome" data-lx="x"><span>🏠 חזרה למוניטור</span></button><b class="lbxH">🔔 לידים</b><div class="lbxF"></div><div class="lbxSep"></div>'
-      +'<button type="button" data-lx="cal"><span>📅 היומן שלי</span></button><button type="button" data-lx="add"><span>➕ ליד חדש</span></button>'
+      +''+(D.tomPage?'<button type="button" data-tom="1" onclick="window.open(D.tomPage,\\'_blank\\',\\'noopener\\')"><span>📞 שיחות עם טום</span></button>':'')+'<button type="button" data-lx="cal"><span>📅 היומן שלי</span></button><button type="button" data-lx="add"><span>➕ ליד חדש</span></button>'
       +'<div class="lbxSep"></div><b class="lbxH">🧭 לעבור למקום אחר</b><div class="lbxGo"></div>'
       +'<div class="lbxAdd" hidden><input class="lbxAn" placeholder="שם, טלפון ומה הוא רוצה"><input class="lbxAm" type="email" placeholder="מייל (לא חובה)"><button type="button" data-lx="addgo">להוסיף</button></div>'
       +'</nav>'
@@ -22428,7 +22428,7 @@ function bizSheet(t0){
   ((D.agr&&D.agr.clients)||[]).forEach(function(c,i){tabs.splice(1+i,0,['agr'+i,'🩺',c.tab||c.client]);});
   // 1.11.2026: the client demo starts from here (lib/demo-mode.js).
   // 16.11.2026, Itzik: "שים לינק בעסק שלי לסירטונים". Opens 🎬 הסרטונים (vidSheet) from here.
-  var html='<button type="button" class="yb bzBackTop" data-bz="back" data-tdy="1">→ חזרה</button>'+'<button type="button" class="yb bzBackTop" data-bz="vid">🎬 הסרטונים</button>'+(D.tomPage?'<a class="yb bzBackTop" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(D.tomPage)+'">📞 שיחות עם טום</a>':'')+'<div class="biz"><div class="bzMicRow"><button type="button" id="bizMic" class="bzMic" aria-label="דבר אליי">'
+  var html='<button type="button" class="yb bzBackTop" data-bz="back" data-tdy="1">→ חזרה</button>'+'<button type="button" class="yb bzBackTop" data-bz="vid">🎬 הסרטונים</button>'+(D.tomPage?'<a class="yb bzBackTop" style="text-decoration:none;display:flex;justify-content:center" target="_blank" rel="noopener" href="'+esc(D.tomPage)+'">📞 שיחות עם טום</a>':'')+'<div class="biz"><div class="bzMicRow"><button type="button" id="bizMic" class="bzMic" aria-label="דבר אליי">'
    +'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8.5 21h7"/></svg></button></div>'
    +'<div class="bzTop">'+scoreHtml()+'<p class="bzUrg"><b>'+esc((S&&S.urgent)||'אין עדיין נתונים.')+'</b></p></div>'
    // 4.11.2026, Itzik picked ד instead of the thick tab rail: coloured keys on top, a drawer per tab (lib/drawers-ui.js).
