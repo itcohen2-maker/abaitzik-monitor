@@ -21008,11 +21008,13 @@ function calSheet(all,mode,ym,sel){
   var t=e.target.closest?e.target.closest('[data-mode],[data-m],[data-d],[data-k]'):null;
   if(e.target===w)return close();
   if(!t)return;
-  if(t.hasAttribute('data-mode')){close();return calSheet(false,t.getAttribute('data-mode'),mode==='month'?ym:'',mode==='month'?sel:'');}
-  if(t.hasAttribute('data-m')){close();return calSheet(false,'month',t.getAttribute('data-m'),'');}
-  if(t.hasAttribute('data-d')){var k=t.getAttribute('data-d');close();return calSheet(false,'month',ym,k===sel?'':k);}
+  // 19.12.2026, Itzik: "כפתור יציאה מיומן לא עובר". A view, month or day opens the sheet anew, and the click guard brought the previous one
+  // back on every close. A calendar that replaced itself is marked, so one press closes it.
+  if(t.hasAttribute('data-mode')){w.setAttribute('data-replaced','1');close();return calSheet(false,t.getAttribute('data-mode'),mode==='month'?ym:'',mode==='month'?sel:'');}
+  if(t.hasAttribute('data-m')){w.setAttribute('data-replaced','1');close();return calSheet(false,'month',t.getAttribute('data-m'),'');}
+  if(t.hasAttribute('data-d')){var k=t.getAttribute('data-d');w.setAttribute('data-replaced','1');close();return calSheet(false,'month',ym,k===sel?'':k);}
   var k2=t.getAttribute('data-k');
-  if(k2==='')close();else if(k2==='all'){close();calSheet(true,'list');}
+  if(k2==='')close();else if(k2==='all'){w.setAttribute('data-replaced','1');close();calSheet(true,'list');}
   else if(k2==='conn'){close();if(typeof connSheet==='function')connSheet();}
  };
  document.addEventListener('keydown',esckey);

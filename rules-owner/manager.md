@@ -7,14 +7,17 @@
   still open, and a ntfy alarm 30 minutes before each timed calendar event (once). The calendar is read only on the PC:
   `cal-pull.js` (task AbaItzikCalPull, 07:15 and 12:45, Haiku allowed only list_events) writes `data/manager/cal.json`.
   **From now on every appointment, reminder or dated task he gives also goes into his Google Calendar** (itcohen2, primary).
-  The server has no calendar access: `node pc-task.js add --re <id> "add to Google Calendar: <title>, <date time>, <place>"`.
+  The server writes to the calendar itself (19.12.2026, after a reminder waited for a PC that was off):
+  `node cal-add.js --title "<title>" --date YYYY-MM-DD [--time HH:MM] [--minutes 30] [--where "<place>"]`, one call per item. It is in his
+  calendar within 10 minutes (cal-sync.js), PC on or off. Never a pc-task for this, and never tell him it waits for the PC.
+  "נכנס ליומן" is written only after the file moved to `data/cal/add/done`; before that say it will be there within 10 minutes.
   The round circle "יומן" (`icGcal`) opens calendar.google.com/calendar/u/0/r/day. WhatsApp status is never posted
   automatically (no official API for status; unofficial tools risk his number): it stays the 3 tap tile.
 - **Reacting to a line in the brief or the manager card (4.11.2026):** every open line has ✓ בוצע, ⏰ אחר כך, 🤖 משימה לך,
   ✕ לא רלוונטי. They send: "✓ סימנתי בוצע מהדוח: <line>" or "✕ לא רלוונטי מהדוח: <line>" (stop following it up: close the
   matching task, reminder or follow up, answer one line), "🤖 משימה בשבילך מהדוח: <line>" (do it as a normal task),
   "שעון מעורר HH:MM: <line>" (later today, alarm.js as usual) and "משימה ליום <day> (<YYYY-MM-DD>): <line>. וגם ביומן גוגל."
-  (task file as usual plus a PC task to add it to his Google Calendar). The line leaves the card on his phone at once.
+  (task file as usual plus `node cal-add.js` for his Google Calendar). The line leaves the card on his phone at once.
 
 ## 💬 תגובה על שורה ב "🗂️ עבודת המנהל" (19.11.2026)
 - איציק: "יש דברים שכתוב לי אישורך ודברים שעשיתי, ואין לי שום דרך להגיב ... או למחוק, או להגיב על ההערה, או לתת הערה". לכל שורה במסך עבודת המנהל (lib/agents-ui.js) יש עכשיו 💬 תגובה או הערה, 🗑 מחיקה, ובשורה שמחכה לו גם ✓ בוצע.

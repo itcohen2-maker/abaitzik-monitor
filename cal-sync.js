@@ -162,6 +162,7 @@ function keepRefresh(src, saved, refresh) {
 /*
   14.11.2026 (lib/meet-push.js): items a monitor asks to add, data/cal/add/*.json { title, date, note }, become
   all-day events in his primary Google Calendar (scope calendar.events), then move to data/cal/add/done.
+  19.12.2026: with time ("HH:MM") and minutes it is a timed event, and eid (cal-add.js) makes a retry safe.
   At most 20 a round. A failed one stays and is tried on the next round, three times at most.
 */
 async function pushAdds(src, access) {
@@ -175,16 +176,19 @@ async function pushAdds(src, access) {
     const full = path.join(dir, f), a = readJson(full, null);
     if (!a || !/^\d{4}-\d{2}-\d{2}$/.test(String(a.date || '')) || !a.title) { try { fs.renameSync(full, path.join(doneDir, f + '.bad')); } catch (e) {} continue; }
     const end = new Date(Date.parse(a.date + 'T12:00:00Z') + DAY).toISOString().slice(0, 10);
+    const timed = /^([01]\d|2[0-3]):[0-5]\d$/.test(String(a.time || '')), at = a.date + 'T' + a.time + ':00';
+    const span = timed ? { start: { dateTime: at, timeZone: 'Asia/Jerusalem' }, end: { dateTime: addMin(at, Number(a.minutes) || 30), timeZone: 'Asia/Jerusalem' } }
+      : { start: { date: a.date }, end: { date: end } };
     const r = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', { method: 'POST',
       headers: { Authorization: 'Bearer ' + access, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(30000),
-      body: JSON.stringify({ summary: String(a.title).slice(0, 200), description: String(a.note || '').slice(0, 1000), start: { date: a.date }, end: { date: end } }) });
+      body: JSON.stringify(Object.assign({ summary: String(a.title).slice(0, 200), description: String(a.note || '').slice(0, 1000), location: String(a.where || '').slice(0, 200) }, a.eid ? { id: a.eid } : {}, span)) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) {
+    if (!r.ok && !(r.status === 409 && a.eid)) {
       a.tries = (a.tries || 0) + 1; a.lastError = String((j.error && j.error.message) || r.status).slice(0, 120);
       if (a.tries >= 3) { fs.writeFileSync(path.join(doneDir, f + '.failed'), JSON.stringify(a)); fs.unlinkSync(full); } else fs.writeFileSync(full, JSON.stringify(a));
       say(src.name + ': פריט ליומן לא נוסף (' + a.lastError + ')'); continue;
     }
-    a.eventId = j.id; a.addedAt = new Date().toISOString();
+    a.eventId = j.id || a.eid; a.addedAt = new Date().toISOString();
     fs.writeFileSync(path.join(doneDir, f), JSON.stringify(a)); fs.unlinkSync(full); n++;
   }
   if (n) say(src.name + ': ' + n + ' פריטים נוספו ליומן');

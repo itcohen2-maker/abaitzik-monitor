@@ -3525,7 +3525,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-19T02:31:59.412Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-19T02:33:43.774Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6090,7 +6090,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='b7858102ae';
+var CODE_ID='9c98143312';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -16893,11 +16893,11 @@ function calSheet(all,mode,ym,sel){
   var t=e.target.closest?e.target.closest('[data-mode],[data-m],[data-d],[data-k]'):null;
   if(e.target===w)return close();
   if(!t)return;
-  if(t.hasAttribute('data-mode')){close();return calSheet(false,t.getAttribute('data-mode'),mode==='month'?ym:'',mode==='month'?sel:'');}
-  if(t.hasAttribute('data-m')){close();return calSheet(false,'month',t.getAttribute('data-m'),'');}
-  if(t.hasAttribute('data-d')){var k=t.getAttribute('data-d');close();return calSheet(false,'month',ym,k===sel?'':k);}
+  if(t.hasAttribute('data-mode')){w.setAttribute('data-replaced','1');close();return calSheet(false,t.getAttribute('data-mode'),mode==='month'?ym:'',mode==='month'?sel:'');}
+  if(t.hasAttribute('data-m')){w.setAttribute('data-replaced','1');close();return calSheet(false,'month',t.getAttribute('data-m'),'');}
+  if(t.hasAttribute('data-d')){var k=t.getAttribute('data-d');w.setAttribute('data-replaced','1');close();return calSheet(false,'month',ym,k===sel?'':k);}
   var k2=t.getAttribute('data-k');
-  if(k2==='')close();else if(k2==='all'){close();calSheet(true,'list');}
+  if(k2==='')close();else if(k2==='all'){w.setAttribute('data-replaced','1');close();calSheet(true,'list');}
   else if(k2==='conn'){close();if(typeof connSheet==='function')connSheet();}
  };
  document.addEventListener('keydown',esckey);
