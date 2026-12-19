@@ -1,6 +1,6 @@
 {
- "at": "2026-12-19T22:39:57.276Z",
- "up": 41040,
+ "at": "2026-12-19T23:15:56.958Z",
+ "up": 43200,
  "since": "2026-12-19T11:15:57.263Z",
  "last": "",
  "n": 0,
@@ -29,9 +29,9 @@
  "budget": {
   "ntfy": {
    "label": "ntfy",
-   "used": 60,
+   "used": 61,
    "cap": 150,
-   "left": 90,
+   "left": 89,
    "paid": false,
    "blockedUntil": "",
    "daily": false
