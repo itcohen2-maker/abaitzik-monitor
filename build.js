@@ -26865,7 +26865,7 @@ function paintPc(){
  if(!pc||(Date.now()-Date.parse(liveLast.at))/1000>4800){p.className='pcpill';t.textContent='💻 לא ידוע';return;}
  if(pc.on){p.className='pcpill on';t.textContent='💻 המחשב דלוק';return;}
  p.className='pcpill off';
- t.textContent='💻 המחשב כבוי'+(pc.seen?' מאז '+liveTime(pc.seen).slice(0,-3):'');
+ t.textContent='💻 המחשב לא מחובר למוניטור'+(pc.seen?' מאז '+liveTime(pc.seen).slice(0,-3):'');
 }
 /*
   Reviewer 9.10, approved by Itzik 10.10: on a customer's page a red "אין מאזין"
