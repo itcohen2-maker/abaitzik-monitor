@@ -49,12 +49,15 @@ const clean = (s) => String(s || '').replace(/[-‐‑‒–—]/g, ' ').replace
 
   const found = [];
   if (pt) {
-    const ig = await get(G + IG + '/media?fields=id,permalink,timestamp,comments.limit(50){id,text,username,timestamp}&limit=15&access_token=' + pt);
+    const ig = await get(G + IG + '/media?fields=id,permalink,timestamp,is_shared_to_feed,comments.limit(50){id,text,username,timestamp}&limit=15&access_token=' + pt);
     if (ig.error) out.errs.push('instagram: ' + ig.error.message);
+    // 19.12.2026, Itzik: "אתה מכניס לידים מתגובות בטרייל". A trial reel (is_shared_to_feed false) reaches non followers who
+    // comment the ManyChat word to get the DM. That is not a lead. The comment still goes into seen so it never comes back.
     (ig.data || []).forEach((m) => ((m.comments && m.comments.data) || []).forEach((c) => {
       out.scanned++;
       if (!c.id || seen.has('ig:' + c.id)) return;
       seen.add('ig:' + c.id);
+      if (m.is_shared_to_feed === false) { out.trial = (out.trial || 0) + 1; return; }
       if (c.username === 'abaitzik' || !intent.isLead(c.text)) return;
       out.asked++;
       found.push({ src: 'igc-own', key: 'igc-own:' + c.id, name: '@' + clean(c.username || 'מגיב'), text: clean(c.text), at: c.timestamp, link: m.permalink || '' });
@@ -72,7 +75,7 @@ const clean = (s) => String(s || '').replace(/[-‐‑‒–—]/g, ' ').replace
   }
   out.ok = !!pt && !out.errs.length;
   out.today.scanned += out.scanned;
-  console.log(at + ' scanned ' + out.scanned + ', asking ' + out.asked + (first ? ' (first run, recorded only)' : '') + (out.errs.length ? ' | !! ' + out.errs.join(' | ') : ''));
+  console.log(at + ' scanned ' + out.scanned + ', asking ' + out.asked + (out.trial ? ', trial skipped ' + out.trial : '') + (first ? ' (first run, recorded only)' : '') + (out.errs.length ? ' | !! ' + out.errs.join(' | ') : ''));
   if (DRY) { found.forEach((f) => console.log('would add: ' + f.src + ' · ' + f.name + ': ' + f.text.slice(0, 90))); return; }
 
   const added = [];
