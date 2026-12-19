@@ -1161,6 +1161,7 @@ function build() {
       } catch (e) { payload.shWait = []; }
       // 4.11, Itzik: Shai's two forms, red until sent, orange while waiting, green when filled (lib/shai-forms.js).
       // 5.11, Itzik: the NDA a new client signs on the phone (ndasign.js): the IT Solution signature, the link, every signed copy.
+      if (inst.name === 'abaitzik' && CALLKIT_URL) payload.ckUrl = CALLKIT_URL;
       // 19.12.2026, Itzik ("כן"): the leads page he shares with Tom. Sealed payload only: the page has phone numbers and this repo is public.
       if (inst.name === 'abaitzik') { try { payload.tomPage = fs.readFileSync(path.join(inst.dataPath, 'call-kit', 'tom-page.txt'), 'utf8').trim(); } catch (e) {} }
       if (inst.name === 'abaitzik') { try { payload.nda = require('./ndasign.js').state(); } catch (e) { console.error('nda: ' + e.message); } }
@@ -20157,9 +20158,10 @@ function boardMore(){
  };
  document.body.appendChild(w);
 }
-${CALLKIT_URL ? "on('icCallKit',function(){window.open('" + CALLKIT_URL + "','_blank','noopener');});" : ''}
+${CALLKIT_URL ? "on('icCallKit',function(){if(window.CK_URL)window.open(window.CK_URL,'_blank','noopener');});" : ''}
 // 25.11.2026, Itzik: every lead opens the call sheet already filled with his name and phone (lib/call-kit.html reads the hash).
-window.CK_URL=${JSON.stringify(CALLKIT_URL)};
+/* 19.12.2026: a private link never goes into the clear page (the repo is public). It comes in the sealed payload. */
+Object.defineProperty(window,'CK_URL',{configurable:true,get:function(){try{return D.ckUrl||'';}catch(e){return '';}}});
 window.ckBtn=function(r,st){if(!window.CK_URL||!r||!r.id)return '';return '<a class="yb yb2"'+(st?' style="'+st+'"':'')+' href="'+esc(window.CK_URL+'#lead='+encodeURIComponent(r.id)+'&name='+encodeURIComponent(r.name||'')+'&phone='+encodeURIComponent(r.phone||''))+'" target="_blank" rel="noopener">📋 שאלון שיחה</a>';};
 // 19.11.2026: the campaign page (form.it-solution.co.il/p/..., private link), to open or to share.
 var CAMP_URL='https://form.it-solution.co.il/p/c851a7a3231353fa6107.html';
