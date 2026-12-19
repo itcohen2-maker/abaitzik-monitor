@@ -1,9 +1,9 @@
 {
- "at": "2026-12-19T09:33:36.289Z",
- "up": 3600,
- "since": "2026-12-19T08:33:36.606Z",
- "last": "2026-12-19T09:22:18.822Z",
- "n": 7,
+ "at": "2026-12-19T09:58:47.055Z",
+ "up": 0,
+ "since": "2026-12-19T09:58:47.033Z",
+ "last": "",
+ "n": 0,
  "recent": [
   {
    "at": "2026-12-17T20:20:12.594Z",
@@ -29,9 +29,9 @@
  "budget": {
   "ntfy": {
    "label": "ntfy",
-   "used": 34,
+   "used": 35,
    "cap": 150,
-   "left": 116,
+   "left": 115,
    "paid": false,
    "blockedUntil": "",
    "daily": false
@@ -47,9 +47,9 @@
   },
   "beat": {
    "label": "פעימה",
-   "used": 12,
+   "used": 13,
    "cap": 30,
-   "left": 18,
+   "left": 17,
    "paid": false,
    "blockedUntil": "",
    "daily": false
@@ -58,7 +58,7 @@
  "queued": 28,
  "pc": {
   "on": true,
-  "seen": "2026-12-19T09:33:35.098Z"
+  "seen": "2026-12-19T09:58:35.335Z"
  },
  "hold": false,
  "quota": null,
