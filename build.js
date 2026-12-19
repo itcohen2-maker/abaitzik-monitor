@@ -21319,6 +21319,8 @@ function bzRow(r,extra){
 // 18.11.2026 (review): a nextAt as he reads it, in Israel time ("19.11 09:00"). A date only one (older leads, a customer's) stays as it was.
 function bzNextAtTxt(x){x=String(x||'').trim();if(!x||/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(x))return x;var m=/^([0-9]{4})-([0-9]{2})-([0-9]{2}) ([0-9]{2}):([0-9]{2})$/.exec(x);if(m)return (+m[3])+'.'+(+m[2])+' '+m[4]+':'+m[5];var n=Date.parse(x);if(isNaN(n))return x;var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(n)).forEach(function(q){p[q.type]=q.value;});return (+p.day)+'.'+(+p.month)+' '+(p.hour==='24'?'00':p.hour)+':'+p.minute;}
 function bizSheet(t0){
+ // 19.12.2026, Itzik: the tile jumped straight to the leads. on() hands over the click event, and it was taken for a tab name.
+ if(typeof t0!=='string')t0='';
  // 24.11.2026: every opening pulls the leads again, so a lead that came in while the page stayed open shows.
  if(LAZY&&LAZY.biz)lazyDone.biz=false;
  ensure('biz',function(){
