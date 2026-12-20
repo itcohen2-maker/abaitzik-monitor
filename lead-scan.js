@@ -81,6 +81,12 @@ async function scan(tk) {
     for (const m of media) {
       const j = await get(G + m + '/comments?fields=id,text,timestamp,username,from&limit=50&access_token=' + RAW);
       if (j.error) { if (j.error.net) netErr = j.error.message; continue; }
+      // 20.12.2026, Itzik: "יש לידים מהאינסטגרם שאין להם שם". The ads token gets no username; the token of abaitzik, who owns the post, does.
+      for (const c of j.data || []) {
+        if (c.username || (c.from && c.from.username) || !OWNER) continue;
+        const w = await get(G + c.id + '?fields=username,from&access_token=' + OWNER);
+        c.username = w.username || (w.from && w.from.username) || '';
+      }
       (j.data || []).forEach((c) => found.push({ src: 'ig-comment', ad: adOf.get(m) || '', key: 'igc:' + c.id, name: (c.from && c.from.username) || c.username || 'מגיב באינסטגרם',
         text: c.text, at: c.timestamp, link: INBOX.replace('/all?', '/instagram?') }));
     }
@@ -125,7 +131,8 @@ async function scan(tk) {
 
 // 14.11.2026: the leads token is a system user token (ai-poster, never expires, 15 scopes incl. pages_read_user_content,
 // pages_messaging, leads_retrieval). Page edges (feed, ads_posts, conversations) need the PAGE token, so it is asked for every run.
-let RAW = '';
+let RAW = '', OWNER = '';
+try { OWNER = fs.readFileSync(path.join(HOME, '.ig-token-abaitzik'), 'utf8').replace(/[^A-Za-z0-9]/g, ''); } catch (e) { /* the name stays general */ }
 async function pageToken(tk) {
   if (!tk || tk.f !== '.fb-leads-token-itsolution') return tk;
   const j = await get(G + PAGE + '?fields=access_token&access_token=' + tk.t);
