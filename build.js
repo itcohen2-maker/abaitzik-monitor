@@ -24157,6 +24157,8 @@ function carSheet(){
  var box='background:#f1f4f9;color:#1f2430;border-radius:12px;padding:10px;margin:8px 0;text-align:right;font:500 14px/1.55 Heebo,sans-serif';
  var w=document.createElement('div');w.id='carSheet';w.className='ysheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','המרצדס שלי');
  w.innerHTML='<div class="ycard"><b>'+esc(C.title||'🚐 המרצדס שלי')+'</b>'
+  // 20.12.2026, Itzik: "תרשום מחירת רכב, מתחת המחיר ללא מע״מ, וכמה מע״מ הוא יקבל החזר". C.sale = [label, amount], first one is the asking price.
+  +(C.sale&&C.sale.length?'<div style="background:#fff;color:#1f2430;border:2px solid #14532d;border-radius:12px;padding:10px 12px;margin:8px 0;text-align:right">'+C.sale.map(function(r,i){return '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;'+(i?'border-top:1px solid #d9dee7;':'')+'font:'+(i?'600 15px':'800 18px')+'/1.4 Heebo,sans-serif"><span>'+esc(r[0])+'</span><span style="white-space:nowrap;font-weight:800">'+esc(r[1])+'</span></div>';}).join('')+'</div>':'')
   +(C.badges||[]).map(function(t){return '<div style="background:#e6f4ea;color:#14532d;border-radius:12px;padding:8px 10px;margin:6px 0;text-align:right;font:800 14px/1.5 Heebo,sans-serif">'+esc(t)+'</div>';}).join('')
   +'<div style="'+box+'">'+(C.rows||[]).map(function(r){return '<div style="margin:4px 0"><b>'+esc(r[0])+':</b> '+esc(r[1])+'</div>';}).join('')+'</div>'
   +(C.price&&C.price.length?'<b style="display:block;margin-top:10px">💰 כמה היא שווה</b><div style="'+box+'">'+C.price.map(function(t){return '<div style="margin:4px 0">'+esc(t)+'</div>';}).join('')+'</div>':'')
