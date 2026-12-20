@@ -1,14 +1,10 @@
 {
- "at": "2026-12-20T06:15:56.961Z",
- "up": 68400,
+ "at": "2026-12-20T06:33:42.967Z",
+ "up": 69466,
  "since": "2026-12-19T11:15:57.263Z",
- "last": "",
- "n": 0,
+ "last": "2026-12-20T06:33:42.930Z",
+ "n": 1,
  "recent": [
-  {
-   "at": "2026-12-18T06:18:18.362Z",
-   "kind": "text"
-  },
   {
    "at": "2026-12-18T16:53:21.473Z",
    "kind": "text"
@@ -24,14 +20,18 @@
   {
    "at": "2026-12-20T05:51:33.016Z",
    "kind": "file"
+  },
+  {
+   "at": "2026-12-20T06:33:42.935Z",
+   "kind": "text"
   }
  ],
  "budget": {
   "ntfy": {
    "label": "ntfy",
-   "used": 8,
+   "used": 9,
    "cap": 150,
-   "left": 142,
+   "left": 141,
    "paid": false,
    "blockedUntil": "",
    "daily": false
@@ -47,9 +47,9 @@
   },
   "beat": {
    "label": "פעימה",
-   "used": 6,
+   "used": 7,
    "cap": 30,
-   "left": 24,
+   "left": 23,
    "paid": false,
    "blockedUntil": "",
    "daily": false
