@@ -16205,6 +16205,10 @@ function captionSheet(it){
 // 13.12.2026, Itzik: "אני רוצה דף חדש ... תשאיר הכל נקי כולל האריח טריילים". Emptied; the old list is in
 // data/_archive/videos-20261213, the videos are in his Drive (גיבוי סרטונים מהשרת 13.12.2026).
 var REEL_ITEMS=[
+// 20.12.2026: the matchstick reel, 2026 to 2027, with Itzik himself in the frame. Waiting for his approval, trial first.
+{n:'55',o:48.1,t:'לבדיקה שלך · הגפרור, 2026 מול 2027, איתך בפנים',r:'reel-55-gafrur.mp4'},
+{n:'55 כריכה',o:48.1,t:'הכריכה של הגפרור',r:'reel-55-cover.jpg'},
+{n:'55 פרסום',o:48.1,t:'הכיתוב, הגפרור',r:'reel-55-post.txt'},
 // 18.12.2026: the two reels of the 18.12 shoot, waiting for Itzik's approval.
 {n:'50',o:48.0,t:'לבדיקה שלך · פריסה חדשה · אינסטגרם ופייסבוק · שלוש אצבעות, תגיבו וידאו',r:'reel-50-tsva-ets.mp4'},
 {n:'50ב',o:48.0,t:'לבדיקה שלך · פריסה חדשה · טיקטוק (וגם יוטיוב) · שלוש אצבעות, חפשו בתגובות',r:'reel-50b-tsva-ets.mp4'},
