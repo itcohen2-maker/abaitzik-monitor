@@ -15,7 +15,8 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const SSH_KEY = 'C:/Users/User/.ssh/monitor_server';
+// The key sits in the home folder of whichever PC runs this (the old PC was C:/Users/User, the new one C:/Users/itcoh).
+const SSH_KEY = path.join(os.homedir(), '.ssh', 'monitor_server');
 const SERVER = 'root@178.105.63.97';
 const SERVER_FILE = '/home/monitor/abaitzik-monitor/data/status/vercel-history.json';
 const PROJECTS = ['abaitzik-tech', 'itzik-site', 'shachar', 'ner', 'pegasus', 'card', 'bubot-theatre'];

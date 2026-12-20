@@ -24,7 +24,9 @@ const MAX = 60000; // characters of mail handed to the reader
 function search(args) {
   // 10.11.2026: a second mailbox (hagitit7) through the Gmail API, read only: --account <name>
   if (args.includes('--account')) return execFileSync(process.execPath, [path.join(__dirname, 'tools/gmail-api.js'), ...args], { encoding: 'utf8', timeout: 180000 });
-  return execFileSync('/usr/bin/python3', ['-I', path.join(__dirname, 'tools/mail-search.py'), ...args],
+  // The PC has no /usr/bin/python3 (Windows): use the python on PATH there.
+  const py = process.platform === 'win32' ? 'python' : '/usr/bin/python3';
+  return execFileSync(py, ['-I', path.join(__dirname, 'tools/mail-search.py'), ...args],
     { encoding: 'utf8', timeout: 180000 });
 }
 

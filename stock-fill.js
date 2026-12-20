@@ -14,7 +14,8 @@ const path = require('path');
 const { execFileSync, spawn } = require('child_process');
 
 const HERE = __dirname;
-const KEY = 'C:/Users/User/.ssh/monitor_server';
+// 20.12.2026: the PC moved to C:/Users/itcoh, so the key path is taken from the home folder, not a fixed user name.
+const KEY = path.join(require('os').homedir(), '.ssh', 'monitor_server').replace(/\\/g, '/');
 const HOST = 'root@178.105.63.97';
 const REMOTE = '/home/monitor/abaitzik-monitor';
 const LOG = path.join(HERE, 'data', 'status', 'stock-fill.log');
