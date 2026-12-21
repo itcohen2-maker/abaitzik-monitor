@@ -1140,6 +1140,7 @@ function build() {
     // 21.12.2026: a lead of a shared link says which reel and network (lib/lead-from.js), not a bare ref
     rows.forEach((r) => { const f = r && r.kind === 'lead' && require('./lib/lead-from.js').of(r); if (f) { r.from = f; if (!r.adName) r.adName = 'לא ממודעה, ' + f; } });
     rows.forEach((r) => { if (r && r.kind === 'lead' && !r.adName) r.adName = r.ref === 'site' ? 'מהאתר, בלי מודעה' : (r.ref && r.ref !== 'whatsapp' ? 'מודעה שלא נמצאה בפרסום (' + r.ref + ')' : 'מקור לא ידוע'); });
+    rows.forEach((r) => { if (r && r.kind === 'lead') r.via = require('./lib/lead-from.js').via(r); }); // 21.12.2026: ad or reel, under the name
       // 18.11.2026: leadsOff, the score, the urgent line and ⏰ צריך לחזור leave the leads out (they stay in the records).
       const sum = biz.summary(leadsHiddenHere() ? recs.filter((r) => r.kind !== 'lead') : recs, Date.now());
       // Both or neither: records without the summary would reach the head unsealed.
@@ -21549,8 +21550,16 @@ function bizSheet(t0){
   function ldPage(u){return String(u||'').replace(/^https?:[/][/](www[.])?/,'').replace(/[/]$/,'');}
   // 10.12.2026, Itzik: "במסך הלידים ... שזה יראה לי את הפרסומת שממנה הוא הגיע". A small line in the row itself.
   // 17.12.2026, Itzik: "לא מופיע לידי כל ליד מאיזה הודעה הוא הגיע". Every lead gets a line: picture + ad when there is one, else the ad name or ref, else where it came from.
+  // 21.12.2026, Itzik: "ליד כל ליד מאיפה ... מפרסומת ומריל ... מתחת לשם". r.via from the build (lib/lead-from.js): one clear line, colored by kind.
+  var LD_VIA={ad:'#c2410c',reel:'#7c3aed',other:'#475569'};
+  function ldVia(r){
+   if(!r||!r.via||!r.via.t)return '';
+   var im=r.adImg&&r.via.k==='ad'?'<img src="'+esc(r.adImg)+'" alt="" style="width:30px;height:30px;object-fit:cover;border-radius:6px;flex:none">':'';
+   return '<span class="lbVia" data-k="'+esc(r.via.k)+'" style="grid-column:1/-1;flex:1 0 100%;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:'+(LD_VIA[r.via.k]||LD_VIA.other)+'">'+im+'<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><bdi>'+esc(r.via.t)+'</bdi></span></span>';
+  }
   function ldAdMini(r){
    if(!r)return '';
+   if(r.via&&r.via.t)return ldVia(r);
    var S='<span class="lbAdMini" style="grid-column:1/-1;flex:1 0 100%;display:flex;gap:8px;align-items:center;font-size:12px;opacity:.9">';
    var T='<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">';
    var PG=r.adUrl?' · 🔗 <bdi>'+esc(ldPage(r.adUrl))+'</bdi>':'';
@@ -21610,7 +21619,7 @@ function bizSheet(t0){
    return '<div class="ldBody">'
     // 14.11.2026, Itzik: "למעלה יהיה כתוב השם שלו, המייל שלו, למה, אם הוא כתב משהו, טלפון, ורק למטה מאיפה הוא הגיע.
     // אחרי זה ... הערה ... שליחה לוואטסאפ אחר". Who he is and what he wants on top, the note, the forward, and where from last.
-    +'<div class="ldTop"><b class="ldName">'+esc(r.name||'בלי שם')+'</b>'
+    +'<div class="ldTop"><b class="ldName">'+esc(r.name||'בלי שם')+'</b>'+(r.via?'<div style="margin:2px 0 4px">'+ldVia(r)+'</div>':'')
     +(dd?'<small>🕐 הגיע ב '+esc(dd)+(hm?' בשעה '+esc(hm):'')+'</small>':'') // 14.11.2026, Itzik: "בלידים תרשום גם באיזה שעה הגיעו"
     +(em?'<small>✉️ <bdi>'+esc(em)+'</bdi></small>':'<small class="ldNo">✉️ לא השאיר מייל</small>')
     +(r.last?'<p class="ldLast">💬 "'+esc(r.last)+'"</p>':'')
@@ -22115,7 +22124,7 @@ function bizSheet(t0){
     B.querySelector('.lbxL').innerHTML=V.length?V.map(function(x){
      var rc=x.rc,st=lbStage(rc),k=lbRemOf(rc),due=!!k&&k.slice(0,10)<=todayK&&!lbShut(st);
      var sub=[k?lbRemTxt(k,rc.nextAt):'',lbShut(st)?'':(rc.next||''),rc.phone||''].filter(Boolean).join(' · ');
-     return '<button type="button" class="lbxIt'+(rc.id===openId?' on':'')+(due?' due':'')+'" data-lx="pick" data-id="'+esc(rc.id)+'"><b>'+esc(rc.name||'בלי שם')+(rc.test?' (בדיקה)':'')+'</b><i class="lbxSt" data-s="'+esc(st)+'">'+esc(lbSign(rc)?'נרשם':lbStTxt(st,lbLastLine(rc)))+'</i><small class="lbxAt">📥 הגיע '+esc(lbWhenTxt(rc.at,todayK))+' · '+esc(ldInfo(rc).src)+'</small><small>'+esc(sub||'אין צעד הבא')+'</small>'+(typeof ldAdMini==='function'&&(rc.adImg||(rc.ref&&!rc.from))?ldAdMini(rc):'')+'</button>';
+     return '<button type="button" class="lbxIt'+(rc.id===openId?' on':'')+(due?' due':'')+'" data-lx="pick" data-id="'+esc(rc.id)+'"><b>'+esc(rc.name||'בלי שם')+(rc.test?' (בדיקה)':'')+'</b><i class="lbxSt" data-s="'+esc(st)+'">'+esc(lbSign(rc)?'נרשם':lbStTxt(st,lbLastLine(rc)))+'</i>'+(typeof ldVia==='function'?ldVia(rc):'')+'<small class="lbxAt">📥 הגיע '+esc(lbWhenTxt(rc.at,todayK))+' · '+esc(ldInfo(rc).src)+'</small><small>'+esc(sub||'אין צעד הבא')+'</small>'+(typeof ldAdMini==='function'&&!rc.via&&(rc.adImg||(rc.ref&&!rc.from))?ldAdMini(rc):'')+'</button>';
     }).join(''):'<div class="lbxNo">אין כאן לידים.</div>';
     if(LBX.f==='sum'){var sm0=B.querySelector('.lbSum');B.querySelector('.lbxTitle').textContent='📋 סיכום הלידים';
      B.querySelector('.lbxL').innerHTML=sm0?'<div class="lbxSum">'+sm0.innerHTML.replace(/<summary>[^]*?<[/]summary>/,'')+'</div>':'<div class="lbxNo">אין לידים פתוחים.</div>';}
