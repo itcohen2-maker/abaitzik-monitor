@@ -21551,7 +21551,7 @@ function bizSheet(t0){
   // 10.12.2026, Itzik: "במסך הלידים ... שזה יראה לי את הפרסומת שממנה הוא הגיע". A small line in the row itself.
   // 17.12.2026, Itzik: "לא מופיע לידי כל ליד מאיזה הודעה הוא הגיע". Every lead gets a line: picture + ad when there is one, else the ad name or ref, else where it came from.
   // 21.12.2026, Itzik: "ליד כל ליד מאיפה ... מפרסומת ומריל ... מתחת לשם". r.via from the build (lib/lead-from.js): one clear line, colored by kind.
-  var LD_VIA={ad:'#c2410c',reel:'#7c3aed',other:'#475569'};
+  var LD_VIA={ad:'#f97316',reel:'#a78bfa',other:'#94a3b8'};
   function ldVia(r){
    if(!r||!r.via||!r.via.t)return '';
    var im=r.adImg&&r.via.k==='ad'?'<img src="'+esc(r.adImg)+'" alt="" style="width:30px;height:30px;object-fit:cover;border-radius:6px;flex:none">':'';
