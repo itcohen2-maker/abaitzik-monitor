@@ -3526,7 +3526,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-21T21:40:02.639Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-21T21:47:24.983Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4445,7 +4445,14 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
 
 <details class="setmore" id="moreSet">
 <summary>עוד הגדרות</summary>
-
+<div class="alerts" id="pushBox" hidden>
+ <div>
+  <b>התראות לטלפון</b>
+  <small id="pushSaid">כל תשובה קופצת בטלפון, גם כשהמוניטור סגור.</small>
+ </div>
+ <div class="pushGuide" id="pushGuide" hidden>כדי לקבל התראות באייפון: שיתוף ← הוספה למסך הבית, ואז לפתוח מהאייקון</div>
+ <button type="button" class="abtn" id="pushBtn" hidden>להפעיל התראות</button>
+</div>
 <div class="alerts" id="quietBox">
  <div>
   <b>שעות שקטות</b>
@@ -6092,7 +6099,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='8faa9d27f6';
+var CODE_ID='dd64bfac43';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -17339,8 +17346,15 @@ function bizSheet(t0){
    }catch(x){}
   },true);}
   function ldPage(u){return String(u||'').replace(/^https?:[/][/](www[.])?/,'').replace(/[/]$/,'');}
+  var LD_VIA={ad:'#c2410c',reel:'#7c3aed',other:'#475569'};
+  function ldVia(r){
+   if(!r||!r.via||!r.via.t)return '';
+   var im=r.adImg&&r.via.k==='ad'?'<img src="'+esc(r.adImg)+'" alt="" style="width:30px;height:30px;object-fit:cover;border-radius:6px;flex:none">':'';
+   return '<span class="lbVia" data-k="'+esc(r.via.k)+'" style="grid-column:1/-1;flex:1 0 100%;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:'+(LD_VIA[r.via.k]||LD_VIA.other)+'">'+im+'<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><bdi>'+esc(r.via.t)+'</bdi></span></span>';
+  }
   function ldAdMini(r){
    if(!r)return '';
+   if(r.via&&r.via.t)return ldVia(r);
    var S='<span class="lbAdMini" style="grid-column:1/-1;flex:1 0 100%;display:flex;gap:8px;align-items:center;font-size:12px;opacity:.9">';
    var T='<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">';
    var PG=r.adUrl?' · 🔗 <bdi>'+esc(ldPage(r.adUrl))+'</bdi>':'';
@@ -17391,7 +17405,7 @@ function bizSheet(t0){
      +'</div>';
    }
    return '<div class="ldBody">'
-    +'<div class="ldTop"><b class="ldName">'+esc(r.name||'בלי שם')+'</b>'
+    +'<div class="ldTop"><b class="ldName">'+esc(r.name||'בלי שם')+'</b>'+(r.via?'<div style="margin:2px 0 4px">'+ldVia(r)+'</div>':'')
     +(dd?'<small>🕐 הגיע ב '+esc(dd)+(hm?' בשעה '+esc(hm):'')+'</small>':'') // 14.11.2026, Itzik: "בלידים תרשום גם באיזה שעה הגיעו"
     +(em?'<small>✉️ <bdi>'+esc(em)+'</bdi></small>':'<small class="ldNo">✉️ לא השאיר מייל</small>')
     +(r.last?'<p class="ldLast">💬 "'+esc(r.last)+'"</p>':'')
@@ -17803,7 +17817,7 @@ function bizSheet(t0){
     B.querySelector('.lbxL').innerHTML=V.length?V.map(function(x){
      var rc=x.rc,st=lbStage(rc),k=lbRemOf(rc),due=!!k&&k.slice(0,10)<=todayK&&!lbShut(st);
      var sub=[k?lbRemTxt(k,rc.nextAt):'',lbShut(st)?'':(rc.next||''),rc.phone||''].filter(Boolean).join(' · ');
-     return '<button type="button" class="lbxIt'+(rc.id===openId?' on':'')+(due?' due':'')+'" data-lx="pick" data-id="'+esc(rc.id)+'"><b>'+esc(rc.name||'בלי שם')+(rc.test?' (בדיקה)':'')+'</b><i class="lbxSt" data-s="'+esc(st)+'">'+esc(lbSign(rc)?'נרשם':lbStTxt(st,lbLastLine(rc)))+'</i><small class="lbxAt">📥 הגיע '+esc(lbWhenTxt(rc.at,todayK))+' · '+esc(ldInfo(rc).src)+'</small><small>'+esc(sub||'אין צעד הבא')+'</small>'+(typeof ldAdMini==='function'&&(rc.adImg||(rc.ref&&!rc.from))?ldAdMini(rc):'')+'</button>';
+     return '<button type="button" class="lbxIt'+(rc.id===openId?' on':'')+(due?' due':'')+'" data-lx="pick" data-id="'+esc(rc.id)+'"><b>'+esc(rc.name||'בלי שם')+(rc.test?' (בדיקה)':'')+'</b><i class="lbxSt" data-s="'+esc(st)+'">'+esc(lbSign(rc)?'נרשם':lbStTxt(st,lbLastLine(rc)))+'</i>'+(typeof ldVia==='function'?ldVia(rc):'')+'<small class="lbxAt">📥 הגיע '+esc(lbWhenTxt(rc.at,todayK))+' · '+esc(ldInfo(rc).src)+'</small><small>'+esc(sub||'אין צעד הבא')+'</small>'+(typeof ldAdMini==='function'&&!rc.via&&(rc.adImg||(rc.ref&&!rc.from))?ldAdMini(rc):'')+'</button>';
     }).join(''):'<div class="lbxNo">אין כאן לידים.</div>';
     if(LBX.f==='sum'){var sm0=B.querySelector('.lbSum');B.querySelector('.lbxTitle').textContent='📋 סיכום הלידים';
      B.querySelector('.lbxL').innerHTML=sm0?'<div class="lbxSum">'+sm0.innerHTML.replace(/<summary>[^]*?<[/]summary>/,'')+'</div>':'<div class="lbxNo">אין לידים פתוחים.</div>';}
@@ -23799,7 +23813,7 @@ function bhQuoteShow(q,w){
 function dzBoot(){try{localStorage.removeItem('designSkin');}catch(e){}document.documentElement.removeAttribute('data-skin');}
 
 boot('design',dzBoot);
-var PUSH_KEY="";
+var PUSH_KEY="BAJSdIafAtGxgHzJr3tOJLTViE1Gkn6rNyAReKPb5ZiMM-6xXp2c1PD7V5VKOXkQRWLI9-Wdq7-Q4hyMCcYp2iQ";
 
 function pushB64(s){var pad='='.repeat((4-s.length%4)%4);var b=(s+pad).replace(/-/g,'+').replace(/_/g,'/');var raw=atob(b);var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
 function pushIsIos(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
