@@ -2327,6 +2327,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .lbxIt b{font:700 15px Heebo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lbxIt small{grid-column:1/-1;opacity:.75;font:500 12.5px Heebo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lbxIt.due small{color:#ff7a59;opacity:1}
+.lbxIt small.lbxAt,.lbxIt.due small.lbxAt{color:inherit;opacity:1;font-weight:700;white-space:normal}
 .lbxSt{font:700 11.5px Heebo,sans-serif;font-style:normal;padding:2px 9px;border-radius:99px;color:#fff;background:#808080;align-self:center}
 .lbxSt[data-s="חדש"]{background:#e2445c}.lbxSt[data-s="בשיחה"]{background:#e08a1e}.lbxSt[data-s="הצעה"]{background:#a25ddc}.lbxSt[data-s="נסגר"]{background:#00a862}
 .lbxNo{opacity:.6;padding:16px;font:500 14px Heebo,sans-serif}
@@ -3525,7 +3526,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-21T07:00:03.477Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-21T07:09:40.658Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6091,7 +6092,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='23819b0782';
+var CODE_ID='58a271beb6';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -17305,16 +17306,16 @@ function bizSheet(t0){
    if(c.monitor)h+='<div class="bzRow"><b>🖥️ המוניטור שלו נפתח</b><small>'+esc(c.monitor)+' · עוד לא נמסר לו. קוד הכניסה שמור בשרת, ונמסר רק אחרי שתאשר את צילומי המסך.</small></div>';
    return h;
   }
-  var LD_SRC={site:'🌐 אתר','igc-own':'📸 תגובה באינסטגרם','fbc-own':'📘 תגובה בפייסבוק','fb-comment':'📘 תגובה במודעה','ig-comment':'📸 תגובה במודעה',messenger:'💬 מסנג׳ר','ig-dm':'📸 הודעה באינסטגרם',leadform:'📝 טופס מטא',manual:'✍️ ידני',aff:'🤝 שותף',whatsapp:'💬 וואטסאפ',signup:'🆕 שבוע ניסיון'};
+  var LD_SRC={site:'🌐 אתר','igc-own':'📸 תגובה באינסטגרם','fbc-own':'📘 תגובה בפייסבוק','fb-comment':'📘 תגובה במודעה','ig-comment':'📸 תגובה במודעה',messenger:'💬 מסנג׳ר','ig-dm':'📸 הודעה באינסטגרם',leadform:'📝 טופס מטא','post-comment':'💬 תגובה על פוסט',manual:'✍️ ידני',aff:'🤝 שותף',whatsapp:'💬 וואטסאפ',signup:'🆕 שבוע ניסיון'};
   var LD_INBOX='';LD_INBOX='https://business.facebook.com/latest/inbox/all?asset_id=1341874565686928&business_id=2131000707784066';
   function ldWa(p){var d=String(p||'').replace(/[^0-9]/g,'');if(!d)return '';if(d.charAt(0)==='0')d='972'+d.slice(1);return 'https://wa.me/'+d;}
   function ldNote(n){var W={idea:'רעיון',spec:'אפיון',mockups:'מסכים',product:'מוצר עובד',tier1:'0 עד 5,000 ₪',tier2:'5,000 עד 10,000 ₪',tier3:'10,000 עד 30,000 ₪',tier4:'30,000 עד 50,000 ₪',tier5:'50,000 ₪ ומעלה'};return String(n||'').split(String.fromCharCode(10)).map(function(l){return l.trim();}).filter(function(l){return l&&l!=='[Chat Lead]'&&l!=='Answers:'&&!/^Description: *N.A$/i.test(l);}).map(function(l){var m=/^(stage|budget): *([a-z0-9]+)/i.exec(l);return m?(m[1].toLowerCase()==='stage'?'שלב: ':'תקציב: ')+(W[m[2]]||m[2]):l;}).join(String.fromCharCode(10));}
-  var ldT=function(x){var n=Date.parse(x||'');return isNaN(n)?0:n;};
+  var ldT=function(x){var n=Date.parse(String(x||'').replace(/([+-][0-9][0-9])([0-9][0-9])$/,'$1:$2'));return isNaN(n)?0:n;};
   var ldIL=function(x){var n=ldT(x);if(!n)return {dd:'',hm:''};var o={timeZone:'Asia/Jerusalem'},p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(n)).forEach(function(q){p[q.type]=q.value;});return {dd:(+p.day)+'.'+(+p.month),hm:p.hour+':'+p.minute};};
   function ldInfo(r){
    var il=ldIL(r.at);
    var em=r.email||((String(r.note||'').match(/מייל: *([^ ,;]+@[^ ,;]+)/)||[])[1]||'');
-   return {dd:il.dd,hm:il.hm,em:em,src:LD_SRC[r.source]||(r.kind==='customer'?'🤝 לקוח':'✍️ ידני')};
+   return {dd:il.dd,hm:il.hm,em:em,src:(r.from?'🎬 '+r.from:'')||LD_SRC[r.source]||(r.kind==='customer'?'🤝 לקוח':'✍️ ידני')};
   }
   var ldScanHtml=function(){return '';};
   
@@ -17442,7 +17443,7 @@ function bizSheet(t0){
   }
   var LB_TAGS='<em class="lbTag lbTagCall">📞 לחזור אליו</em><em class="lbTag lbTagSign">✅ נרשם למוניטור</em>';
   var lbNowSub=function(nC,nS){var p=[];if(nC)p.push(nC===1?'📞 אחד לחזור אליו':'📞 '+nC+' לחזור אליהם');if(nS)p.push(nS===1?'✅ אחד נרשם למוניטור, לא צריך לחזור אליו עכשיו':'✅ '+nS+' נרשמו למוניטור, לא צריך לחזור אליהם עכשיו');return p.join(' · ');};
-  var lbRemTxt=function(k){return '⏰'+(k?' '+(+k.slice(8,10))+'.'+(+k.slice(5,7))+' '+k.slice(11):'');};
+  var lbRemTxt=function(k,raw){return '⏰'+(k?' '+(+k.slice(8,10))+'.'+(+k.slice(5,7))+(String(raw||'').trim().length===10?'':' '+k.slice(11)):'');};
   var lbSiteIn=function(x){x=String(x||'');if(/^https?:[/][/][^ "'<>]+$/i.test(x))return '<a href="'+esc(x)+'" target="_blank" rel="noopener">🌐 '+esc(x.replace(/^https?:[/][/](www[.])?/i,'').split('/')[0])+'</a>';return x?'🌐 <bdi>'+esc(x)+'</bdi>':'🌐';};
   var LB_HD='<div class="lbHd"><span>שם</span><span>שלב</span><span>הצעד הבא</span><span>⏰ תזכורת</span><span>🌐 אתר</span><span>מקור</span><span>הערה אחרונה</span></div>';
   var LB_TOOLS='<div class="lbTools"><button type="button" class="yb yb1 lbBig" data-tdy="1" data-bz="lbed" data-k="rem">⏰ תזכורת: לי או להעביר</button><button type="button" class="yb yb2 lbBig lbMeetB" data-tdy="1" data-bz="lbed" data-k="meet">📹 זימון לגוגל מיט</button><button type="button" class="yb" data-tdy="1" data-bz="lbcal">📅 היומן שלי</button><button type="button" class="yb" data-tdy="1" data-bz="lbed" data-k="next">✏️ הצעד הבא</button><button type="button" class="yb" data-tdy="1" data-bz="lbed" data-k="site">🌐 אתר</button></div>';
@@ -17470,7 +17471,7 @@ function bizSheet(t0){
      +'<span data-bz="lbed" data-k="st"'+mk('st')+' class="lbSt ldSt" data-s="'+esc(st)+'">'+esc(lbStTxt(st,hist[0]||''))+'</span>'
      +'<span class="lbWhen">'+esc(lbWhenTxt(r.at,todayK))+'</span>'
      +'<span data-bz="lbed" data-k="next"'+mk('next')+' class="lbNext'+(r.next?'':' lbNone')+'" data-v="'+esc(r.next||'')+'">'+esc(r.next||(lbSign(r)?'לחזור אחרי שבוע':'צעד הבא'))+'</span>'
-     +'<span data-bz="lbed" data-k="rem"'+mk('rem')+' class="lbRem'+(due?' lbDue':'')+(k?'':' lbNone')+'" data-at="'+esc(r.nextAt||'')+'">'+lbRemTxt(k)+'</span>'
+     +'<span data-bz="lbed" data-k="rem"'+mk('rem')+' class="lbRem'+(due?' lbDue':'')+(k?'':' lbNone')+'" data-at="'+esc(r.nextAt||'')+'">'+lbRemTxt(k,r.nextAt)+'</span>'
      +'<span data-bz="lbed" data-k="site"'+mk('site')+' class="lbSite'+(site?'':' lbNone')+'" data-v="'+esc(site)+'">'+lbSiteIn(site)+'</span>'
      +'<span class="lbSrc">'+esc(i.src)+'</span>'
      +'<span data-bz="lbed" data-k="note"'+mk('note')+' class="lbLast">'+esc(hist[0]||(r.last?'"'+r.last+'"':''))+'</span>'
@@ -17801,8 +17802,8 @@ function bizSheet(t0){
     B.querySelector('.lbxTitle').textContent=(t?t[1]:'')+' ('+V.length+')';
     B.querySelector('.lbxL').innerHTML=V.length?V.map(function(x){
      var rc=x.rc,st=lbStage(rc),k=lbRemOf(rc),due=!!k&&k.slice(0,10)<=todayK&&!lbShut(st);
-     var sub=[k?lbRemTxt(k):'',lbShut(st)?'':(rc.next||''),rc.phone||''].filter(Boolean).join(' · ');
-     return '<button type="button" class="lbxIt'+(rc.id===openId?' on':'')+(due?' due':'')+'" data-lx="pick" data-id="'+esc(rc.id)+'"><b>'+esc(rc.name||'בלי שם')+(rc.test?' (בדיקה)':'')+'</b><i class="lbxSt" data-s="'+esc(st)+'">'+esc(lbSign(rc)?'נרשם':lbStTxt(st,lbLastLine(rc)))+'</i><small>'+esc(sub||'אין צעד הבא')+'</small>'+(typeof ldAdMini==='function'?ldAdMini(rc):'')+'</button>';
+     var sub=[k?lbRemTxt(k,rc.nextAt):'',lbShut(st)?'':(rc.next||''),rc.phone||''].filter(Boolean).join(' · ');
+     return '<button type="button" class="lbxIt'+(rc.id===openId?' on':'')+(due?' due':'')+'" data-lx="pick" data-id="'+esc(rc.id)+'"><b>'+esc(rc.name||'בלי שם')+(rc.test?' (בדיקה)':'')+'</b><i class="lbxSt" data-s="'+esc(st)+'">'+esc(lbSign(rc)?'נרשם':lbStTxt(st,lbLastLine(rc)))+'</i><small class="lbxAt">📥 הגיע '+esc(lbWhenTxt(rc.at,todayK))+' · '+esc(ldInfo(rc).src)+'</small><small>'+esc(sub||'אין צעד הבא')+'</small>'+(typeof ldAdMini==='function'&&(rc.adImg||(rc.ref&&!rc.from))?ldAdMini(rc):'')+'</button>';
     }).join(''):'<div class="lbxNo">אין כאן לידים.</div>';
     if(LBX.f==='sum'){var sm0=B.querySelector('.lbSum');B.querySelector('.lbxTitle').textContent='📋 סיכום הלידים';
      B.querySelector('.lbxL').innerHTML=sm0?'<div class="lbxSum">'+sm0.innerHTML.replace(/<summary>[^]*?<[/]summary>/,'')+'</div>':'<div class="lbxNo">אין לידים פתוחים.</div>';}

@@ -848,6 +848,21 @@ test('board: a phone gets one flat list, newest first, with when each came in (2
   assert.ok(pg.includes('@container (max-width:639.98px)') && pg.includes('.lbNow,.lbToday,.lbGrp{display:none}'), 'on a phone the groups hide');
 });
 
+test('board 21.12: a day only reminder prints no hour, a real 09:00 stays, a shared link says which reel', () => {
+  const mk = (id, o) => Object.assign({ id, kind: 'lead', name: id, phone: '0501234567', status: 'בשיחה', next: 'לנסות שוב', at: '2026-12-20T13:06:14.195Z', source: 'site' }, o);
+  const h = itzik([mk('d-only', { nextAt: '2026-12-21' }), mk('d-nine', { nextAt: '2026-12-22T07:00:00.000Z' }), mk('d-meta', { at: '2026-12-16T11:13:56+0000', source: 'aff', from: 'ריל המשחקים, אינסטגרם' })]).board();
+  const flat = h.split('<div class="lbFlat">')[1], row = (id) => flat.split('data-id="' + id + '"')[1].split('</summary>')[0];
+  assert.ok(/⏰ 21[.]12</.test(row('d-only')), 'the day alone');
+  assert.ok(!row('d-only').includes('09:00'));
+  assert.ok(row('d-nine').includes('⏰ 22.12 09:00'), 'an hour that was set');
+  assert.ok(row('d-only').includes('15:06'), 'when it came in');
+  assert.ok(row('d-meta').includes('13:13') && row('d-meta').includes('🎬 ריל המשחקים, אינסטגרם'));
+  const F = require('../lib/lead-from.js');
+  assert.equal(F.of({ source: 'aff', last: 'השאיר פרטים בקישור של ריל המשחקים. אדס (מ instagram)' }), 'ריל המשחקים, אינסטגרם');
+  assert.equal(F.of({ source: 'aff', note: 'הגיע מטיקטוק, דרך ריל המשחקים\n20.12: טום: 18:00', last: 'השאיר פרטים בקישור של ריל המשחקים. ראיתי באינסטגרם' }), 'ריל המשחקים, טיקטוק');
+  assert.equal(F.of({ source: 'site', last: 'x' }), '');
+});
+
 test('board 25.11: a long press opens the stage buttons with the colours, and a pick changes the stage (lbHold)', () => {
   const M = mount(fx());
   const row = M.grp('בשיחה').querySelector('.lbRow'), id = row.getAttribute('data-id');

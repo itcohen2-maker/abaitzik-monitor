@@ -1137,6 +1137,8 @@ function build() {
       const rows = recs.map(bizRow).sort((a, b) => String(b.updatedAt || b.at || '').localeCompare(String(a.updatedAt || a.at || '')));
       // 2.12.2026, Itzik: "ב CRM של הלידים, תמונה קטנה מאיזה פרסומת זה הגיע". ad-thumbs.js keeps a small picture per ref.
       try { const T = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'ad-thumbs.json'), 'utf8')); rows.forEach((r) => { const t = r && r.kind === 'lead' && r.ref && T[String(r.ref).toLowerCase()]; if (t) { r.adImg = t.img; r.adName = String(t.name || '').replace(/[‎‏]/g, '').trim(); r.adUrl = t.url || ''; r.adHead = String(t.title || '').trim(); } }); } catch (e) { /* no pictures yet */ }
+    // 21.12.2026: a lead of a shared link says which reel and network (lib/lead-from.js), not a bare ref
+    rows.forEach((r) => { const f = r && r.kind === 'lead' && require('./lib/lead-from.js').of(r); if (f) { r.from = f; if (!r.adName) r.adName = 'לא ממודעה, ' + f; } });
     rows.forEach((r) => { if (r && r.kind === 'lead' && !r.adName) r.adName = r.ref === 'site' ? 'מהאתר, בלי מודעה' : (r.ref && r.ref !== 'whatsapp' ? 'מודעה שלא נמצאה בפרסום (' + r.ref + ')' : 'מקור לא ידוע'); });
       // 18.11.2026: leadsOff, the score, the urgent line and ⏰ צריך לחזור leave the leads out (they stay in the records).
       const sum = biz.summary(leadsHiddenHere() ? recs.filter((r) => r.kind !== 'lead') : recs, Date.now());
@@ -4023,6 +4025,7 @@ details.ansPj[open]>summary.ansPjH::after{content:' ▴'}
 .lbxIt b{font:700 15px Heebo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lbxIt small{grid-column:1/-1;opacity:.75;font:500 12.5px Heebo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lbxIt.due small{color:#ff7a59;opacity:1}
+.lbxIt small.lbxAt,.lbxIt.due small.lbxAt{color:inherit;opacity:1;font-weight:700;white-space:normal}
 .lbxSt{font:700 11.5px Heebo,sans-serif;font-style:normal;padding:2px 9px;border-radius:99px;color:#fff;background:#808080;align-self:center}
 .lbxSt[data-s="חדש"]{background:#e2445c}.lbxSt[data-s="בשיחה"]{background:#e08a1e}.lbxSt[data-s="הצעה"]{background:#a25ddc}.lbxSt[data-s="נסגר"]{background:#00a862}
 .lbxNo{opacity:.6;padding:16px;font:500 14px Heebo,sans-serif}
@@ -21495,7 +21498,7 @@ function bizSheet(t0){
     One line per lead (date, name, where from, status); a tap opens it: the last words, reply, status, note, delete.
     Status, note and delete go as "ליד [<id>]: ..." and the listener applies them with no model (lib/leads.js).
   */
-  var LD_SRC={site:'🌐 אתר','igc-own':'📸 תגובה באינסטגרם','fbc-own':'📘 תגובה בפייסבוק','fb-comment':'📘 תגובה במודעה','ig-comment':'📸 תגובה במודעה',messenger:'💬 מסנג׳ר','ig-dm':'📸 הודעה באינסטגרם',leadform:'📝 טופס מטא',manual:'✍️ ידני',aff:'🤝 שותף',whatsapp:'💬 וואטסאפ',signup:'🆕 שבוע ניסיון'};
+  var LD_SRC={site:'🌐 אתר','igc-own':'📸 תגובה באינסטגרם','fbc-own':'📘 תגובה בפייסבוק','fb-comment':'📘 תגובה במודעה','ig-comment':'📸 תגובה במודעה',messenger:'💬 מסנג׳ר','ig-dm':'📸 הודעה באינסטגרם',leadform:'📝 טופס מטא','post-comment':'💬 תגובה על פוסט',manual:'✍️ ידני',aff:'🤝 שותף',whatsapp:'💬 וואטסאפ',signup:'🆕 שבוע ניסיון'};
   var LD_INBOX='';/*ITZIK:BEGIN*/LD_INBOX='https://business.facebook.com/latest/inbox/all?asset_id=1341874565686928&business_id=2131000707784066';/*ITZIK:END*/
   function ldWa(p){var d=String(p||'').replace(/[^0-9]/g,'');if(!d)return '';if(d.charAt(0)==='0')d='972'+d.slice(1);return 'https://wa.me/'+d;}
   // The site chat sends its raw answers ([Chat Lead], Answers:, stage: mockups); shown in words.
@@ -21503,14 +21506,15 @@ function bizSheet(t0){
   // 13.11.2026, Itzik: "שים לב שלא יהיו טעויות בתאריך והשעה". Every date and time here is Israel time, whatever the
   // device clock says, and the order is by the real moment (records mix +02:00 and Z, a string sort mixed them).
   // 18.11.2026: lifted out of the old table (itsLeadsHtml, removed the same day), shared by the board.
-  var ldT=function(x){var n=Date.parse(x||'');return isNaN(n)?0:n;};
+  // Meta writes +0000 with no colon, which older Safari cannot read
+  var ldT=function(x){var n=Date.parse(String(x||'').replace(/([+-][0-9][0-9])([0-9][0-9])$/,'$1:$2'));return isNaN(n)?0:n;};
   var ldIL=function(x){var n=ldT(x);if(!n)return {dd:'',hm:''};var o={timeZone:'Asia/Jerusalem'},p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(n)).forEach(function(q){p[q.type]=q.value;});return {dd:(+p.day)+'.'+(+p.month),hm:p.hour+':'+p.minute};};
   // What one lead is: when it came (Israel time), its mail (also one written only inside the note) and where from.
   function ldInfo(r){
    var il=ldIL(r.at);
    // 13.11.2026, Itzik: every detail to get back to him: phone, mail, where from and when. A mail written only inside the note is read from there.
    var em=r.email||((String(r.note||'').match(/מייל: *([^ ,;]+@[^ ,;]+)/)||[])[1]||'');
-   return {dd:il.dd,hm:il.hm,em:em,src:LD_SRC[r.source]||(r.kind==='customer'?'🤝 לקוח':'✍️ ידני')};
+   return {dd:il.dd,hm:il.hm,em:em,src:(r.from?'🎬 '+r.from:'')||LD_SRC[r.source]||(r.kind==='customer'?'🤝 לקוח':'✍️ ידני')};
   }
   // 18.11.2026: the scanner line is about his site and his Meta, so a customer's board has none (an empty stand in).
   var ldScanHtml=function(){return '';};
@@ -21695,7 +21699,9 @@ function bizSheet(t0){
   }
   var LB_TAGS='<em class="lbTag lbTagCall">📞 לחזור אליו</em><em class="lbTag lbTagSign">✅ נרשם למוניטור</em>';
   var lbNowSub=function(nC,nS){var p=[];if(nC)p.push(nC===1?'📞 אחד לחזור אליו':'📞 '+nC+' לחזור אליהם');if(nS)p.push(nS===1?'✅ אחד נרשם למוניטור, לא צריך לחזור אליו עכשיו':'✅ '+nS+' נרשמו למוניטור, לא צריך לחזור אליהם עכשיו');return p.join(' · ');};
-  var lbRemTxt=function(k){return '⏰'+(k?' '+(+k.slice(8,10))+'.'+(+k.slice(5,7))+' '+k.slice(11):'');};
+  // 21.12.2026, Itzik: "כולם נמצאים כתובים באותה שעה 9 בבוקר". raw (the nextAt itself) with a day only has no hour: 09:00 is
+  // for the sorting alone and is never printed. A reminder he set for 09:00 has its hour and shows it.
+  var lbRemTxt=function(k,raw){return '⏰'+(k?' '+(+k.slice(8,10))+'.'+(+k.slice(5,7))+(String(raw||'').trim().length===10?'':' '+k.slice(11)):'');};
   // A site is a link only when it is a clean http(s) address; anything else (an old "eran.co.il", a bad value) is plain text.
   var lbSiteIn=function(x){x=String(x||'');if(/^https?:[/][/][^ "'<>]+$/i.test(x))return '<a href="'+esc(x)+'" target="_blank" rel="noopener">🌐 '+esc(x.replace(/^https?:[/][/](www[.])?/i,'').split('/')[0])+'</a>';return x?'🌐 <bdi>'+esc(x)+'</bdi>':'🌐';};
   var LB_HD='<div class="lbHd"><span>שם</span><span>שלב</span><span>הצעד הבא</span><span>⏰ תזכורת</span><span>🌐 אתר</span><span>מקור</span><span>הערה אחרונה</span></div>';
@@ -21735,7 +21741,7 @@ function bizSheet(t0){
      +'<span data-bz="lbed" data-k="st"'+mk('st')+' class="lbSt ldSt" data-s="'+esc(st)+'">'+esc(lbStTxt(st,hist[0]||''))+'</span>'
      +'<span class="lbWhen">'+esc(lbWhenTxt(r.at,todayK))+'</span>'
      +'<span data-bz="lbed" data-k="next"'+mk('next')+' class="lbNext'+(r.next?'':' lbNone')+'" data-v="'+esc(r.next||'')+'">'+esc(r.next||(lbSign(r)?'לחזור אחרי שבוע':'צעד הבא'))+'</span>'
-     +'<span data-bz="lbed" data-k="rem"'+mk('rem')+' class="lbRem'+(due?' lbDue':'')+(k?'':' lbNone')+'" data-at="'+esc(r.nextAt||'')+'">'+lbRemTxt(k)+'</span>'
+     +'<span data-bz="lbed" data-k="rem"'+mk('rem')+' class="lbRem'+(due?' lbDue':'')+(k?'':' lbNone')+'" data-at="'+esc(r.nextAt||'')+'">'+lbRemTxt(k,r.nextAt)+'</span>'
      +'<span data-bz="lbed" data-k="site"'+mk('site')+' class="lbSite'+(site?'':' lbNone')+'" data-v="'+esc(site)+'">'+lbSiteIn(site)+'</span>'
      +'<span class="lbSrc">'+esc(i.src)+'</span>'
      +'<span data-bz="lbed" data-k="note"'+mk('note')+' class="lbLast">'+esc(hist[0]||(r.last?'"'+r.last+'"':''))+'</span>'
@@ -22108,8 +22114,8 @@ function bizSheet(t0){
     B.querySelector('.lbxTitle').textContent=(t?t[1]:'')+' ('+V.length+')';
     B.querySelector('.lbxL').innerHTML=V.length?V.map(function(x){
      var rc=x.rc,st=lbStage(rc),k=lbRemOf(rc),due=!!k&&k.slice(0,10)<=todayK&&!lbShut(st);
-     var sub=[k?lbRemTxt(k):'',lbShut(st)?'':(rc.next||''),rc.phone||''].filter(Boolean).join(' · ');
-     return '<button type="button" class="lbxIt'+(rc.id===openId?' on':'')+(due?' due':'')+'" data-lx="pick" data-id="'+esc(rc.id)+'"><b>'+esc(rc.name||'בלי שם')+(rc.test?' (בדיקה)':'')+'</b><i class="lbxSt" data-s="'+esc(st)+'">'+esc(lbSign(rc)?'נרשם':lbStTxt(st,lbLastLine(rc)))+'</i><small>'+esc(sub||'אין צעד הבא')+'</small>'+(typeof ldAdMini==='function'?ldAdMini(rc):'')+'</button>';
+     var sub=[k?lbRemTxt(k,rc.nextAt):'',lbShut(st)?'':(rc.next||''),rc.phone||''].filter(Boolean).join(' · ');
+     return '<button type="button" class="lbxIt'+(rc.id===openId?' on':'')+(due?' due':'')+'" data-lx="pick" data-id="'+esc(rc.id)+'"><b>'+esc(rc.name||'בלי שם')+(rc.test?' (בדיקה)':'')+'</b><i class="lbxSt" data-s="'+esc(st)+'">'+esc(lbSign(rc)?'נרשם':lbStTxt(st,lbLastLine(rc)))+'</i><small class="lbxAt">📥 הגיע '+esc(lbWhenTxt(rc.at,todayK))+' · '+esc(ldInfo(rc).src)+'</small><small>'+esc(sub||'אין צעד הבא')+'</small>'+(typeof ldAdMini==='function'&&(rc.adImg||(rc.ref&&!rc.from))?ldAdMini(rc):'')+'</button>';
     }).join(''):'<div class="lbxNo">אין כאן לידים.</div>';
     if(LBX.f==='sum'){var sm0=B.querySelector('.lbSum');B.querySelector('.lbxTitle').textContent='📋 סיכום הלידים';
      B.querySelector('.lbxL').innerHTML=sm0?'<div class="lbxSum">'+sm0.innerHTML.replace(/<summary>[^]*?<[/]summary>/,'')+'</div>':'<div class="lbxNo">אין לידים פתוחים.</div>';}
