@@ -67,3 +67,62 @@ test('his tile counts what the חדשים tab counts: no signup, no post comment
   assert.match(lift({ name: 'abaitzik', dataPath: d }, req)(), /<small>2 לידים חדשים<\/small>/);
   assert.match(lift({ name: 't1', dataPath: d }, req)(), /<small>3 לידים חדשים<\/small>/);
 });
+
+test('no separate lead board icon: the control board stays, and anything asking for the weekly board gets the table', () => {
+  assert.doesNotMatch(SRC, /icLeadBoard|>לוח לידים<\/button>/);
+  assert.match(SRC, /id="icBoard" data-new="1"><span class="c c-board">🎛️<\/span>לוח בקרה<\/button>/);
+  const body = SRC.slice(SRC.indexOf('function leadBoard(wk){'), SRC.indexOf("on('icBoard'"));
+  let opened = 0;
+  new Function('window', body + '\nleadBoard(0);')({ leadsTableOpen: () => { opened++; return true; } });
+  assert.equal(opened, 1);
+});
+
+const tileOf = new Function('inst', 'require', SRC.slice(SRC.indexOf('function leadsHiddenHere('), SRC.indexOf('function newestLead(')) + '; return leadsTile;');
+const PAGE_ID = '0123456789abcdef0123';
+function tileFor(leads, by, name) {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'lby-'));
+  for (const sub of ['status', 'call-kit', 'side', path.join('biz', 'biz')]) fs.mkdirSync(path.join(d, sub), { recursive: true });
+  leads.forEach((r) => fs.writeFileSync(path.join(d, 'biz', 'biz', r.id + '.json'), JSON.stringify(r)));
+  fs.writeFileSync(path.join(d, 'call-kit', 'tom-page.txt'), 'https://example.test/p/' + PAGE_ID + '.html');
+  if (by) fs.writeFileSync(path.join(d, 'side', PAGE_ID + '.json'), JSON.stringify({ by }));
+  const h = tileOf({ name: name || 'abaitzik', dataPath: d, leadSide: path.join(d, 'side') }, (m) => require(m.startsWith('./') ? path.join(__dirname, '..', m) : m))();
+  const a = (n) => (new RegExp(n + '="([^"]*)"').exec(h) || [])[1];
+  return { h, key: a('data-lnew'), who: a('data-lwho'), hello: /textContent="(ליד חדש|כתב שוב)"/.exec(h)[1] };
+}
+const lead = (id, name, status, at, more) => Object.assign({ id, name, status, at, kind: 'lead', source: 'site', note: '' }, more);
+const DONE = lead('biz-b', 'שרלי', 'בשיחה', '2026-12-21T15:57:00.000Z', { note: '22.12: 📵 איציק: לא ענה', updatedAt: '2026-12-22T06:32:00.000Z' });
+const NEW = lead('biz-a', 'רז', 'חדש', '2026-12-19T09:15:00.000Z');
+const BY = { 'biz-b': { who: 'itzik', at: '2026-12-22T06:32:00.000Z', what: 'לא ענה' } };
+
+test('the tile announces only a lead nobody handled since it arrived', () => {
+  const t = tileFor([DONE, NEW], BY);
+  assert.equal(t.key, NEW.at);
+  assert.match(t.who, /^רז/);
+  assert.equal(t.hello, 'ליד חדש');
+  assert.equal(tileFor([DONE], BY).key, '', 'nothing left: no blink, no name');
+  assert.equal(tileFor([DONE], BY).who, '');
+  assert.equal(tileFor([DONE], {}).key, '', 'no "by" entry, but a dated history line: handled');
+  assert.equal(tileFor([lead('biz-c', 'תגובה', 'חדש', '2026-12-22T01:00:00.000Z', { source: 'post-comment' })], {}).key, '');
+});
+
+test('a handled lead that writes again is announced, and says so', () => {
+  const again = Object.assign({}, DONE, { lastIn: '2026-12-22T08:00:00.000Z', updatedAt: '2026-12-22T08:00:00.000Z' });
+  for (const by of [BY, {}]) {
+    const t = tileFor([again, NEW], by);
+    assert.equal(t.key, again.lastIn);
+    assert.match(t.who, /^שרלי/);
+    assert.equal(t.hello, 'כתב שוב');
+  }
+});
+
+test('no side file: the tile behaves as before; a customer monitor never reads it', () => {
+  assert.equal(tileFor([DONE, NEW], null).key, DONE.at);
+  assert.equal(tileFor([DONE, NEW], BY, 't1').key, DONE.at);
+});
+
+test('an old talk updated days after it arrived is handled; a new lead with two messages is still "ליד חדש"', () => {
+  const old = lead('biz-m', 'עמית', 'בשיחה', '2026-12-01T15:20:31+0000', { note: 'ליד ממסנג׳ר', lastIn: '2026-12-01T19:10:00.000Z', updatedAt: '2026-12-03T05:20:00.000Z', source: 'messenger' });
+  assert.equal(tileFor([old], {}).key, '');
+  const twice = Object.assign({}, NEW, { lastIn: '2026-12-19T10:00:00.000Z', updatedAt: '2026-12-19T10:00:00.000Z' });
+  assert.equal(tileFor([twice], {}).hello, 'ליד חדש');
+});

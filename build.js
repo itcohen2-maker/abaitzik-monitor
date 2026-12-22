@@ -224,6 +224,27 @@ function shaiSignStamp() {
 */
 // 18.11.2026, Itzik: a customer who does not want leads (lib/features.js leadsOff) gets no 🔔 tile. Never his own monitor.
 function leadsHiddenHere() { try { return require('./lib/features.js').leadsOff(inst.dataPath, inst.name); } catch (e) { return false; } }
+// 22.12.2026, Itzik was told "ליד חדש: שרלי" after he had already handled that lead. In his monitor a lead is announced only
+// if nobody handled it since it last arrived. Handled: "by" in the side file of the shared leads page (leadnotes/api.js).
+// Returns null when the side file cannot be read, and the tile then behaves as before. The page id is read at build time.
+function leadsBy() {
+  try {
+    const fs = require('fs'), path = require('path');
+    const id = /\/p\/([a-f0-9]{20})\.html/.exec(fs.readFileSync(path.join(inst.dataPath, 'call-kit', 'tom-page.txt'), 'utf8'))[1];
+    const dir = inst.leadSide || path.resolve(inst.dataPath, '..', '..', 'leadnotes', 'data');
+    return JSON.parse(fs.readFileSync(path.join(dir, id + '.json'), 'utf8')).by || {};
+  } catch (e) { return null; }
+}
+// Without a "by" entry: still חדש, or wrote after the last update (api.js view() "replied"), or בשיחה with no dated
+// history line and no update a day or more after it arrived, so only an automatic text is on it (19.11.2026: that alone does
+// not stop the blink).
+function leadUnhandled(r, by) {
+  const arrived = Math.max(Date.parse(r.at) || 0, Date.parse(r.lastIn) || 0), h = by[r.id];
+  if (h) return !(Date.parse(h.at) > arrived);
+  if ((r.status || 'חדש') === 'חדש') return true;
+  if (r.lastIn && Date.parse(r.lastIn) >= Date.parse(r.updatedAt) - 2000) return true;
+  return r.status === 'בשיחה' && !/^[0-9]{1,2}[.][0-9]{1,2}: /m.test(String(r.note || '')) && !(Date.parse(r.updatedAt) > arrived + 864e5);
+}
 function leadsTile() {
   if (leadsHiddenHere()) return '';
   let rows = [];
@@ -238,7 +259,9 @@ function leadsTile() {
   // 1.12.2026, Itzik ("הוא יהבהב?"): a reply from a lead we already have (lastIn, lib/leads.js) counts as arrival, so the tile blinks for it too.
   const iso = (r) => { const d = new Date(r.lastIn && r.lastIn > (r.at || '') ? r.lastIn : r.at); return isNaN(d) ? '' : d.toISOString(); };
   const open = all.filter((r) => r.status !== 'נסגר' && r.status !== 'אבד' && iso(r));
-  const top = open.slice().sort((a, b) => iso(a).localeCompare(iso(b))).pop();
+  const by = inst.name === 'abaitzik' ? leadsBy() : null;
+  const top = open.filter((r) => !by || leadUnhandled(r, by)).sort((a, b) => iso(a).localeCompare(iso(b))).pop();
+  const hello = by && top && Date.parse(top.lastIn) > Date.parse(top.at) && (top.status !== 'חדש' || by[top.id]) ? 'כתב שוב' : 'ליד חדש';
   const newest = top ? iso(top) : '';
   if (require('./lib/trade-cards.js').leadsQuiet(inst, open.length)) return ''; // a trade without a leads screen: no empty tile
   const SRC = { whatsapp: 'מוואטסאפ', messenger: 'ממסנג׳ר', signup: 'מהרשמה עצמית', site: 'מהאתר', instagram: 'מאינסטגרם', facebook: 'מפייסבוק', tiktok: 'מטיקטוק' };
@@ -247,7 +270,7 @@ function leadsTile() {
   return '<button type="button" class="gt g16" id="gLeads" data-lnew="' + newest.replace(/[^0-9TZ:.-]/g, '') + '" data-lwho="' + who.replace(/[&<>"']/g, '') + '"><b>🔔 לידים</b><small>' + small + '</small></button>'
     + '<script>(function(){var t=document.getElementById("gLeads");if(!t)return;var k=t.getAttribute("data-lnew"),s="";try{s=localStorage.getItem("leadsTileSeen")||"";}catch(e){}'
     + 'var sm=t.querySelector("small"),all=sm?sm.textContent:"";'
-    + 'if(k&&s!==k){t.classList.add("leadNew");var w=t.getAttribute("data-lwho")||"";if(sm)sm.textContent="ליד חדש"+(w?": "+w:"");}'
+    + 'if(k&&s!==k){t.classList.add("leadNew");var w=t.getAttribute("data-lwho")||"";if(sm)sm.textContent="' + hello + '"+(w?": "+w:"");}'
     + 'var al=document.createElement("div");al.id="leadAlert";var place=function(){var h=document.getElementById("pH");if(!h)return;if(t.parentNode!==al)al.appendChild(t);if(al.parentNode!==h)h.insertBefore(al,h.firstChild);};place();document.addEventListener("DOMContentLoaded",place);setTimeout(place,1500);'
     + 't.addEventListener("click",function(){try{if(k)localStorage.setItem("leadsTileSeen",k);}catch(e){}t.classList.remove("leadNew");if(sm)sm.textContent=all;if(typeof bizSheet==="function"){bizSheet("leads");if(typeof bzOpenDrawer==="function")bzOpenDrawer("leads");}});})();</script>';
 }
@@ -5620,7 +5643,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 1.12.2026, Itzik: a round icon, not a tile, for the dubbing screen (lib/dub-ui.js). Only Itzik's monitor: instance.json dub: true. -->
   ${inst.dub === true ? '<button type="button" class="ic icNew" data-grp="work" id="icDub" data-new="1" data-upd="20261201-dub"><span class="c c-dub">🎙️</span>דיבוב</button>' : ''}
   <!-- 10.11.2026, Itzik: the control board (לוח הפרסומים) is a round icon, one entry point; the old square tile is gone. Opens boardSheet. -->
-  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icBoard" data-new="1"><span class="c c-board">🎛️</span>לוח בקרה</button><button type="button" class="ic icNew" data-grp="work" id="icLeadBoard" data-new="1"><span class="c c-lboard">🔔</span>לוח לידים</button>' : ''}
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icBoard" data-new="1"><span class="c c-board">🎛️</span>לוח בקרה</button>' : ''}
   <!-- 30.11.2026, Itzik: "תעביר את אקורדים מאריח לאייקון עגול". One tap opens his own chords link (D.chordsUrl); the tile is gone. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1" data-upd="20261204-pick"><span class="c c-chd"><img src="icons/chords.png?v=strings1" alt=""></span>Tonikey</button>' : ''}
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>' : ''}
@@ -10608,7 +10631,7 @@ function checkFresh(){
   // Never mid typing either (30.9, voice note: "באמצע הקלדה יש ריענון וזה מוחק
   // לי את הכל"). The new build waits for the next check after he stops.
   if(typingNow()){softRefresh(v);markUpd(false);return;}
-  /*ITZIK:BEGIN*/if(document.getElementById('leadsTable')){softRefresh(v);markUpd(false);return;}/*ITZIK:END*/
+  /*ITZIK:BEGIN*/if(document.getElementById('leadsTable')||document.getElementById('fcSheet')){softRefresh(v);markUpd(false);return;}/*ITZIK:END*/
   // Reading on the home screen: the data comes in, the reload waits.
   if(!jump&&readingNow()){softRefresh(v);markUpd(false);afterReading();return;}
   // A new build is up. Say so before reloading, so a reply that landed while
@@ -12593,6 +12616,7 @@ function navLabels(){
 function pane(w){
  /*ITZIK:BEGIN*/if(w==='l'){window.leadsTableOpen();return;}/*ITZIK:END*/
  var moved=(panePrev!==w);
+ /*ITZIK:BEGIN*/if(moved&&window.homeArrive){if(w==='h')window.homeArrive();else window.homeLeave();}/*ITZIK:END*/
  if(w==='h')navStack=[];
  else if(moved&&!navgoing&&panePrev&&PANES[panePrev]){
   navStack.push({pane:panePrev,y:window.pageYOffset||document.documentElement.scrollTop||0});
@@ -20272,6 +20296,8 @@ function lbHm(iso){var t=Date.parse(iso);if(isNaN(t))return '';return new Intl.D
 function lbState(r){var s=r.status||'חדש';return s==='נסגר'?'ok':s==='אבד'?'miss':s==='חדש'?'no':'wait';}
 function lbWa(p){var d=String(p||'').replace(/[^0-9]/g,'');if(d.indexOf('0')===0)d='972'+d.slice(1);return 'https://wa.me/'+d;}
 function leadBoard(wk){
+ // 22.12.2026, Itzik: one leads form. Whatever still asks for the weekly board gets the leads table.
+ if(window.leadsTableOpen())return;
  if(typeof wk==='number')LB_WEEK=wk;
  // the leads travel sealed and load on demand, like in 💼 העסק שלי
  // 21.11.2026: asks for the file only while it is really not loaded yet. With no leads at all, ensure() has nothing to
@@ -20341,7 +20367,6 @@ function leadBoard(wk){
  };
  document.body.appendChild(w);
 }
-on('icLeadBoard',function(){leadBoard(0);});
 
 on('icBoard',function(){
  // on a computer the board opens over the whole screen (the click is the gesture the browser needs)
@@ -23901,6 +23926,53 @@ document.getElementById('bareBtn').onclick=function(){
  window.scrollTo(0,0);
 };
 bareApply(bareGet());
+/*ITZIK:BEGIN*/
+/*
+  22.12.2026, Itzik: "כשאני נכנס למסך הבית ... אני צריך למסך הראשי עם האייקונים והאריחים". Every arrival at home (open,
+  reload, back to the tab, בית) shows the tiles open and the chat closed. It overrides, on arrival only, the folded home
+  (bareHome) and the docked conversation of the desktop (lib/trade-desk.js). The chat is kept, and opens when he taps to
+  open it or sends from the write box; a refresh does not close it under his hands.
+*/
+(function(){
+ window.fcNoAuto=1;
+ var draft='';
+ function el(i){return document.getElementById(i);}
+ function chatClose(){
+  var s=el('fcSheet');if(!s)return;
+  var ta=el('fcText');if(ta&&ta.value)draft=ta.value;
+  var x=s.querySelector('.yx');if(x)x.click();else s.remove();
+ }
+ function inUse(){var ta=el('fcText');return !!(el('fcSheet')&&((ta&&ta.value.trim())||(typeof fcS!=='undefined'&&fcS.busy)));}
+ function tiles(){try{localStorage.setItem('bareHome','0');}catch(e){}bareApply(false);}
+ window.homeArrive=function(){chatClose();tiles();};
+ window.homeLeave=chatClose;
+ function back(){
+  if(document.hidden||document.body.classList.contains('offHome')||inUse())return;
+  var o=document.querySelector('.ysheet:not(#fcSheet),.fview,#leadsTable');if(o)return;
+  window.homeArrive();
+ }
+ document.addEventListener('visibilitychange',back);
+ window.addEventListener('pageshow',function(e){if(e.persisted)back();});
+ document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#nH,#homeBtn');if(b)window.homeArrive();},true);
+ // On the computer the chat docks under the folded home, so while it is open the tiles are hidden by CSS only. The bare
+ // class is not touched: changing it on close made the back button bookkeeping (histSync) push and go back at once.
+ var css=document.createElement('style');
+ css.textContent='@media (min-width:1000px) and (pointer:fine){body:not(.offHome):has(#fcSheet) #pH>*:not(#talkCard):not(#approvalsBox):not(#leadAlert):not(#tradeCards):not(#mgrTop){display:none!important}'
+  // the desktop layout hides "להמשיך את השיחה" because its chat was docked; here it is the way to tap it open
+  +'body:not(.offHome):not(:has(#fcSheet)) #talkCard #gBackChat:not([hidden]){display:block!important}}';
+ document.head.appendChild(css);
+ new MutationObserver(function(){
+  var ta=el('fcText');if(ta&&draft&&!ta.value){ta.value=draft;draft='';}
+ }).observe(document.body,{childList:true});
+ // sending from the write box opens the conversation (that is the only call with plain)
+ var send=window.fcSend;
+ if(typeof send==='function')window.fcSend=function(text,force,plain){
+  var r=send.apply(this,arguments);
+  if(plain&&String(text||'').trim()&&!el('fcSheet')){try{fcS.inl=false;window.fcSheet();}catch(e){}}
+  return r;
+ };
+})();
+/*ITZIK:END*/
 // The chat tile is gone with the archive button, for the same reason: one
 // button for messages. The tile's counter is gone with it; the count lives on
 // that one button.

@@ -3526,7 +3526,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-22T11:20:02.923Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-22T11:22:01.864Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4148,7 +4148,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
     if (t) document.documentElement.style.setProperty('--dkChatTop', Math.round(t + 12) + 'px');
   }
   function ensureChat() {
-    if (!mql.matches || !homeShown() || $('fcSheet') || window.fcUserClosed) return;
+    if (window.fcNoAuto || !mql.matches || !homeShown() || $('fcSheet') || window.fcUserClosed) return;
     var row = $('fcRow'); if (!row || row.hidden) return;
     if (typeof window.fcSheet !== 'function' || !window.fcSheet.gW) { if (tries++ < 20) setTimeout(ensureChat, 400); return; }
     var now = Date.now(); reopens = reopens.filter(function (t) { return now - t < 10000; }); if (reopens.length > 4) return; reopens.push(now);
@@ -4220,7 +4220,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
 
 
  <div id="askBox"></div>
-<div class="grid" id="blkBiz"><button type="button" class="gt g16" id="gSend" hidden data-new="1"><b>📤 הודעות לשליחה</b><small>מוכנות לך אחת אחת</small></button><button type="button" class="gt g16" id="gReq" hidden data-new="1"><b>📨 בקשה מהמנהלה</b><small>בקשה מלקוח</small></button><button type="button" class="gt g16" id="gVisits" hidden data-new="1"><b>👀 כניסות לקוחות</b><small>מתי נכנסו ולכמה זמן</small></button><button type="button" class="gt g16" id="gDemoSt" data-new="1"><b>📊 מוניטור ההדגמה</b><small>כניסות, שאלות ווואטסאפ</small></button><button type="button" class="gt g16" id="gAffs" hidden data-new="1"><b>🤝 שותפים</b><small>מי הגיע דרך שי</small></button><button type="button" class="gt g16" id="gLeads" data-lnew="2026-12-21T15:57:27.867Z" data-lwho="שרלי"><b>🔔 לידים</b><small>ליד חדש אחד</small></button><script>(function(){var t=document.getElementById("gLeads");if(!t)return;var k=t.getAttribute("data-lnew"),s="";try{s=localStorage.getItem("leadsTileSeen")||"";}catch(e){}var sm=t.querySelector("small"),all=sm?sm.textContent:"";if(k&&s!==k){t.classList.add("leadNew");var w=t.getAttribute("data-lwho")||"";if(sm)sm.textContent="ליד חדש"+(w?": "+w:"");}var al=document.createElement("div");al.id="leadAlert";var place=function(){var h=document.getElementById("pH");if(!h)return;if(t.parentNode!==al)al.appendChild(t);if(al.parentNode!==h)h.insertBefore(al,h.firstChild);};place();document.addEventListener("DOMContentLoaded",place);setTimeout(place,1500);t.addEventListener("click",function(){try{if(k)localStorage.setItem("leadsTileSeen",k);}catch(e){}t.classList.remove("leadNew");if(sm)sm.textContent=all;if(typeof bizSheet==="function"){bizSheet("leads");if(typeof bzOpenDrawer==="function")bzOpenDrawer("leads");}});})();</script><button type="button" class="gt g16" data-grp="work" id="gBiz" data-new="1" data-upd="20261126-paycard-agr-202612201306-li-queue-20261109-cb1115"><b>💼 העסק שלי</b><small>לידים, לקוחות, כסף, ומה לחזור אליו</small></button></div><script>
+<div class="grid" id="blkBiz"><button type="button" class="gt g16" id="gSend" hidden data-new="1"><b>📤 הודעות לשליחה</b><small>מוכנות לך אחת אחת</small></button><button type="button" class="gt g16" id="gReq" hidden data-new="1"><b>📨 בקשה מהמנהלה</b><small>בקשה מלקוח</small></button><button type="button" class="gt g16" id="gVisits" hidden data-new="1"><b>👀 כניסות לקוחות</b><small>מתי נכנסו ולכמה זמן</small></button><button type="button" class="gt g16" id="gDemoSt" data-new="1"><b>📊 מוניטור ההדגמה</b><small>כניסות, שאלות ווואטסאפ</small></button><button type="button" class="gt g16" id="gAffs" hidden data-new="1"><b>🤝 שותפים</b><small>מי הגיע דרך שי</small></button><button type="button" class="gt g16" id="gLeads" data-lnew="2026-12-19T09:15:34.029Z" data-lwho="רז"><b>🔔 לידים</b><small>ליד חדש אחד</small></button><script>(function(){var t=document.getElementById("gLeads");if(!t)return;var k=t.getAttribute("data-lnew"),s="";try{s=localStorage.getItem("leadsTileSeen")||"";}catch(e){}var sm=t.querySelector("small"),all=sm?sm.textContent:"";if(k&&s!==k){t.classList.add("leadNew");var w=t.getAttribute("data-lwho")||"";if(sm)sm.textContent="ליד חדש"+(w?": "+w:"");}var al=document.createElement("div");al.id="leadAlert";var place=function(){var h=document.getElementById("pH");if(!h)return;if(t.parentNode!==al)al.appendChild(t);if(al.parentNode!==h)h.insertBefore(al,h.firstChild);};place();document.addEventListener("DOMContentLoaded",place);setTimeout(place,1500);t.addEventListener("click",function(){try{if(k)localStorage.setItem("leadsTileSeen",k);}catch(e){}t.classList.remove("leadNew");if(sm)sm.textContent=all;if(typeof bizSheet==="function"){bizSheet("leads");if(typeof bzOpenDrawer==="function")bzOpenDrawer("leads");}});})();</script><button type="button" class="gt g16" data-grp="work" id="gBiz" data-new="1" data-upd="20261126-paycard-agr-202612201306-li-queue-20261109-cb1115"><b>💼 העסק שלי</b><small>לידים, לקוחות, כסף, ומה לחזור אליו</small></button></div><script>
 (function(){
  var K='leadSeen';
  function seen(){try{return JSON.parse(localStorage.getItem(K)||'[]');}catch(e){return [];}}
@@ -4350,7 +4350,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9.5 13.5h1.5v4M14 13.5h2l-1.5 4"/></svg></span>יומן</a>
   <button type="button" class="ic icNew" data-grp="day" id="icPersonal" data-new="1"><span class="c c-ps">🏡</span>מצב אישי</button>
   <button type="button" class="ic icNew" data-grp="work" id="icDub" data-new="1" data-upd="20261201-dub"><span class="c c-dub">🎙️</span>דיבוב</button>
-  <button type="button" class="ic icNew" data-grp="work" id="icBoard" data-new="1"><span class="c c-board">🎛️</span>לוח בקרה</button><button type="button" class="ic icNew" data-grp="work" id="icLeadBoard" data-new="1"><span class="c c-lboard">🔔</span>לוח לידים</button>
+  <button type="button" class="ic icNew" data-grp="work" id="icBoard" data-new="1"><span class="c c-board">🎛️</span>לוח בקרה</button>
   <button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1" data-upd="20261204-pick"><span class="c c-chd"><img src="icons/chords.png?v=strings1" alt=""></span>Tonikey</button>
   <button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>
@@ -6091,7 +6091,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='c3d96cc6bc';
+var CODE_ID='cde0fe2d40';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -8381,7 +8381,7 @@ function checkFresh(){
   }
   if(recStarting||rec){softRefresh(v);markUpd(false);return;}
   if(typingNow()){softRefresh(v);markUpd(false);return;}
-  if(document.getElementById('leadsTable')){softRefresh(v);markUpd(false);return;}
+  if(document.getElementById('leadsTable')||document.getElementById('fcSheet')){softRefresh(v);markUpd(false);return;}
   if(!jump&&readingNow()){softRefresh(v);markUpd(false);afterReading();return;}
   if(what&&liveSeen!==v.builtAt){liveSeen=v.builtAt;what.textContent='יש תשובה חדשה. טוען.';}
   var seen='';
@@ -9841,6 +9841,7 @@ function navLabels(){
 function pane(w){
  if(w==='l'){window.leadsTableOpen();return;}
  var moved=(panePrev!==w);
+ if(moved&&window.homeArrive){if(w==='h')window.homeArrive();else window.homeLeave();}
  if(w==='h')navStack=[];
  else if(moved&&!navgoing&&panePrev&&PANES[panePrev]){
   navStack.push({pane:panePrev,y:window.pageYOffset||document.documentElement.scrollTop||0});
@@ -16229,6 +16230,7 @@ function lbHm(iso){var t=Date.parse(iso);if(isNaN(t))return '';return new Intl.D
 function lbState(r){var s=r.status||'חדש';return s==='נסגר'?'ok':s==='אבד'?'miss':s==='חדש'?'no':'wait';}
 function lbWa(p){var d=String(p||'').replace(/[^0-9]/g,'');if(d.indexOf('0')===0)d='972'+d.slice(1);return 'https://wa.me/'+d;}
 function leadBoard(wk){
+ if(window.leadsTableOpen())return;
  if(typeof wk==='number')LB_WEEK=wk;
  if(typeof ensure==='function'&&!(D.biz&&D.biz.length)&&LAZY.biz&&!lazyDone.biz&&!leadBoard._t){leadBoard._t=1;return ensure('biz',function(){leadBoard._t=0;leadBoard();});}
  leadBoard._t=0;
@@ -16293,7 +16295,6 @@ function leadBoard(wk){
  };
  document.body.appendChild(w);
 }
-on('icLeadBoard',function(){leadBoard(0);});
 
 on('icBoard',function(){
  try{if(BD_LAND&&BD_DESK&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});}catch(e){}
@@ -19353,6 +19354,43 @@ document.getElementById('bareBtn').onclick=function(){
  window.scrollTo(0,0);
 };
 bareApply(bareGet());
+
+(function(){
+ window.fcNoAuto=1;
+ var draft='';
+ function el(i){return document.getElementById(i);}
+ function chatClose(){
+  var s=el('fcSheet');if(!s)return;
+  var ta=el('fcText');if(ta&&ta.value)draft=ta.value;
+  var x=s.querySelector('.yx');if(x)x.click();else s.remove();
+ }
+ function inUse(){var ta=el('fcText');return !!(el('fcSheet')&&((ta&&ta.value.trim())||(typeof fcS!=='undefined'&&fcS.busy)));}
+ function tiles(){try{localStorage.setItem('bareHome','0');}catch(e){}bareApply(false);}
+ window.homeArrive=function(){chatClose();tiles();};
+ window.homeLeave=chatClose;
+ function back(){
+  if(document.hidden||document.body.classList.contains('offHome')||inUse())return;
+  var o=document.querySelector('.ysheet:not(#fcSheet),.fview,#leadsTable');if(o)return;
+  window.homeArrive();
+ }
+ document.addEventListener('visibilitychange',back);
+ window.addEventListener('pageshow',function(e){if(e.persisted)back();});
+ document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#nH,#homeBtn');if(b)window.homeArrive();},true);
+ var css=document.createElement('style');
+ css.textContent='@media (min-width:1000px) and (pointer:fine){body:not(.offHome):has(#fcSheet) #pH>*:not(#talkCard):not(#approvalsBox):not(#leadAlert):not(#tradeCards):not(#mgrTop){display:none!important}'
+  +'body:not(.offHome):not(:has(#fcSheet)) #talkCard #gBackChat:not([hidden]){display:block!important}}';
+ document.head.appendChild(css);
+ new MutationObserver(function(){
+  var ta=el('fcText');if(ta&&draft&&!ta.value){ta.value=draft;draft='';}
+ }).observe(document.body,{childList:true});
+ var send=window.fcSend;
+ if(typeof send==='function')window.fcSend=function(text,force,plain){
+  var r=send.apply(this,arguments);
+  if(plain&&String(text||'').trim()&&!el('fcSheet')){try{fcS.inl=false;window.fcSheet();}catch(e){}}
+  return r;
+ };
+})();
+
 var gChatEl=document.getElementById('gChat');
 if(gChatEl)gChatEl.onclick=function(){openAnswers('all',true);};
 (function(){

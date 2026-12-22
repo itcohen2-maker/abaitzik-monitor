@@ -129,3 +129,18 @@ test('the test sends from the site are not leads', () => {
   assert.equal(b.leadFromSite('ליד מהאתר x\nשם: בדיקה של קלוד\nטלפון: 0500000000', '2026-10-21T06:00:00.000Z', 'i'), null);
   assert.equal(b.leadFromSite('הודעה רגילה', '2026-10-21T06:00:00.000Z', 'i'), null);
 });
+
+test('a comment on a post is not a lead: not stale, not due, not counted, no score cost', () => {
+  const now = Date.parse('2026-12-22T09:00:00Z');
+  const old = { kind: 'lead', status: 'חדש', at: '2026-12-01T08:00:00Z', phone: '0500000000' };
+  const s = summary([
+    Object.assign({ id: 'real', source: 'messenger' }, old),
+    Object.assign({ id: 'pc', source: 'post-comment', nextAt: '2026-12-22' }, old),
+    Object.assign({ id: 'pc2', source: 'post-comment', nextAt: '2026-12-23', status: 'הצעה' }, old, { status: 'הצעה' }),
+  ], now);
+  assert.deepStrictEqual(s.staleLeads.map(x => x.id), ['real']);
+  assert.deepStrictEqual([s.due, s.tomorrow, s.stuckOffers], [[], [], []]);
+  assert.deepStrictEqual(s.callbacks.map(x => x.id), ['real']);
+  assert.strictEqual(s.counts.lead, 1);
+  assert.strictEqual(s.score, 92);
+});
