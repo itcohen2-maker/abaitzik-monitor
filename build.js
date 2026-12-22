@@ -1036,6 +1036,8 @@ function build() {
       return out; } catch (e) { return null; } })(),
     // 7.11.2026: a customer's key for the fast chat on wa-bridge (data/fc-key.txt, sealed like the rest of D).
     fcKey: inst.name === 'abaitzik' ? '' : (() => { try { const k = fs.readFileSync(path.join(inst.dataPath, 'fc-key.txt'), 'utf8').trim(); return /^[a-f0-9]{24,64}$/.test(k) ? k : ''; } catch (e) { return ''; } })(),
+    // 22.12.2026: the private page of the card charges matched to invoices (match-charges.py --publish). The link lives in data/status/charges-url.txt, sealed like the rest of D.
+    chargesUrl: inst.name !== 'abaitzik' ? '' : (() => { try { const u = fs.readFileSync(path.join(inst.dataPath, 'status', 'charges-url.txt'), 'utf8').trim(); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]{20}\.html$/.test(u) ? u : ''; } catch (e) { return ''; } })(),
     demoFcKey: inst.name === 'abaitzik' ? (() => { try { const k = (JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'fastchat', 'tenants.json'), 'utf8')).demo || {}).key || ''; return /^[a-f0-9]{24,64}$/.test(k) ? k : ''; } catch (e) { return ''; } })() : '',
     // 7.11.2026: 🔌 חיבורים, what is connected and a connect link for each (lib/connections.js). His copy only.
     conn: (() => {
@@ -5651,6 +5653,9 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 19.11.2026, Itzik: "תעשה לי אייקון במוניטור, תרשום עליו קמפיין ותיתן לי אופציה לשתף אותו" (round, not a tile). Opens campShare():
        the page of every active ad per campaign plus the videos waiting to replace them, built by /root/campaign-page.js. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>' : ''}
+  <!-- 22.12.2026, Itzik: "תפתח במוניטור אריח שיהיה כתוב שם את כל ההתאמות שעשית וסך הכל כמה יצא" (business only, nothing private).
+       Opens the private page made by C:/Users/User/invoice-tools/match-charges.py --publish on the PC (same link every month). -->
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icCharges" data-new="1"><span class="c c-its">💳</span>התאמת חיובים</button>' : ''}
   <!-- 1.12.2026, Itzik: "תכין לי במוניטור אייקון עגול עם הבחירה של כל הסרטונים האלה, ואז כל פעם אני אכנס, ילחץ, יצלם וישלח לך".
        Opens the walk prompter (form.it-solution.co.il /p/84e19c..., its scripts from tools/prompter/scripts.json on the PC) inside the monitor; walkOpen(). -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icShoot" data-new="1" data-upd="20261216-shoot"><span class="c c-dub">🎥</span>סרטונים לצילום</button>' : ''}
@@ -20220,6 +20225,7 @@ function campShare(){
 }
 // 3.12.2026, Itzik: "יש אייקון שנקרא קמפיין, תשים את הדף שמה". One tap opens the page itself (it has its own share buttons).
 on('icCamp',function(){window.open(CAMP_URL+'?v='+Date.now(),'_blank');});
+on('icCharges',function(){if(D&&D.chargesUrl)window.open(D.chargesUrl+'?v='+Date.now(),'_blank','noopener');else toast('הדף של התאמת החיובים עוד לא מוכן');});
 /*
   1.12.2026, Itzik: the walk prompter inside the monitor (icWalk). The page lives on form.it-solution.co.il, which lets
   only this one page be framed and only by this origin (Caddy @walkp/@notwalk). After a take it posts {type:'walkVideo',
