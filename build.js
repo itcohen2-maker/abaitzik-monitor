@@ -226,9 +226,11 @@ function shaiSignStamp() {
 function leadsHiddenHere() { try { return require('./lib/features.js').leadsOff(inst.dataPath, inst.name); } catch (e) { return false; } }
 function leadsTile() {
   if (leadsHiddenHere()) return '';
-  let all = [];
-  try { all = require('./lib/leads.js').readAll(inst.dataPath).filter((r) => r.kind === 'lead' && !r.test && r.source !== 'post-comment'); } catch (e) { all = []; }
-  const fresh = all.filter((r) => r.status === 'חדש');
+  let rows = [];
+  try { rows = require('./lib/leads.js').readAll(inst.dataPath).filter((r) => r.kind === 'lead'); } catch (e) { rows = []; }
+  const all = rows.filter((r) => !r.test && r.source !== 'post-comment');
+  // 22.12.2026, Itzik: his number is the one on the חדשים tab of the leads page (leadnotes/api.js list: no signup, no post-comment).
+  const fresh = inst.name === 'abaitzik' ? rows.filter((r) => r.status === 'חדש' && !['signup', 'post-comment'].includes(r.source)) : all.filter((r) => r.status === 'חדש');
   // 19.11.2026, Itzik: "ברגע שזה נכנס ללידים, האריח היה צריך להבהב והוא לא הבהב". Two holes: the home is folded
   // (bareHome), so this tile blinked where he could not see it, and the key came only from status חדש, so a note
   // moved the lead to בשיחה and the blink was gone. Now the key is the newest open lead by arrival, and a strip
@@ -5622,8 +5624,6 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 30.11.2026, Itzik: "תעביר את אקורדים מאריח לאייקון עגול". One tap opens his own chords link (D.chordsUrl); the tile is gone. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1" data-upd="20261204-pick"><span class="c c-chd"><img src="icons/chords.png?v=strings1" alt=""></span>Tonikey</button>' : ''}
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>' : ''}
-  <!-- 19.12.2026, Itzik: "אני לא רואה את האייקון". The leads page he shares with Tom; its link is in the sealed payload (D.tomPage). -->
-  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icTomCalls" data-new="1" data-upd="20261219-tom"><span class="c c-its">👥</span>שיחות עם טום</button>' : ''}
   ${inst.name === 'abaitzik' && CALLKIT_URL ? '<button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>' : ''}
   <!-- 19.11.2026, Itzik: "תעשה לי אייקון במוניטור, תרשום עליו קמפיין ותיתן לי אופציה לשתף אותו" (round, not a tile). Opens campShare():
        the page of every active ad per campaign plus the videos waiting to replace them, built by /root/campaign-page.js. -->
@@ -10608,6 +10608,7 @@ function checkFresh(){
   // Never mid typing either (30.9, voice note: "באמצע הקלדה יש ריענון וזה מוחק
   // לי את הכל"). The new build waits for the next check after he stops.
   if(typingNow()){softRefresh(v);markUpd(false);return;}
+  /*ITZIK:BEGIN*/if(document.getElementById('leadsTable')){softRefresh(v);markUpd(false);return;}/*ITZIK:END*/
   // Reading on the home screen: the data comes in, the reload waits.
   if(!jump&&readingNow()){softRefresh(v);markUpd(false);afterReading();return;}
   // A new build is up. Say so before reloading, so a reply that landed while
@@ -12590,6 +12591,7 @@ function navLabels(){
  for(var i=0;i<bars.length;i++)bars[i].textContent='חזרה';
 }
 function pane(w){
+ /*ITZIK:BEGIN*/if(w==='l'){window.leadsTableOpen();return;}/*ITZIK:END*/
  var moved=(panePrev!==w);
  if(w==='h')navStack=[];
  else if(moved&&!navgoing&&panePrev&&PANES[panePrev]){
@@ -20172,7 +20174,6 @@ function boardMore(){
  };
  document.body.appendChild(w);
 }
-${inst.name === 'abaitzik' ? "on('icTomCalls',function(){if(D.tomPage)window.open(D.tomPage,'_blank','noopener');else toast('הקישור עוד נטען, נסה שוב');});" : ''}
 ${CALLKIT_URL ? "on('icCallKit',function(){if(window.CK_URL)window.open(window.CK_URL,'_blank','noopener');});" : ''}
 // 25.11.2026, Itzik: every lead opens the call sheet already filled with his name and phone (lib/call-kit.html reads the hash).
 /* 19.12.2026: a private link never goes into the clear page (the repo is public). It comes in the sealed payload. */
@@ -20406,6 +20407,7 @@ function handleSheet(req){
   var t=e.target;if(t===w)return close();
   var a=t.getAttribute&&t.getAttribute('data-a');
   if(a==='x')return close();
+  if(a==='go'&&String((t.parentNode.parentNode.querySelector('b')||{}).textContent).indexOf('🔔')===0){w.remove();window.leadsTableOpen();return;}
   if(a==='go'){var l=t.getAttribute('data-l');w.remove();if(MG_GO[l])MG_GO[l]();return;}
   if(a==='del'){leadDelAsk(t.getAttribute('data-n'),t.getAttribute('data-b'),function(){document.getElementById('hdList').innerHTML=rows();paintHandle();});return;}
   if(a==='done'){
@@ -21330,9 +21332,59 @@ function bzRow(r,extra){
 }
 // 18.11.2026 (review): a nextAt as he reads it, in Israel time ("19.11 09:00"). A date only one (older leads, a customer's) stays as it was.
 function bzNextAtTxt(x){x=String(x||'').trim();if(!x||/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(x))return x;var m=/^([0-9]{4})-([0-9]{2})-([0-9]{2}) ([0-9]{2}):([0-9]{2})$/.exec(x);if(m)return (+m[3])+'.'+(+m[2])+' '+m[4]+':'+m[5];var n=Date.parse(x);if(isNaN(n))return x;var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(n)).forEach(function(q){p[q.type]=q.value;});return (+p.day)+'.'+(+p.month)+' '+(p.hour==='24'?'00':p.hour)+':'+p.minute;}
+/*ITZIK:BEGIN*/
+/* 22.12.2026, Itzik: "טופס אחד, קישור אחד לכולם". The leads here are the leads page he shares with Tom, one and the same.
+   Every way into the leads opens that page, full screen, and the old board is never drawn in his copy.
+   Assigned to window on purpose, so a customer copy has no trace of it. */
+window.leadsTableOpen=function(){
+ if(document.getElementById('leadsTable'))return true;
+ if(!document.getElementById('ltCss')){
+  var s=document.createElement('style');s.id='ltCss';
+  s.textContent='#leadsTable{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:99985;background:#fff;color:#0f1e3d;display:flex;flex-direction:column;direction:rtl;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}'
+   +'#leadsTable .ltBar{display:flex;align-items:center;padding:6px 10px;border-bottom:1px solid #d9dee8}'
+   +'#leadsTable button{font:inherit;border:0;background:none;color:#0f1e3d;cursor:pointer}'
+   +'#leadsTable .ltBack{font-size:16px;font-weight:700;min-height:40px;display:flex;align-items:center;gap:8px;padding:0 4px}#leadsTable .ltBack i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#0f1e3d;color:#fff;display:flex;align-items:center;justify-content:center}'
+   +'#leadsTable .ltMsg{text-align:center;padding:40px 16px;font-size:18px}#leadsTable .ltMsg button{display:block;margin:14px auto 0;border:1px solid #b9c2d3;border-radius:10px;padding:10px 18px}'
+   +'#leadsTable iframe{flex:1;width:100%;min-height:0;border:0}';
+  document.head.appendChild(s);
+ }
+ window.ltDeep=false;
+ var w=document.createElement('div');w.id='leadsTable';w.setAttribute('data-xsheet','1');w.setAttribute('role','dialog');w.setAttribute('aria-label','לידים');
+ w.innerHTML='<div class="ltBar"><button type="button" class="ltBack" data-act="close" aria-label="סגירה וחזרה למוניטור"><i>✕</i>→ חזרה למוניטור</button></div><div class="ltMsg">טוען את הלידים</div>';
+ /* a lead open inside the frame holds a history step of its own: step back over it before the frame goes, or the next back press does nothing */
+ w.querySelector('.ltBack').onclick=function(){if(!window.ltDeep){w.remove();return;}window.ltDeep=false;history.back();setTimeout(function(){w.remove();},150);};
+ document.body.appendChild(w);
+ var msg=w.querySelector('.ltMsg'),n=0;
+ /* the page's address travels sealed with the data: wait for it, and never fall back to anything else */
+ (function go(){
+  if(!w.isConnected)return;
+  if(window.D&&D.tomPage){var f=document.createElement('iframe');f.title='לידים';f.src=D.tomPage+'#itzik';msg.remove();w.appendChild(f);return;}
+  if(++n<40){setTimeout(go,250);return;}
+  msg.innerHTML='לא הצלחתי לטעון את הלידים.<button type="button">לנסות שוב</button>';
+  msg.querySelector('button').onclick=function(){n=0;msg.textContent='טוען את הלידים';if(typeof checkFresh==='function')checkFresh();go();};
+ })();
+ return true;
+};
+window.addEventListener('message',function(e){var f=document.querySelector('#leadsTable iframe');if(f&&e.source===f.contentWindow&&e.data)window.ltDeep=!!e.data.ltOpen;});
+/* Taps that lead to the leads. Only his finger (isTrusted): a drawer the code opens by itself shows the one button. */
+document.addEventListener('click',function(e){
+ var t=e.target;if(!e.isTrusted||!t||!t.closest)return;
+ var hit=t.closest('[data-lt="open"]');
+ if(!hit&&!t.closest('.rx,.rx-snz,.rx-cm'))hit=t.closest('.mg-list li[data-go="biz"]');
+ if(!hit&&t.closest('#bizSheet')){
+  hit=t.closest('[data-go="leads"],[data-bz="tab"][data-t="leads"],.dwKey[aria-label^="לידים ולקוחות"]');
+  var su=t.closest('.dw>summary');if(!hit&&su&&!su.parentNode.open&&su.parentNode.querySelector('.bzPane[data-t="leads"]'))hit=su;
+ }
+ if(!hit)return;
+ e.preventDefault();e.stopPropagation();
+ var m=hit.closest('.bzSide');if(m)m.classList.remove('on');
+ window.leadsTableOpen();
+},true);
+/*ITZIK:END*/
 function bizSheet(t0){
  // 19.12.2026, Itzik: the tile jumped straight to the leads. on() hands over the click event, and it was taken for a tab name.
  if(typeof t0!=='string')t0='';
+ /*ITZIK:BEGIN*/if((t0==='leads'||t0==='due')&&window.leadsTableOpen())return;/*ITZIK:END*/
  // 24.11.2026: every opening pulls the leads again, so a lead that came in while the page stayed open shows.
  if(LAZY&&LAZY.biz)lazyDone.biz=false;
  ensure('biz',function(){
@@ -22137,7 +22189,7 @@ function bizSheet(t0){
     var sm=!mq.matches;if(B.classList.contains('lbXm')!==sm)B.classList.toggle('lbXm',sm); // 3.12.2026, Itzik: "גם בנייד תפריט צד": on a phone the menu slides in from ☰
     if(!B.querySelector('.lbxNav')){
      B.insertAdjacentHTML('afterbegin','<nav class="lbxNav"><button type="button" class="lbxHome" data-lx="x"><span>🏠 חזרה למוניטור</span></button><b class="lbxH">🔔 לידים</b><div class="lbxF"></div><div class="lbxSep"></div>'
-      +''+(D.tomPage?'<button type="button" data-tom="1" onclick="window.open(D.tomPage,\\'_blank\\',\\'noopener\\')"><span>📞 שיחות עם טום</span></button>':'')+'<button type="button" data-lx="cal"><span>📅 היומן שלי</span></button><button type="button" data-lx="add"><span>➕ ליד חדש</span></button>'
+      +''+'<button type="button" data-lx="cal"><span>📅 היומן שלי</span></button><button type="button" data-lx="add"><span>➕ ליד חדש</span></button>'
       +'<div class="lbxSep"></div><b class="lbxH">🧭 לעבור למקום אחר</b><div class="lbxGo"></div>'
       +'<div class="lbxAdd" hidden><input class="lbxAn" placeholder="שם, טלפון ומה הוא רוצה"><input class="lbxAm" type="email" placeholder="מייל (לא חובה)"><button type="button" data-lx="addgo">להוסיף</button></div>'
       +'</nav>'
@@ -22435,6 +22487,7 @@ function bizSheet(t0){
    if(tab==='docs')return docsHtml();
    if(tab==='li')return liHtml();
    // 1.11, Itzik: "תשים את ההצעה גם במוניטור". The official quote for Shai Bodek (3 packages), the demo on 3.11.
+   /*ITZIK:BEGIN*/if(tab==='leads')return '<button type="button" class="yb yb1" data-lt="open">🔔 לפתוח את הלידים</button>';/*ITZIK:END*/
    return '<div class="bzHead">🔔 לידים: כל מה שנכנס, במקום אחד</div>'+ldBoardHtml()+newLeadHtml();
   }
   // 2.11, Itzik: a tab with something new blinks until he opens it. The stamp changes whenever something is added there.
@@ -22458,7 +22511,7 @@ function bizSheet(t0){
   ((D.agr&&D.agr.clients)||[]).forEach(function(c,i){tabs.splice(1+i,0,['agr'+i,'🩺',c.tab||c.client]);});
   // 1.11.2026: the client demo starts from here (lib/demo-mode.js).
   // 16.11.2026, Itzik: "שים לינק בעסק שלי לסירטונים". Opens 🎬 הסרטונים (vidSheet) from here.
-  var html='<button type="button" class="yb bzBackTop" data-bz="back" data-tdy="1">→ חזרה</button>'+'<button type="button" class="yb bzBackTop" data-bz="vid">🎬 הסרטונים</button>'+(D.tomPage?'<a class="yb bzBackTop" style="text-decoration:none;display:flex;justify-content:center" target="_blank" rel="noopener" href="'+esc(D.tomPage)+'">📞 שיחות עם טום</a>':'')+'<div class="biz"><div class="bzMicRow"><button type="button" id="bizMic" class="bzMic" aria-label="דבר אליי">'
+  var html='<button type="button" class="yb bzBackTop" data-bz="back" data-tdy="1">→ חזרה</button>'+'<button type="button" class="yb bzBackTop" data-bz="vid">🎬 הסרטונים</button>'+'<div class="biz"><div class="bzMicRow"><button type="button" id="bizMic" class="bzMic" aria-label="דבר אליי">'
    +'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8.5 21h7"/></svg></button></div>'
    +'<div class="bzTop">'+scoreHtml()+'<p class="bzUrg"><b>'+esc((S&&S.urgent)||'אין עדיין נתונים.')+'</b></p></div>'
    // 4.11.2026, Itzik picked ד instead of the thick tab rail: coloured keys on top, a drawer per tab (lib/drawers-ui.js).
@@ -22496,6 +22549,7 @@ function bizSheet(t0){
      +tabs.map(function(t){return '<button type="button" data-go="'+esc(t[0])+'">'+t[1]+' '+esc(t[2])+'</button>';}).join('')
      +(tabs.some(function(t){return t[0]==='leads';})?'<button type="button" data-go="lbsum">📋 סיכום הלידים</button>':'')
      +'<button type="button" data-go="vid">🎬 הסרטונים</button><button type="button" data-go="back">→ חזרה</button></div>';
+    /*ITZIK:BEGIN*/[].forEach.call(nav.querySelectorAll('[data-go="lbsum"]'),function(x){x.remove();});/*ITZIK:END*/
     el.appendChild(nav);
     var sb=nav.querySelector('.bzSideBtn');
     var shut=function(){nav.classList.remove('on');sb.setAttribute('aria-expanded','false');};
