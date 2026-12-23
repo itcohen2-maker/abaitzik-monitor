@@ -52,3 +52,7 @@ test('lead activity line that quotes the monitor is not a fault', () => {
   assert.ok(!FH.holdable('📍 יוסף טרבלסי', '07:05 🤖 המוניטור ענה: שום דבר לא נשלח בלי שאתה לוחץ שלח', {}));
   assert.ok(FH.holdable('תקלה אצל לקוח', 'רינת: תמלול לא נשלח', { urgent: true }));
 });
+
+test("the ideas digest is never a fault alert, even when an idea quotes a fault word", () => {
+  assert.ok(!FH.isFault({ from: "info@it-solution.co.il", subject: "💡 5 רעיונות לשיפור המוניטור", body: "סימון נשאר על המסך אחרי שמירה שנכשלה · מוניטור" }));
+});
