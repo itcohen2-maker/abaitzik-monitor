@@ -19251,7 +19251,9 @@ function vidTabs(){
   // 29.11, Itzik: "ברילים שלי יש את הטריילים גם ... לא שמת את זה שם". Trial reels only in 🧪 טריאל; newest number on top.
   {id:'me',l:'🎬 הרילים שלי',h:'הרילים שלי, החדש למעלה. רילי הניסיון באריח 🧪 טריאל',L:[{h:'🎬 מוכן לרשתות'}].concat(R.filter(function(x){return !isSh(x.it)&&!isIt(x.it)&&!/^טריאל /.test(String(x.it.n));}).map(function(x,i){return {x:x,i:i,g:x.it.o||parseInt(String(x.it.n),10)||0};}).sort(function(p,q){return (q.g-p.g)||(p.i-q.i);}).map(function(o){return o.x;}))},
   {id:'car',l:'🎠 קרוסלות'+(CARON.length?' ('+CARON.length+')':''),pulse:CARON.length,h:'קרוסלות לאבא איציק, כל הנושאים. מה שעוד לא עלה מהבהב חלש',L:carL},
-  {id:'fut',l:'💡 רילים עתידיים',h:'רעיונות, רפרנסים ותסריטים לרילים הבאים',L:[{h:'💡 רעיונות לרילים הבאים'}].concat(F.filter(function(x){return !isSh(x.it)&&!isIt(x.it)&&!plateN[x.it.n]&&!candleN[x.it.n];}))}
+  {id:'fut',l:'💡 רילים עתידיים',h:'רעיונות, רפרנסים ותסריטים לרילים הבאים',L:[{h:'💡 רעיונות לרילים הבאים'}].concat(F.filter(function(x){return !isSh(x.it)&&!isIt(x.it)&&!plateN[x.it.n]&&!candleN[x.it.n];}),
+   // 23.12.2026, radar: Ottid (formerly Lashon), local Hebrew dictation on Windows, for writing a reel script by voice (not subtitles).
+   [{h:'כלי לכתיבת תסריט בקול'},{k:'tool',lab:'Ottid: הכתבה בעברית במחשב, בלי ענן. רק לוינדוס',it:{n:'Ottid',u:'https://github.com/bustrama/lashon'}}])}
  ].map(function(t){
   // a heading with nothing under it is dropped, and a file that is not in the monitor is not shown
   var gone=rlGone();
