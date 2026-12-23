@@ -19436,7 +19436,7 @@ function trialSheet(){
     open=v;}
    var ic=/פרסום$/.test(it.n)?'📝 ':(/כריכה$/.test(it.n)?'🖼️ ':'🎬 ');
    var lab=v?(/פרסום$/.test(it.n)?'הכיתוב של סרטון '+v:(/כריכה$/.test(it.n)?'הכריכה של סרטון '+v:'הסרטון עצמו')):esc(it.t);
-   h+='<button type="button" class="yb" data-f="'+(F.length-1)+'"'+(v?' style="background:#fff"':'')+'>'+ic+lab+'</button>';});
+   h+='<button type="button" class="yb" data-f="'+(F.length-1)+'"'+(v?' style="background:#fff;color:#1a2233"':'')+'>'+ic+lab+'</button>';});
   if(open)h+='</div>';
  });
  h+='<button type="button" class="yb yx" data-a="x">סגירה</button></div>';
