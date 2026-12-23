@@ -3526,7 +3526,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-23T10:30:12.204Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-23T10:37:38.724Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4353,6 +4353,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
   <button type="button" class="ic icNew" data-grp="work" id="icBoard" data-new="1"><span class="c c-board">🎛️</span>לוח בקרה</button>
   <button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1" data-upd="20261204-pick"><span class="c c-chd"><img src="icons/chords.png?v=strings1" alt=""></span>Tonikey</button>
   <button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>
+  <button type="button" class="ic icNew" data-grp="day" id="icIchilov" data-new="1"><span class="c c-its">🚌</span>נסיעה לאיכילוב</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCharges" data-new="1"><span class="c c-its">💳</span>התאמת חיובים</button>
@@ -6092,7 +6093,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='21088898b0';
+var CODE_ID='6b4f08eeda';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -16175,6 +16176,7 @@ function campShare(){
 }
 on('icCamp',function(){window.open(CAMP_URL+'?v='+Date.now(),'_blank');});
 on('icCharges',function(){if(D&&D.chargesUrl)window.open(D.chargesUrl+'?v='+Date.now(),'_blank','noopener');else toast('הדף של התאמת החיובים עוד לא מוכן');});
+on('icIchilov',function(){if(D&&D.ichilovUrl)window.open(D.ichilovUrl+'?v='+Date.now(),'_blank','noopener');else toast('הדף של הנסיעה עוד לא מוכן');});
 var WALK_URL='https://form.it-solution.co.il/p/84e19c2a7b184f8f4a06.html',WALK_ORIGIN='https://form.it-solution.co.il';
 function walkOpen(){
  if(document.getElementById('walkWrap'))return;

@@ -1038,6 +1038,8 @@ function build() {
     fcKey: inst.name === 'abaitzik' ? '' : (() => { try { const k = fs.readFileSync(path.join(inst.dataPath, 'fc-key.txt'), 'utf8').trim(); return /^[a-f0-9]{24,64}$/.test(k) ? k : ''; } catch (e) { return ''; } })(),
     // 22.12.2026: the private page of the card charges matched to invoices (match-charges.py --publish). The link lives in data/status/charges-url.txt, sealed like the rest of D.
     chargesUrl: inst.name !== 'abaitzik' ? '' : (() => { try { const u = fs.readFileSync(path.join(inst.dataPath, 'status', 'charges-url.txt'), 'utf8').trim(); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]{20}\.html$/.test(u) ? u : ''; } catch (e) { return ''; } })(),
+    // 23.12.2026: how to get to Ichilov by the fast lane shuttle (line 861). Private page, same way as chargesUrl.
+    ichilovUrl: inst.name !== 'abaitzik' ? '' : (() => { try { const u = fs.readFileSync(path.join(inst.dataPath, 'status', 'ichilov-url.txt'), 'utf8').trim(); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]{20}\.html$/.test(u) ? u : ''; } catch (e) { return ''; } })(),
     demoFcKey: inst.name === 'abaitzik' ? (() => { try { const k = (JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'fastchat', 'tenants.json'), 'utf8')).demo || {}).key || ''; return /^[a-f0-9]{24,64}$/.test(k) ? k : ''; } catch (e) { return ''; } })() : '',
     // 7.11.2026: 🔌 חיבורים, what is connected and a connect link for each (lib/connections.js). His copy only.
     conn: (() => {
@@ -5649,6 +5651,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 30.11.2026, Itzik: "תעביר את אקורדים מאריח לאייקון עגול". One tap opens his own chords link (D.chordsUrl); the tile is gone. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icChords" data-new="1" data-upd="20261204-pick"><span class="c c-chd"><img src="icons/chords.png?v=strings1" alt=""></span>Tonikey</button>' : ''}
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>' : ''}
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icIchilov" data-new="1"><span class="c c-its">🚌</span>נסיעה לאיכילוב</button>' : ''}
   ${inst.name === 'abaitzik' && CALLKIT_URL ? '<button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>' : ''}
   <!-- 19.11.2026, Itzik: "תעשה לי אייקון במוניטור, תרשום עליו קמפיין ותיתן לי אופציה לשתף אותו" (round, not a tile). Opens campShare():
        the page of every active ad per campaign plus the videos waiting to replace them, built by /root/campaign-page.js. -->
@@ -20228,6 +20231,7 @@ function campShare(){
 // 3.12.2026, Itzik: "יש אייקון שנקרא קמפיין, תשים את הדף שמה". One tap opens the page itself (it has its own share buttons).
 on('icCamp',function(){window.open(CAMP_URL+'?v='+Date.now(),'_blank');});
 on('icCharges',function(){if(D&&D.chargesUrl)window.open(D.chargesUrl+'?v='+Date.now(),'_blank','noopener');else toast('הדף של התאמת החיובים עוד לא מוכן');});
+on('icIchilov',function(){if(D&&D.ichilovUrl)window.open(D.ichilovUrl+'?v='+Date.now(),'_blank','noopener');else toast('הדף של הנסיעה עוד לא מוכן');});
 /*
   1.12.2026, Itzik: the walk prompter inside the monitor (icWalk). The page lives on form.it-solution.co.il, which lets
   only this one page be framed and only by this origin (Caddy @walkp/@notwalk). After a take it posts {type:'walkVideo',
