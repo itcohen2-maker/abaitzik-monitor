@@ -902,7 +902,7 @@ function run(list) {
     const missed = missedOf(list, code);
     if (missed.length) {
       unmarkHandled(missed);
-      tell(
+      if (!lim && !why) tell(
         'הודעה נשארה בלי תשובה',
         'סשן הסתיים בקוד ' + code + ' ובלי לענות על ' + missed.length +
         '. הוחזרו לתור: ' + missed.map((m) => String(m.text || m.file).slice(0, 60)).join(' · ')
@@ -1174,13 +1174,13 @@ function onHold() {
   once, the customer told once a day, and the watchdog shows the real reason.
 */
 function accountFailure(text) {
-  const m = /credit balance is too low|invalid x-api-key|authentication_error|organization has been disabled|api key (is )?(invalid|expired|revoked)/i.exec(String(text || ''));
+  const m = /credit balance is too low|invalid x-api-key|authentication_error|organization has been disabled|api key (is )?(invalid|expired|revoked)|failed to authenticate|oauth session expired|could not be refreshed/i.exec(String(text || ''));
   return m ? m[0] : '';
 }
 // 17.10: a Pro or Max plan at its five hour or weekly limit. Nothing for the
 // manager to fix; the session simply waits the hour like an account hold.
 function limitFailure(text) {
-  const m = /usage limit reached|(?:5-hour|five hour|weekly|session) limit reached|rate_limit_error/i.exec(String(text || ''));
+  const m = /usage[ _]limit[ _]reached|usage_limit_reached|(?:5-hour|five hour|weekly|session) limit\b|rate[ _]limit[ _]error/i.exec(String(text || ''));
   return m ? m[0] : '';
 }
 function holdLimit(reason) {
