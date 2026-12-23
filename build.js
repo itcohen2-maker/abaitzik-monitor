@@ -1038,6 +1038,8 @@ function build() {
     fcKey: inst.name === 'abaitzik' ? '' : (() => { try { const k = fs.readFileSync(path.join(inst.dataPath, 'fc-key.txt'), 'utf8').trim(); return /^[a-f0-9]{24,64}$/.test(k) ? k : ''; } catch (e) { return ''; } })(),
     // 22.12.2026: the private page of the card charges matched to invoices (match-charges.py --publish). The link lives in data/status/charges-url.txt, sealed like the rest of D.
     chargesUrl: inst.name !== 'abaitzik' ? '' : (() => { try { const u = fs.readFileSync(path.join(inst.dataPath, 'status', 'charges-url.txt'), 'utf8').trim(); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]{20}\.html$/.test(u) ? u : ''; } catch (e) { return ''; } })(),
+    // 23.12.2026: the second sample game on 🎮. A private client demo: name and link live only in data/status/sample-game.json, sealed like the rest of D. This repo is public.
+    sampleGame: inst.name !== 'abaitzik' ? null : (() => { try { const g = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'sample-game.json'), 'utf8')); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]+\.html$/.test(g.url) ? g : null; } catch (e) { return null; } })(),
     // 23.12.2026: how to get to Ichilov by the fast lane shuttle (line 861). Private page, same way as chargesUrl.
     ichilovUrl: inst.name !== 'abaitzik' ? '' : (() => { try { const u = fs.readFileSync(path.join(inst.dataPath, 'status', 'ichilov-url.txt'), 'utf8').trim(); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]{20}\.html$/.test(u) ? u : ''; } catch (e) { return ''; } })(),
     demoFcKey: inst.name === 'abaitzik' ? (() => { try { const k = (JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'fastchat', 'tenants.json'), 'utf8')).demo || {}).key || ''; return /^[a-f0-9]{24,64}$/.test(k) ? k : ''; } catch (e) { return ''; } })() : '',
@@ -5753,7 +5755,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 1.11, Itzik: "אייקון עגול שעוברים למצב הדגמה". lib/demo-mode.js -->
   <button type="button" class="ic" id="icDemo" data-new="1" data-upd="20261101-demo"><span class="c c-demo">🎬</span>הדגמה</button>
   <!-- 15.12.2026, Itzik: "אייקון חדש במוניטור, משחק לדוגמא", the learning game link, to send to a customer -->
-  <button type="button" class="ic" id="icGame" data-new="1" data-upd="20261217-game"><span class="c c-demo">🎮</span>משחק לדוגמא</button>
+  <button type="button" class="ic" id="icGame" data-new="1" data-upd="20261223-game"><span class="c c-demo">🎮</span>משחקים לדוגמה</button>
   <button type="button" class="ic" id="icAdd"><span class="c c-add">
    <svg viewBox="0 0 24 24" fill="none" stroke="var(--dim)" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>חדש</button>
  </div>
@@ -20585,11 +20587,16 @@ on('icGame',function(){
  var url='https://tamara-island.vercel.app';
  var nl=String.fromCharCode(10);
  var txt='היי, הכנתי לך דוגמה לעולם בתלת ממד לילדים 🎮'+nl+'אי שלם עם דמות שמטיילת בו בחופשיות.'+nl+'נפתח בלחיצה, בדפדפן:'+nl+url;
- shipOpen('gameSheet','🎮 משחק לדוגמא','<p style="white-space:pre-wrap;text-align:right;line-height:1.6;margin:8px 0">'+esc(txt)+'</p>'
+ var G=window.D&&D.sampleGame,two='';
+ if(G)two='<hr style="border:0;border-top:1px solid rgba(255,255,255,.15);margin:14px 0"><p style="text-align:right;margin:8px 0"><b>'+esc(G.name)+'</b></p>'
+  +'<a class="yb yb1" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/?text='+encodeURIComponent('להדגמה:'+nl+G.url)+'" target="_blank" rel="noopener">💬 לשלוח בוואטסאפ</a>'
+  +'<button type="button" class="yb" data-g="copy2">📋 להעתיק את הקישור</button>'
+  +'<a class="yb" style="display:block;text-align:center;text-decoration:none" href="'+esc(G.url)+'" target="_blank" rel="noopener">▶️ לפתוח את המשחק</a>';
+ shipOpen('gameSheet','🎮 משחקים לדוגמה',(G?'<p style="text-align:right;margin:8px 0"><b>האי של תמרה</b></p>':'')+'<p style="white-space:pre-wrap;text-align:right;line-height:1.6;margin:8px 0">'+esc(txt)+'</p>'
   +'<a class="yb yb1" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">💬 לשלוח ללקוחה בוואטסאפ</a>'
   +'<button type="button" class="yb" data-g="copy">📋 להעתיק את הקישור</button>'
-  +'<a class="yb" style="display:block;text-align:center;text-decoration:none" href="'+url+'" target="_blank" rel="noopener">▶️ לפתוח את המשחק</a>',
-  function(w){w.setAttribute('data-xsheet','1');w.querySelector('[data-g=copy]').onclick=function(){
+  +'<a class="yb" style="display:block;text-align:center;text-decoration:none" href="'+url+'" target="_blank" rel="noopener">▶️ לפתוח את המשחק</a>'+two,
+  function(w){w.setAttribute('data-xsheet','1');var c2=w.querySelector('[data-g=copy2]');if(c2)c2.onclick=function(){function ok2(){toast('הקישור הועתק');}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(G.url).then(ok2,function(){fallbackCopy(G.url,ok2);});else fallbackCopy(G.url,ok2);};w.querySelector('[data-g=copy]').onclick=function(){
    function ok(){toast('הקישור הועתק');}
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,function(){fallbackCopy(url,ok);});else fallbackCopy(url,ok);
   };});
