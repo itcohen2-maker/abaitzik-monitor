@@ -21453,7 +21453,7 @@ window.leadsTableOpen=function(){
  /* the page's address travels sealed with the data: wait for it, and never fall back to anything else */
  (function go(){
   if(!w.isConnected)return;
-  if(window.D&&D.tomPage){var f=document.createElement('iframe');f.title='לידים';f.src=D.tomPage+'#itzik';msg.remove();w.appendChild(f);return;}
+  if(window.D&&D.tomPage){var f=document.createElement('iframe');f.title='לידים';f.allow='web-share; clipboard-write';f.src=D.tomPage+'#itzik';msg.remove();w.appendChild(f);return;}
   if(++n<40){setTimeout(go,250);return;}
   msg.innerHTML='לא הצלחתי לטעון את הלידים.<button type="button">לנסות שוב</button>';
   msg.querySelector('button').onclick=function(){n=0;msg.textContent='טוען את הלידים';if(typeof checkFresh==='function')checkFresh();go();};
