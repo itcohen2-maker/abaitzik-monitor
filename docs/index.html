@@ -3526,7 +3526,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-24T18:30:22.888Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-24T18:31:43.653Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4355,7 +4355,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
   <button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>
   <button type="button" class="ic icNew" data-grp="day" id="icIchilov" data-new="1"><span class="c c-its">🚌</span>נסיעה לאיכילוב</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>
-  <button type="button" class="ic icNew" data-grp="work" id="icTakami" data-new="1" data-upd="20261224-takami"><span class="c c-demo">🏢</span>הדמיית דירה</button>
+  <button type="button" class="ic icNew" data-grp="work" id="icTakami" data-new="1" data-upd="20261224-takami2"><span class="c c-demo">🏢</span>דירה לדוגמה</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>
   <button type="button" class="ic icNew" data-grp="work" id="icCharges" data-new="1"><span class="c c-its">💳</span>התאמת חיובים</button>
   <button type="button" class="ic icNew" data-grp="work" id="icShoot" data-new="1" data-upd="20261216-shoot"><span class="c c-dub">🎥</span>סרטונים לצילום</button>
@@ -6095,7 +6095,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='c65991a3eb';
+var CODE_ID='869ef03f90';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -16499,7 +16499,7 @@ on('icTakami',function(){
  var url='https://takami-nine.vercel.app/';
  var nl=String.fromCharCode(10);
  var txt='היי, מצרף הדמיה של דירה בתלת ממד 🏢'+nl+url+nl+'בתוך ההדמיה מחפשים:'+nl+'קומה 7, דירה 702';
- shipOpen('takamiSheet','🏢 הדמיית דירה','<p style="white-space:pre-wrap;text-align:right;line-height:1.6;margin:8px 0">'+esc(txt)+'</p>'
+ shipOpen('takamiSheet','🏢 דירה לדוגמה','<p style="white-space:pre-wrap;text-align:right;line-height:1.6;margin:8px 0">'+esc(txt)+'</p>'
   +'<a class="yb yb1" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">💬 לשלוח ללקוח בוואטסאפ</a>'
   +'<button type="button" class="yb" data-g="copy">📋 להעתיק את המלל והקישור</button>'
   +'<a class="yb" style="display:block;text-align:center;text-decoration:none" href="'+url+'" target="_blank" rel="noopener">▶️ לפתוח את ההדמיה</a>',

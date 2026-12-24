@@ -5660,7 +5660,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icTomWed" data-new="1"><span class="c c-its">💍</span>חתונה של טום</button>' : ''}
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="day" id="icIchilov" data-new="1"><span class="c c-its">🚌</span>נסיעה לאיכילוב</button>' : ''}
   ${inst.name === 'abaitzik' && CALLKIT_URL ? '<button type="button" class="ic icNew" data-grp="work" id="icCallKit" data-new="1"><span class="c c-its">📞</span>שיחה עם לקוח</button>' : ''}
-  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icTakami" data-new="1" data-upd="20261224-takami"><span class="c c-demo">🏢</span>הדמיית דירה</button>' : ''}
+  ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icTakami" data-new="1" data-upd="20261224-takami2"><span class="c c-demo">🏢</span>דירה לדוגמה</button>' : ''}
   <!-- 19.11.2026, Itzik: "תעשה לי אייקון במוניטור, תרשום עליו קמפיין ותיתן לי אופציה לשתף אותו" (round, not a tile). Opens campShare():
        the page of every active ad per campaign plus the videos waiting to replace them, built by /root/campaign-page.js. -->
   ${inst.name === 'abaitzik' ? '<button type="button" class="ic icNew" data-grp="work" id="icCamp" data-new="1"><span class="c c-camp">📣</span>קמפיין</button>' : ''}
@@ -20612,7 +20612,7 @@ on('icTakami',function(){
  var url='https://takami-nine.vercel.app/';
  var nl=String.fromCharCode(10);
  var txt='היי, מצרף הדמיה של דירה בתלת ממד 🏢'+nl+url+nl+'בתוך ההדמיה מחפשים:'+nl+'קומה 7, דירה 702';
- shipOpen('takamiSheet','🏢 הדמיית דירה','<p style="white-space:pre-wrap;text-align:right;line-height:1.6;margin:8px 0">'+esc(txt)+'</p>'
+ shipOpen('takamiSheet','🏢 דירה לדוגמה','<p style="white-space:pre-wrap;text-align:right;line-height:1.6;margin:8px 0">'+esc(txt)+'</p>'
   +'<a class="yb yb1" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">💬 לשלוח ללקוח בוואטסאפ</a>'
   +'<button type="button" class="yb" data-g="copy">📋 להעתיק את המלל והקישור</button>'
   +'<a class="yb" style="display:block;text-align:center;text-decoration:none" href="'+url+'" target="_blank" rel="noopener">▶️ לפתוח את ההדמיה</a>',
