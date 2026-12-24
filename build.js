@@ -1040,6 +1040,8 @@ function build() {
     chargesUrl: inst.name !== 'abaitzik' ? '' : (() => { try { const u = fs.readFileSync(path.join(inst.dataPath, 'status', 'charges-url.txt'), 'utf8').trim(); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]{20}\.html$/.test(u) ? u : ''; } catch (e) { return ''; } })(),
     // 23.12.2026: the second sample game on 🎮. A private client demo: name and link live only in data/status/sample-game.json, sealed like the rest of D. This repo is public.
     sampleGame: inst.name !== 'abaitzik' ? null : (() => { try { const g = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'sample-game.json'), 'utf8')); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]+\.html$/.test(g.url) ? g : null; } catch (e) { return null; } })(),
+    // 24.12.2026: the private copy of the voice game. Only a monitor that has data/status/ez-url.txt shows it (Itzik and Alon). This repo is public.
+    ezGame: (() => { try { const u = fs.readFileSync(path.join(inst.dataPath, 'status', 'ez-url.txt'), 'utf8').trim(); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]{20}\.html$/.test(u) ? u : ''; } catch (e) { return ''; } })(),
     // 23.12.2026: how to get to Ichilov by the fast lane shuttle (line 861). Private page, same way as chargesUrl.
     ichilovUrl: inst.name !== 'abaitzik' ? '' : (() => { try { const u = fs.readFileSync(path.join(inst.dataPath, 'status', 'ichilov-url.txt'), 'utf8').trim(); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]{20}\.html$/.test(u) ? u : ''; } catch (e) { return ''; } })(),
     demoFcKey: inst.name === 'abaitzik' ? (() => { try { const k = (JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'fastchat', 'tenants.json'), 'utf8')).demo || {}).key || ''; return /^[a-f0-9]{24,64}$/.test(k) ? k : ''; } catch (e) { return ''; } })() : '',
@@ -5757,7 +5759,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 1.11, Itzik: "אייקון עגול שעוברים למצב הדגמה". lib/demo-mode.js -->
   <button type="button" class="ic" id="icDemo" data-new="1" data-upd="20261101-demo"><span class="c c-demo">🎬</span>הדגמה</button>
   <!-- 15.12.2026, Itzik: "אייקון חדש במוניטור, משחק לדוגמא", the learning game link, to send to a customer -->
-  <button type="button" class="ic" id="icGame" data-new="1" data-upd="20261224-ez"><span class="c c-demo">🎮</span>משחקים לדוגמה</button>
+  <button type="button" class="ic" id="icGame" data-new="1" data-upd="20261224-ez2"><span class="c c-demo">🎮</span>משחקים לדוגמה</button>
   <button type="button" class="ic" id="icAdd"><span class="c c-add">
    <svg viewBox="0 0 24 24" fill="none" stroke="var(--dim)" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>חדש</button>
  </div>
@@ -20590,7 +20592,8 @@ paintDemoSt();
 on('icGame',function(){
  var old=document.getElementById('gameSheet');if(old)old.remove();
  var L=[{i:'🏝️',n:'האי של תמרה',u:'https://tamara-island.vercel.app'}],G=window.D&&D.sampleGame;
- if(G){L.push({i:'🦁',n:G.name,u:G.url});L.push({i:'🐐',n:'עז צעקנית',u:'https://itcohen2-maker.github.io/ez-tzaakanit/'});}
+ if(G)L.push({i:'🦁',n:G.name,u:G.url});
+ var EZ=window.D&&D.ezGame,EZP='https://itcohen2-maker.github.io/ez-tzaakanit/';if(EZ)L.push({i:'🐐',n:'עז צעקנית',u:EZ,s:EZP});
  var w=document.createElement('div');w.id='gameSheet';w.className='ysheet';w.setAttribute('data-xsheet','1');w.setAttribute('role','dialog');w.setAttribute('aria-label','משחקים לדוגמה');
  w.innerHTML='<div style="background:#161b26;color:#fff;border-radius:22px;padding:18px;width:min(92vw,420px);margin:auto;text-align:center;position:relative">'
   +'<button type="button" data-act="close" aria-label="סגירה" style="position:absolute;top:10px;left:10px;width:38px;height:38px;border:0;border-radius:50%;background:#e8eef6;color:#16202c;font-size:18px;cursor:pointer">✕</button>'
@@ -20603,7 +20606,7 @@ on('icGame',function(){
  w.onclick=function(e){
   if(e.target===w||e.target.closest('[data-act=close]')){w.remove();return;}
   var bt=e.target.closest('[data-k]');if(!bt)return;
-  var u=L[+bt.getAttribute('data-k')].u;
+  var g=L[+bt.getAttribute('data-k')],u=g.s||g.u;
   function wa(){window.open('https://wa.me/?text='+encodeURIComponent(u),'_blank','noopener');}
   if(navigator.share)navigator.share({url:u}).catch(function(x){if(!x||x.name!=='AbortError')wa();});else wa();
  };
