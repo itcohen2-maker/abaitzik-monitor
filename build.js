@@ -5786,6 +5786,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <div id="waCard" hidden></div>
   <!-- 12.11.2026, Itzik (as a new trial customer): "איפה כל העניין של להציע לי לחבר את הגוגל". First steps card, drawn by firstSteps() until Google is connected. -->
   <div id="firstSteps" hidden></div>
+  <!-- 24.12.2026, Itzik: the voice game on Alon's home screen too. Built only where data/status/ez-url.txt exists; the link itself stays in the sealed data. -->
+  ${fs.existsSync(path.join(inst.dataPath, 'status', 'ez-url.txt')) ? '<div style="display:flex;justify-content:center;margin:8px 0"><button type="button" class="ic" id="icEz"><span class="c c-demo">🐐</span>עז צעקנית</button></div>' : ''}
   <div class="grid" id="blkTiles">${tenantTiles(inst)}${require('./lib/plan-ui.js').tile(inst.name)}</div>${tenantTools(inst)}${tenantCircleLinks(inst)}${tenantCircles(inst)}
 <!--TENANT:END-->
 
@@ -11392,6 +11394,7 @@ function on(id,fn){
  var el=document.getElementById(id);
  if(el)el.onclick=fn;
 }
+on('icEz',function(){var u=window.D&&D.ezGame;if(u)window.open(u,'_blank');});
 // He said it plainly: my answers vanish. The unread screen empties itself the
 // moment he touches a message, and after that the only copy sits buried in the
 // thread among his own messages. This screen keeps every answer I ever wrote.
