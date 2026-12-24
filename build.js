@@ -21931,6 +21931,10 @@ function bizSheet(t0){
    var h='<div class="lbBoard"><div class="bzSec"><span class="lbAllN">'+lbAllTxt(LC.filter(function(r){return !lbPost(r);}).length,LC.filter(function(r){return !lbPost(r)&&!lbShut(lbStage(r));}).length)+'</span><b class="lbCallPill">'+lbCallTxt(nNew)+'</b></div>'+ldScanHtml();
    if(!LC.length)h+=LB_HI;
    if(!A.length)return h+LB_ASK+'</div>';
+   /* 25.12.2026, Itzik: two different leads called Daniel. People who share a name get a colour each (same phone, same colour). */
+   var SN={},snKey=function(r){return String(r.phone||'').replace(/[^0-9]/g,'').slice(-9)||r.id;};
+   A.slice().reverse().forEach(function(r){var n=String(r.name||'').trim();if(!n||r.test)return;var l=SN[n]||(SN[n]=[]),q=snKey(r);if(l.indexOf(q)<0)l.push(q);});
+   function snCol(r){var l=SN[String(r.name||'').trim()];if(!l||l.length<2||r.test)return '';return ' style="display:inline-block;padding:0 9px;border-radius:8px;color:#fff;background:'+['#c2410c','#6d28d9','#0e7490','#be185d','#15803d'][l.indexOf(snKey(r))%5]+'"';}
    function row(r){
     var st=lbStage(r),i=ldInfo(r),k=lbRemOf(r),due=!!k&&k<=nowK&&!lbShut(st);
     var mk=function(f){var m=LBS.mk[r.id+'|'+f];return m?' data-mk="'+m+'"':'';};
@@ -21938,7 +21942,7 @@ function bizSheet(t0){
     var hist=r.note?ldNote(r.note).split(String.fromCharCode(10)).filter(Boolean).reverse():[];
     var tel=String(r.phone||'').replace(/[^0-9]/g,'');
     return '<details class="lbRow ldRow'+(r.test?' ldTest':(st==='חדש'?' ldNew':''))+(hasSg&&r.source==='signup'?' lbHide':'')+'" data-id="'+esc(r.id)+'" data-n="'+esc(r.name||'')+'" data-at="'+esc(r.at||'')+'" data-s="'+esc(st)+'" data-src="'+(r.source==='signup'?'signup':'other')+'" data-q="'+esc((String(r.name||'')+' '+String(r.email||'')).toLowerCase()+' '+tel)+'"><summary><button type="button" class="yb lbBack" data-tdy="1" data-bz="lbback" aria-label="חזרה לכל הלידים">→ חזרה ללידים</button>'
-     +'<span class="lbName"><b>'+esc(r.name||'בלי שם')+(r.test?'<span class="ldTestTag">בדיקה שלך</span>':'')+'</b><small><bdi>'+esc(r.phone||i.em||'אין טלפון')+'</bdi></small>'+LB_TAGS+'</span>'+ldAdMini(r)
+     +'<span class="lbName"><b'+snCol(r)+'>'+esc(r.name||'בלי שם')+(r.test?'<span class="ldTestTag">בדיקה שלך</span>':'')+'</b><small><bdi>'+esc(r.phone||i.em||'אין טלפון')+'</bdi></small>'+LB_TAGS+'</span>'+ldAdMini(r)
      +'<span data-bz="lbed" data-k="st"'+mk('st')+' class="lbSt ldSt" data-s="'+esc(st)+'">'+esc(lbStTxt(st,hist[0]||''))+'</span>'
      +'<span class="lbWhen">'+esc(lbWhenTxt(r.at,todayK))+'</span>'
      +'<span data-bz="lbed" data-k="next"'+mk('next')+' class="lbNext'+(r.next?'':' lbNone')+'" data-v="'+esc(r.next||'')+'">'+esc(r.next||(lbSign(r)?'לחזור אחרי שבוע':'צעד הבא'))+'</span>'
