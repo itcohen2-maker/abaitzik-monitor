@@ -237,6 +237,8 @@ async function pushMeets(src, access) {
       start: { dateTime: a.start.replace(' ', 'T') + ':00', timeZone: 'Asia/Jerusalem' }, end: { dateTime: addMin(a.start, a.minutes || 45), timeZone: 'Asia/Jerusalem' },
       attendees: a.guests.map((email) => ({ email })), reminders: { useDefault: true },
       conferenceData: { createRequest: { requestId: a.eid, conferenceSolutionKey: { type: 'hangoutsMeet' } } } };
+    // 24.12.2026: a Zoom meeting carries his own link instead of a new Meet one
+    if (a.zoom) { delete body.conferenceData; body.location = a.zoom; body.description = ('קישור לזום: ' + a.zoom + '\n' + body.description).slice(0, 1000); }
     const H = { Authorization: 'Bearer ' + access, 'Content-Type': 'application/json' };
     let r = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events?conferenceDataVersion=1&sendUpdates=all', { method: 'POST', headers: H, signal: AbortSignal.timeout(30000), body: JSON.stringify(body) });
     let j = await r.json().catch(() => ({}));
@@ -244,11 +246,11 @@ async function pushMeets(src, access) {
     if (!r.ok) {
       a.tries = (a.tries || 0) + 1; a.lastError = String((j.error && j.error.message) || r.status).slice(0, 120);
       say(src.name + ': זימון מיט לא נשלח (' + a.lastError + ')');
-      if (a.tries >= 3) { fs.writeFileSync(path.join(doneDir, f + '.failed'), JSON.stringify(a)); fs.unlinkSync(full); meetBack(src, a, { state: 'failed' }, '⚠️ הזימון לגוגל מיט ל ' + when + ' לא נשלח: ' + a.lastError + '. אפשר לנסות שוב מהליד.'); n++; }
+      if (a.tries >= 3) { fs.writeFileSync(path.join(doneDir, f + '.failed'), JSON.stringify(a)); fs.unlinkSync(full); meetBack(src, a, { state: 'failed' }, '⚠️ הזימון ' + (a.zoom ? 'לזום' : 'לגוגל מיט') + ' ל ' + when + ' לא נשלח: ' + a.lastError + '. אפשר לנסות שוב מהליד.'); n++; }
       else { fs.mkdirSync(retry, { recursive: true }); fs.writeFileSync(path.join(retry, f), JSON.stringify(a)); if (path.dirname(full) !== retry) fs.unlinkSync(full); }
       continue;
     }
-    const link = j.hangoutLink || ((j.conferenceData && j.conferenceData.entryPoints) || []).map((x) => x.uri).find((u) => /meet\.google/.test(u || '')) || '';
+    const link = a.zoom || j.hangoutLink || ((j.conferenceData && j.conferenceData.entryPoints) || []).map((x) => x.uri).find((u) => /meet\.google/.test(u || '')) || '';
     a.eventId = j.id; a.link = link; a.sentAt = new Date().toISOString();
     fs.writeFileSync(path.join(doneDir, f), JSON.stringify(a)); fs.unlinkSync(full); n++;
     meetBack(src, a, { state: 'sent', link, event: j.htmlLink || '' }, '📹 הזימון נשלח: ' + when + ', ' + a.guests.join(', ') + (link ? '. קישור לפגישה: ' + link : ''));
