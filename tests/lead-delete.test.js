@@ -227,3 +227,40 @@ test('page: the new lead tile uses the shared alertfade, not a strong blink', ()
   assert.ok(/\.gt\.leadNew:not\(\.lnSeen\),[^{]*\{animation:none!important\}/.test(css), 'the old hardblink is switched off');
   assert.ok(css.includes('.gt{background:linear-gradient(150deg,#1b8aa5,#0e5a73)!important}'), 'the tile has the tile colour under the fade');
 });
+
+// 24.12.2026: "נמחקו" under the leads list, and "החזרת ליד: <id>" that brings a deleted lead back.
+test('restore: a deleted lead comes back with its handle item and chat message, and leaves the deleted list', () => {
+  const d = tmp();
+  put(d, 'biz/biz/' + ID + '.json', { id: ID, kind: 'lead', name: 'בדיקה', at: AT, source: 'site', srcKey: 'c:9' });
+  H.add(d, { key: 'lead:' + AT, kind: 'lead', who: 'בדיקה', title: 'ליד חדש מהאתר', link: 'biz', at: AT, bizId: ID });
+  put(d, 'chat/chat/20261112-081530-lead.json', { at: AT, from: 'unverified', heldWhy: 'lead', text: 'ליד מהאתר' });
+  assert.strictEqual(D.apply(d, ID, Date.parse('2026-11-12T09:00:00Z')).ok, true);
+  assert.strictEqual(D.isGone(d, 'c:9'), true);
+  assert.deepStrictEqual(D.recent(d, 10), [{ id: ID, name: 'בדיקה', day: '20261112' }]);
+  assert.deepStrictEqual(D.parseRestore('משימה\nהחזרת ליד: ' + ID + '\n\nקוד 123456'), { id: ID });
+  assert.strictEqual(D.parseRestore('החזרת ליד: ../x'), null);
+  const r = D.restore(d, ID);
+  assert.strictEqual(r.ok, true);
+  assert.deepStrictEqual(ls(path.join(d, 'biz', 'biz')), [ID + '.json']);
+  assert.strictEqual(H.open(d).length, 1);
+  assert.deepStrictEqual(ls(path.join(d, 'chat', 'chat')), ['20261112-081530-lead.json']);
+  assert.strictEqual(D.isGone(d, 'c:9'), false);
+  assert.deepStrictEqual(D.recent(d, 10), []);
+  assert.strictEqual(D.restore(d, ID).ok, false, 'a second time finds nothing to move');
+});
+
+test('restore: a lead deleted from the leads table (data/biz/_deleted) comes back too', () => {
+  const d = tmp();
+  put(d, 'biz/_deleted/' + ID + '.json', { id: ID, kind: 'lead', name: 'טבלה', at: AT, deletedAt: '2026-12-20T10:00:00.000Z' });
+  assert.deepStrictEqual(D.recent(d, 10).map((x) => x.day), ['20261220']);
+  assert.strictEqual(D.restore(d, ID).ok, true);
+  const back = JSON.parse(fs.readFileSync(path.join(d, 'biz', 'biz', ID + '.json'), 'utf8'));
+  assert.strictEqual(back.deletedAt, undefined);
+  assert.deepStrictEqual(ls(path.join(d, 'biz', '_deleted')), []);
+});
+
+test('page: "נמחקו" under the leads list, and its button sends the line the listener parses', () => {
+  const html = page();
+  assert.ok(html.includes('data-bz="gonetoggle"') && html.includes('>להחזיר</button>'));
+  assert.ok(html.includes("gn='החזרת ליד: '+gid") && D.parseRestore('החזרת ליד: ' + ID));
+});

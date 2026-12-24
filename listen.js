@@ -1174,6 +1174,24 @@ function recordIncoming(m) {
       try { require('./lib/handle.js').publishSoon(); } catch (e) { /* the next build carries it */ }
       return true;
     }
+    // 24.12.2026: "נמחקו" under the leads list brings a lead deleted by mistake back (lib/lead-delete.js restore). No model, silent when it worked.
+    const lrD = codeOk && (inst.biz || inst.name !== 'abaitzik') && require('./lib/lead-delete.js').parseRestore(text);
+    if (lrD) {
+      let res;
+      try { res = require('./lib/lead-delete.js').restore(inst.dataPath, lrD.id); say('החזרת ליד: ' + lrD.id + ' | ' + (res.ok ? res.moved.map((x) => x.kind).join(',') : res.reply)); }
+      catch (e) { res = { ok: false, reply: 'לא הצלחתי להחזיר את הליד (' + e.message + ')' }; say('!! החזרת ליד: ' + e.message); }
+      rec.status = 'done';
+      try {
+        if (res.ok) fs.unlinkSync(path.join(CHAT, name));
+        else {
+          fs.writeFileSync(path.join(CHAT, name), JSON.stringify(rec, null, 1), 'utf8');
+          fs.writeFileSync(path.join(CHAT, name.replace(/-itzik-auto\.json$/, '-claude-lead-back-ack.json')),
+            JSON.stringify({ at: new Date().toISOString(), from: 'claude', re: rec.id, text: res.reply, status: 'done' }, null, 1), 'utf8');
+        }
+      } catch (e) { /* the next build carries it */ }
+      try { require('./lib/handle.js').publishSoon(); } catch (e) { /* the next build carries it */ }
+      return true;
+    }
     /*
       13.11.2026, Itzik: "מסיים להעלות את הסטורי ... כפתור, להשמיד את הלשונית". The 🗑 next to an item in 🎬 the videos
       tile sends "🗑 הסרת ריל: <file>". Applied with no model and silently: the file MOVES to data/_deleted/<day>/reels

@@ -1177,6 +1177,8 @@ function build() {
       // Both or neither: records without the summary would reach the head unsealed.
       payload.biz = rows;
       payload.bizSum = sum;
+      // 24.12.2026: the last leads deleted, for "נמחקו" under the leads list (sealed head, like the summary's names)
+      try { payload.bizGone = leadsHiddenHere() ? [] : require('./lib/lead-delete.js').recent(inst.dataPath, 10); } catch (e) { payload.bizGone = []; }
       // 9.11.2026, Itzik: "שים אל הפוסטים שעומדים לפרסם" in העסק שלי. The posts still waiting, oldest first; text cut to 120.
       try {
         payload.liPosts = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'linkedin', 'queue.json'), 'utf8'))
@@ -21489,9 +21491,21 @@ function bizSheet(t0){
   }
   function leadsHtml(){
    var list=recs.filter(function(r){return r.kind==='lead'||r.kind==='customer';}),wl=window.leadNewWaitHtml?leadNewWaitHtml():'';
-   if(!list.length)return wl+bzHowTo();
-   if(wl)return wl+leadsInner(list);
-   return leadsInner(list);
+   if(!list.length)return wl+bzHowTo()+goneHtml();
+   return wl+leadsInner(list)+goneHtml();
+  }
+  // 24.12.2026: a lead deleted by mistake had no way back. "נמחקו" lists the last ones (D.bizGone, plus what this phone hid
+  // since the last build) and "להחזיר" sends "החזרת ליד: <id>" (lib/lead-delete.js restore).
+  function goneHtml(){
+   var seen={},L=[],back=window._ldBack||{},g=typeof ldGone==='function'?(ldGone()||[]):[];
+   (D.biz||[]).forEach(function(r){if(r&&r.kind==='lead'&&g.indexOf(r.id)>-1&&!seen[r.id]){seen[r.id]=1;L.unshift({id:r.id,name:r.name});}});
+   (D.bizGone||[]).forEach(function(r){if(r&&r.id&&!seen[r.id]){seen[r.id]=1;L.push(r);}});
+   L=L.filter(function(r){return !back[r.id];}).slice(0,10);
+   if(!L.length)return '';
+   function dd(s){s=String(s||'');return /^\\d{8}$/.test(s)?'נמחק ב '+(+s.slice(6))+'.'+(+s.slice(4,6)):'נמחק עכשיו';}
+   return '<button type="button" data-bz="gonetoggle" style="display:block;margin:14px auto 4px;background:none;border:0;color:#5a6478;font-size:13px;text-decoration:underline">נמחקו ('+L.length+')</button>'
+    +'<div data-bz="gonebox" hidden>'+L.map(function(r){return '<div class="bzRow"><b>'+esc(r.name||'בלי שם')+'</b><small>'+esc(dd(r.day))+'</small>'
+    +'<button type="button" class="yb" data-bz="goneback" data-id="'+esc(r.id)+'">להחזיר</button></div>';}).join('')+'</div>';
   }
   function leadsInner(list){
    var groups={};
@@ -22743,6 +22757,16 @@ function bizSheet(t0){
     if(a==='back'){if(!window.bizStep())el.querySelector('[data-a="x"]').click();return;}
     if(a==='tab'){bizShow(t.getAttribute('data-t'));return;}
     if(a==='leaddel'){var dr=t.closest('.bzRow'),did=t.getAttribute('data-id');if(!did||typeof leadDelAsk!=='function')return;leadDelAsk(t.getAttribute('data-n'),did,function(){if(dr)dr.style.display='none';});return;}
+    if(a==='gonetoggle'){var gb=el.querySelector('[data-bz="gonebox"]');if(gb)gb.hidden=!gb.hidden;return;}
+    if(a==='goneback'){
+     var gid=t.getAttribute('data-id'),gr=t.closest('.bzRow'),gn='החזרת ליד: '+gid;if(!gid)return;t.disabled=true;
+     sendText('החזרת ליד',gn,'משימה').then(function(){
+      markSent('text',gn);(window._ldBack=window._ldBack||{})[gid]=1;
+      try{localStorage.setItem('leadGone',JSON.stringify(ldGone().filter(function(x){return x!==gid;})));}catch(x){}
+      if(gr)gr.remove();toast('נשלח. הליד יחזור לרשימה בעדכון הבא של הדף.');
+     }).catch(function(){t.disabled=false;toast('לא נשלח. תבדוק חיבור ותנסה שוב.');});
+     return;
+    }
     if(a==='newtoggle'){var nb=el.querySelector('[data-bz="newbox"]');nb.hidden=!nb.hidden;if(!nb.hidden)el.querySelector('#bzNewIn').focus();return;}
     if(a==='newsend'){
      var inp=el.querySelector('#bzNewIn'),v=inp.value.trim(),mail=el.querySelector('#bzNewMail').value.trim();
