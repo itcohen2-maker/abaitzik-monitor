@@ -21757,6 +21757,9 @@ function bizSheet(t0){
    var s=String(r.source),he=/messenger/.test(s)?'מסנג׳ר':/comment/.test(s)?'תגובה לפוסט':/leadform/.test(s)?'טופס לידים':/dm/.test(s)?'הודעה פרטית':/site|web/.test(s)?'האתר':s;
    return S+T+'📥 <bdi>'+esc(he)+'</bdi></span></span>';
   }
+  function ldMailTxt(v){return v?'✉️ <bdi>'+esc(v)+'</bdi> · לעדכן':'✉️ להוסיף מייל';}
+  // The page's copy and the button follow what was just saved.
+  function lbMailSet(el,id,v){lbRec(id,{email:v});lbRows(el,id).forEach(function(r){var x=r.querySelector('.lbMail');if(x)x.innerHTML=ldMailTxt(v);});}
   function ldBodyHtml(r,hist,cur,noNote){
    var i=ldInfo(r),dd=i.dd,hm=i.hm,em=i.em,src=i.src,meta=/comment|messenger|dm|leadform/.test(r.source||'');
    var rep='';
@@ -21793,6 +21796,7 @@ function bizSheet(t0){
      +'<button type="button" class="yb ldDel" data-tdy="1" data-bz="lddel">🗑 מחיקה</button>';
     return '<div class="ldBody lbBody">'
      +pri
+     +'<button type="button" class="yb lbMail" data-tdy="1" data-bz="lbed" data-k="mail">'+ldMailTxt(em)+'</button>'
      +LD_LOG
      +'<div class="ldHistW"><b class="ldQ">📒 מה היה עד עכשיו</b><div class="lbHist">'+(hist||[]).map(function(l){return '<small>'+esc(l)+'</small>';}).join('')+'</div></div>'
      +'<details class="ldMore"><summary class="ldMoreS">⋯ עוד</summary><div class="ldMoreIn">'+more+'</div></details>'
@@ -22022,7 +22026,7 @@ function bizSheet(t0){
    if(!/^https?:[/][/][a-z0-9-]+([.][a-z0-9-]+)*(:[0-9]+)?([/?#]|$)/i.test(x)||x.length>300)return '';
    return x;
   }
-  var lbSeq=LBS.seq,lbMsg=LBS.msg,LB_F={st:'lbSt',next:'lbNext',site:'lbSite',rem:'lbRem',note:'lbLast',meet:'lbMeetB'};
+  var lbSeq=LBS.seq,lbMsg=LBS.msg,LB_F={st:'lbSt',next:'lbNext',site:'lbSite',rem:'lbRem',note:'lbLast',meet:'lbMeetB',mail:'lbMail'};
   var lbAll=function(p,sel){return Array.prototype.slice.call(p.querySelectorAll(sel));};
   var lbKids=function(p){return lbAll(p,'.lbRow');};
   function lbRows(el,id){return lbKids(el).filter(function(r){return r.getAttribute('data-id')===id;});}
@@ -22167,6 +22171,10 @@ function bizSheet(t0){
    if(k==='next')return '<input class="lbIn" maxlength="200" enterkeyhint="done" placeholder="מה הצעד הבא? למשל להתקשר ביום שלישי" value="'+esc(row.querySelector('.lbNext').getAttribute('data-v')||'')+'">'+B+' yb2" data-bz="lbnext">שמירה</button>';
    if(k==='site'){var sv=row.querySelector('.lbSite').getAttribute('data-v')||'';return '<input class="lbIn" type="url" inputmode="url" enterkeyhint="done" placeholder="כתובת האתר, למשל eran.co.il" value="'+esc(sv)+'">'+B+' yb2" data-bz="lbsite">שמירה</button>'+(sv?B+'" data-bz="lbsite" data-x="1">בלי אתר</button>':'');}
    var id0=row.getAttribute('data-id'),rc0=lbRc(id0)||{},nm0=rc0.name||row.getAttribute('data-n')||'הליד';
+   if(k==='mail'){
+    var m0='';try{m0=ldInfo(rc0).em||'';}catch(x){m0=rc0.email||'';}
+    return '<input class="lbIn lbMailIn" type="email" inputmode="email" dir="ltr" autocomplete="off" autocapitalize="off" maxlength="120" enterkeyhint="done" placeholder="name@example.com" value="'+esc(m0)+'">'+B+' yb2" data-bz="lbmail">💾 לשמור מייל</button>'+(rc0.email?B+'" data-bz="lbmail" data-x="1">בלי מייל</button>':'');
+   }
    if(k==='meet'){
     // 3.12.2026, Itzik: "אני אכניס מייל וזה ישלח הזימון אוטומטית ליומן וגם לטום", and "לראות ... שזה לא נפגש עם פגישות אחרות".
     var em0='';try{em0=ldInfo(rc0).em||'';}catch(x){em0=rc0.email||'';}
@@ -22433,6 +22441,11 @@ function bizSheet(t0){
    if(a==='lbnext'){
     if(!v){if(inp)inp.focus();return true;}
     v=v.slice(0,200);lbNextSet(el,id,v);done();lbSend(el,id,'next','ליד ['+id+']: צעד '+v);return true;
+   }
+   if(a==='lbmail'){
+    var mx=t.getAttribute('data-x')==='1',mv=mx?'':v.toLowerCase();
+    if(!mx&&(mv.length>120||!/^[^ @,;<>"']+@[^ @,;<>"']+[.][a-z]{2,}$/.test(mv))){toast('כתובת המייל לא תקינה. למשל: name@gmail.com');if(inp)inp.focus();return true;}
+    lbMailSet(el,id,mv);done();lbSend(el,id,'mail','ליד ['+id+']: מייל '+(mv||'ביטול'));return true;
    }
    if(a==='lbsite'){
     var x=t.getAttribute('data-x')==='1',u=x?'':lbSiteNorm(v);
