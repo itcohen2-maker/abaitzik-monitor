@@ -951,3 +951,16 @@ test('board 17.12: one save writes what happened and the next follow up with its
   });
   assert.equal(g.querySelectorAll('.ldLog .on').length, 0, 'the picks clear after the save');
 });
+
+test('board: a mail is saved from the card, and a bad one is not sent', () => {
+  const M = mount(fx());
+  const r = M.grp('בשיחה').querySelector('.lbRow');
+  M.tap(r.querySelector('.lbMail'));
+  r.querySelector('.lbEd input').value = 'abc';
+  M.tap(r.querySelector('.lbEd [data-bz="lbmail"]'));
+  assert.equal(M.E.sent.length, 0);
+  r.querySelector('.lbEd input').value = 'Dana@Example.com';
+  M.tap(r.querySelector('.lbEd [data-bz="lbmail"]'));
+  assert.deepEqual(M.E.sent, ['ליד [biz-2]: מייל dana@example.com']);
+  assert.ok(r.querySelector('.lbMail').textContent.includes('dana@example.com'));
+});
