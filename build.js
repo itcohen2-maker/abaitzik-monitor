@@ -5757,7 +5757,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 1.11, Itzik: "אייקון עגול שעוברים למצב הדגמה". lib/demo-mode.js -->
   <button type="button" class="ic" id="icDemo" data-new="1" data-upd="20261101-demo"><span class="c c-demo">🎬</span>הדגמה</button>
   <!-- 15.12.2026, Itzik: "אייקון חדש במוניטור, משחק לדוגמא", the learning game link, to send to a customer -->
-  <button type="button" class="ic" id="icGame" data-new="1" data-upd="20261223-game"><span class="c c-demo">🎮</span>משחקים לדוגמה</button>
+  <button type="button" class="ic" id="icGame" data-new="1" data-upd="20261224-ez"><span class="c c-demo">🎮</span>משחקים לדוגמה</button>
   <button type="button" class="ic" id="icAdd"><span class="c c-add">
    <svg viewBox="0 0 24 24" fill="none" stroke="var(--dim)" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>חדש</button>
  </div>
@@ -20590,11 +20590,11 @@ paintDemoSt();
 on('icGame',function(){
  var old=document.getElementById('gameSheet');if(old)old.remove();
  var L=[{i:'🏝️',n:'האי של תמרה',u:'https://tamara-island.vercel.app'}],G=window.D&&D.sampleGame;
- if(G)L.push({i:'🦁',n:G.name,u:G.url});
+ if(G){L.push({i:'🦁',n:G.name,u:G.url});L.push({i:'🐐',n:'עז צעקנית',u:'https://itcohen2-maker.github.io/ez-tzaakanit/'});}
  var w=document.createElement('div');w.id='gameSheet';w.className='ysheet';w.setAttribute('data-xsheet','1');w.setAttribute('role','dialog');w.setAttribute('aria-label','משחקים לדוגמה');
  w.innerHTML='<div style="background:#161b26;color:#fff;border-radius:22px;padding:18px;width:min(92vw,420px);margin:auto;text-align:center;position:relative">'
   +'<button type="button" data-act="close" aria-label="סגירה" style="position:absolute;top:10px;left:10px;width:38px;height:38px;border:0;border-radius:50%;background:#e8eef6;color:#16202c;font-size:18px;cursor:pointer">✕</button>'
-  +'<div style="display:flex;justify-content:center;gap:28px;margin-top:44px">'
+  +'<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px 18px;margin-top:44px">'
   +L.map(function(g,k){return '<div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:130px">'
     +'<a href="'+esc(g.u)+'" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-decoration:none;font:700 15px Heebo,sans-serif">'
     +'<span style="width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#06b6d4,#0f1b2a);display:flex;align-items:center;justify-content:center;font-size:48px">'+g.i+'</span>'+esc(g.n)+'</a>'
