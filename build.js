@@ -17935,6 +17935,8 @@ function sheetTidy(w){
  if(w.id==='fcSheet'||w.id==='cqSheet'||w.id==='pkSheet')return; // 16.11 Itzik: not on the payment sheet either. The chat and the campaign questionnaire have their own buttons: no removal checkboxes, no note
  var c=w.querySelector('.ycard');if(!c)return;
  var key=tidyKey(w),gone=null;
+ // 24.12.2026, Itzik: no wish box and no removal checkboxes anywhere in his monitor. Items he already removed stay hidden.
+ var own=typeof INSTANCE==='undefined'||!INSTANCE||INSTANCE.name==='abaitzik';
  var bs=[].slice.call(c.querySelectorAll('.yb')).filter(function(b){
   if(b.getAttribute('data-tdy'))return false;
   if(b.classList.contains('yx')||b.classList.contains('ytopx'))return false;
@@ -17952,12 +17954,10 @@ function sheetTidy(w){
   l.innerHTML='<input type="checkbox">';
   l.onclick=function(e){e.stopPropagation();};
   l.querySelector('input').onchange=function(){row.classList.toggle('on',this.checked);tidyCount(c);};
-  row.appendChild(l);row.appendChild(b);
+  if(!own)row.appendChild(l);row.appendChild(b);
   if(gone.indexOf(key+'|'+t)>-1)row.style.display='none';
  });
- if(bs.length)tidyBar(w,c);
- tidyNote(w,c);
- if(bs.length)tidySel(c);
+ if(bs.length&&!own){tidyBar(w,c);tidySel(c);}
  sheetNewFirst(c);
 }
 // 3.11, Itzik: "תשים אותו בתחילת הרשימה, לא אחרון. תהפוך את כל הרשימות". Every *_ITEMS list is
@@ -20599,8 +20599,15 @@ paintDemoSt();
 function paintOwnQuotes(){var t=document.getElementById('icQuotes');if(t)t.hidden=!(window.D&&D.ownQuotes&&D.ownQuotes.length);}
 var oqN=0,oqT=setInterval(function(){paintOwnQuotes();if((window.D&&D.ownQuotes)||++oqN>600)clearInterval(oqT);},500);
 on('icQuotes',function(){var L=(window.D&&D.ownQuotes)||[];
- shipOpen('ownQuoteSheet','🧾 הצעת מחיר',L.map(function(q){return '<p style="text-align:right;margin:10px 0 4px"><b>'+esc(q.t)+'</b> · '+esc(q.d)+'</p><a class="yb yb1" style="display:block;text-align:center;text-decoration:none" href="'+esc(q.url)+'" target="_blank" rel="noopener">📄 לפתוח את ההצעה</a>';}).join(''),
-  function(w){w.setAttribute('data-xsheet','1');});});
+ shipOpen('ownQuoteSheet','🧾 הצעת מחיר',L.map(function(q){var msg='היי, מצרף הצעת מחיר:'+String.fromCharCode(10)+q.url;
+  return '<p style="text-align:right;margin:10px 0 4px"><b>'+esc(q.t)+'</b> · '+esc(q.d)+'</p>'
+  +'<a class="yb yb1" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">💬 לשלוח בוואטסאפ</a>'
+  +'<button type="button" class="yb" data-copy="'+esc(q.url)+'">🔗 להעתיק את הקישור</button>'
+  +'<a class="yb" style="display:block;text-align:center;text-decoration:none" href="'+esc(q.url)+'" target="_blank" rel="noopener">📄 לפתוח את ההצעה</a>';}).join(''),
+  function(w){w.setAttribute('data-xsheet','1');[].forEach.call(w.querySelectorAll('[data-copy]'),function(b){b.onclick=function(){
+   var u=b.getAttribute('data-copy');function ok(){toast('הקישור הועתק');}
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){fallbackCopy(u,ok);});else fallbackCopy(u,ok);
+  };});});});
 on('icTakami',function(){
  var url='https://takami-nine.vercel.app/';
  var nl=String.fromCharCode(10);
