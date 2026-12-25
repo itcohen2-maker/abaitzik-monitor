@@ -8609,7 +8609,7 @@ function linkify(t){
  var PHONE_RE='(?<![0-9])(?:0[2-9][0-9]?[ -]?[0-9]{3}[ -]?[0-9]{4}|1[ -]?[78]00[ -]?[0-9]{2,3}[ -]?[0-9]{3,4})(?![0-9])';
  if(typeof fileSpaces==='function')t=fileSpaces(t);
  if(typeof fileCap==='function')t=fileCap(t);
- var parts=String(t==null?'':t).split(new RegExp('(https?://[^\\\\s<>"]+|files/[^\\\\s<>"]+|'+PHONE_RE+')','g'));
+ var parts=String(t==null?'':t).split(new RegExp('(https?://[^\\\\s<>"/]*\\\\.[^\\\\s<>"]+|files/[^\\\\s<>"]+|'+PHONE_RE+')','g'));
  return parts.map(function(x,i){
   if(!(i%2))return esc(x);
   var tail='';
