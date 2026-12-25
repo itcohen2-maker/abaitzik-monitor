@@ -5464,7 +5464,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 1.11, Itzik: "ביקשתי אייקון של שחר במוניטור כבר כמה פעמים". First on the grid, so it is seen. -->
   <button type="button" class="gt gNer" data-grp="net" id="gShachar" data-new="1" data-upd="${shState().upd}"><b><img src="icons/shachar.png" alt="" style="height:1.1em;vertical-align:-0.2em;border-radius:4px"> שחר</b><small>${shTileSmall()}</small></button>
   <button type="button" class="gt gStory" data-grp="proj" id="gPegasus" data-new="1" data-upd="20261031-peg-status"><b>🐎 פגסוס</b><small>רק ההודעה האחרונה והשאלה שמחכה לך, הישנות נעלמות</small></button>
-  <button type="button" class="gt gLec" data-grp="proj" id="gLec" data-upd="lec-${LEC_LAST?LEC_LAST.getTime():0}"><b>🎤 הרצאה</b><small>${LEC_WHAT?'עודכן '+lecFmt(LEC_LAST,1)+': '+LEC_WHAT:'03 לאימון, עודכן '+lecFmt(LEC_LAST,1)}</small></button>
+  <button type="button" class="gt gLec" data-grp="proj" id="gLec" data-upd="lec-${LEC_LAST?LEC_LAST.getTime():0}"><b>🎤 הרצאה</b><small>${LEC_WHAT?'עודכן '+lecFmt(LEC_LAST,1)+': '+LEC_WHAT:'המלל והשקפים להרצאה, עודכן '+lecFmt(LEC_LAST,1)}</small></button>
+  <!-- 25.12: with no description yet the tile said "03 לאימון", which tells a reader nothing. Plain words instead. -->
   <!--
     14.10 Itzik: a new story goes into this tile, and the tile moves to the top
     of the grid every time there is something new in it. Newest on top inside.
