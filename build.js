@@ -5573,7 +5573,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 5.11, Itzik: "את כל הסרטונים נעביר לאריח אחד, ובתוכו טאבים". One tile with a tab per kind; the old tiles (reels, future reels, campaign, plate, status, candle.times) were removed; their sheets stay in the code. -->
   <!-- 29.11, Itzik: "תפתח במוניטור אריח של trial שאני יסמן לך איזה סרטון לעשות". Old reels again as Instagram trial reels. -->
   <button type="button" class="gt gReel" data-grp="net" id="gVideos" data-new="1" data-upd="20261117-ilay4"><b>🎬 הסרטונים</b><small>רילים, רילים עתידיים, נרות, שחר וקמפיין</small></button>
-  <button type="button" class="gt gReel" data-grp="net" id="gTrial"><b>🧪 טריאל</b><small>נקי, מחכה לריל הבא</small></button>
+  <!-- 26.12.2026: the subtitle says in one line what a trial is (an old reel again, shown only to non followers), so a customer understands the word. -->
+  <button type="button" class="gt gReel" data-grp="net" id="gTrial"><b>🧪 טריאל</b><small>ריל ישן מחדש למי שלא עוקב, לבדוק אם הוא תופס</small></button>
   <!--
     27.9. The content plan, shared with Ilay who runs the socials. Public on
     purpose (PUBLIC_FILES) so the link opens for him outside the monitor.
