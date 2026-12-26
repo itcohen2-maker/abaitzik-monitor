@@ -1043,6 +1043,8 @@ function build() {
     sampleGame: inst.name !== 'abaitzik' ? null : (() => { try { const g = JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'sample-game.json'), 'utf8')); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]+\.html$/.test(g.url) ? g : null; } catch (e) { return null; } })(),
     // 24.12.2026: the private copy of the voice game. Only a monitor that has data/status/ez-url.txt shows it (Itzik and Alon). This repo is public.
     ezGame: (() => { try { const u = fs.readFileSync(path.join(inst.dataPath, 'status', 'ez-url.txt'), 'utf8').trim(); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]{20}\.html$/.test(u) ? u : ''; } catch (e) { return ''; } })(),
+    // 26.12.2026, Itzik: Walkman and Pegasus on 🎮, his copy only.
+    myGames: inst.name === 'abaitzik',
     // 23.12.2026: how to get to Ichilov by the fast lane shuttle (line 861). Private page, same way as chargesUrl.
     ichilovUrl: inst.name !== 'abaitzik' ? '' : (() => { try { const u = fs.readFileSync(path.join(inst.dataPath, 'status', 'ichilov-url.txt'), 'utf8').trim(); return /^https:\/\/form\.it-solution\.co\.il\/p\/[a-f0-9]{20}\.html$/.test(u) ? u : ''; } catch (e) { return ''; } })(),
     demoFcKey: inst.name === 'abaitzik' ? (() => { try { const k = (JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'fastchat', 'tenants.json'), 'utf8')).demo || {}).key || ''; return /^[a-f0-9]{24,64}$/.test(k) ? k : ''; } catch (e) { return ''; } })() : '',
@@ -5763,7 +5765,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 1.11, Itzik: "אייקון עגול שעוברים למצב הדגמה". lib/demo-mode.js -->
   <button type="button" class="ic" id="icDemo" data-new="1" data-upd="20261101-demo"><span class="c c-demo">🎬</span>הדגמה</button>
   <!-- 15.12.2026, Itzik: "אייקון חדש במוניטור, משחק לדוגמא", the learning game link, to send to a customer -->
-  <button type="button" class="ic" id="icGame" data-new="1" data-upd="20261224-ez2"><span class="c c-demo">🎮</span>משחקים לדוגמה</button>
+  <button type="button" class="ic" id="icGame" data-new="1" data-upd="20261226-walkman"><span class="c c-demo">🎮</span>משחקים לדוגמה</button>
   <!-- 24.12.2026, Itzik: an icon that holds our price proposals; names and links come only from data/status/own-quotes.json -->
   <button type="button" class="ic" id="icQuotes" data-new="1" hidden><span class="c c-demo">🧾</span>הצעת מחיר</button>
   <button type="button" class="ic" id="icAdd"><span class="c c-add">
@@ -20628,6 +20630,7 @@ on('icGame',function(){
  var L=[{i:'🏝️',n:'האי של תמרה',u:'https://tamara-island.vercel.app'}],G=window.D&&D.sampleGame;
  if(G)L.push({i:'🦁',n:G.name,u:G.url});
  var EZ=window.D&&D.ezGame,EZP='https://itcohen2-maker.github.io/ez-tzaakanit/';if(EZ)L.push({i:'🐐',n:'עז צעקנית',u:EZ,s:EZP});
+ if(window.D&&D.myGames)L.push({i:'👟',n:'ווקמן',u:'https://abaitzik.com/walkman/'},{i:'🐎',n:'פגסוס',u:'https://pegasusgame.vercel.app/'});
  var w=document.createElement('div');w.id='gameSheet';w.className='ysheet';w.setAttribute('data-xsheet','1');w.setAttribute('role','dialog');w.setAttribute('aria-label','משחקים לדוגמה');
  w.innerHTML='<div style="background:#161b26;color:#fff;border-radius:22px;padding:18px;width:min(92vw,420px);margin:auto;text-align:center;position:relative">'
   +'<button type="button" data-act="close" aria-label="סגירה" style="position:absolute;top:10px;left:10px;width:38px;height:38px;border:0;border-radius:50%;background:#e8eef6;color:#16202c;font-size:18px;cursor:pointer">✕</button>'
