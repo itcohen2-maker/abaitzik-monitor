@@ -3526,7 +3526,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-26T07:50:02.081Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-26T07:59:17.300Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4448,7 +4448,14 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
 
 <details class="setmore" id="moreSet">
 <summary>עוד הגדרות</summary>
-
+<div class="alerts" id="pushBox" hidden>
+ <div>
+  <b>התראות לטלפון</b>
+  <small id="pushSaid">כל תשובה קופצת בטלפון, גם כשהמוניטור סגור.</small>
+ </div>
+ <div class="pushGuide" id="pushGuide" hidden>כדי לקבל התראות באייפון: שיתוף ← הוספה למסך הבית, ואז לפתוח מהאייקון</div>
+ <button type="button" class="abtn" id="pushBtn" hidden>להפעיל התראות</button>
+</div>
 <div class="alerts" id="quietBox">
  <div>
   <b>שעות שקטות</b>
@@ -6095,7 +6102,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='af60fefdbc';
+var CODE_ID='ed0165b759';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -19585,6 +19592,8 @@ function loadVisits(){
    box.innerHTML=order.map(function(k){
     var s=c[k]||{total:0,today:0};
     if(k==='ner'&&cl)return visitNerClean(s,cl,j.drops&&j.drops.ner,j.cleanSince);
+    var sc=k==='salinda'&&j.clean&&j.clean.counts&&j.clean.counts.salinda;
+    if(sc)return visitSalClean(s,sc,j.drops&&j.drops.salinda,j.clean.dayWhere&&j.clean.dayWhere.salinda);
     return '<div class="item"><div class="top"><span class="who">'+esc(LABEL[k])+'</span>'
      +'<span class="chip">סך הכל '+esc(String(Number(s.total)||0))+'</span></div>'
      +'<div style="font-size:22px;font-weight:700">היום '+esc(String(Number(s.today)||0))+'</div></div>';
@@ -19644,6 +19653,20 @@ function visitNerClean(raw,cl,drops,since){
   +'<div style="font-size:22px;font-weight:700">היום '+esc(String(Number(cl.today)||0))+'</div>'
   +'<div style="opacity:.8">נספרו היום בסך הכל '+esc(String(Number(raw.today)||0))+(parts.length?'. סוננו: '+esc(parts.join(', ')):'')+'</div>'
   +'<div style="opacity:.65;font-size:13px">הסינון התחיל ב 3.12 בערב, אז היום עוד חלקי. ימים קודמים לא נוקו.</div></div>';
+}
+function visitSalClean(raw,cl,drops,dw){
+ var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()),d=(drops&&drops[t])||{},parts=[],w={},k,x,nm=null;
+ for(k in d)parts.push((VIS_WHY[k]||k)+' '+(Number(d[k])||0));
+ for(k in dw||{})for(x in dw[k])w[x]=(w[x]||0)+(Number(dw[k][x])||0);
+ try{nm=new Intl.DisplayNames(['he'],{type:'region'});}catch(e){}
+ function cn(c){try{return nm&&c!=='XX'?nm.of(c):'לא ידוע';}catch(e){return c;}}
+ var cc=Object.keys(w).sort(function(a,b){return w[b]-w[a];}).slice(0,5).map(function(c){return cn(c)+' '+w[c];}).join(', ');
+ return '<div class="item"><div class="top"><span class="who">סלינדה, כניסות נקיות</span>'
+  +'<span class="chip">14 ימים: '+esc(String(Number(cl.total)||0))+'</span></div>'
+  +'<div style="font-size:22px;font-weight:700">היום '+esc(String(Number(cl.today)||0))+'</div>'
+  +'<div style="opacity:.8">נספרו היום בסך הכל '+esc(String(Number(raw.today)||0))+(parts.length?'. סוננו: '+esc(parts.join(', ')):'')+'</div>'
+  +(cc?'<div style="opacity:.8">מאיפה, 14 ימים: '+esc(cc)+'</div>':'')
+  +'<div style="opacity:.65;font-size:13px">כל פתיחה נספרת, לא אנשים שונים.</div></div>';
 }
 function visitSrc(df,dw,clean){
  var f=df&&df.ner;if(!f)return '';
@@ -24006,7 +24029,7 @@ function bhQuoteShow(q,w){
 function dzBoot(){try{localStorage.removeItem('designSkin');}catch(e){}document.documentElement.removeAttribute('data-skin');}
 
 boot('design',dzBoot);
-var PUSH_KEY="";
+var PUSH_KEY="BAJSdIafAtGxgHzJr3tOJLTViE1Gkn6rNyAReKPb5ZiMM-6xXp2c1PD7V5VKOXkQRWLI9-Wdq7-Q4hyMCcYp2iQ";
 
 function pushB64(s){var pad='='.repeat((4-s.length%4)%4);var b=(s+pad).replace(/-/g,'+').replace(/_/g,'/');var raw=atob(b);var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
 function pushIsIos(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}

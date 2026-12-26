@@ -24225,6 +24225,9 @@ function loadVisits(){
    box.innerHTML=order.map(function(k){
     var s=c[k]||{total:0,today:0};
     if(k==='ner'&&cl)return visitNerClean(s,cl,j.drops&&j.drops.ner,j.cleanSince);
+    // 26.12.2026, Itzik: Salinda without bots too.
+    var sc=k==='salinda'&&j.clean&&j.clean.counts&&j.clean.counts.salinda;
+    if(sc)return visitSalClean(s,sc,j.drops&&j.drops.salinda,j.clean.dayWhere&&j.clean.dayWhere.salinda);
     return '<div class="item"><div class="top"><span class="who">'+esc(LABEL[k])+'</span>'
      +'<span class="chip">סך הכל '+esc(String(Number(s.total)||0))+'</span></div>'
      +'<div style="font-size:22px;font-weight:700">היום '+esc(String(Number(s.today)||0))+'</div></div>';
@@ -24298,6 +24301,20 @@ function visitNerClean(raw,cl,drops,since){
   +'<div style="font-size:22px;font-weight:700">היום '+esc(String(Number(cl.today)||0))+'</div>'
   +'<div style="opacity:.8">נספרו היום בסך הכל '+esc(String(Number(raw.today)||0))+(parts.length?'. סוננו: '+esc(parts.join(', ')):'')+'</div>'
   +'<div style="opacity:.65;font-size:13px">הסינון התחיל ב 3.12 בערב, אז היום עוד חלקי. ימים קודמים לא נוקו.</div></div>';
+}
+function visitSalClean(raw,cl,drops,dw){
+ var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()),d=(drops&&drops[t])||{},parts=[],w={},k,x,nm=null;
+ for(k in d)parts.push((VIS_WHY[k]||k)+' '+(Number(d[k])||0));
+ for(k in dw||{})for(x in dw[k])w[x]=(w[x]||0)+(Number(dw[k][x])||0);
+ try{nm=new Intl.DisplayNames(['he'],{type:'region'});}catch(e){}
+ function cn(c){try{return nm&&c!=='XX'?nm.of(c):'לא ידוע';}catch(e){return c;}}
+ var cc=Object.keys(w).sort(function(a,b){return w[b]-w[a];}).slice(0,5).map(function(c){return cn(c)+' '+w[c];}).join(', ');
+ return '<div class="item"><div class="top"><span class="who">סלינדה, כניסות נקיות</span>'
+  +'<span class="chip">14 ימים: '+esc(String(Number(cl.total)||0))+'</span></div>'
+  +'<div style="font-size:22px;font-weight:700">היום '+esc(String(Number(cl.today)||0))+'</div>'
+  +'<div style="opacity:.8">נספרו היום בסך הכל '+esc(String(Number(raw.today)||0))+(parts.length?'. סוננו: '+esc(parts.join(', ')):'')+'</div>'
+  +(cc?'<div style="opacity:.8">מאיפה, 14 ימים: '+esc(cc)+'</div>':'')
+  +'<div style="opacity:.65;font-size:13px">כל פתיחה נספרת, לא אנשים שונים.</div></div>';
 }
 function visitSrc(df,dw,clean){
  var f=df&&df.ner;if(!f)return '';
