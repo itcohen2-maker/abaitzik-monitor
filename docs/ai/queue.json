@@ -1,1 +1,56 @@
-[]
+[
+ {
+  "id": "sochen-he",
+  "lang": "he",
+  "order": 1,
+  "name": "סוכן של קלוד שמוצא לקוחות",
+  "file": "media/sochen-he.mp4",
+  "poster": "media/sochen-he.jpg",
+  "ig": "עסק מרגיש מיד אם קראתם עליו לפני שכתבתם לו.\n\nאיזה לקוח הייתם שולחים את הסוכן לחפש?\n\nרוצים את הקישור? תגיבו \"סוכן\", ואשלח לכם.\n\n#קלוד #עסקים #בינהמלאכותית",
+  "hold": true,
+  "posted": true,
+  "postedAt": "2026-12-18T15:22:17.390Z",
+  "auto": {
+   "reel": "18152082019600848",
+   "permalink": "https://www.instagram.com/reel/DhGECTlhXxD/",
+   "channel": "itsolution.ai"
+  }
+ },
+ {
+  "id": "tosafim-he",
+  "lang": "he",
+  "order": 2,
+  "name": "5 תוספים לקלוד",
+  "file": "media/tosafim-he.mp4",
+  "poster": "media/tosafim-he.jpg",
+  "ig": "לא חייבים להיות מתכנתים בשביל זה.\nשולחים לקלוד את הקישור, מבקשים שיתקין ויסביר, והוא עושה את השאר.\n\nרוצים את הקישורים? תגיבו \"קלוד\", ואשלח לכם.\n\n#קלוד #קלודקוד #בינהמלאכותית",
+  "hold": true,
+  "posted": true,
+  "postedAt": "2026-12-19T08:30:50.971Z",
+  "auto": {
+   "reel": "18080854643466415",
+   "permalink": "https://www.instagram.com/reel/DhH5xY2CmxO/",
+   "channel": "itsolution.ai"
+  }
+ },
+ {
+  "id": "horadot-he",
+  "lang": "he",
+  "order": 3,
+  "name": "תיקיית ההורדות",
+  "file": "media/horadot-he.mp4",
+  "poster": "media/horadot-he.jpg",
+  "ig": "יש תיקייה אחת שיודעת עליכם כמעט הכול.\n\nתפתחו את ההורדות, תכתבו בחיפוש PDF, ותספרו כמה מסמכים אישיים מחכים שם.\nעל חלק מהם בטח כבר שכחתם.\n\nתגיבו \"הורדות\", ואשלח לכם בפרטי: איך שומרים את מה שחשוב, איך המחשב מנקה לבד, ומה עושים אם כבר פתחתם קובץ חשוד.\n\nכמה קבצים יש אצלכם שם?\n\n#פרטיות #אבטחתמידע #טיפים",
+  "hold": true,
+  "posted": true,
+  "postedAt": "2026-12-26T16:56:19.391Z",
+  "auto": {
+   "reel": "17984015424155019",
+   "story": "17981774397150347",
+   "storyError": null,
+   "page": "1194194583258074",
+   "pageError": null,
+   "channel": "itsolution.ai"
+  }
+ }
+]
