@@ -84,6 +84,7 @@ function clean(s) { return String(s || '').replace(/[-‐‑‒–—]/g, ' ').r
 
   fs.mkdirSync(path.dirname(STATE), { recursive: true });
   fs.writeFileSync(STATE, JSON.stringify({ at, convs, waiting, errs, seen: [...seen].slice(-3000) }, null, 1), { encoding: 'utf8', mode: 0o600 });
+  try { const old = handle.closeOldDms(inst.dataPath); if (old) console.log('   closed ' + old + ' old dm items'); } catch (e) { console.log('!! close old: ' + e.message); }
   if (first || !fresh.length) return;
 
   const LABEL = { hot: '🔥 ליד', warm: '🟠 פנייה', offer: '🤝 הצעה עסקית', stuck: '🔁 לא קיבל את הקישור' };
