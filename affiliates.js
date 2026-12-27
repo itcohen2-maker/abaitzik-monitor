@@ -43,14 +43,15 @@ function formPage(tok, a) {
   const og = 'https://it-solution.co.il/start/monitor-og2.jpg', url = 'https://form.it-solution.co.il/r/' + tok;
   return HEAD + '<title>המוניטור לעסק | IT Solution</title>'
     + '<meta property="og:type" content="website"><meta property="og:url" content="' + url + '"><meta property="og:title" content="המוניטור לעסק | IT Solution">'
-    + '<meta property="og:description" content="' + esc(a.name) + ' ממליץ. השאר שם וטלפון ונחזור אליך לשיחה קצרה."><meta property="og:image" content="' + og + '">'
+    + '<meta property="og:description" content="' + esc(a.name) + ' ממליץ. השאר שם, טלפון ומייל ונחזור אליך לשיחה קצרה."><meta property="og:image" content="' + og + '">'
     + '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
     + '</head><body><div class="wrap"><div class="brand">IT Solution · המוניטור לעסק</div>'
     + '<img src="https://it-solution.co.il/start/monitor-og2.jpg" alt="המוניטור לעסק: פתרון מיידי, סדר מופתי" width="1200" height="630" style="display:block;width:100%;height:auto;margin:14px auto 6px;border-radius:16px">'
-    + '<h1>נשמח לחזור אליך</h1><p class="lead">' + esc(a.name) + ' המליץ עלינו. השאר שם וטלפון, ונחזור אליך לשיחה קצרה על המוניטור לעסק שלך.</p>'
+    + '<h1>נשמח לחזור אליך</h1><p class="lead">' + esc(a.name) + ' המליץ עלינו. השאר שם, טלפון ומייל, ונחזור אליך לשיחה קצרה על המוניטור לעסק שלך.</p>'
     + '<div class="card" id="box"><form id="f" novalidate>'
     + '<label for="n">שם מלא</label><input id="n" autocomplete="name" required maxlength="60">'
     + '<label for="p">טלפון</label><input id="p" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20">'
+    + '<label for="e">מייל</label><input id="e" type="email" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right" required maxlength="120">'
     + '<label for="b">שם העסק (לא חובה)</label><input id="b" autocomplete="organization" maxlength="80">'
     + '<label for="x">במה נוכל לעזור? (לא חובה)</label><textarea id="x" maxlength="600"></textarea>'
     + '<button id="go" type="submit">שליחה</button><div class="msg" id="m" role="status"></div>'
@@ -60,8 +61,9 @@ function formPage(tok, a) {
     + 'f.addEventListener("submit",function(e){e.preventDefault();m.className="msg";'
     + 'if(v("n").length<2){m.className="msg bad";m.textContent="כתוב את השם שלך.";return;}'
     + 'if(v("p").replace(/[^0-9]/g,"").length<9){m.className="msg bad";m.textContent="מספר הטלפון לא נראה תקין.";return;}'
+    + 'if(!/^[^ @]+@[^ @]+[.][^ @.]{2,}$/.test(v("e"))){m.className="msg bad";m.textContent="צריך למלא כתובת מייל תקינה.";return;}'
     + 'g.disabled=true;m.textContent="שולח...";'
-    + 'fetch("/api/ref-lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:T,name:v("n"),phone:v("p"),biz:v("b"),note:v("x")})})'
+    + 'fetch("/api/ref-lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:T,name:v("n"),phone:v("p"),email:v("e"),biz:v("b"),note:v("x")})})'
     + '.then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(r.ok&&j.ok){document.getElementById("box").innerHTML="<div class=ok><b>תודה, קיבלנו!</b>נחזור אליך בהקדם.</div>";return;}'
     + 'g.disabled=false;m.className="msg bad";m.textContent=j.error==="limit"?"נשלחו כבר כמה פניות. אפשר לנסות שוב מאוחר יותר.":"משהו לא עבר. נסה שוב בעוד רגע.";});})'
     + '.catch(function(){g.disabled=false;m.className="msg bad";m.textContent="משהו לא עבר. נסה שוב בעוד רגע.";});});})();</script></body></html>';
@@ -215,21 +217,23 @@ function limited(ip) {
 function handleLead(b, ip, notify) {
   const tok = safeTok(b && b.t), a = tok && aff(tok);
   if (!a) return { ok: false, error: 'link' };
-  const name = clean(b.name, 60), phone = phoneNorm(b.phone), biz = clean(b.biz, 80), note = clean(b.note, 600);
+  const name = clean(b.name, 60), phone = phoneNorm(b.phone), biz = clean(b.biz, 80), note = clean(b.note, 600), email = clean(b.email, 120).toLowerCase();
   if (name.length < 2) return { ok: false, error: 'name' };
   if (phone.length < 9 || phone.length > 12) return { ok: false, error: 'phone' };
+  // 27.12.2026, Itzik: email is required in every lead form
+  if (!/^[^ @]+@[^ @]+[.][^ @.]{2,}$/.test(email)) return { ok: false, error: 'email' };
   if (limited(ip)) return { ok: false, error: 'limit' };
   const at = new Date().toISOString();
   const L = require('./lib/leads.js');
   const text = 'השאיר פרטים בקישור של ' + a.name + (biz ? '. העסק: ' + biz : '') + (note ? '. ' + note : '');
-  const rec = L.addFound(DATA, { src: 'aff', key: 'aff:' + a.ref + ':' + phone, name, phone, text, at });
+  const rec = L.addFound(DATA, { src: 'aff', key: 'aff:' + a.ref + ':' + phone, name, phone, email, text, at });
   if (rec) {
     rec.ref = a.ref; rec.note = 'הגיע דרך ' + a.name + ' (שותף)'; rec.next = 'להתקשר';
     fs.writeFileSync(path.join(DATA, 'biz', 'biz', rec.id + '.json'), JSON.stringify(Object.assign({}, rec, { _file: undefined }), null, 1));
     a.leads = a.leads || []; a.leads.push({ at, id: rec.id, name, biz });
     writeJson(path.join(DIR, tok + '.json'), a);
     try { require('./lib/handle.js').complete({ key: 'aff-' + rec.id, kind: 'lead', who: name, title: 'ליד דרך ' + a.name + ': ' + name + ', ' + phone + (biz ? ', ' + biz : '') + '. לחזור אליו.', link: 'biz' }); } catch (e) {}
-    try { notify('ליד דרך ' + a.name, name + ', ' + phone + (biz ? ', ' + biz : '') + (note ? '\n' + note : '')); } catch (e) {}
+    try { notify('ליד דרך ' + a.name, name + ', ' + phone + ', ' + email + (biz ? ', ' + biz : '') + (note ? '\n' + note : '')); } catch (e) {}
   }
   return { ok: true };
 }
