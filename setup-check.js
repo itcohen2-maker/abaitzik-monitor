@@ -116,7 +116,8 @@ if (require.main === module) {
       if (!def.steps.some((s) => s.oauth)) continue;
       const r = await checkPage(t);
       console.log(new Date().toISOString() + '\n' + report(r) + '\n');
-      if (r.problems.length || r.cards.some((c) => !c.ok && !c.pending)) bad.push(r.client);
+      // 27.12.2026, Itzik: Rinat has no monitor any more. A page marked noAlert is still checked and logged, never pushed.
+      if (!def.noAlert && (r.problems.length || r.cards.some((c) => !c.ok && !c.pending))) bad.push(r.client);
     }
     if (bad.length && args.includes('--notify')) {
       require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'notify.js'), '🔌 בודק דפי ההקמה', 'כפתור התחברות לא תקין אצל: ' + bad.join(', ') + '. הפירוט ב /var/log/monitor-setup-check.log'], { cwd: __dirname, timeout: 60000 });
