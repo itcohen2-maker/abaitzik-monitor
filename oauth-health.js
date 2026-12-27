@@ -48,6 +48,7 @@ async function run(opts) {
       delete x.got; x.oaErr = 'revoked'; x.revokedAt = new Date().toISOString();
       writeJson(sf, s);
       const client = (def && def.client) || tok.slice(0, 6);
+      if (def && def.noAlert) continue; // 27.12.2026, Itzik: Rinat has no monitor any more, nothing about her is pushed.
       try { say('🔌 חיבור נותק', client + ': החיבור ל' + NAME[saved.provider] + ' נותק (' + (saved.who || '') + '). לשלוח לו את דף ההקמה לחיבור מחדש: https://form.it-solution.co.il/s/' + tok + '#' + id); } catch (e) {}
     }
   }
