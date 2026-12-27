@@ -5616,7 +5616,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <!-- 13.10. Itzik: "תעשה תקייה של טום ממליץ ואריח טום ממליץ". Scripts of
        Tom's posts, four ad images, the site copy, and the draft of his own site. -->
   <!-- 13.10 night: the Clalit agreement moved inside the lecture tile (item 05). -->
-  <button type="button" class="gt gGviya" data-grp="work" id="gGviya" data-new="1"><b>📞 גבייה, יואל ונחמן</b><small>יואל או נחמן, לבחירה</small></button>
+  <!-- 27.12: the line under the title now says what opens inside (the two choices of gviyaSheet). -->
+  <button type="button" class="gt gGviya" data-grp="work" id="gGviya" data-new="1"><b>📞 גבייה, יואל ונחמן</b><small>דף הגבייה של יואל או ההתחשבנות עם נחמן</small></button>
   <!-- 30.11, Itzik: his chord app for the organ (wa.abaitzik.com/chords/<token>/, chords.service). The link itself is sealed in head.json (D.chordsUrl). -->
   <button type="button" class="gt gShop" data-grp="home" id="gShopList"><b>🛒 קניות</b><small>רשימת הקניות המשותפת בדרייב</small></button>
   <!-- 12.10 alarm tile: moved 13.10 to the round icons, see gAlarm next to gStk. -->
