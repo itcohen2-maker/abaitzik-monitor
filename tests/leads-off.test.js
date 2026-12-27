@@ -114,9 +114,9 @@ test('leads-open: nothing for a leadsOff customer, his own monitor as before', (
   const I = require('../lib/instance.js'), LO = require('../lib/leads-open.js'), was = I.name;
   try {
     I.name = 't1';
-    assert.equal(LO.open(ON).length, 0);
-    assert.equal(LO.open(OFF).length, 1);
+    assert.equal(LO.open(ON, Date.parse("2026-11-18T10:00:00.000Z")).length, 0);
+    assert.equal(LO.open(OFF, Date.parse("2026-11-18T10:00:00.000Z")).length, 1);
     I.name = 'abaitzik';
-    assert.equal(LO.open(ON).length, 1);
+    assert.equal(LO.open(ON, Date.parse("2026-11-18T10:00:00.000Z")).length, 1);
   } finally { I.name = was; }
 });

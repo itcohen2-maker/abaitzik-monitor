@@ -11,7 +11,7 @@
       last 7 days per monitor, and the share of each model;
     - warns him by push, once a day per reason, on overuse: a monitor over
       DAY_USD today, or over three times its own usual day, or all of them
-      together over ALL_USD, or a customer whose planner did the work itself
+      or a customer whose planner did the work itself
       (almost nothing went to the cheap model on a long session);
     - at 21:00 Israel leaves a report on his "תשובות" screen.
   Runs as root (the customers' folders are private to their own users) from
@@ -37,7 +37,6 @@ function customerCap(id) {
   } catch (e) { /* no env file for this tenant */ }
   return CUSTOMER_DAY_USD;
 }
-const ALL_USD =Number(process.env.USAGE_ALL_USD) || 60;
 const DRY = process.argv.includes('--dry');
 const STATE = path.join(ME, 'data', 'status', 'usage-alerts.json');
 
@@ -184,8 +183,7 @@ function reasons(sum, sub) {
     else if (sub.week.pct >= 50 && gone < 0.5) out.push(['sub:half', 'חצי מהמכסה השבועית כבר נוצל (' + Math.round(sub.week.pct) + '%) ועוד לא עבר חצי שבוע. מתאפסת ' + when(sub.week.resets) + '.']);
     else if (sub.week.pct / gone > 110 && sub.week.pct >= 30) out.push(['sub:pace', 'בקצב הנוכחי המכסה השבועית תיגמר לפני האיפוס (' + Math.round(sub.week.pct) + '% אחרי ' + Math.round(gone * 100) + '% מהשבוע).']);
   }
-  const all = sum.reduce((n, s) => n + s.today, 0);
-  if (all > ALL_USD) out.push(['all:day', 'כל המוניטורים יחד: ' + usd(all) + ' היום, מעל ' + usd(ALL_USD) + '. זה בא על חשבון פגסוס והלקוחות.']);
+  // 27.12.2026, Itzik: no more alert on the daily total of all the monitors. The quota warnings above stay.
   return out;
 }
 
