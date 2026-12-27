@@ -1,6 +1,6 @@
 {
- "at": "2026-12-27T11:32:38.789Z",
- "up": 8640,
+ "at": "2026-12-27T12:08:38.735Z",
+ "up": 10800,
  "since": "2026-12-27T09:08:39.533Z",
  "last": "",
  "n": 0,
@@ -29,9 +29,9 @@
  "budget": {
   "ntfy": {
    "label": "ntfy",
-   "used": 21,
+   "used": 23,
    "cap": 150,
-   "left": 129,
+   "left": 127,
    "paid": false,
    "blockedUntil": "",
    "daily": false
@@ -58,7 +58,7 @@
  "queued": 0,
  "pc": {
   "on": true,
-  "seen": "2026-12-27T11:32:36.949Z"
+  "seen": "2026-12-27T12:07:34.031Z"
  },
  "hold": false,
  "quota": null,
