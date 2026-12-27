@@ -3526,7 +3526,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-27T17:40:57.155Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-27T17:45:30.690Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -6102,7 +6102,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='807153a984';
+var CODE_ID='ed0038b338';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -16518,7 +16518,7 @@ on('icTakami',function(){
 on('icGame',function(){
  var old=document.getElementById('gameSheet');if(old)old.remove();
  var L=[{i:'🏝️',n:'האי של תמרה',u:'https://tamara-island.vercel.app'}],G=window.D&&D.sampleGame;
- if(G){L.push({i:'🦁',n:G.name,u:G.url});(G.more||[]).forEach(function(x){L.push({i:x.i||'🎬',n:x.name,u:x.url});});}
+ if(G){L.push({i:'🦁',n:G.name,u:G.url});(G.more||[]).forEach(function(x){L.push({i:x.i||'🎬',n:x.name,u:x.url,s:x.s});});}
  var EZ=window.D&&D.ezGame,EZP='https://itcohen2-maker.github.io/ez-tzaakanit/';if(EZ)L.push({i:'🐐',n:'עז צעקנית',u:EZ,s:EZP});
  if(window.D&&D.myGames)L.push({i:'🐎',n:'פגסוס',u:'https://pegasusgame.vercel.app/'});
  var w=document.createElement('div');w.id='gameSheet';w.className='ysheet';w.setAttribute('data-xsheet','1');w.setAttribute('role','dialog');w.setAttribute('aria-label','משחקים לדוגמה');

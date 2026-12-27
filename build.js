@@ -20629,7 +20629,7 @@ on('icTakami',function(){
 on('icGame',function(){
  var old=document.getElementById('gameSheet');if(old)old.remove();
  var L=[{i:'🏝️',n:'האי של תמרה',u:'https://tamara-island.vercel.app'}],G=window.D&&D.sampleGame;
- if(G){L.push({i:'🦁',n:G.name,u:G.url});(G.more||[]).forEach(function(x){L.push({i:x.i||'🎬',n:x.name,u:x.url});});}
+ if(G){L.push({i:'🦁',n:G.name,u:G.url});(G.more||[]).forEach(function(x){L.push({i:x.i||'🎬',n:x.name,u:x.url,s:x.s});});}
  var EZ=window.D&&D.ezGame,EZP='https://itcohen2-maker.github.io/ez-tzaakanit/';if(EZ)L.push({i:'🐐',n:'עז צעקנית',u:EZ,s:EZP});
  if(window.D&&D.myGames)L.push({i:'🐎',n:'פגסוס',u:'https://pegasusgame.vercel.app/'});
  var w=document.createElement('div');w.id='gameSheet';w.className='ysheet';w.setAttribute('data-xsheet','1');w.setAttribute('role','dialog');w.setAttribute('aria-label','משחקים לדוגמה');
