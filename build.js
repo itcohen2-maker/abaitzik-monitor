@@ -5574,7 +5574,7 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <button type="button" class="gt gWin" data-grp="net" id="gWin" data-upd="20261106-win03" hidden><b>🏆 משפטים מנצחים</b><small>מרימים את הראש ולא את הידיים</small></button>
   <!-- 5.11, Itzik: "את כל הסרטונים נעביר לאריח אחד, ובתוכו טאבים". One tile with a tab per kind; the old tiles (reels, future reels, campaign, plate, status, candle.times) were removed; their sheets stay in the code. -->
   <!-- 29.11, Itzik: "תפתח במוניטור אריח של trial שאני יסמן לך איזה סרטון לעשות". Old reels again as Instagram trial reels. -->
-  <button type="button" class="gt gReel" data-grp="net" id="gVideos" data-new="1" data-upd="20261117-ilay4"><b>🎬 הסרטונים</b><small>רילים, רילים עתידיים, נרות, שחר וקמפיין</small></button>
+  <button type="button" class="gt gReel" data-grp="net" id="gVideos" data-new="1" data-upd="20261117-ilay4"><b>🎬 הסרטונים</b><small>הרילים שלך: מה מוכן, מה עולה ומה מחכה לאישור</small></button>
   <!-- 26.12.2026: the subtitle says in one line what a trial is (an old reel again, shown only to non followers), so a customer understands the word. -->
   <button type="button" class="gt gReel" data-grp="net" id="gTrial"><b>🧪 טריאל</b><small>ריל ישן מחדש למי שלא עוקב, לבדוק אם הוא תופס</small></button>
   <!--
@@ -16206,7 +16206,12 @@ boot('waStatusTile',function(){
  window.upTile=function(){
  vqLoad(function(){
   var L=upToday(),op=L.filter(function(x){return !x.done;});
-  if(sm)sm.textContent=op.length?'⭐ להעלות היום: '+op.map(function(x){return x.n;}).filter(function(n,i,a){return a.indexOf(n)===i;}).join(', '):(L.length?'✅ הכל עלה היום':sm0);
+  // 28.12.2026: the plain line says how many videos wait for his approval (AI reels on hold, candle and plate items not approved yet).
+  var Q=VQ||{},wN=(Q.ai||[]).filter(function(x){return !x.posted&&!x.failed&&x.hold;}).length
+   +(Q.nr||[]).filter(function(x){return !x.posted&&!x.failed&&!x.approved&&!x.rejected&&!x.hold;}).length
+   +(Q.pl||[]).filter(function(x){return !x.posted&&!x.approved;}).length;
+  var sm1=wN?'הרילים שלך. '+(wN===1?'סרטון אחד מחכה':wN+' סרטונים מחכים')+' לאישור שלך':sm0;
+  if(sm)sm.textContent=op.length?'⭐ להעלות היום: '+op.map(function(x){return x.n;}).filter(function(n,i,a){return a.indexOf(n)===i;}).join(', '):(L.length?'✅ הכל עלה היום':sm1);
   if(!op.length){t.classList.remove('taskblink');dailyTile(t,false);return;}
   t.classList.add('taskblink');
   if(seen){dailyTile(t,false);return;}
