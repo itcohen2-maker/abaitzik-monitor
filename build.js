@@ -18757,7 +18757,10 @@ var HS_ITEMS=[
  {t:'⭐ דוגמה: המוניטור של רינת, 4 עיצובים',u:'hs-demo.html'},
  // 23.10: the cloud setup request for their IT, and the price quote (private files).
  {t:'03 בקשה לאיש המחשבים: שרת ענן ו Claude שלהם',r:'hs-it-request.pdf'},
- {t:'04 הצעת מחיר הום סטייל',n:'הצעת מחיר הום סטייל',r:'hs-quote-2026-001.pdf'}
+ {t:'04 הצעת מחיר הום סטייל',n:'הצעת מחיר הום סטייל',r:'hs-quote-2026-001.pdf'},
+ // 29.12, the improvements reviewer: Patternshop, a free tool that repeats a textile design seamlessly, for Rinat's recolouring.
+ // Last updated 2024 and not marked stable, so the line says to try it on one design first. Outside site, so a new tab.
+ {t:'05 כלי לבדיקה: חזרה חלקה של דוגמת בד (Patternshop, למק ולווינדוס). לנסות קודם על דוגמה אחת',u:'https://sourceforge.net/projects/patternshop/',ext:1}
 ];
 function hsSheet(){
  var old=document.getElementById('hsSheet');if(old)old.remove();
@@ -18781,6 +18784,7 @@ function hsSheet(){
   var it=HS_ITEMS[+k];if(k===''||!it)return;
   // 1.11, Itzik: the example monitor opened in a new tab, so its "→ חזרה" had no page
   // behind it and went to his own monitor. Same tab now, so back returns to where he was.
+  if(it.ext){window.open(it.u,'_blank','noopener');return;}
   if(it.u)return location.href=it.u;
   fileOpen(it.r);
  };
