@@ -1665,6 +1665,7 @@ const server = http.createServer(function (q, s) {
     readBody(q, 700000).then(function (raw) {
       let b; try { b = JSON.parse(raw.toString('utf8')); } catch (e) { s.writeHead(400); return s.end('{}'); }
       const ip = String(q.headers['x-forwarded-for'] || q.socket.remoteAddress || '').split(',').pop().trim();
+      b.owner = require('./owner-mark.js').meta(q).owner; // never from the body
       require('./docsign.js').handlePost(b, formNotify, ip, q.headers['user-agent'], function (r) { s.writeHead(r.status, { 'Content-Type': 'application/json' }); s.end(JSON.stringify(r.body)); });
     }).catch(function () { try { s.writeHead(400); s.end('{}'); } catch (e) {} });
     return;

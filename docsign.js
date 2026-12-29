@@ -8,6 +8,9 @@
 
   data/docsign/<doc>/def.json   { title, sub, out, w, h, pages: [png], signers: [ { id, tok, name, page, y0, y1, sign:[x0,x1], time:[x0,x1], date:[x0,x1] } ] }  (points, from top left)
   data/docsign/<doc>/state.json { <signer id>: { date, time, sig, signedAt, ip, ua } , doneAt }
+  29.12.2026: a field (sign, time, date, nameBox) may also be a full box [x0,y0,x1,y1] instead of [x0,x1] in the row;
+  signer.choice = { label, opts: [{ v, label, box }] } is an optional pick, marked in its box;
+  def.links = [{ page, r, url }] keeps links of the document alive; def.wa = "<file name>" sends the signed PDF to Itzik's WhatsApp.
   data/docsign/<doc>/signed.pdf and data/files-private/<def.out>
 */
 const fs = require('fs');
@@ -55,6 +58,19 @@ const CSS = '*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#0f1
   + '.done{background:#fff;border-radius:20px;padding:24px 18px;text-align:center;margin-top:10px}.done .big{font-size:50px}.done h2{font:900 22px Heebo;margin:6px 0}.done p{font:400 15.5px/1.6 Heebo;color:#24364b;margin:6px 0}'
   + '.done img{max-width:70%;max-height:90px;margin:8px auto;display:block}.dl{display:block;margin-top:14px;background:#0f1b2a;color:#fff;border-radius:14px;padding:14px;font:800 16px Heebo;text-decoration:none}';
 
+function linkBoxes(def, n) {
+  return (def.links || []).filter((l) => l.page === n).map((l) => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener" style="position:absolute;left:' + pct(l.r[0], def.w) + ';width:' + pct(l.r[2] - l.r[0], def.w) + ';top:' + pct(l.r[1], def.h) + ';height:' + pct(l.r[3] - l.r[1], def.h) + '"></a>').join('');
+}
+// the signed file goes to the owner's WhatsApp as a document; when it cannot (24h window closed), a message with the link
+function toWhatsApp(f) {
+  const { dir, def, me, st } = f, who = (st[me.id] && st[me.id].name) || me.name, text = 'נחתם: ' + def.title + '. חתם: ' + who + '.';
+  execFile('node', ['/home/monitor/wa-file.js', path.join(dir, 'signed.pdf'), def.wa, text], { timeout: 90000 }, (e, out, err) => {
+    if (!e) return console.log('docsign wa file', String(out).trim());
+    console.error('docsign wa file failed', String(err).trim().slice(0, 200));
+    require('./lib/wa-out.js').sendOwner(path.join(__dirname, 'data'), text + ' הקובץ החתום: https://form.it-solution.co.il/d/' + me.tok + '/signed', { kind: 'alert', asked: true })
+      .then((x) => console.log('docsign wa link', x.via), (x) => console.error('docsign wa link failed', x.message));
+  });
+}
 function pct(v, of) { return (100 * v / of).toFixed(3) + '%'; }
 
 function page(f) {
@@ -79,10 +95,12 @@ function page(f) {
   def.pages.forEach((p, i) => {
     h += '<div class="pg"><img src="/d/' + me.tok + '/' + esc(p) + '?v=' + (function () { try { return Math.round(fs.statSync(path.join(f.dir, p)).mtimeMs); } catch (e) { return 0; } })() + '" alt="עמוד ' + (i + 1) + '" loading="lazy">';
     if (i + 1 === me.page) h += '<div class="hl" style="right:' + pct(def.w - (me.hl ? me.hl[1] : me.date[1]), def.w) + ';left:' + pct(me.hl ? me.hl[0] : me.sign[0], def.w) + ';top:' + pct(me.y0, def.h) + ';height:' + pct(me.y1 - me.y0, def.h) + '"></div>';
+    h += linkBoxes(def, i + 1);
     h += '</div>';
   });
   h += '<div class="step" id="sg">' + (def.pages.length > 2 ? '<i>2</i>' : '') + (me.nameBox ? 'שם, ' : '') + 'תאריך, שעה וחתימה</div>'
     + (me.nameBox ? '<label for="nm">שם מלא</label><input type="text" id="nm" maxlength="60" autocomplete="name" style="direction:rtl;text-align:right">' : '')
+    + (me.choice ? '<label>' + esc(me.choice.label) + '</label><div class="row" id="ch">' + me.choice.opts.map((o) => '<button type="button" class="jump" style="margin:0" aria-pressed="false" data-v="' + esc(o.v) + '">' + esc(o.label) + '</button>').join('') + '</div>' : '')
     + '<div class="row"><div><label for="dt">תאריך</label><input type="text" id="dt" value="" placeholder="לגעת למילוי" inputmode="numeric"></div>'
     + '<div><label for="tm">שעה</label><input type="text" id="tm" value="" placeholder="לגעת למילוי" inputmode="numeric"></div></div>'
     + '<label>חתימה</label><div class="pad"><canvas id="cv"></canvas><div class="ph" id="ph">✍️ חותמים כאן עם האצבע</div></div>'
@@ -98,12 +116,13 @@ function page(f) {
     + 'cv.addEventListener("pointermove",function(e){if(!dn)return;var p=pt(e);cx.lineTo(p[0],p[1]);cx.stroke();e.preventDefault()});'
     + 'cv.addEventListener("pointerup",function(){dn=false});cv.addEventListener("pointercancel",function(){dn=false});'
     + '$("clr").onclick=function(){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);fit(true);inked=false;$("ph").style.display="flex"};'
+    + 'var CH="",cb=$("ch")?$("ch").children:[];[].forEach.call(cb,function(b){b.onclick=function(){CH=CH===b.dataset.v?"":b.dataset.v;[].forEach.call(cb,function(x){var y=x.dataset.v===CH;x.setAttribute("aria-pressed",y);x.style.background=y?"#0f1b2a":"#fff";x.style.color=y?"#fff":"#0f1b2a"})}});'
     + '$("go").onclick=function(){var er=$("err"),dt=$("dt").value.trim(),tm=$("tm").value.trim();'
     + 'var nm=$("nm")?$("nm").value.trim():null;if(nm!==null&&nm.length<2){er.textContent="צריך למלא שם מלא";$("nm").focus();return}'
     + 'if(dt.length<6){er.textContent="לגעת בתאריך כדי למלא אותו";return}if(tm.length<3){er.textContent="לגעת בשעה כדי למלא אותה";return}'
     + 'if(!inked){er.textContent="צריך לחתום עם האצבע בתוך המסגרת";return}'
     + 'er.textContent="";var g=$("go");g.disabled=true;g.textContent="שולח...";'
-    + 'fetch("/api/docsign",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tok:T,name:nm,date:dt,time:tm,sig:cv.toDataURL("image/png")})})'
+    + 'fetch("/api/docsign",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tok:T,choice:CH,name:nm,date:dt,time:tm,sig:cv.toDataURL("image/png")})})'
     + '.then(function(r){return r.json()}).then(function(j){if(j.ok){location.reload()}else{throw 0}})'
     + '.catch(function(){g.disabled=false;g.textContent="✍️ חתימה ושליחה";er.textContent="השליחה לא עברה. בדוק את החיבור לאינטרנט ונסה שוב."})};'
     + 'fetch("/api/docsign",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tok:T,open:true})}).catch(function(){});'
@@ -120,13 +139,16 @@ function render(f, cb) {
   def.pages.forEach((p, i) => {
     html += '<div class="p"><img src="file://' + path.join(dir, p) + '">';
     def.signers.filter((x) => x.page === i + 1 && st[x.id]).forEach((x) => {
-      const s = st[x.id], box = (r, pad) => 'left:' + (r[0] + pad) + 'pt;width:' + (r[1] - r[0] - 2 * pad) + 'pt;top:' + (x.y0 + pad) + 'pt;height:' + (x.y1 - x.y0 - 2 * pad) + 'pt';
+      const s = st[x.id], row = (r, pad) => 'left:' + (r[0] + pad) + 'pt;width:' + (r[1] - r[0] - 2 * pad) + 'pt;top:' + (x.y0 + pad) + 'pt;height:' + (x.y1 - x.y0 - 2 * pad) + 'pt',
+        box = (r, pad) => r.length === 4 ? 'left:' + (r[0] + pad) + 'pt;width:' + (r[2] - r[0] - 2 * pad) + 'pt;top:' + (r[1] + pad) + 'pt;height:' + (r[3] - r[1] - 2 * pad) + 'pt' : row(r, pad),
+        pick = x.choice && s.choice && x.choice.opts.find((o) => o.v === s.choice);
+      if (pick) html += '<div class="c" style="' + box(pick.box, 0) + ';font-weight:900"><svg viewBox="0 0 10 10" width="100%" height="100%"><path d="M2 5.2 4.3 7.6 8.2 2.6" fill="none" stroke="#0f1b5a" stroke-width="1.5"/></svg></div>';
       html += '<div class="c" style="' + box(x.date, 2) + '">' + esc(s.date) + '</div>'
         + (x.time ? '<div class="c" style="' + box(x.time, 2) + '">' + esc(s.time) + '</div>' : '')
         + (x.nameBox && s.name ? '<div class="c" style="direction:rtl;' + box(x.nameBox, 2) + '">' + esc(s.name) + '</div>' : '')
         + '<div class="c" style="' + box(x.sign, 5) + '"><img src="' + s.sig + '"></div>';
     });
-    html += '</div>';
+    html += linkBoxes(def, i + 1) + '</div>';
   });
   html += '</body></html>';
   const tmp = path.join(dir, 'signed.html'), out = path.join(dir, 'signed.pdf');
@@ -160,6 +182,7 @@ function handlePost(b, notify, ip, ua, done) {
   const { dir, def, me, st } = f;
   if (b.open) {
     // 5.11 (iron rule, analytics): a signer opening the page is recorded, so "opened and did not sign" is visible.
+    if (b.owner) { st.ownerOpens = (st.ownerOpens || 0) + 1; saveState(dir, st); return done({ status: 200, body: { ok: true } }); } // Itzik looking at it is not the client opening it
     const o = st.opens = st.opens || {}, now = new Date().toISOString(), x = o[me.id] = o[me.id] || { first: now, n: 0 };
     x.n++; x.last = now; saveState(dir, st);
     if (x.n === 1 && !st[me.id] && !st.doneAt) notify('חתימה על מסמך', me.name + ' פתח את "' + def.title + '" לחתימה.');
@@ -171,7 +194,8 @@ function handlePost(b, notify, ip, ua, done) {
   if (date.length < 6 || time.length < 3 || !/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(sig) || sig.length > 500000) return done({ status: 400, body: { ok: false } });
   const nm = String(b.name || '').trim().slice(0, 60);
   if (me.nameBox && nm.length < 2) return done({ status: 400, body: { ok: false } });
-  st[me.id] = { name: me.nameBox ? nm : undefined, date, time, sig, signedAt: new Date().toISOString(), ip: String(ip || ''), ua: String(ua || '').slice(0, 300) };
+  const pick = me.choice && me.choice.opts.find((o) => o.v === b.choice);
+  st[me.id] = { name: me.nameBox ? nm : undefined, choice: pick ? pick.v : undefined, date, time, sig, signedAt: new Date().toISOString(), ip: String(ip || ''), ua: String(ua || '').slice(0, 300) };
   const left = def.signers.filter((x) => !st[x.id]);
   if (left.length) {
     saveState(dir, st);
@@ -183,6 +207,7 @@ function handlePost(b, notify, ip, ua, done) {
   render(f, (e) => {
     try { require('./lib/handle.js').complete({ key: 'doc:' + dir, kind: 'doc', who: me.name, title: 'כל החתימות התקבלו על ' + def.title, link: 'biz' }); } catch (x) { /* the push still goes out */ }
     if (e) { delete st.doneAt; saveState(dir, st); notify('חתימה על מסמך', 'כולם חתמו על "' + def.title + '", אבל הפקת ה PDF נכשלה: ' + e.message); return done({ status: 200, body: { ok: true } }); }
+    if (def.wa) toWhatsApp(f);
     execFile('node', [path.join(__dirname, 'push.js'), 'docsign: ' + (def.out || 'signed')], { cwd: __dirname, timeout: 180000 }, () => {});
     notify('חתימה על מסמך', 'כל החתימות התקבלו על "' + def.title + '". אחרון חתם ' + me.name + ' (' + date + ', ' + time + ').\nהמסמך החתום: files/' + def.out + '\n' + (def.doneNote ? (st[me.id].name ? 'שם החותם: ' + st[me.id].name + '\n' : '') + def.doneNote + '\nhttps://form.it-solution.co.il/d/' + me.tok + '/signed' : 'אפשר לשלוח אותו למאי בבנק.'));
     done({ status: 200, body: { ok: true } });
