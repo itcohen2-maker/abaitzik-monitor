@@ -1030,6 +1030,7 @@ function build() {
       return out; } catch (e) { return null; } })(),
     // 17.11.2026, Itzik: the public demo's numbers on his home (📊 מוניטור ההדגמה, lib/demo-stats.js). His copy only.
     demoStats: inst.name !== 'abaitzik' ? null : (() => { try { return require('./lib/demo-stats.js').forPage(inst.dataPath, Date.now()); } catch (e) { return null; } })(),
+    ownQuestions: inst.name !== 'abaitzik' ? null : (() => { try { return JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'own-questions.json'), 'utf8')); } catch (e) { return null; } })(),
     ownQuotes: inst.name !== 'abaitzik' ? null : (() => { try { return JSON.parse(fs.readFileSync(path.join(inst.dataPath, 'status', 'own-quotes.json'), 'utf8')); } catch (e) { return null; } })(),
     visits: inst.name !== 'abaitzik' ? null : (() => { try {
       const v = require('./lib/visits.js').forPage(inst.dataPath), out = {};
@@ -5769,6 +5770,8 @@ ${inst.biz && !(Array.isArray(inst.screens) && inst.screens.length) ? '<div clas
   <button type="button" class="ic" id="icGame" data-new="1" data-upd="20261226-game5"><span class="c c-demo">🎮</span>משחקים לדוגמה</button>
   <!-- 24.12.2026, Itzik: an icon that holds our price proposals; names and links come only from data/status/own-quotes.json -->
   <button type="button" class="ic" id="icQuotes" data-new="1" hidden><span class="c c-demo">🧾</span>הצעת מחיר</button>
+  <!-- 29.12.2026, Itzik: an icon that holds call preparation pages, one card per customer; names and links come only from data/status/own-questions.json -->
+  <button type="button" class="ic" id="icAsk" data-new="1" hidden><span class="c c-demo">❓</span>שאלות</button>
   <button type="button" class="ic" id="icAdd"><span class="c c-add">
    <svg viewBox="0 0 24 24" fill="none" stroke="var(--dim)" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>חדש</button>
  </div>
@@ -20610,8 +20613,9 @@ function paintDemoSt(){var t=document.getElementById('gDemoSt');if(!t)return;var
 paintDemoSt();
 /* 23.12.2026, Itzik: only two icons here, nothing else. A tap on an icon opens the game, one button under each passes the link on.
    No .ycard on purpose, so no note box and no tick list are added. */
-function paintOwnQuotes(){var t=document.getElementById('icQuotes');if(t)t.hidden=!(window.D&&D.ownQuotes&&D.ownQuotes.length);}
-var oqN=0,oqT=setInterval(function(){paintOwnQuotes();if((window.D&&D.ownQuotes)||++oqN>600)clearInterval(oqT);},500);
+function paintOwnQuotes(){var t=document.getElementById('icQuotes');if(t)t.hidden=!(window.D&&D.ownQuotes&&D.ownQuotes.length);
+ t=document.getElementById('icAsk');if(t)t.hidden=!(window.D&&D.ownQuestions&&D.ownQuestions.length);}
+var oqN=0,oqT=setInterval(function(){paintOwnQuotes();if((window.D&&(D.ownQuotes||D.ownQuestions))||++oqN>600)clearInterval(oqT);},500);
 on('icQuotes',function(){var L=(window.D&&D.ownQuotes)||[];
  shipOpen('ownQuoteSheet','🧾 הצעת מחיר',L.map(function(q){var msg='היי, מצרף הצעת מחיר:'+String.fromCharCode(10)+q.url;
   return '<p style="text-align:right;margin:10px 0 4px"><b>'+esc(q.t)+'</b> · '+esc(q.d)+'</p>'
@@ -20622,6 +20626,11 @@ on('icQuotes',function(){var L=(window.D&&D.ownQuotes)||[];
    var u=b.getAttribute('data-copy');function ok(){toast('הקישור הועתק');}
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){fallbackCopy(u,ok);});else fallbackCopy(u,ok);
   };});});});
+on('icAsk',function(){var L=(window.D&&D.ownQuestions)||[];
+ shipOpen('ownAskSheet','❓ שאלות',L.map(function(q){
+  return '<a class="yb yb1" style="display:block;text-align:center;text-decoration:none" href="'+esc(q.url)+'" target="_blank" rel="noopener">'+esc(q.t)+'</a>'
+  +'<p style="text-align:center;margin:2px 0 12px">'+esc(q.d)+'</p>';}).join(''),
+  function(w){w.setAttribute('data-xsheet','1');});});
 on('icTakami',function(){
  var url='https://takami-nine.vercel.app/';
  var nl=String.fromCharCode(10);

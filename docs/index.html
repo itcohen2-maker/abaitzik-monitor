@@ -3526,7 +3526,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2026-12-29T11:50:02.391Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2026-12-29T12:01:47.959Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -4401,6 +4401,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
   <button type="button" class="ic" id="icDemo" data-new="1" data-upd="20261101-demo"><span class="c c-demo">🎬</span>הדגמה</button>
   <button type="button" class="ic" id="icGame" data-new="1" data-upd="20261226-game5"><span class="c c-demo">🎮</span>משחקים לדוגמה</button>
   <button type="button" class="ic" id="icQuotes" data-new="1" hidden><span class="c c-demo">🧾</span>הצעת מחיר</button>
+  <button type="button" class="ic" id="icAsk" data-new="1" hidden><span class="c c-demo">❓</span>שאלות</button>
   <button type="button" class="ic" id="icAdd"><span class="c c-add">
    <svg viewBox="0 0 24 24" fill="none" stroke="var(--dim)" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>חדש</button>
  </div>
@@ -6095,7 +6096,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='5575d5ffd6';
+var CODE_ID='843a82e957';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -16489,8 +16490,9 @@ on('gVisits',function(){visitsSheet();setTimeout(paintVisits,60);});
 function paintDemoSt(){var t=document.getElementById('gDemoSt');if(!t)return;var S=window.D&&D.demoStats;t.hidden=!S;if(!S)return;
  var sm=t.querySelector('small');if(sm)sm.textContent='היום: '+S.today.visits+' כניסות · '+S.today.questions+' שאלות · '+S.today.wa+' וואטסאפ';}
 paintDemoSt();
-function paintOwnQuotes(){var t=document.getElementById('icQuotes');if(t)t.hidden=!(window.D&&D.ownQuotes&&D.ownQuotes.length);}
-var oqN=0,oqT=setInterval(function(){paintOwnQuotes();if((window.D&&D.ownQuotes)||++oqN>600)clearInterval(oqT);},500);
+function paintOwnQuotes(){var t=document.getElementById('icQuotes');if(t)t.hidden=!(window.D&&D.ownQuotes&&D.ownQuotes.length);
+ t=document.getElementById('icAsk');if(t)t.hidden=!(window.D&&D.ownQuestions&&D.ownQuestions.length);}
+var oqN=0,oqT=setInterval(function(){paintOwnQuotes();if((window.D&&(D.ownQuotes||D.ownQuestions))||++oqN>600)clearInterval(oqT);},500);
 on('icQuotes',function(){var L=(window.D&&D.ownQuotes)||[];
  shipOpen('ownQuoteSheet','🧾 הצעת מחיר',L.map(function(q){var msg='היי, מצרף הצעת מחיר:'+String.fromCharCode(10)+q.url;
   return '<p style="text-align:right;margin:10px 0 4px"><b>'+esc(q.t)+'</b> · '+esc(q.d)+'</p>'
@@ -16501,6 +16503,11 @@ on('icQuotes',function(){var L=(window.D&&D.ownQuotes)||[];
    var u=b.getAttribute('data-copy');function ok(){toast('הקישור הועתק');}
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){fallbackCopy(u,ok);});else fallbackCopy(u,ok);
   };});});});
+on('icAsk',function(){var L=(window.D&&D.ownQuestions)||[];
+ shipOpen('ownAskSheet','❓ שאלות',L.map(function(q){
+  return '<a class="yb yb1" style="display:block;text-align:center;text-decoration:none" href="'+esc(q.url)+'" target="_blank" rel="noopener">'+esc(q.t)+'</a>'
+  +'<p style="text-align:center;margin:2px 0 12px">'+esc(q.d)+'</p>';}).join(''),
+  function(w){w.setAttribute('data-xsheet','1');});});
 on('icTakami',function(){
  var url='https://takami-nine.vercel.app/';
  var nl=String.fromCharCode(10);
