@@ -58,13 +58,19 @@ for (const c of S) {
   const base = at.getFullYear() + pad(at.getMonth() + 1) + pad(at.getDate()) + '-' + pad(at.getHours()) + pad(at.getMinutes()) + pad(at.getSeconds()) + '-itzik-auto';
   let name = base + '.json';
   for (let i = 2; fs.existsSync(path.join(CHAT, name)); i++) name = base + '-' + i + '.json';
+  // 30.12.2026: מה בצלחת was asked every morning for a week and the answer was always "three wait for approval".
+  // While stories wait for him, the request is one reminder to approve them, and it is sent once until that count changes.
+  const plWait = c.id === 'pl' && c.waiting > 0;
+  if (plWait && asked.plWait === c.waiting) continue;
+  const how = plWait ? 'יש ' + c.waiting + ' סטוריז של מה בצלחת שמחכים לאישור של איציק. לא להכין עוד: להזכיר לו בכרטיס אישור אחד קצר לאשר אותם.' : (HOW[c.id] || (c.id === 'ai-en' ? HOW_AI_EN : HOW_AI));
   const rec = { at: at.toISOString(), from: 'itzik', status: 'working', ackAt: at.toISOString(), auto: true, via: 'stock-check',
     id: 'stk-' + at.getTime().toString(36) + crypto.randomBytes(3).toString('hex'),
-    text: '📦 מלאי סרטונים\n' + c.title + ': ' + c.line + '.\n' + (HOW[c.id] || (c.id === 'ai-en' ? HOW_AI_EN : HOW_AI)) + '\nאחרי ההכנה, השורה באריח 🎬 הסרטונים מתעדכנת לבד.' };
+    text: '📦 מלאי סרטונים\n' + c.title + ': ' + c.line + '.\n' + how + '\nאחרי ההכנה, השורה באריח 🎬 הסרטונים מתעדכנת לבד.' };
   fs.mkdirSync(CHAT, { recursive: true });
   fs.writeFileSync(path.join(CHAT, name + '.tmp'), JSON.stringify(rec, null, 1), 'utf8');
   fs.renameSync(path.join(CHAT, name + '.tmp'), path.join(CHAT, name));
   asked[c.id] = at.toISOString();
+  if (plWait) asked.plWait = c.waiting; else if (c.id === 'pl') delete asked.plWait;
   wrote++;
 }
 if (wrote) { fs.mkdirSync(path.dirname(ASKED), { recursive: true }); fs.writeFileSync(ASKED, JSON.stringify(asked, null, 1)); }
