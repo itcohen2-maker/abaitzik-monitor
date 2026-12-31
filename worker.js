@@ -337,6 +337,8 @@ function prompt(list) {
     // 10.11.2026: what a "קמפיין:" message from the 📣 tile asks for (draft only, nothing published).
     ...require('./lib/campaign.js').promptLines(),
     ...require('./lib/routines.js').promptLines(),
+    // 31.12.2026: only when his message opens with כדורגל (lib/football.js)
+    ...(inst.name === 'abaitzik' ? require('./lib/football.js').promptLines(list) : []),
     // 12.11.2026: "מצב אישי:" from the 🏡 icon, the manager sorts the personal screen (lib/personal.js).
     ...require('./lib/personal.js').promptLines(),
     ...require('./lib/mail-prefs.js').promptLines(),
@@ -826,7 +828,7 @@ function run(list) {
   // 11.10: the planner model, and JSON out so every session's usage is logged (logUsage).
   // 12.10: on a customer's monitor Opus only plans, and the session runs on Haiku (planFirst).
   const plan = planFirst(text, list);
-  const model = plan === null && !planCheap() ? (TIER ? TIER.model : (process.env.MONITOR_PLAN_MODEL || 'claude-opus-5-5')) : EXEC_MODEL;
+  const model = plan === null && !planCheap() ? (TIER ? TIER.model : (process.env.MONITOR_PLAN_MODEL || 'claude-opus-5-5')) : (inst.name === 'abaitzik' && require('./lib/football.js').hit(list) ? 'claude-sonnet-5-6' : EXEC_MODEL);
   const args = ['-p', '--dangerously-skip-permissions', '--model', model, '--output-format', 'json'];
   if (process.platform === 'win32') args.splice(1, 0, '--chrome');
   // 12.10: one customer session can not run away either (the day cap is in quotaHold).
