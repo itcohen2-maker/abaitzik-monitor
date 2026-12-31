@@ -21713,7 +21713,10 @@ function bizSheet(t0){
   */
   var LD_SRC={site:'🌐 אתר','igc-own':'📸 תגובה באינסטגרם','fbc-own':'📘 תגובה בפייסבוק','fb-comment':'📘 תגובה במודעה','ig-comment':'📸 תגובה במודעה',messenger:'💬 מסנג׳ר','ig-dm':'📸 הודעה באינסטגרם',leadform:'📝 טופס מטא','post-comment':'💬 תגובה על פוסט',manual:'✍️ ידני',aff:'🤝 שותף',whatsapp:'💬 וואטסאפ',signup:'🆕 שבוע ניסיון'};
   var LD_INBOX='';/*ITZIK:BEGIN*/LD_INBOX='https://business.facebook.com/latest/inbox/all?asset_id=1341874565686928&business_id=2131000707784066';/*ITZIK:END*/
-  function ldWa(p){var d=String(p||'').replace(/[^0-9]/g,'');if(!d)return '';if(d.charAt(0)==='0')d='972'+d.slice(1);return 'https://wa.me/'+d;}
+  function ldWa(p,r){var d=String(p||'').replace(/[^0-9]/g,'');if(!d)return '';if(d.charAt(0)==='0')d='972'+d.slice(1);return 'https://wa.me/'+d+(r?'?text='+encodeURIComponent(ldWaTxt(r)):'');}
+  // 31.12.2026 (review): WhatsApp to a lead opened empty. It now opens with a short greeting by first name and the
+  // next step written on the lead, so she only presses send (and can still edit it there).
+  function ldWaTxt(r){var n=String(r.name||'').trim().split(/ +/)[0];if(/בלי שם|^[0-9+]/.test(n))n='';var nx=String(r.next||'').trim();return 'שלום'+(n?' '+n:'')+', בהמשך לפנייה שלך.'+(nx?' '+nx:'');}
   // The site chat sends its raw answers ([Chat Lead], Answers:, stage: mockups); shown in words.
   function ldNote(n){var W={idea:'רעיון',spec:'אפיון',mockups:'מסכים',product:'מוצר עובד',tier1:'0 עד 5,000 ₪',tier2:'5,000 עד 10,000 ₪',tier3:'10,000 עד 30,000 ₪',tier4:'30,000 עד 50,000 ₪',tier5:'50,000 ₪ ומעלה'};return String(n||'').split(String.fromCharCode(10)).map(function(l){return l.trim();}).filter(function(l){return l&&l!=='[Chat Lead]'&&l!=='Answers:'&&!/^Description: *N.A$/i.test(l);}).map(function(l){var m=/^(stage|budget): *([a-z0-9]+)/i.exec(l);return m?(m[1].toLowerCase()==='stage'?'שלב: ':'תקציב: ')+(W[m[2]]||m[2]):l;}).join(String.fromCharCode(10));}
   // 13.11.2026, Itzik: "שים לב שלא יהיו טעויות בתאריך והשעה". Every date and time here is Israel time, whatever the
@@ -21787,7 +21790,7 @@ function bizSheet(t0){
   function ldBodyHtml(r,hist,cur,noNote){
    var i=ldInfo(r),dd=i.dd,hm=i.hm,em=i.em,src=i.src,meta=/comment|messenger|dm|leadform/.test(r.source||'');
    var rep='';
-   if(r.phone){rep+='<a class="yb yb2" href="'+ldWa(r.phone)+'" target="_blank" rel="noopener">💬 וואטסאפ</a><a class="yb" href="tel:'+esc(String(r.phone).replace(/[^0-9+]/g,''))+'">📞 להתקשר</a>';}
+   if(r.phone){rep+='<a class="yb yb2" href="'+esc(ldWa(r.phone,r))+'" target="_blank" rel="noopener">💬 וואטסאפ</a><a class="yb" href="tel:'+esc(String(r.phone).replace(/[^0-9+]/g,''))+'">📞 להתקשר</a>';}
    if(window.ckBtn)rep+=window.ckBtn(r);
    if(em)rep+='<a class="yb" href="mailto:'+esc(em)+'">✉️ מייל</a>';
    if(meta&&(r.link||LD_INBOX))rep+='<a class="yb yb2" href="'+esc(r.link||LD_INBOX)+'" target="_blank" rel="noopener">💬 לענות במטא</a>';
@@ -21801,7 +21804,7 @@ function bizSheet(t0){
    if(noNote){
     // 12.12.2026: 3-layer lead detail — primary call buttons, status+note+reminder, "more" for the rest.
     var pri='';
-    if(r.phone){pri='<div class="ldPri"><a class="yb yb1" href="'+ldWa(r.phone)+'" target="_blank" rel="noopener">💬 וואטסאפ</a><a class="yb yb1" href="tel:'+esc(String(r.phone).replace(/[^0-9+]/g,''))+'">📞 להתקשר</a></div>';}
+    if(r.phone){pri='<div class="ldPri"><a class="yb yb1" href="'+esc(ldWa(r.phone,r))+'" target="_blank" rel="noopener">💬 וואטסאפ</a><a class="yb yb1" href="tel:'+esc(String(r.phone).replace(/[^0-9+]/g,''))+'">📞 להתקשר</a></div>';}
     var more='';
     more+='<button type="button" class="yb lbMeetB" data-tdy="1" data-bz="lbed" data-k="meet">📹 זימון לגוגל מיט</button>';
     more+='<button type="button" class="yb" data-tdy="1" data-bz="lbcal">📅 היומן שלי</button>';
