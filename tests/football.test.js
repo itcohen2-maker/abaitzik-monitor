@@ -8,5 +8,7 @@ const no = ['ליד דרך ריל המשחקים\nכדורגל לילדים', '�
 test('football wakes only on his own word', () => {
   yes.forEach((t) => assert.equal(f.hit([{ text: t }]), true, t));
   no.forEach((t) => assert.equal(f.hit([{ text: t }]), false, t));
+  assert.equal(f.hit([{ text: 'הקלטה', note: 'תמלול: כדורגל, תמשיך' }]), true);
+  assert.equal(f.hit([{ text: 'הקלטה', note: 'תמלול: מה עם הלידים' }]), false);
   assert.deepEqual(f.promptLines([{ text: 'מה המצב' }]), []);
 });
