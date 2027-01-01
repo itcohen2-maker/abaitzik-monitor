@@ -53,7 +53,8 @@ test('a task waiting for a PC that is off is not a fault, and the clock starts w
   assert.match(pcProblems([t], true, now - 11 * 60000, now)[0], /מחכה יותר מעשר דקות/);
   const c = { status: 'claimed', claimedAt: '2026-10-05T04:00:00Z', task: 'x' };
   assert.deepEqual(pcProblems([c], false, 0, now), []);
-  assert.match(pcProblems([c], true, now - 30 * 60000, now)[0], /תקוע/);
+  assert.deepEqual(pcProblems([c], true, now - 30 * 60000, now), []); // pc-pull stops a session at 30 min, so 30 is not stuck
+  assert.match(pcProblems([c], true, now - 40 * 60000, now)[0], /תקוע/);
 });
 
 test("a task named for another computer waits for that computer, not for this one", () => {
@@ -67,7 +68,7 @@ test("a task named for another computer waits for that computer, not for this on
 test('the doctor is not woken for the PC', () => {
   const now = Date.parse('2026-10-05T05:00:00Z');
   const since = {}; const old = new Date(now - 20 * 60000).toISOString();
-  const ps = ['משימה למחשב מחכה יותר מעשר דקות: x', 'המחשב תקוע על משימה יותר מ-25 דקות: y', 'השעון של המענה לא פעיל'];
+  const ps = ['משימה למחשב מחכה יותר מעשר דקות: x', 'המחשב תקוע על משימה יותר מ-35 דקות: y', 'השעון של המענה לא פעיל'];
   ps.forEach((p) => { since[p.replace(/\d+/g, '#')] = old; });
   assert.deepEqual(doctorFaults(ps, since, now), ['השעון של המענה לא פעיל']);
 });

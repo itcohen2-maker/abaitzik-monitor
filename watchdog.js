@@ -150,7 +150,8 @@ function pcProblems(tasks, on, since, now, namedFn) {
     const up = t.pc ? (namedFn ? namedFn(t.pc) : { on: false, since: 0 }) : { on, since };
     if (!up.on) return;
     if (t.status === "pending" && now - Math.max(Date.parse(t.queuedAt || t.at), up.since || 0) > 10 * 60 * 1000) out.push("משימה למחשב מחכה יותר מעשר דקות: " + String(t.task).slice(0, 40));
-    if (t.status === "claimed" && now - Math.max(Date.parse(t.claimedAt), up.since || 0) > 25 * 60 * 1000) out.push("המחשב תקוע על משימה יותר מ-25 דקות: " + String(t.task).slice(0, 40));
+    // 1.1.2027: pc-pull.js stops a session at 30 min (MAX_SESSION_MS) and answers. A session still working at 25-30 min is not stuck; only past that kill is it.
+    if (t.status === "claimed" && now - Math.max(Date.parse(t.claimedAt), up.since || 0) > 35 * 60 * 1000) out.push("המחשב תקוע על משימה יותר מ-35 דקות: " + String(t.task).slice(0, 40));
   });
   return out;
 }
