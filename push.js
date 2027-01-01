@@ -127,7 +127,20 @@ function historyGuard() {
   const ahead = Number(git('rev-list', '--count', '@{u}..HEAD').trim()) || 0;
   if (ahead > MAX_AHEAD) throw new Error('עצירה: ' + ahead + ' קומיטים מקומיים שלא בגיטהאב, יותר מדי. לא דוחפים.');
 }
+function clearStaleRebase() {
+  const gitDir = path.join(HERE, '.git');
+  for (const d of require('./lib/stale-rebase.js').staleRebaseDirs(gitDir)) {
+    try { git('rebase', '--abort'); } catch (e) { /* not a rebase git can abort */ }
+    const p = path.join(gitDir, d);
+    if (fs.existsSync(p)) {
+      const sha = fs.existsSync(path.join(p, 'autostash')) ? fs.readFileSync(path.join(p, 'autostash'), 'utf8').trim() : '';
+      fs.rmSync(p, { recursive: true, force: true });
+      say('נשאר rebase תקוע (' + d + ') ונוקה. ה-autostash נשמר בקומיט ' + sha);
+    }
+  }
+}
 const pullRebase = () => {
+  clearStaleRebase();
   git('fetch', '-q');
   historyGuard();
   try { git('pull', '--rebase', '--autostash', '-X', 'theirs'); }

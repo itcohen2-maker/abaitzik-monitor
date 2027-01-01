@@ -27635,6 +27635,7 @@ function phoneVideo(full) {
     fs.renameSync(tmp, full);
   } catch (e) { console.error('phoneVideo', full, e.message); }
 }
+const SEAL_MAX = 90 * 1024 * 1024;
 function sealFiles() {
   if (!gate.enabled()) return [];
   const src = path.join(inst.dataPath, 'files-private');
@@ -27663,6 +27664,9 @@ function sealFiles() {
   for (const rel of walkFiles(src)) {
     const id = gate.fileId(rel), target = path.join(outDir, id + '.bin');
     const full = path.join(src, rel);
+    // 1.1.2027: GitHub refuses a push that holds a file over 100MB (pre-receive hook), and one refused
+    // push blocked every build for 30 minutes. A bigger file stays in files-private only, never sealed.
+    if (fs.statSync(full).size > SEAL_MAX) continue;
     // 29.9: a file replaced under the same name kept its old sealed copy, so
     // the monitor showed the previous version. A newer source is sealed again.
     if (!fs.existsSync(target) || fs.statSync(full).mtimeMs > fs.statSync(target).mtimeMs) {
