@@ -1,6 +1,6 @@
 {
- "at": "2027-01-01T13:30:08.572Z",
- "up": 26185,
+ "at": "2027-01-01T13:50:43.486Z",
+ "up": 27420,
  "since": "2027-01-01T06:13:43.523Z",
  "last": "2027-01-01T13:30:08.302Z",
  "n": 2,
@@ -29,27 +29,27 @@
  "budget": {
   "ntfy": {
    "label": "ntfy",
-   "used": 13,
+   "used": 14,
    "cap": 150,
-   "left": 137,
+   "left": 136,
    "paid": false,
    "blockedUntil": "",
    "daily": false
   },
   "mail": {
    "label": "מייל",
-   "used": 0,
+   "used": 1,
    "cap": 40,
-   "left": 40,
+   "left": 39,
    "paid": false,
    "blockedUntil": "",
    "daily": false
   },
   "beat": {
    "label": "פעימה",
-   "used": 14,
+   "used": 15,
    "cap": 30,
-   "left": 16,
+   "left": 15,
    "paid": false,
    "blockedUntil": "",
    "daily": false
@@ -57,8 +57,8 @@
  },
  "queued": 1,
  "pc": {
-  "on": true,
-  "seen": "2027-01-01T13:27:35.640Z"
+  "on": false,
+  "seen": "2027-01-01T13:47:35.973Z"
  },
  "hold": false,
  "quota": null,
