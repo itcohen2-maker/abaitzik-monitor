@@ -215,6 +215,7 @@ button.abtn[disabled]{opacity:.55}
 .livesheet b{display:block;font:800 14px Heebo,sans-serif;margin-bottom:6px}
 .livesheet .lr{display:flex;gap:8px;justify-content:space-between;
  font:500 12.5px Heebo,sans-serif;color:var(--dim);padding:3px 0}
+.livesheet .lsMore summary{cursor:pointer;font:700 12.5px Heebo,sans-serif;color:var(--dim);padding:6px 0 2px}
 .livesheet #lsClose{margin-top:9px;width:100%;border:0;border-radius:10px;
  background:var(--sunk);color:var(--ink);padding:8px;
  font:700 13px Heebo,sans-serif;cursor:pointer}
@@ -3526,7 +3527,7 @@ body.gH #talkCard>.mvSkel{order:6;width:100%;box-sizing:border-box}
   if(window.fetch)fetch('version.json?t='+Date.now(),{cache:'no-store'})
    .then(function(r){return r.ok?r.json():null;})
    .then(function(v){
-    if(!v||!v.builtAt||v.builtAt==='2027-01-01T03:29:44.955Z')return;
+    if(!v||!v.builtAt||v.builtAt==='2027-01-01T03:32:48.943Z')return;
     var key='staleFixedFor';
     var seen='';
     try{seen=sessionStorage.getItem(key)||'';}catch(e){}
@@ -5236,7 +5237,7 @@ body.offHome .wrap:has(#pA:not([hidden]))>#pA{flex:1;min-height:0}
  <i class="lp-d"></i><span class="lp-t" id="lpText">בודק</span>
 </button>
 <div class="livesheet" id="liveSheet" hidden>
- <b id="lsHead">המאזין</b>
+ <b id="lsHead">המוניטור</b>
  <div id="lsBody"></div>
  <button type="button" id="lsClose">סגירה</button>
 </div>
@@ -6103,7 +6104,7 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();
  fileLinkOpen(n);
 },true);
-var CODE_ID='431d921966';
+var CODE_ID='287ab18658';
 var INSTANCE={"name":"abaitzik","owner":"איציק","pageTitle":"אבא איציק בבנייה עצמית","screens":null,"unlocks":[],"computer":null,"phone":null,"welcome":null,"homeTile":"","gender":"","ownerLook":true,"uploadUrl":"https://ilay.abaitzik.com/up/v1/abaitzik/uploads","clalit":false,"openPin":"","guides":[],"links":[],"chatExamples":[]};
 var OWNER=(INSTANCE&&INSTANCE.owner)||'איציק';
 var FEM=!!(INSTANCE&&INSTANCE.gender==='f');
@@ -21958,12 +21959,20 @@ function openLiveSheet(){
   body.innerHTML='<div class="lr"><span>כל מה ששלחת נשמר ויטופל ברגע שהמערכת תחזור לעבוד.</span></div>'
    +'<div class="lr"><span>מערכת המחשוב של המוניטור כבר יודעת. אין צורך לעשות כלום.</span></div>';
  }else if(!liveLast){
-  head.textContent='המאזין';
-  body.innerHTML='<div class="lr"><span>אף אחד לא מאזין לערוץ.</span></div>'
-   +'<div class="lr"><span>הודעות שתשלח יחכו עד שמישהו יפעיל אותו.</span></div>';
+  head.textContent='המוניטור לא מקבל הודעות כרגע';
+  body.innerHTML='<div class="lr"><span>מה ששלחת לא הולך לאיבוד. הוא יחכה ויטופל כשהמוניטור יחזור, ואין צורך לשלוח שוב.</span></div>';
  }else{
   var up=Math.round((liveLast.up||0)/60);
-  head.textContent='המאזין פעיל';
+  var lsAge=(Date.now()-Date.parse(liveLast.at))/1000;
+  var lsB=liveLast.budget||{};
+  var lsMute=Object.keys(lsB).length&&Object.keys(lsB).every(function(k){
+   return lsB[k].blockedUntil||lsB[k].left===0;});
+  head.textContent=lsAge>4800?'המוניטור לא מקבל הודעות כרגע'
+   :lsMute?'המוניטור מקבל הודעות, אבל לא יכול לשלוח התראות כרגע'
+   :'המוניטור פעיל ומקבל הודעות';
+  var lsSay=lsAge>4800?'מה ששלחת לא הולך לאיבוד. הוא יחכה ויטופל כשהמוניטור יחזור, ואין צורך לשלוח שוב.'
+   :lsMute?'מה ששלחת נקלט. ההתראות ייצאו כשהמכסה תתחדש, ואין צורך לעשות כלום.'
+   :'מה שתשלח יגיע ויטופל. אין צורך לעשות כלום.';
   var rows=[['פעימה אחרונה',liveTime(liveLast.at)],
    ['מחובר מאז',liveTime(liveLast.since)],
    ['רץ',up<60?(up+' דקות'):(Math.round(up/60)+' שעות')],
@@ -21982,7 +21991,9 @@ function openLiveSheet(){
   if(spent.length||liveLast.queued){
    rows.push(['כשנגמרת המכסה','עובר לערוץ הבא, ומה שנשאר ממתין בתור ויוצא. כלום לא נמחק.']);
   }
-  body.innerHTML=rows.map(function(r){
+  body.innerHTML='<div class="lr"><span>'+esc(lsSay)+'</span></div>'
+  +'<details class="lsMore"><summary>פרטים</summary>'
+  +rows.map(function(r){
    return '<div class="lr"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>';
   }).join('')
   +((liveLast.recent||[]).length
@@ -21991,7 +22002,8 @@ function openLiveSheet(){
        return '<div class="lr"><span>'+esc(r.kind==='file'?'קובץ':r.kind==='lost'?'אבד':'הודעה')
         +'</span><b>'+esc(liveTime(r.at))+'</b></div>';
       }).join('')
-    :'');
+    :'')
+  +'</details>';
  }
  sh.hidden=false;
 }
