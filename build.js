@@ -27636,6 +27636,34 @@ function phoneVideo(full) {
   } catch (e) { console.error('phoneVideo', full, e.message); }
 }
 const SEAL_MAX = 90 * 1024 * 1024;
+// 1.1.2027: Tom's wedding videos (672MB and 339MB) were never sealed, so the link in the chat opened "the file is not in the monitor".
+// The blob is too big for the page. A phone copy is made once, kept in data/phone-copies, and sealed instead (cached by its time).
+function phoneCopy(full) {
+  if (fs.statSync(full).size <= SEAL_MAX) return full;
+  const dir = path.join(inst.dataPath, 'phone-copies');
+  fs.mkdirSync(dir, { recursive: true });
+  const out = path.join(dir, path.basename(full).replace(/\.[^.]+$/, '') + '.mp4');
+  try { if (fs.statSync(out).size <= SEAL_MAX && fs.statSync(out).mtimeMs >= fs.statSync(full).mtimeMs) return out; } catch (e) {}
+  // One encode at a time: a build that the push timeout kills leaves its ffmpeg running, and the next build would start another.
+  const lock = out + '.lock';
+  try { if (Date.now() - fs.statSync(lock).mtimeMs < 45 * 60000) return null; } catch (e) {}
+  fs.writeFileSync(lock, String(process.pid));
+  const { execFileSync } = require('child_process');
+  const tmp = out + '.' + process.pid + '.tmp.mp4';
+  try {
+    for (const crf of ['30', '34', '38']) {
+      try {
+        execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', full, '-vf', "scale='min(640,iw)':-2", '-c:v', 'libx264', '-preset', 'veryfast',
+          '-crf', crf, '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', tmp], { timeout: 1500000, stdio: 'ignore' });
+        if (fs.statSync(tmp).size <= SEAL_MAX) { fs.renameSync(tmp, out); return out; }
+      } catch (e) { console.error('phoneCopy ' + full + ': ' + e.message); }
+    }
+    return null;
+  } finally {
+    try { fs.unlinkSync(tmp); } catch (e) {}
+    try { fs.unlinkSync(lock); } catch (e) {}
+  }
+}
 function sealFiles() {
   if (!gate.enabled()) return [];
   const src = path.join(inst.dataPath, 'files-private');
@@ -27664,14 +27692,14 @@ function sealFiles() {
   for (const rel of walkFiles(src)) {
     const id = gate.fileId(rel), target = path.join(outDir, id + '.bin');
     const full = path.join(src, rel);
-    // 1.1.2027: GitHub refuses a push that holds a file over 100MB (pre-receive hook), and one refused
-    // push blocked every build for 30 minutes. A bigger file stays in files-private only, never sealed.
-    if (fs.statSync(full).size > SEAL_MAX) continue;
     // 29.9: a file replaced under the same name kept its old sealed copy, so
     // the monitor showed the previous version. A newer source is sealed again.
     if (!fs.existsSync(target) || fs.statSync(full).mtimeMs > fs.statSync(target).mtimeMs) {
       phoneVideo(full);
-      fs.writeFileSync(target, gate.sealBytes(fs.readFileSync(full)));
+      // 1.1.2027: a video over SEAL_MAX (GitHub refuses a file over 100MB) is sealed as a phone-size copy; the source stays as it is.
+      const small = phoneCopy(full);
+      if (small) fs.writeFileSync(target, gate.sealBytes(fs.readFileSync(small)));
+      else console.error('sealFiles: ' + rel + ' not sealed, no phone copy under ' + SEAL_MAX + ' bytes');
     }
     keep.add(id + '.bin');
     const ext = (rel.split('.').pop() || '').toLowerCase();
