@@ -12315,7 +12315,12 @@ function renderGot(){
   b.onclick=function(e){e.stopPropagation();ansCopy(b,b.getAttribute('data-copy')||'');};
  });
  Array.prototype.forEach.call(host.querySelectorAll('.gr-del'),function(b){
-  b.onclick=function(){
+  b.onclick=function(e){
+   e.stopPropagation();
+   // From the reviewer: one stray tap took a row away with no warning. Two taps,
+   // the same as ביטול הבקשה next to it.
+   if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='בטוח? לחיצה נוספת מוחקת';
+    setTimeout(function(){b.classList.remove('sure');b.textContent='מחיקה';},4000);return;}
    var k=b.getAttribute('data-k')||'';
    var g=goneKeys();
    if(g.indexOf(k)<0)g.push(k);
